@@ -1,0 +1,632 @@
+{
+  "stage": "full-compression-and-certificate-intake",
+  "registry_kind": "intake-and-hold-ledger-not-a-certificate",
+  "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff",
+  "original_companion_name": "semilocal_certificate_package.zip",
+  "availability": "not-found-in-declared-bounded-search-scope",
+  "search_scope": [
+    {
+      "root": "local-source-01",
+      "exists": true,
+      "recursive_file_count": 2774,
+      "expected_basename_matches": []
+    },
+    {
+      "root": "local-source-02",
+      "exists": true,
+      "recursive_file_count": 6,
+      "expected_basename_matches": []
+    },
+    {
+      "root": "local-source-03",
+      "exists": true,
+      "recursive_file_count": 1,
+      "expected_basename_matches": []
+    }
+  ],
+  "absence_outside_search_scope_claimed": false,
+  "input_source_cache_identity_reverified_by_package_checks": true,
+  "archive_container_expected_sha256": null,
+  "archive_container_actual_sha256": null,
+  "original_principal_expected_hashes": [
+    {
+      "path": "semilocal_core.py",
+      "sha256": "8bb7ee37ac59ea6d5b79424740327b6ad9dba9e14976fadfa13cc4a339a66257",
+      "evidence": "FTA:7844-7858 stated expected bytes",
+      "matched_to_actual_bytes": false
+    },
+    {
+      "path": "run_certificates.py",
+      "sha256": "b441d04d9270e79bf6ba41a3a96be49ed8f3abd85e81d47d4f42af58254d5a1d",
+      "evidence": "FTA:7844-7858 stated expected bytes",
+      "matched_to_actual_bytes": false
+    },
+    {
+      "path": "verify_certificates.py",
+      "sha256": "4cc793651b7ad254eb175563a59861c30efeca7da762e51a329e2c4b62545ef5",
+      "evidence": "FTA:7844-7858 stated expected bytes",
+      "matched_to_actual_bytes": false
+    },
+    {
+      "path": "predeclared_grid.json",
+      "sha256": "71e6c5d006d36e2270d44f4df3d5df883eac2714f75eb3283a20969f3bf0dada",
+      "evidence": "FTA:7844-7858 stated expected bytes",
+      "matched_to_actual_bytes": false
+    },
+    {
+      "path": "requirements.lock",
+      "sha256": "cd171f53dd8a187b2ef4bd7ad0cc2adbe2082395646c0c57407f4e3514c11f5c",
+      "evidence": "FTA:7844-7858 stated expected bytes",
+      "matched_to_actual_bytes": false
+    }
+  ],
+  "original_payload_expected_sha256": "412b2919c375a5336992f31ec96e12407615fe26654ae3d84ea6116ac7287125",
+  "payload_digest_matched": false,
+  "payload_digest_canonicalization_inspected": false,
+  "reference_environment_report_only": {
+    "CPython": "3.12.13",
+    "python-flint": "0.9.0",
+    "FLINT": "3.6.0",
+    "MPFR": "4.2.2",
+    "GMP": "6.3.0",
+    "platform": "Linux x86-64 glibc 2.39",
+    "FLINT_threads": 1,
+    "dependency_lock_reported_sha256": "376b88cacd30612479e839ffdba8875999d3f9c8c0e214852bf80bb2b194e4d76",
+    "environment_reproduced": false
+  },
+  "declared_policy_report_only": {
+    "Y": 4,
+    "Q_off": 80,
+    "Q_Taylor": 90,
+    "T_frequency": 512,
+    "d_IBP": 4,
+    "frequency_panel_width": "1/4",
+    "precision_schedule_bits": [
+      192,
+      384,
+      768,
+      1536
+    ],
+    "actual_run_performed": false
+  },
+  "bumps": [
+    {
+      "ell": "L/8",
+      "state": "missing-record",
+      "accepted": false
+    },
+    {
+      "ell": "L/10",
+      "state": "missing-record",
+      "accepted": false
+    }
+  ],
+  "declared_case_count": 12,
+  "accepted_case_count": 0,
+  "rejected_after_replay_case_count": 0,
+  "missing_case_count": 12,
+  "all_declared_cases_preserved": true,
+  "cases": [
+    {
+      "ell": "L/8",
+      "N": 2,
+      "primitive_dimension": 1,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          1,
+          0,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "1.1291544",
+          "1.1292180"
+        ],
+        "generalized_gap_lower_bound_decimal": "1.1291544",
+        "LDL_pivot_isolation_reported_lost": false,
+        "same_coordinate_comparison_reported_inapplicable": true,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    },
+    {
+      "ell": "L/8",
+      "N": 3,
+      "primitive_dimension": 2,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          2,
+          0,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "1.0086628",
+          "1.0090246"
+        ],
+        "generalized_gap_lower_bound_decimal": "0.21195150",
+        "LDL_pivot_isolation_reported_lost": false,
+        "same_coordinate_comparison_reported_inapplicable": false,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    },
+    {
+      "ell": "L/8",
+      "N": 4,
+      "primitive_dimension": 3,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          3,
+          0,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "0.85521535",
+          "0.85627272"
+        ],
+        "generalized_gap_lower_bound_decimal": "0.045223834",
+        "LDL_pivot_isolation_reported_lost": false,
+        "same_coordinate_comparison_reported_inapplicable": false,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    },
+    {
+      "ell": "L/8",
+      "N": 6,
+      "primitive_dimension": 5,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          5,
+          0,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "0.46176431",
+          "0.46587071"
+        ],
+        "generalized_gap_lower_bound_decimal": "0.0062635646",
+        "LDL_pivot_isolation_reported_lost": false,
+        "same_coordinate_comparison_reported_inapplicable": false,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    },
+    {
+      "ell": "L/8",
+      "N": 8,
+      "primitive_dimension": 7,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          6,
+          1,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "-0.021643662",
+          "-0.012173618"
+        ],
+        "generalized_gap_lower_bound_decimal": "0.000070385947",
+        "LDL_pivot_isolation_reported_lost": true,
+        "same_coordinate_comparison_reported_inapplicable": false,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    },
+    {
+      "ell": "L/8",
+      "N": 12,
+      "primitive_dimension": 11,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          10,
+          1,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "-1.0449894",
+          "-1.0203699"
+        ],
+        "generalized_gap_lower_bound_decimal": "0.0013383044",
+        "LDL_pivot_isolation_reported_lost": true,
+        "same_coordinate_comparison_reported_inapplicable": false,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    },
+    {
+      "ell": "L/10",
+      "N": 2,
+      "primitive_dimension": 1,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          1,
+          0,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "1.3308856",
+          "1.3311887"
+        ],
+        "generalized_gap_lower_bound_decimal": "1.3308856",
+        "LDL_pivot_isolation_reported_lost": false,
+        "same_coordinate_comparison_reported_inapplicable": true,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    },
+    {
+      "ell": "L/10",
+      "N": 3,
+      "primitive_dimension": 2,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          2,
+          0,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "1.2172955",
+          "1.2190204"
+        ],
+        "generalized_gap_lower_bound_decimal": "0.25579234",
+        "LDL_pivot_isolation_reported_lost": false,
+        "same_coordinate_comparison_reported_inapplicable": false,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    },
+    {
+      "ell": "L/10",
+      "N": 4,
+      "primitive_dimension": 3,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          3,
+          0,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "1.0704271",
+          "1.0754692"
+        ],
+        "generalized_gap_lower_bound_decimal": "0.056676149",
+        "LDL_pivot_isolation_reported_lost": false,
+        "same_coordinate_comparison_reported_inapplicable": false,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    },
+    {
+      "ell": "L/10",
+      "N": 6,
+      "primitive_dimension": 5,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          5,
+          0,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "0.68776162",
+          "0.70734241"
+        ],
+        "generalized_gap_lower_bound_decimal": "0.0093406815",
+        "LDL_pivot_isolation_reported_lost": false,
+        "same_coordinate_comparison_reported_inapplicable": false,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    },
+    {
+      "ell": "L/10",
+      "N": 8,
+      "primitive_dimension": 7,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          7,
+          0,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "0.21187262",
+          "0.25702932"
+        ],
+        "generalized_gap_lower_bound_decimal": "0.0012556990",
+        "LDL_pivot_isolation_reported_lost": true,
+        "same_coordinate_comparison_reported_inapplicable": false,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    },
+    {
+      "ell": "L/10",
+      "N": 12,
+      "primitive_dimension": 11,
+      "state": "missing-payload-not-certified",
+      "source_report_only": {
+        "inertia_order": "positive,negative,zero",
+        "inertia": [
+          10,
+          1,
+          0
+        ],
+        "least_inherited_generalized_eigenvalue_decimal_interval": [
+          "-0.80550068",
+          "-0.68810620"
+        ],
+        "generalized_gap_lower_bound_decimal": "0.0014801402",
+        "LDL_pivot_isolation_reported_lost": true,
+        "same_coordinate_comparison_reported_inapplicable": false,
+        "decimal_rendering_verified": false
+      },
+      "payload_path": null,
+      "payload_sha256": null,
+      "static_verifier_accepted": false,
+      "matrix_enclosure_verified": false,
+      "midpoint_isolation_verified": false,
+      "Weyl_sign_verified": false,
+      "generalized_solve_verified": false,
+      "inverse_gap_verified": false,
+      "geometric_proportionality_predicate_verified": false,
+      "accepted_proof_type": null,
+      "required_missing_inputs": [
+        "bump analytic enclosure provenance",
+        "serialized lag balls and complete remainder budgets",
+        "case matrix balls and exact identities",
+        "dyadic midpoint and rigorous ordered eigenvalue isolation",
+        "Weyl expansions with strict signs",
+        "verified generalized solves and inverse bounds",
+        "geometric comparison spectra/predicates",
+        "original manifest, source and identified static verifier"
+      ]
+    }
+  ],
+  "mathematical_interface": "compression-certificates.md#f4",
+  "density_interface": "signed-inertia-density.md#d4",
+  "dependency_split": {
+    "analytic_nontriviality_and_sign_proportions_require_certificate": false,
+    "strictly_positive_negative_density_requires_actual_negative_direction": true,
+    "C08_dependency_refinement_disclosed": true
+  },
+  "not_substituted": [
+    "SJW Jacobi finite certificates",
+    "audit_twenty_seven NX window certificates",
+    "printed paper tables",
+    "floating-point midpoints"
+  ],
+  "certificate_replay_performed": false,
+  "new_certificate_generation_performed": false,
+  "numerical_THM_CA_claimed": false,
+  "independent_audit_performed": false
+}

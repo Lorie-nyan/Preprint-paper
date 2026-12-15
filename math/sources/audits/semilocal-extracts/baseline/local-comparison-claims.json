@@ -1,0 +1,756 @@
+{
+  "stage": "local-and-comparison-extraction",
+  "stage_complete": true,
+  "module_count": 3,
+  "manuscript_count": 3,
+  "local_anchor_count": 28,
+  "local_anchor_count_is_not_accepted_theorem_count": true,
+  "proof_type_counts": {
+    "THM": 17,
+    "THM-COND": 7,
+    "PLAN": 4
+  },
+  "claims": [
+    {
+      "anchor": "H1",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 74,
+          "last_line": 164,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        },
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 190,
+          "last_line": 241,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "full bounded-Borel Euler identity for specified M, U and vacuum; T independent",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "H2",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h2",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 74,
+          "last_line": 188,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "selfadjoint domain and Fourier/Weyl phase fixed; no merely formal commutator",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "H3",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h3",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 243,
+          "last_line": 323,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "single-multiplicity bilateral shift, scalar Laurent or strong commutant only",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "H4",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h4",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 324,
+          "last_line": 407,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "all matrix endpoint coefficients; Fourier factorization conditional within claim",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "H5",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h5",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 627,
+          "last_line": 658,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "unbounded coefficients require specified selfadjoint realization; bounded branch proved",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "H6",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h6",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 409,
+          "last_line": 445,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "genuine center zero test and specified compact-induction kernel convention; no actual target type element",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "H7",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h7",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 447,
+          "last_line": 534,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        }
+      ],
+      "external_inputs": [
+        "Loke-Savin-v1"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "odd prime Weil/splitting/lift hypotheses explicit; only scalar sphere and fixed stabilizer entry",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "H8",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h8",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 536,
+          "last_line": 625,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        }
+      ],
+      "external_inputs": [
+        "Loke-Savin-v1"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "literal bx^2/2 lift; common splitting sign; type data not Sonin construction",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "H9",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h9",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 715,
+          "last_line": 814,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "bounded radial pinching prototype, rank two and global band two; genuine origin and defect open",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "H10",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h10",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 660,
+          "last_line": 675,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        },
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 874,
+          "last_line": 902,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "bounded similarity criterion; no automatic unitary basis transport",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "H11",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h11",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 817,
+          "last_line": 872,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        },
+        {
+          "source": "SJW",
+          "path": "paper/chapters/14_15_global_construction_comparison.tex",
+          "first_line": 636,
+          "last_line": 686,
+          "source_sha256": "423880e29b7206552298fb81b8bfdd545be1da439e68fc20591ac92d53f10d04"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "proved canonical unitary and common invariant core required; no certificate replay",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "H12",
+      "module": "J-LOCAL",
+      "file": "local-hecke-candidate-gates.md",
+      "link": "local-hecke-candidate-gates.md#h12",
+      "proof_type": "PLAN",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 677,
+          "last_line": 714,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        },
+        {
+          "source": "SJW",
+          "path": "paper/appendices/J_prompt07_local_candidates.tex",
+          "first_line": 874,
+          "last_line": 902,
+          "source_sha256": "7eade24a06d2da7d5f0faf26fc61738fa2aaaf72cdeff4ad42b799e36c40f8c1"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "necessary-data interface and compression identity; not a constructed groupoid or Hecke realization",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "G1",
+      "module": "T-GALLERY",
+      "file": "lattice-gallery-and-stratum-descent.md",
+      "link": "lattice-gallery-and-stratum-descent.md#g1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 2904,
+          "last_line": 3093,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "fixed characteristic-zero untilt DVR and chosen t; tree not locally finite",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "G2",
+      "module": "T-GALLERY",
+      "file": "lattice-gallery-and-stratum-descent.md",
+      "link": "lattice-gallery-and-stratum-descent.md#g2",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3094,
+          "last_line": 3253,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "geodesic subspace only; actual determinant height versus projective distance",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "G3",
+      "module": "T-GALLERY",
+      "file": "lattice-gallery-and-stratum-descent.md",
+      "link": "lattice-gallery-and-stratum-descent.md#g3",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3254,
+          "last_line": 3329,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7057,
+          "last_line": 7166,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "two and three step fixed framed endpoint fibers; HR01 example reused",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "G4",
+      "module": "T-GALLERY",
+      "file": "lattice-gallery-and-stratum-descent.md",
+      "link": "lattice-gallery-and-stratum-descent.md#g4",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3330,
+          "last_line": 3445,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "unreduced edge words; dagger is not inverse; endpoint scalar multiplicativity only on geodesics",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "G5",
+      "module": "T-GALLERY",
+      "file": "lattice-gallery-and-stratum-descent.md",
+      "link": "lattice-gallery-and-stratum-descent.md#g5",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3446,
+          "last_line": 3590,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "finite pointed tensors and tagged history, UCP on matrix algebras only",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "G6",
+      "module": "T-GALLERY",
+      "file": "lattice-gallery-and-stratum-descent.md",
+      "link": "lattice-gallery-and-stratum-descent.md#g6",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3514,
+          "last_line": 3525,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3592,
+          "last_line": 3639,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "minimal feature isometry not generally onto; no UCP recovery of backtrack dephasing",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "G7",
+      "module": "T-GALLERY",
+      "file": "lattice-gallery-and-stratum-descent.md",
+      "link": "lattice-gallery-and-stratum-descent.md#g7",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3641,
+          "last_line": 3766,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "Fargues-Scholze-v4"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "effective framed descent datum and all exact positions fixed; finite constant labelled Gram only",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "G8",
+      "module": "T-GALLERY",
+      "file": "lattice-gallery-and-stratum-descent.md",
+      "link": "lattice-gallery-and-stratum-descent.md#g8",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3768,
+          "last_line": 3808,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "specified cover and rigidified lift integer cocycle; coverwise phase obstruction only",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "G9",
+      "module": "T-GALLERY",
+      "file": "lattice-gallery-and-stratum-descent.md",
+      "link": "lattice-gallery-and-stratum-descent.md#g9",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3810,
+          "last_line": 3873,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7320,
+          "last_line": 7387,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "fiber norm/rank algebra unconditional; whole-stack norm-continuity no-go requires actual test chart",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "G10",
+      "module": "T-GALLERY",
+      "file": "lattice-gallery-and-stratum-descent.md",
+      "link": "lattice-gallery-and-stratum-descent.md#g10",
+      "proof_type": "PLAN",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3875,
+          "last_line": 3907,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "typed geometric pull-push absent; individual finite tensors do not integrate over fibers",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "audit_one",
+      "module": "T-RELATIVE",
+      "file": "relative-comparison-boundaries.md",
+      "link": "relative-comparison-boundaries.md#audit_one",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5418,
+          "last_line": 5439,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5519,
+          "last_line": 5524,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5737,
+          "last_line": 5746,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "finite S open invariant locus and transformation groupoids",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "audit_two",
+      "module": "T-RELATIVE",
+      "file": "relative-comparison-boundaries.md",
+      "link": "relative-comparison-boundaries.md#audit_two",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5525,
+          "last_line": 5580,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "restriction image and quotient bornology; finite-support crossed product only",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "audit_three",
+      "module": "T-RELATIVE",
+      "file": "relative-comparison-boundaries.md",
+      "link": "relative-comparison-boundaries.md#audit_three",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5582,
+          "last_line": 5622,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "specified completed algebras and bounded extension; ordinary cones only",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "audit_four",
+      "module": "T-RELATIVE",
+      "file": "relative-comparison-boundaries.md",
+      "link": "relative-comparison-boundaries.md#audit_four",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5710,
+          "last_line": 5754,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "idele locus not open in adele restricted-product topology; ordinary open-pair inference blocked",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "audit_five",
+      "module": "T-RELATIVE",
+      "file": "relative-comparison-boundaries.md",
+      "link": "relative-comparison-boundaries.md#audit_five",
+      "proof_type": "PLAN",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5387,
+          "last_line": 5514,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5643,
+          "last_line": 5679,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "four actual object types; no constructed comparison arrow",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    },
+    {
+      "anchor": "audit_six",
+      "module": "T-RELATIVE",
+      "file": "relative-comparison-boundaries.md",
+      "link": "relative-comparison-boundaries.md#audit_six",
+      "proof_type": "PLAN",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5624,
+          "last_line": 5679,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "actual prealgebra stop and missing class/complex comparison; no completion or excision constructed",
+      "scope_check_requires_full_manuscript_hypotheses": true
+    }
+  ],
+  "reused_modules": [
+    "J-MOMENT",
+    "J-NORM",
+    "J-Q",
+    "J-WEYL",
+    "J-ZERO",
+    "J-SONIN",
+    "J-TOPOLOGY",
+    "T-ANOMALY",
+    "T-KERNEL"
+  ],
+  "deduplication": {
+    "comparison_commit": "da86ba1b812b5fc770e22197dfd179e31b294cc0",
+    "reference_inventory": "baseline/reference-inventory.json",
+    "reuse_only": [
+      {
+        "reference": "A-WEILREP-ONLY-POLY-G / A-WEILREP-NO-PADIC-LIE",
+        "scope": "ordinary Lie no-go background; not duplicated"
+      },
+      {
+        "reference": "HR01",
+        "scope": "two distinct degree-two endpoints counterexample reused; fixed-endpoint fibers are increment"
+      },
+      {
+        "reference": "HR02 / C23",
+        "scope": "rank-weighted tensor and conditional Tate/FF distinction reused"
+      },
+      {
+        "reference": "AF01-AF04",
+        "scope": "fixed curve descent does not provide Hecke/untilt completion"
+      },
+      {
+        "reference": "IT01 / C20",
+        "scope": "formal transport versus actual trace/complex comparison reused"
+      },
+      {
+        "reference": "SC02 / SC06",
+        "scope": "Schwartz/TV/regular topologies and counterexamples reused"
+      }
+    ]
+  },
+  "scope_notes": [
+    "C05 shell-ball direction crosswalk",
+    "C06 geometric test chart retained as HYP",
+    "C07 restriction image bornological isomorphism is a direct definition audit"
+  ],
+  "new_formal_records": [],
+  "independent_audit_performed": false,
+  "fourth_stage_started": false
+}

@@ -1,0 +1,1393 @@
+\documentclass{aomart}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{url}
+\makeatletter
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyhead[C]{\scriptsize\shorttitle}%
+  \fancyhead[R]{\footnotesize\thepage}}
+\makeatother
+\copyrightnote{}
+\setlength{\headheight}{12pt}
+\addtolength{\topmargin}{-4pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\sF}{\mathscr F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\sC}{\mathsf C}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\sk}{\mathsf k}
+\newcommand{\fW}{\mathfrak W}
+\newcommand{\fK}{\mathfrak K}
+\newcommand{\fA}{\mathfrak A}
+\newcommand{\fT}{\mathfrak T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\mathrm{tr}}
+
+\title[Near-zero spectrum of the semilocal Weil operator]{Prolate Leakage and Near-Zero Spectral Clusters of the Semilocal Weil Operator}
+\author{Chen Guo}
+\address{No. 2 Yangwangling Street, Yangling Town, Yingcheng, Xiaogan, Hubei 432400, China}
+\email{loc-re@outlook.com}
+\keyword{Riemann zeta function}
+\keyword{semilocal Weil quadratic form}
+\keyword{prolate spheroidal wave functions}
+\keyword{time--frequency limiting}
+\keyword{explicit formula}
+\keyword{near-zero spectrum}
+\keyword{spectral localization}
+\subject{primary}{msc2020}{11M06}
+\subject{secondary}{msc2020}{11M26}
+\subject{secondary}{msc2020}{47A10}
+\subject{secondary}{msc2020}{47A75}
+\subject{secondary}{msc2020}{47B25}
+\subject{secondary}{msc2020}{33E10}
+\subject{secondary}{msc2020}{42A38}
+\thanks{The author is an independent researcher and declares no conflict of interest.}
+
+\begin{document}
+\begin{abstract}
+In the absence of positivity, upper bounds for the bottom of the semilocal Weil spectrum do not by themselves locate eigenvalues near zero.
+We prove that for every integer $m\ge1$ and all sufficiently large real $\lambda$, the complete semilocal Weil operator $A_\lambda$ on $L^2([\lambda^{-1},\lambda],du/u)$ has at least $m$ eigenvalues, counted with multiplicity, in the symmetric interval $[-\delta_m(\lambda),\delta_m(\lambda)]$, without any positivity assumption.
+More precisely, we construct a subspace $V_{\lambda,m}\subset\operatorname{Dom}(A_\lambda)$ of dimension at least $m$ on which $\|A_\lambda g\|\le\delta_m(\lambda)\|g\|$ for every $g\in V_{\lambda,m}$, where $\delta_m(\lambda)=\mathcal K_m\lambda^5(1-\chi_{4m+4}(\lambda))^{1/2}$, with explicit constants and thresholds.
+Here $\chi_n(\lambda)$ are the eigenvalues of time and frequency limiting to $[-\lambda,\lambda]$.
+The subspace consists of images, under the summation map $f\mapsto u^{1/2}\sum_{n\ge1}f(nu)$, of prolate combinations satisfying $f(0)=\widehat f(0)=0$.
+The proof combines an exact identity for the operator residual involving Fourier data outside the band and an explicit endpoint correction, an estimate of this residual in terms of the prolate leakage, and a lower bound for the summation map on prolate blocks, uniform in $\lambda$.
+These estimates control the residual on the whole trial subspace and preserve its dimension.
+Known effective leakage bounds imply that for every fixed $0<\varepsilon<\pi$, the number of eigenvalues in $[-e^{-(\pi-\varepsilon)\lambda^2},e^{-(\pi-\varepsilon)\lambda^2}]$ tends to infinity as $\lambda\to\infty$.
+No hypothesis on the zeros of the zeta function is used.
+\end{abstract}
+\maketitle
+\tableofcontents
+\section{Introduction}\label{sec:intro}
+
+By Weil's criterion \cite{Weil52}, the Riemann hypothesis is equivalent to the positivity of a quadratic form on test functions, defined through the explicit formula. Restricted to functions supported in $[\lambda^{-1},\lambda]\subset\R_+^*$, this quadratic form involves only the archimedean place, the prime powers $q\le\lambda^2$ and the two pole terms; we call it the \emph{semilocal Weil quadratic form} $QW_\lambda$, following Connes and Consani \cite{CC23}, and the Riemann hypothesis holds if and only if $QW_\lambda\ge0$ for all $\lambda>1$. Connes and Consani found numerically that $QW_\lambda$ has a few extremely small eigenvalues (for instance $2.389\times10^{-48}$ for $\lambda^2=11$), and explained their origin by the map
+\[
+\cE(f)(u)=u^{1/2}\sum_{n\ge1}f(nu)
+\]
+of \cite{Con99} and by prolate spheroidal wave functions \cite[\S3]{CC23}: if $f$ is even with $f(0)=\hat f(0)=0$, then $\cE(f)$ lies in the radical of the full Weil form, and it is supported in $[\lambda^{-1},\lambda]$ if $f$ and $\hat f$ are supported in $[-\lambda,\lambda]$, which is impossible for $f\ne0$ but almost achieved by prolate functions. Connes, Consani and Moscovici \cite{CCM25} showed that the self-adjoint operator $A_\lambda$ representing $QW_\lambda$ has compact resolvent and proposed a strategy towards the Riemann hypothesis based on its lowest eigenvector.
+
+In this paper we prove that the spectrum of $A_\lambda$ near zero contains clusters of every prescribed size in a symmetric interval about zero, whose radius is controlled by the leakage of prolate functions. The proof is unconditional and uses no quantitative information on the zeros of the zeta function.
+
+\subsection{Setting}
+Let $\lambda>1$ and $\cH_\lambda=L^2([\lambda^{-1},\lambda],du/u)$. The operator $A_\lambda$ is the self-adjoint operator on $\cH_\lambda$ associated with the closed quadratic form $QW_\lambda$, including all prime powers $q\le\lambda^2$ and both pole terms (Section~\ref{sec:operator}); it is bounded below and has compact resolvent. Let $\hat f(\xi)=\int_\R f(x)e^{-2\pi ix\xi}\dd x$, let $P_\lambda$ be multiplication by $\one_{[-\lambda,\lambda]}$ on $L^2(\R)$, $\widehat P_\lambda=\cF^{-1}P_\lambda\cF$, and
+\[
+K_\lambda=P_\lambda\widehat P_\lambda P_\lambda,\qquad D_\lambda=(1-\widehat P_\lambda)P_\lambda .
+\]
+The eigenvalues $1>\chi_0(\lambda)>\chi_1(\lambda)>\cdots>0$ of $K_\lambda$ on $L^2(-\lambda,\lambda)$ are those of time and frequency limiting with bandwidth parameter $c=2\pi\lambda^2$, and the eigenfunctions $\psi_{n,\lambda}$, extended by zero, are the prolate spheroidal functions, labelled by their full index $n$ (Section~\ref{sec:prolate}). The quantity $1-\chi_n(\lambda)=\nrm{D_\lambda\psi_{n,\lambda}}_2^2$ is the \emph{leakage} of $\psi_{n,\lambda}$, the mass of its Fourier transform outside $[-\lambda,\lambda]$. For an integer $m\ge1$ let $N=4m+4$,
+\[
+S_{\lambda,m}=\spn\{\psi_{0,\lambda},\psi_{4,\lambda},\dots,\psi_{N,\lambda}\},\qquad F_{\lambda,m}=\{f\in S_{\lambda,m}:f(0)=\hat f(0)=0\},
+\]
+so that $\dim F_{\lambda,m}\ge m$, and let $\cE_\lambda f(u)=u^{1/2}\sum_{n\ge1}f(nu)$ for $u\in[\lambda^{-1},\lambda]$, a finite sum. The constants below are explicit; they are collected in Table~\ref{tab:constants}. They are not uniform in $m$: by Lemma~\ref{lem:growth}, $\log\Lambda_m\le700(4m+5)^4$.
+
+\begin{table}[ht]
+\caption{The constants of Theorems~\ref{thm:main}, \ref{thm:transfer} and~\ref{thm:nondeg}; here $m\ge1$ and $b_\infty=(\Gamma'/\Gamma)(\frac14)-\log\pi=-5.372\ldots$.}\label{tab:constants}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l}
+\hline
+$N=4m+4,\quad d=N+1,\quad Q=2N+3,\quad \sC_N=(3^{N+1}-1)/\sqrt2$\\
+$E_m=(2080(m+2))^{1/2},\quad W_m=44+20E_m$\\
+$B=\abs{b_\infty}+184,\quad C_m=BE_m+8W_m$\\
+$\Lambda^{\rm tr}_m=\max\{3,\ (N(N+1))^{1/4},\ (\pi^{-1}\log(16\sC_N))^{1/2}\}$\\
+$R_m=16d^2,\quad \fA_N=2d\,N!\,6^N,\quad \Delta_N=[(2N+1)2^{2N}d^N]^{-d}$\\
+$\fT_N=d\fA_N^2(2R_m)^{2N},\quad \eps_N=(\Delta_N\fT_N^{-N})^{1/2}$\\
+$s_m=\frac12\eps_Ne^{-4(R_m+1)^2},\quad c^B_m=s_m/2$\\
+$\fK_N=(2N+7)^2+(2N+3)^2,\quad \eta_m=3\fK_N(m+2)^{1/2}/(2\pi)$\\
+$\Lambda^B_m=\max\{(4096Q^3/(2\pi))^{1/2},\,R_m+1,\,(2(2/R_m)^{1/2}\eta_m/s_m)^{2/3}\}$\\
+$\Lambda_m=\max\{\Lambda^{\rm tr}_m,\Lambda^B_m\},\quad \cK_m=C_m/c^B_m$\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Main results}
+
+\begin{theorem}[Near-zero spectral clusters]\label{thm:main}
+Let $m\ge1$ and $\lambda\ge\Lambda_m$, and put
+\[
+\delta_m(\lambda)=\cK_m\lambda^5\bigl(1-\chi_{4m+4}(\lambda)\bigr)^{1/2}.
+\]
+Then $\cE_\lambda F_{\lambda,m}$ is a subspace of $\Dom(A_\lambda)$ of dimension at least $m$, and $\nrm{A_\lambda g}\le\delta_m(\lambda)\nrm g$ for all $g\in\cE_\lambda F_{\lambda,m}$. Consequently $A_\lambda$ has at least $m$ eigenvalues, counted with multiplicity, in $[-\delta_m(\lambda),\delta_m(\lambda)]$.
+\end{theorem}
+
+The theorem is stated in terms of the true leakage, so that any bound for $1-\chi_n$ can be inserted. We use three (Proposition~\ref{prop:leakage-bounds}): an elementary bound proved in Appendix~\ref{app:hermite}, the effective bound of Bonami, Jaming and Karoui \cite{BJK21}, and the asymptotics of Fuchs and Slepian \cite{Fuc64,Sle65}.
+
+\begin{corollary}[Effective radii]\label{cor:radii}
+Let $m\ge1$, $N=4m+4$ and $\lambda\ge\Lambda_m$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\delta_m(\lambda)\le\cK_m(8\sC_N)^{1/2}\lambda^5e^{-\pi\lambda^2/2}$.
+\item The radius satisfies
+\[
+\delta_m(\lambda)\le\cK_m\sqrt7\,(2\pi)^{-1/4}(4\pi)^{2m+2}(N!)^{-1/2}\lambda^{4m+17/2}e^{-\pi\lambda^2}.
+\]
+\item As $\lambda\to\infty$,
+\[
+\delta_m(\lambda)\sim\cK_m\Bigl(\frac{4\sqrt\pi\,8^N}{N!}\Bigr)^{1/2}(2\pi)^{N/2+1/4}\lambda^{N+11/2}e^{-2\pi\lambda^2}.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Ordering]\label{cor:RH}
+Let $\mu_0(\lambda)\le\mu_1(\lambda)\le\cdots$ be the eigenvalues of $A_\lambda$, counted with multiplicity. For $\lambda\ge\Lambda_m$, $\mu_{m-1}(\lambda)\le\delta_m(\lambda)$. If the Riemann hypothesis holds, then $0\le\mu_0(\lambda)\le\cdots\le\mu_{m-1}(\lambda)\le\delta_m(\lambda)$.
+\end{corollary}
+
+\begin{corollary}[Unbounded multiplicity]\label{cor:many}
+If $\lambda\ge\exp(5\cdot10^6)$, then $A_\lambda$ has at least $(\log\lambda)^{1/4}/67$ eigenvalues, counted with multiplicity, in the interval
+\[
+\bigl[-\lambda^7e^{-\pi\lambda^2/2},\,\lambda^7e^{-\pi\lambda^2/2}\bigr].
+\]
+For every $\eps>0$ there is $\lambda_0(\eps)$ such that for $\lambda\ge\lambda_0(\eps)$ the same holds for the interval $[-e^{-(\pi-\eps)\lambda^2},e^{-(\pi-\eps)\lambda^2}]$.
+\end{corollary}
+
+\begin{corollary}[Approximate spectral subspaces]\label{cor:approx}
+For $\lambda\ge\Lambda_m$, $R>0$ and $g\in\cE_\lambda F_{\lambda,m}$, $\nrm{(1-\one_{[-R,R]}(A_\lambda))g}\le(\delta_m(\lambda)/R)\nrm g$. In particular every unit vector of $\cE_\lambda F_{\lambda,m}$ lies within distance $\delta_m(\lambda)^{1/2}$ of the range of $\one_{[-r,r]}(A_\lambda)$, $r=\delta_m(\lambda)^{1/2}$.
+\end{corollary}
+
+Theorem~\ref{thm:main} follows from three results of independent interest. The first is an exact identity, valid for every real $\lambda>1$ (Theorem~\ref{thm:residual}): for even $f$, twice continuously differentiable on $[-\lambda,\lambda]$ and vanishing outside, with $f(0)=\hat f(0)=0$, the vector $\cE_\lambda f$ lies in $\Dom(A_\lambda)$, and $A_\lambda\cE_\lambda f$ equals the sum of four explicit exterior operators (archimedean, prime powers up to $\lambda^2$ and beyond, and poles) applied to the grouped out-of-band tail $y\mapsto e^{-y/2}\sum_{n\ge1}(\hat f-f(\lambda)\hat p_\lambda)(ne^{-y})$, $y<-\log\lambda$, plus $f(\lambda)$ times a fixed vector. Here $p_\lambda$ is an explicit even polynomial on $[-\lambda,\lambda]$ with $p_\lambda(\pm\lambda)=1$ and two vanishing moments. All quantities in the residual depend on $f$ only through the part of $\hat f$ outside $[-\lambda,\lambda]$ and the endpoint value $f(\lambda)$. The second result bounds the residual by the leakage.
+
+\begin{theorem}[Transfer]\label{thm:transfer}
+Let $m\ge1$ and $\lambda\ge\Lambda^{\rm tr}_m$. For every $f\in F_{\lambda,m}$, $\cE_\lambda f\in\Dom(A_\lambda)$ and
+\[
+\nrm{A_\lambda\cE_\lambda f}_{\cH_\lambda}\le C_m\lambda^5\nrm{D_\lambda f}_2 .
+\]
+\end{theorem}
+
+The third result shows that the summation map does not degenerate on prolate blocks, uniformly in $\lambda$; since the global bound $\nrm{\cE_\lambda}\le\sqrt2\lambda$ grows, this is not a consequence of the convergence of prolate functions to Hermite functions alone.
+
+\begin{theorem}[Nondegeneracy]\label{thm:nondeg}
+Let $m\ge1$ and $\lambda\ge\Lambda^B_m$. For every $f\in S_{\lambda,m}$, $\nrm{\cE_\lambda f}_{\cH_\lambda}\ge c^B_m\nrm f_2$.
+\end{theorem}
+
+For $m=1$ the space $F_{\lambda,1}$ is a line, and much better constants are available. Let $\Phi_k(x)=2^{1/4}(2^kk!)^{-1/2}H_k(\sqrt{2\pi}x)e^{-\pi x^2}$ be the Hermite functions normalized so that $\hat\Phi_k=(-i)^k\Phi_k$, and $\kappa_j=\chi_j(\lambda)^{1/2}$.
+
+\begin{theorem}[The case $m=1$]\label{thm:m1}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $\lambda>1$, the line $F_{\lambda,1}$ is spanned by $\sum_jd_j\psi_{j,\lambda}$, where $b_j=\psi_{j,\lambda}(0)$ is nonzero and
+\[
+d=\bigl(b_0^{-1},-(1+R_\lambda)b_4^{-1},R_\lambda b_8^{-1}\bigr),\qquad R_\lambda=\frac{\kappa_0-\kappa_4}{\kappa_4-\kappa_8}>0 .
+\]
+\item For $\lambda\ge\lambda_*=2^{15}(2\pi)^{-1/2}$,
+\[
+R_\lambda\le\frac{2\mathsf D}{\sqrt\pi\,\lambda},\qquad \mathsf D=\frac{13045425792}{423567974041}<0.031 .
+\]
+\item For $\lambda\ge\lambda_*$, the unit vector $f_\lambda$ positively proportional to $\sum_jd_j\psi_{j,\lambda}$ \textup(which does not depend on the signs of the $\psi_{j,\lambda}$\textup) satisfies $\nrm{f_\lambda-f_\infty}_2\le64(2\pi)^{-1/2}\lambda^{-1}$, where $f_\infty=(\sqrt3\,\Phi_0-2\sqrt2\,\Phi_4)/\sqrt{11}$.
+\item For $\lambda\ge2^{32}$ and $f\in F_{\lambda,1}$, $\nrm{\cE_\lambda f}\ge\nrm f/6$.
+\item For $\lambda\ge2^{32}$, $A_\lambda$ has an eigenvalue in $[-\delta,\delta]$, where $\delta=6\,C_1\lambda^5(1-\chi_8(\lambda))^{1/2}\le3.5\cdot10^7\lambda^{25/2}e^{-\pi\lambda^2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[The limit direction]\label{rem:intro-limit}
+One computes
+\[
+f_\infty(x)=C_0x^2(3-2\pi x^2)e^{-\pi x^2},\qquad C_0=\frac{8\cdot2^{1/4}\pi}{\sqrt{33}} .
+\]
+Thus $f_\infty=-h/\nrm h$, where $h(x)=\frac\pi2x^2(2\pi x^2-3)e^{-\pi x^2}$ is the function considered in \cite[\S7]{CCM25}. Since $\int_0^\infty h(x)x^{w-1}\dd x=\frac18w(w-1)\pi^{-w/2}\Gamma(\frac w2)$, the Mellin transform of $\cE(h)$ is
+\[
+\int_0^\infty\cE(h)(u)\,u^{s-1}\dd u=\tfrac14\,\xi\bigl(s+\tfrac12\bigr),
+\]
+where $\xi$ is Riemann's $\xi$-function. In \cite{CCM25} the vector $\cE(h_\lambda)$, with $h_\lambda$ the combination of $\psi_{0,\lambda}$ and $\psi_{4,\lambda}$ with vanishing integral, is proposed as an approximation of the lowest eigenvector of $A_\lambda$, and $h_\lambda\to h$ is shown with a non-explicit rate $O(\lambda^{-2})$ \cite[Lemma~7.2]{CCM25}. Our $F_{\lambda,1}$ satisfies both moment conditions exactly and has the same limit direction.
+\end{remark}
+
+\subsection{Relation to other work}
+Positivity of $QW_\lambda$ for small $\lambda$ goes back to Yoshida \cite{Yos92}; see also \cite{CC21}. More recently, positivity on larger windows was certified by computer-assisted proofs: Zhu \cite{Zhu26} treats test functions supported in $[-0.8,0.8]$ in the logarithmic variable and also certifies that the lowest eigenvalue there is simple, with an even eigenvector, and Liu \cite{Liu26} proves explicit lower bounds for the form on windows of half-width $1$ and $\frac{17}{16}$. Suzuki \cite{Suz26} realized $A_\lambda$ by means of the screw function of $\zeta$ and studied its lowest eigenvalue as the window shrinks. Independently, Mori obtained explicit upper bounds for the bottom $\mu_0(\lambda)$ of the spectrum: $\mu_0(\lambda)\le1.362\cdot10^9\lambda^{46}e^{-4\pi\lambda^2}$ for $\lambda^2\ge5$ \cite{Mor-W}, $\mu_0(\lambda)\le5.046\cdot10^{17}\lambda^{16}(\log\lambda^2)^3e^{-4\pi\lambda^2}$ for $\lambda^2\ge50$ \cite[Theorem~E]{Mor-II}, and $\mu_0(\lambda)\le1.437\cdot10^{23}\lambda^9(\log\lambda^2)^4e^{-4\pi\lambda^2}$ for $50\le\lambda^2\le10^4$ \cite{Mor-III}. These bounds are obtained by evaluating the Weil form on explicit test vectors, built from prolate functions in \cite{Mor-II,Mor-III}, and by estimating the resulting sums over the zeros of $\zeta$, using in particular a zero-free region and the numerical verification of the Riemann hypothesis up to a finite height; the leakage bounds of \cite{Mor-I} enter there.
+
+These results bound the bottom of the spectrum from above, or settle individual small windows. Theorem~\ref{thm:main} holds for all large $\lambda$, locates at least $m$ eigenvalues in a symmetric interval about zero for every fixed $m$, and works with the operator itself. The count is for the entire interval and does not assert that each side of zero contains an eigenvalue. To our knowledge it is the first result locating more than one eigenvalue of $A_\lambda$ near zero and, already for $m=1$, the first that localizes an eigenvalue in a shrinking interval about zero for all large $\lambda$. Its exponent $e^{-\pi\lambda^2}$ (with the bound of \cite{BJK21}; the true order of $\delta_m(\lambda)$ is $e^{-2\pi\lambda^2}$ up to powers of $\lambda$) is weaker than the exponent $e^{-4\pi\lambda^2}$ of the one-sided bounds; Section~\ref{sec:remarks} explains why: Rayleigh quotients are quadratic in the leakage, operator residuals are linear in it.
+
+The identity behind Theorem~\ref{thm:residual} is classical in substance: that $\cE(f)$ lies in the radical of the Weil form when $f(0)=\hat f(0)=0$ \cite{Con99,CC23}, the explicit formula \cite{Weil52,Bom00}, and Poisson summation. What is new is its exact, operator-level form for test functions that are not band-limited, with a residual expressed through the out-of-band data. The prolate facts we use are classical \cite{SP61,LP61,Sle65,ORX13,HL12}.
+
+\subsection{Strategy}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Residual identity} (Section~\ref{sec:residual}). We subtract $f(\lambda)p_\lambda$ from $f$; the remainder $v$ vanishes at $\pm\lambda$ and keeps both moments, so Poisson summation represents $\Phi_v(x)=e^{x/2}\sum_nv(ne^x)$ by an absolutely convergent series in $\hat v$. The full Weil distribution annihilates $\Phi_v$: its Mellin transform is $\zeta(s)\int_0^\lambda v(t)t^{s-1}\dd t$, which vanishes at the zeros of $\zeta$, and an approximation argument extends the explicit formula from compactly supported test functions to $\Phi_v$. Restricting to $[-\log\lambda,\log\lambda]$ leaves only the exterior part of $\Phi_v$.
+\item \emph{Endpoint traces and weighted tails} (Section~\ref{sec:tails}). The band-limited extension of a prolate function satisfies the prolate equation beyond the band. On a short interval beyond $\lambda$ it is controlled by its endpoint value, which gives $\abs{f(\lambda)}\le E_m\lambda^{3/2}\nrm{D_\lambda f}$; far beyond the band, a Volterra equation shows that the tails are determined by the endpoint values, and their common leading term cancels against that of $f(\lambda)\hat p_\lambda$.
+\item \emph{Transfer} (Section~\ref{sec:transfer}). The four exterior operators are bounded on a weighted space, by Hilbert's inequality, the bound $\sum_q\Lambda(q)q^{-3/2}<6$, and the Cauchy--Schwarz inequality.
+\item \emph{Nondegeneracy} (Section~\ref{sec:nondeg}). On a fixed interval $[R_m,R_m+1]$ of the multiplicative variable, the image of the truncated Hermite block is bounded below by a Gram determinant argument, and the actual prolate block is within $O(\lambda^{-2})$ of it, by a spectral window for the rescaled prolate operator. On this interval the summation map amplifies errors only by $O(\lambda^{1/2})$.
+\item \emph{Counting} (Section~\ref{sec:clusters}). A subspace of dimension $m$ on which $\nrm{A_\lambda g}\le\delta\nrm g$ forces $m$ eigenvalues in $[-\delta,\delta]$.
+\end{enumerate}
+
+\subsection{What is not claimed}
+We do not prove the Riemann hypothesis or any positivity statement. We do not prove that the lowest eigenvalue of $A_\lambda$ is simple or that its eigenvector is even, nor that the vectors $\cE_\lambda F_{\lambda,m}$ approximate particular eigenvectors; Corollary~\ref{cor:approx} and Section~\ref{sec:remarks} only reduce such statements to spectral gaps. The radius $\delta_m(\lambda)$ is not claimed to be optimal, and the constants are far from optimal and not uniform in $m$. No information on the zeros of $\zeta$ is used beyond their location in the critical strip and the convergence of $\sum_\rho(1+\abs{\Ima\rho})^{-2}$.
+
+\subsection{Organization}
+Section~\ref{sec:operator} defines $A_\lambda$ and gives a domain criterion and the action on functions of bounded variation. Section~\ref{sec:prolate} collects the facts on prolate functions and leakage. Section~\ref{sec:residual} proves the exact residual identity. Section~\ref{sec:tails} proves the endpoint and weighted-tail bounds and bounds the endpoint correction. Section~\ref{sec:transfer} bounds the exterior operators and proves Theorem~\ref{thm:transfer}. Section~\ref{sec:nondeg} proves Theorem~\ref{thm:nondeg}. Section~\ref{sec:clusters} proves Theorem~\ref{thm:main} and the corollaries. Section~\ref{sec:m1} treats $m=1$ and proves Theorem~\ref{thm:m1}. Section~\ref{sec:remarks} contains remarks and open problems, and Appendix~\ref{app:hermite} the elementary leakage bound.
+\section{The semilocal Weil operator}\label{sec:operator}
+
+\subsection{Notation and the quadratic form}\label{ss:form}
+Throughout, $\lambda>1$, $a=\log\lambda$ and $I=(-a,a)$. The unitary map
+\[
+U:\cH_\lambda=L^2([\lambda^{-1},\lambda],du/u)\longrightarrow L^2(I,dx),\qquad (Ug)(x)=g(e^x),
+\]
+transports the multiplicative picture to the additive one. Inner products are conjugate-linear in the first variable. For $v\in L^2(I)$ we write $\tilde v$ for its extension by zero to $\R$. On the logarithmic side we use the unitary Fourier transform
+\[
+(\sF g)(t)=\frac1{\sqrt{2\pi}}\int_\R g(x)e^{-itx}\dd x ,
+\]
+and on the side of the prolate functions (Section~\ref{sec:prolate}) the transform $\cF f(\xi)=\hat f(\xi)=\int_\R f(x)e^{-2\pi ix\xi}\dd x$; the two are never applied to the same functions. $\Lambda(q)$ is the von Mangoldt function, and
+\begin{equation}\label{eq:constants-arch}
+\begin{gathered}
+b_\infty=\frac{\Gamma'}{\Gamma}\bigl(\tfrac14\bigr)-\log\pi=-\gamma-\tfrac\pi2-\log(8\pi)=-5.3721\ldots,\\
+\nu(t)=\frac{e^{-\abs t/2}}{1-e^{-2\abs t}}\quad(t\ne0),\qquad c_q=\frac{\Lambda(q)}{\sqrt q},
+\end{gathered}
+\end{equation}
+where $\gamma$ is Euler's constant.
+Sums over $q$ always run over integers $q\ge2$, so that they contain all prime powers.
+
+\begin{lemma}\label{lem:levy}
+For $t\in\R$ put $\Theta_\infty(t)=\Rea(\Gamma'/\Gamma)(\frac14+\frac{it}2)-\log\pi$. Then
+\begin{equation}\label{eq:levy}
+\Theta_\infty(t)=b_\infty+2\int_0^\infty(1-\cos tr)\,\nu(r)\dd r ,
+\end{equation}
+the integral converging absolutely. In particular $\Theta_\infty$ is even and $\Theta_\infty\ge b_\infty$. Moreover there is an absolute constant $C_\infty$ such that $\abs{\Theta_\infty(t)-\log(2+\abs t)}\le C_\infty$ for all $t\in\R$.
+\end{lemma}
+
+\begin{proof}
+This is \cite{SRB} (\texttt{eq:\allowbreak{}levy} and \texttt{eq:\allowbreak{}symbol-\allowbreak{}growth} and their
+derivations), with $m_\infty=b_\infty$.
+The same nonnegative integrand gives evenness and the lower bound.
+\end{proof}
+
+The function $\Theta_\infty$ equals $2\vartheta'$, where $\vartheta$ is the Riemann--Siegel theta function. Formula \eqref{eq:levy} exhibits $\Theta_\infty-b_\infty$ as the symbol of a symmetric jump process with L\'evy density $\nu$; this point of view on the Weil form is developed in \cite{Guo26}, but we shall only use \eqref{eq:levy} itself. For $\lambda>1$ put
+\begin{equation}\label{eq:Theta-lambda}
+\Theta_\lambda(t)=\Theta_\infty(t)-2\sum_{2\le q\le\lambda^2}c_q\cos(t\log q),\qquad S_\lambda=2\sum_{2\le q\le\lambda^2}c_q ,
+\end{equation}
+and let $\Pi$ be the operator on $L^2(I)$ with kernel $2\cosh\frac{x-y}2$,
+\begin{equation}\label{eq:Pi}
+(\Pi v)(x)=\int_I2\cosh\Bigl(\frac{x-y}2\Bigr)v(y)\dd y=e^{x/2}\ip{e^{-y/2}}{v}+e^{-x/2}\ip{e^{y/2}}{v}.
+\end{equation}
+Since $2\cosh\frac{x-y}2=\frac12e_+(x)e_+(y)-\frac12e_-(x)e_-(y)$ with the even function $e_+(x)=2\cosh\frac x2$ and the odd function $e_-(x)=2\sinh\frac x2$, and $\nrm{e_+}^2=4(a+\sinh a)$, $\nrm{e_-}^2=4(\sinh a-a)$, the operator $\Pi$ is self-adjoint of rank two with eigenvalues $2(a+\sinh a)$ and $-2(\sinh a-a)$; in particular $\nrm\Pi=2(a+\sinh a)\le2\lambda$.
+
+\begin{definition}\label{def:form}
+Let $\cD_\lambda=\{v\in L^2(I):\int_\R\log(2+\abs t)\,\abs{\sF\tilde v(t)}^2\dd t<\infty\}$. For $v,w\in\cD_\lambda$ put
+\[
+QW_\lambda[w,v]=\int_\R\Theta_\lambda(t)\,\overline{\sF\tilde w(t)}\,\sF\tilde v(t)\dd t+\ip w{\Pi v},\qquad QW_\lambda[v]=QW_\lambda[v,v].
+\]
+\end{definition}
+
+Transported to $\cH_\lambda$ by $U$, this is the restriction of Weil's quadratic form to functions supported in $[\lambda^{-1},\lambda]$, as written in \cite[\S2.1]{CC23} and \cite[(3.19)--(3.20)]{CCM25}: the first term contains the archimedean contribution and those of the prime powers $q\le\lambda^2$ (the only ones that contribute for such functions), and $\ip v{\Pi v}$ is the contribution $\hat F(\frac i2)+\hat F(-\frac i2)$ of the pole at $s=1$ and of the trivial pole at $s=0$. Lemma~\ref{lem:explicit} below makes the identification precise.
+
+
+\subsection{Shared analytic inputs}
+The strong-domain, bounded-variation, Poisson, cancellation, and exterior
+estimates used below are cited from \cite{SRB}; their proofs have a single
+source there. Citations specify stable source labels so that changes of
+section numbering do not alter the references. In that paper the
+logarithmic operator $A_\lambda$ is our $\widetilde A_\lambda$,
+$m_\infty=b_\infty$, $\mathsf k=\sk$, and
+$\cX_{\rm pr}=\cX_\le+\cX_>$.
+Its identity before the final even projection applies to the full
+double-moment source class used here. The local subwindow estimate,
+the fixed-$m$ prolate block estimates, and the spectral-cluster
+consumers retain their statements and proofs below.
+
+\subsection{Closedness, compact resolvent and a domain criterion}
+
+\begin{lemma}\label{lem:closed}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $v\in\cD_\lambda$,
+\[
+\Bigl\lvert QW_\lambda[v]-\int_\R\log(2+\abs t)\abs{\sF\tilde v(t)}^2\dd t\Bigr\rvert\le(C_\infty+S_\lambda+2\lambda)\nrm v^2 .
+\]
+\item The form $QW_\lambda$ on $\cD_\lambda$ is densely defined, symmetric, bounded below and closed, and $C_c^\infty(I)$ is a core.
+\item The self-adjoint operator $\widetilde A_\lambda$ on $L^2(I)$ associated with $QW_\lambda$ has compact resolvent.
+\end{enumerate}
+\end{lemma}
+
+We write $A_\lambda=U^{-1}\widetilde A_\lambda U$. This is the operator on $\cH_\lambda$ considered in \cite[\S3]{CCM25}: there the form is the closure of the same expression from a core of trigonometric polynomials on $I$, which lie in $\cD_\lambda$ and approximate $C_c^\infty(I)$ in the form norm, so that the two closed forms coincide. Compactness of the resolvent is proved in \cite[Theorem~3.6]{CCM25} by a similar frequency cut-off argument.
+
+\begin{proof}
+(a) follows from the multiplier bound in Lemma~\ref{lem:levy} and
+the pole norm \cite{SRB} (\texttt{eq:\allowbreak{}pole-\allowbreak{}norm}).
+The density, symmetry, lower semiboundedness, and closedness in (b)
+are \cite{SRB} (\texttt{lem:\allowbreak{}strong-\allowbreak{}domain}) for the same form.
+For the remaining core and compactness assertions, use the equivalent
+form norm
+$\nrm v_+^2=\int(1+\log(2+\abs t))\abs{\sF\tilde v}^2\dd t$.
+
+\emph{Core.} Let $v\in\cD_\lambda$ and $0<r<1$, and put $v_r(x)=v(x/r)$, so that $\supp\tilde v_r\subset r\bar I\subset I$ and $\sF\tilde v_r(t)=r\,\sF\tilde v(rt)$. Since $w(t)=1+\log(2+\abs t)$ satisfies $w(t/r)\le2w(t)$ for $\frac12\le r\le1$, the dilations are uniformly bounded on the weighted space; they converge strongly to the identity as $r\to1$, because they do so on the dense subspace of continuous compactly supported functions. Hence $v_r\to v$ in $\nrm\cdot_+$. Next, if $\rho_\eps$ is a mollifier supported in $(-\eps,\eps)$ with $\eps<(1-r)a$, then $\rho_\eps*\tilde v_r\in C_c^\infty(I)$ and $\sF(\rho_\eps*\tilde v_r)=\sqrt{2\pi}\,\sF\rho_\eps\cdot\sF\tilde v_r$, where $\abs{\sqrt{2\pi}\sF\rho_\eps}\le1$ and $\sqrt{2\pi}\sF\rho_\eps\to1$ pointwise; by dominated convergence $\rho_\eps*\tilde v_r\to v_r$ in $\nrm\cdot_+$.
+
+(c) By (a), the unit ball $B$ of $(\cD_\lambda,\nrm\cdot_+)$ is bounded in $L^2(I)$, and
+\[
+\int_{\abs t>T}\abs{\sF\tilde v(t)}^2\dd t\le\bigl(1+\log(2+T)\bigr)^{-1}\qquad(v\in B).
+\] Hence, for $h\in\R$,
+\[
+\nrm{\tilde v(\cdot+h)-\tilde v}_2^2=\int_\R\abs{e^{iht}-1}^2\abs{\sF\tilde v(t)}^2\dd t\le h^2T^2+\frac4{1+\log(2+T)}\qquad(v\in B),
+\]
+which tends to zero uniformly on $B$ if first $T$ is chosen large and then $h$ small. Since all $\tilde v$ are supported in $\bar I$, the Kolmogorov--Riesz theorem shows that $B$ is precompact in $L^2(I)$. A closed semibounded form whose form domain embeds compactly into the Hilbert space defines an operator with compact resolvent \cite[Theorem~XIII.64]{RS4}, \cite[Proposition~10.6]{Sch12}.
+\end{proof}
+
+\begin{lemma}\label{lem:domain}
+Let $v\in L^2(I)$ with $\int_\R\log^2(2+\abs t)\abs{\sF\tilde v(t)}^2\dd t<\infty$. Then $v\in\Dom(\widetilde A_\lambda)$ and
+\begin{equation}\label{eq:A-multiplier}
+\widetilde A_\lambda v=\bigl(\sF^{-1}(\Theta_\lambda\,\sF\tilde v)\bigr)\big|_I+\Pi v .
+\end{equation}
+This applies in particular when $\tilde v$ has bounded variation on $\R$, since then $\abs{\sF\tilde v(t)}\le(2\pi)^{-1/2}\min\{\nrm{\tilde v}_1,\abs{D\tilde v}(\R)/\abs t\}$, where $D\tilde v$ is the distributional derivative, a finite measure. Thus $H^1(I)\subset\Dom(\widetilde A_\lambda)$, and so is every function on $I$ that is piecewise $H^1$ with finitely many pieces.
+\end{lemma}
+
+\begin{proof}
+Apply \cite{SRB} (\texttt{lem:\allowbreak{}strong-\allowbreak{}domain},
+\texttt{eq:\allowbreak{}log-\allowbreak{}square-\allowbreak{}domain} and \texttt{eq:\allowbreak{}strong-\allowbreak{}multiplier})
+to the logarithmic realization. Its $A_\lambda$ is the present
+$\widetilde A_\lambda$, with the same Fourier transform and pole operator.
+The bounded-variation criterion there includes the displayed Fourier bound.
+Zero extensions of $H^1(I)$ functions, and of functions that are piecewise
+$H^1$ on finitely many subintervals, have bounded variation, so the final
+domain inclusions follow from that criterion.
+\end{proof}
+
+\subsection{The action on functions of bounded variation}
+Let
+\begin{equation}\label{eq:kernel-k}
+\begin{gathered}
+V(t)=\int_t^\infty\nu(s)\dd s=\operatorname{artanh}(e^{-t/2})+\arctan(e^{-t/2})\quad(t>0),\\
+\sk(x)=\sgn(x)V(\abs x)\quad(x\ne0).
+\end{gathered}
+\end{equation}
+The closed form of $V$ is checked by differentiation. Since $\nu(t)\le t^{-1}$ for $0<t\le1$ and $\nu(t)\le2e^{-t/2}$ for $t\ge1$,
+\begin{equation}\label{eq:V-bounds}
+\begin{gathered}
+V(t)\le\log(1/t)+4\quad(0<t\le1),\qquad V(t)\le4e^{-t/2}\quad(t\ge1),\\
+\nu(t)\le2/t\quad(t>0);
+\end{gathered}
+\end{equation}
+in particular $\sk\in L^1(\R)\cap L^2(\R)$ and $\nrm\sk_2\le10$.
+
+\begin{lemma}\label{lem:BV-action}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $g\in L^1(\R)\cap L^2(\R)$ have bounded variation and put $\mu=Dg$. Then $\sF^{-1}\bigl((\Theta_\infty-b_\infty)\sF g\bigr)=\sk*\mu$, and $\nrm{\sk*\mu}_2\le10\,\abs\mu(\R)$.
+\item If in addition $g$ is locally Lipschitz on an open interval $J$, then for every $x\in J$
+\begin{equation}\label{eq:second-difference}
+(\sk*\mu)(x)=\int_0^\infty\bigl[2g(x)-g(x-t)-g(x+t)\bigr]\nu(t)\dd t ,
+\end{equation}
+where $g$ denotes its right-continuous representative and the integral converges absolutely.
+\item If $v\in L^2(I)$ and $\tilde v$ has bounded variation, then
+\begin{equation}\label{eq:A-BV}
+\widetilde A_\lambda v=\Bigl[b_\infty\tilde v+\sk*D\tilde v-\sum_{2\le q\le\lambda^2}c_q\bigl(\tilde v(\cdot-\log q)+\tilde v(\cdot+\log q)\bigr)\Bigr]\Big|_I+\Pi v .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These are the convolution identity, its norm estimate, and the local
+second-difference formula of \cite{SRB} (\texttt{lem:\allowbreak{}bv-\allowbreak{}action} and its proof).
+The notation correspondence is $\mathsf k=\sk$ and $m_\infty=b_\infty$.
+The multiplier identity in part (a) is established there before the
+restriction to $I$; part (b) is \cite{SRB} (\texttt{eq:\allowbreak{}second-\allowbreak{}difference}),
+and part (c) is \cite{SRB} (\texttt{eq:\allowbreak{}bv-\allowbreak{}action}).
+An integrable function of bounded variation is bounded, so the hypotheses
+on the full-line function in the two formulations agree.
+\end{proof}
+
+\subsection{The explicit formula}
+We use Weil's explicit formula only for smooth compactly supported test functions.
+
+\begin{lemma}\label{lem:explicit}
+For $G\in C_c^\infty(\R)$,
+\begin{multline}\label{eq:explicit}
+b_\infty G(0)+\int_0^\infty\bigl[2G(0)-G(t)-G(-t)\bigr]\nu(t)\dd t\\
+-\sum_{q\ge2}c_q\bigl[G(\log q)+G(-\log q)\bigr]+\int_\audit_two\cosh\bigl(\tfrac t2\bigr)G(t)\dd t
+=\sum_\rho\int_\R G(t)e^{(\rho-\frac12)t}\dd t ,
+\end{multline}
+where $\rho$ runs over the nontrivial zeros of $\zeta$, counted with multiplicity, and the series converges absolutely.
+\end{lemma}
+
+\begin{proof}
+This is the normalization of Weil's explicit formula recorded in
+\cite{SRB} (\texttt{eq:\allowbreak{}explicit-\allowbreak{}formula} and \texttt{eq:\allowbreak{}zero-\allowbreak{}sum}),
+with $m_\infty=b_\infty$. That passage includes absolute convergence
+for the stated test class $C_c^\infty(\R)$.
+\end{proof}
+
+\begin{corollary}\label{cor:RH-positive}
+For $v\in C_c^\infty(I)$ put $G_v(t)=\int_\R\overline{\tilde v(x)}\,\tilde v(x+t)\dd x$. Then
+\[
+QW_\lambda[v]=\sum_\rho\int_\R G_v(t)e^{(\rho-\frac12)t}\dd t .
+\]
+If the Riemann hypothesis holds, then $QW_\lambda\ge0$ on $\cD_\lambda$ and $\widetilde A_\lambda\ge0$.
+\end{corollary}
+
+\begin{proof}
+We have $G_v\in C_c^\infty(\R)$, $\supp G_v\subset(-2a,2a)$ and $\int G_v(t)e^{-i\tau t}\dd t=2\pi\abs{\sF\tilde v(\tau)}^2$. Hence $G_v(0)=\nrm v^2$, $G_v(s)+G_v(-s)=\int2\cos(\tau s)\abs{\sF\tilde v(\tau)}^2\dd\tau$, and $\int2\cosh(\frac t2)G_v(t)\dd t=\ip v{\Pi v}$. Inserting this in the left side of \eqref{eq:explicit} and using \eqref{eq:levy}, we obtain $QW_\lambda[v]$; only the $q<\lambda^2$ contribute, because $G_v(\pm\log q)=0$ for $q\ge\lambda^2$. If $\rho=\frac12+i\gamma$ with $\gamma\in\R$, then $\int G_v(t)e^{i\gamma t}\dd t=2\pi\abs{\sF\tilde v(-\gamma)}^2\ge0$. Under the Riemann hypothesis, therefore, $QW_\lambda[v]\ge0$ for $v\in C_c^\infty(I)$, hence on $\cD_\lambda$ because $C_c^\infty(I)$ is a core (Lemma~\ref{lem:closed}), and so $\widetilde A_\lambda\ge0$.
+\end{proof}
+\section{Prolate spheroidal functions and leakage}\label{sec:prolate}
+
+\subsection{Time and frequency limiting}
+On $L^2(\R)$ let $P_\lambda$ be multiplication by $\one_{[-\lambda,\lambda]}$ and $\widehat P_\lambda=\cF^{-1}P_\lambda\cF$. The \emph{concentration operator} and the \emph{leakage operator} are
+\begin{equation}\label{eq:KD}
+K_\lambda=P_\lambda\widehat P_\lambda P_\lambda,\qquad D_\lambda=(1-\widehat P_\lambda)P_\lambda .
+\end{equation}
+Since $\widehat P_\lambda$ is a projection, $D_\lambda^*D_\lambda=P_\lambda-K_\lambda$; that is, $\nrm{D_\lambda f}_2^2=\nrm f_2^2-\ip f{K_\lambda f}$ for $f$ supported in $[-\lambda,\lambda]$. On $L^2(-\lambda,\lambda)$ the operator $K_\lambda$ has the kernel $\sin(2\pi\lambda(x-y))/(\pi(x-y))$. After the substitution $x=\lambda s$, $y=\lambda s'$ it becomes the operator on $L^2(-1,1)$ with kernel $\sin(c(s-s'))/(\pi(s-s'))$, where
+\begin{equation}\label{eq:c}
+c=2\pi\lambda^2 .
+\end{equation}
+We shall use the following classical facts \cite{SP61,LP61,Sle65}; see also \cite[Ch.~2]{ORX13} and \cite[Ch.~1]{HL12}.
+
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=*]
+\item\label{P1} The restriction of $K_\lambda$ to $L^2(-\lambda,\lambda)$ is compact, injective and satisfies $0<K_\lambda<1$. Its eigenvalues are simple; we write them as $1>\chi_0(\lambda)>\chi_1(\lambda)>\cdots>0$. Thus $\chi_n(\lambda)=\lambda_n(c)$ in the notation of \cite{SP61,BJK21}.
+\item\label{P2} The corresponding normalized eigenfunctions $\psi_{n,\lambda}$ can be chosen real; $\psi_{n,\lambda}(-x)=(-1)^n\psi_{n,\lambda}(x)$; each $\psi_{n,\lambda}$ is the restriction to $[-\lambda,\lambda]$ of an entire function; and
+\begin{equation}\label{eq:finite-Fourier}
+\int_{-\lambda}^\lambda\psi_{n,\lambda}(x)e^{-2\pi ix\xi}\dd x=\kappa_n(\lambda)\,\psi_{n,\lambda}(\xi)\quad(\abs\xi\le\lambda),\qquad \kappa_n(\lambda)=(-i)^n\sqrt{\chi_n(\lambda)} .
+\end{equation}
+\item\label{P3} Put $\phi_n(z;c)=\sqrt\lambda\,\psi_{n,\lambda}(\lambda z)$ for $\abs z\le1$. Then $\phi_n$ is smooth on $[-1,1]$, $\phi_n(\pm1)\ne0$, and
+\begin{equation}\label{eq:prolate-ODE}
+L_c\phi_n=\theta_n(c)\phi_n,\qquad L_c=-\frac d{dz}\Bigl((1-z^2)\frac d{dz}\Bigr)+c^2z^2 ,
+\end{equation}
+where $\theta_0(c)<\theta_1(c)<\cdots$ are the eigenvalues, in increasing order, of the self-adjoint realization of $L_c$ described in Section~\ref{ss:prolate-operator}. In other words, ordering the prolate functions by decreasing concentration $\chi_n$ or by increasing $\theta_n$ gives the same labelling.
+\end{enumerate}
+
+Throughout, $\psi_{n,\lambda}$ is extended by zero outside $[-\lambda,\lambda]$ and regarded as an element of $L^2(\R)$; then $\cF\psi_{n,\lambda}(\xi)=\kappa_n\psi_{n,\lambda}(\xi)$ for $\abs\xi\le\lambda$, and $\nrm{D_\lambda\psi_{n,\lambda}}_2^2=1-\chi_n(\lambda)$ is the mass of $\cF\psi_{n,\lambda}$ outside $[-\lambda,\lambda]$. The real normalization in \ref{P2} leaves the sign of each $\psi_{n,\lambda}$ free; none of our statements depends on it, and a convenient choice is made in Section~\ref{sec:nondeg}. We label the prolate functions by their \emph{full} index $n$, not by their index among even or odd functions. Two further elementary facts are used repeatedly.
+
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=*,resume]
+\item\label{P4} If $n$ is even, then $\psi_{n,\lambda}(0)\ne0$. Indeed $\phi_n'(0)=0$ by parity, and $z=0$ is a regular point of \eqref{eq:prolate-ODE}; if also $\phi_n(0)=0$, uniqueness for the initial value problem would give $\phi_n\equiv0$.
+\item\label{P5} If $f=\sum_na_n\psi_{n,\lambda}$ is a finite combination, then by $D^*_\lambda D_\lambda=P_\lambda-K_\lambda$ and orthogonality,
+\begin{equation}\label{eq:leak-diag}
+\nrm{D_\lambda f}_2^2=\sum_n\abs{a_n}^2\bigl(1-\chi_n(\lambda)\bigr).
+\end{equation}
+\end{enumerate}
+
+\subsection{The prolate operator}\label{ss:prolate-operator}
+Let $\ell_c$ be the quadratic form $\ell_c[f]=\int_{-1}^1\bigl((1-z^2)\abs{f'}^2+c^2z^2\abs f^2\bigr)\dd z$ on the space of $f\in L^2(-1,1)$ that are locally absolutely continuous on $(-1,1)$ with $\ell_c[f]<\infty$. It is closed and nonnegative, it contains all polynomials, and we let $L_c$ also denote the associated self-adjoint operator. Its eigenvalues are the $\theta_n(c)$ of \ref{P3} and its eigenfunctions the $\phi_n(\cdot;c)$ \cite{SP61}, \cite[\S2.1]{ORX13}. We record two consequences of the min--max principle.
+
+\begin{lemma}\label{lem:theta-bounds}
+For all $n\ge0$ and $c\ge0$,
+\[
+0\le\theta_n(c)\le n(n+1)+c^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The form $\ell_c$ is nonnegative. On the span of the Legendre polynomials $P_0,\dots,P_n$ one has $\int(1-z^2)\abs{f'}^2\le n(n+1)\nrm f^2$ and $\int c^2z^2\abs f^2\le c^2\nrm f^2$; the min--max principle gives the upper bound.
+\end{proof}
+
+\begin{lemma}\label{lem:smooth-domain}
+Let $\kappa>0$ and let $\sH$ be the self-adjoint operator associated with the closed form $\int_{-\kappa}^\kappa\bigl((1-z^2/\kappa^2)\abs{f'}^2+z^2\abs f^2\bigr)\dd z$, defined as above. If $v\in C^\infty([-\kappa,\kappa])$, then $v\in\Dom(\sH)$ and $\sH v=-\bigl((1-z^2/\kappa^2)v'\bigr)'+z^2v$.
+\end{lemma}
+
+\begin{proof}
+Let $w$ be in the form domain. By the Cauchy--Schwarz inequality,
+\[
+\abs{w(z)-w(0)}^2\le\int_{-\kappa}^\kappa\Bigl(1-\frac{s^2}{\kappa^2}\Bigr)\abs{w'(s)}^2\dd s\cdot\Bigl\lvert\int_0^z\frac{ds}{1-s^2/\kappa^2}\Bigr\rvert=O\Bigl(\log\frac\kappa{\kappa-\abs z}\Bigr),
+\]
+so $(1-z^2/\kappa^2)w(z)\to0$ as $z\to\pm\kappa$. Integration by parts therefore gives $\int(1-z^2/\kappa^2)\overline{w'}v'+z^2\bar wv=\int\bar w\bigl(-((1-z^2/\kappa^2)v')'+z^2v\bigr)$ without boundary terms, and the claim follows from Kato's representation theorem.
+\end{proof}
+
+The operator $L_c$ is unitarily equivalent to $c\,\sH$ with $\kappa=\sqrt c$, via $f(z)\mapsto c^{-1/4}f(z/\sqrt c)$; this scaling is used in Sections~\ref{sec:nondeg} and~\ref{sec:m1}.
+
+\subsection{Moment spaces and leakage}
+For an integer $m\ge1$ put
+\begin{equation}\label{eq:SF}
+\begin{gathered}
+N=4m+4,\qquad J_m=\{0,4,8,\dots,N\},\qquad S_{\lambda,m}=\spn_\C\{\psi_{j,\lambda}:j\in J_m\},\\
+F_{\lambda,m}=\{f\in S_{\lambda,m}:f(0)=\hat f(0)=0\}.
+\end{gathered}
+\end{equation}
+Here $f(0)$ is the value at $0$ of the smooth function $f|_{[-\lambda,\lambda]}$, and $\hat f(0)=\int f$.
+
+\begin{lemma}\label{lem:moment-space}
+$\dim S_{\lambda,m}=m+2$ and $\dim F_{\lambda,m}\ge m$. Every $f\in S_{\lambda,m}$ is even, and its restriction to $[-\lambda,\lambda]$ extends to an entire function.
+\end{lemma}
+
+\begin{proof}
+The $m+2$ functions $\psi_{j,\lambda}$, $j\in J_m$, are orthonormal and even. By \eqref{eq:finite-Fourier} with $\xi=0$, $\hat f(0)=\sum_ja_j\kappa_j\psi_{j,\lambda}(0)$ for $f=\sum_ja_j\psi_{j,\lambda}$; thus $F_{\lambda,m}$ is the kernel of a linear map $\C^{m+2}\to\C^2$.
+\end{proof}
+
+The conditions $f(0)=\hat f(0)=0$ are the two moment conditions under which the summation map of Section~\ref{sec:residual} interacts well with Poisson summation. Since $\kappa_j\ne\kappa_k$ for $j\ne k$ in $J_m$, they are independent conditions on $S_{\lambda,m}$, and $\dim F_{\lambda,m}=m$; we do not need this.
+
+\begin{lemma}\label{lem:leakage-norm}
+$\nrm{D_\lambda|_{S_{\lambda,m}}}=(1-\chi_N(\lambda))^{1/2}$. In particular, $\nrm{D_\lambda f}_2\le(1-\chi_N(\lambda))^{1/2}\nrm f_2$ for every $f\in F_{\lambda,m}$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:leak-diag} and since $\chi_j\ge\chi_N$ for $j\le N$, $\nrm{D_\lambda f}^2\le(1-\chi_N)\nrm f^2$ on $S_{\lambda,m}$, with equality for $f=\psi_{N,\lambda}$.
+\end{proof}
+
+Theorem~\ref{thm:main} is stated in terms of $1-\chi_N(\lambda)$, so that any bound for this quantity can be inserted. We use three.
+
+\begin{proposition}\label{prop:leakage-bounds}
+Let $n\ge0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Appendix~\ref{app:hermite})} If $\sC_n=(3^{n+1}-1)/\sqrt2$ and $\lambda\ge(\pi^{-1}\log(2\sC_n))^{1/2}$, then $1-\chi_j(\lambda)\le8\sC_ne^{-\pi\lambda^2}$ for $0\le j\le n$.
+\item \textup{(\cite[Theorem~3.2]{BJK21})} If $n\le c/2.7$, then $1-\lambda_n(c)\le\frac7{\sqrt c}\frac{(2c)^n}{n!}e^{-c}$. With $c=2\pi\lambda^2$: for $\lambda\ge(2.7n/(2\pi))^{1/2}$,
+\[
+1-\chi_n(\lambda)\le\frac7{\sqrt{2\pi}}\frac{(4\pi)^n}{n!}\lambda^{2n-1}e^{-2\pi\lambda^2}.
+\]
+\item \textup{(\cite{Fuc64,Sle65})} As $c\to\infty$ with $n$ fixed, $1-\lambda_n(c)\sim4\sqrt\pi\,8^nc^{n+1/2}e^{-2c}/n!$.
+\end{enumerate}
+\end{proposition}
+
+The bound (b) is stated in \cite{BJK21} for the eigenvalues of the operator with kernel $\sin c(x-y)/(\pi(x-y))$ on $[-1,1]$, which by the scaling above are our $\chi_n(\lambda)$; the theorem number refers to the arXiv version \texttt{1804.01257v1}. Bound (a), proved in Appendix~\ref{app:hermite} by an elementary Hermite trial-space argument, is weaker, but it holds for all $n$ with a simple explicit threshold; it is used in Section~\ref{sec:tails} to guarantee $\chi_j(\lambda)\ge\frac12$. Bound (c) is not effective. Other effective bounds are in \cite{Mor-I}, where $1-\lambda_n(c)\le C_nc^{n+1/2}e^{-2c}$ is proved for $0\le n\le4$ and $c\ge10\pi$.
+\section{The summation map and the exact residual identity}\label{sec:residual}
+
+\subsection{The summation map}
+Let $L^2_{\rm ev}[-\lambda,\lambda]$ denote the space of even functions in $L^2(\R)$ vanishing outside $[-\lambda,\lambda]$. For $h$ in this space put
+\begin{equation}\label{eq:E}
+(\cE_\lambda h)(u)=u^{1/2}\sum_{n\ge1}h(nu)\qquad(\lambda^{-1}\le u\le\lambda).
+\end{equation}
+For such $u$ the terms with $n>\lambda/u$ vanish, so the sum is finite; changing $h$ on a null set changes each term on a null set of $u$, so $\cE_\lambda h\in\cH_\lambda$ is well defined. In logarithmic coordinates, $(U\cE_\lambda h)(x)=e^{x/2}\sum_{n\ge1}h(ne^x)$ for $x\in I$.
+
+\begin{lemma}\label{lem:local-bound}
+Let $\lambda^{-1}\le\alpha<\beta\le\lambda$ and $h\in L^2_{\rm ev}[-\lambda,\lambda]$. Then
+\[
+\nrm{(\cE_\lambda h)|_{[\alpha,\beta]}}_{L^2([\alpha,\beta],du/u)}\le\Bigl(\frac{2\lambda}\alpha\Bigr)^{1/2}\nrm h_2 .
+\]
+In particular $\nrm{\cE_\lambda h}_{\cH_\lambda}\le\sqrt2\,\lambda\nrm h_2$.
+\end{lemma}
+
+\begin{proof}
+Use the single-summand norm estimate in the proof of
+\cite{SRB} (\texttt{eq:\allowbreak{}local-\allowbreak{}sum-\allowbreak{}bound}). For the restricted interval
+$[\alpha,\beta]$, only $n\le\lambda/\alpha$ contribute, so the same
+Minkowski estimate has this shorter range and gives
+\[
+\nrm{(\cE_\lambda h)|_{[\alpha,\beta]}}
+\le2^{-1/2}\nrm h_2\sum_{n\le\lambda/\alpha}n^{-1/2}
+\le(2\lambda/\alpha)^{1/2}\nrm h_2.
+\]
+The full-window assertion is exactly the cited estimate.
+\end{proof}
+
+\subsection{Images of smooth even functions}
+Let $M_\lambda=\lceil\lambda^2\rceil-1$ be the number of integers $n$ with $1\le n<\lambda^2$, and $x_n=a-\log n$ for $1\le n\le M_\lambda$, so that $a=x_1>x_2>\cdots>x_{M_\lambda}>-a$.
+
+\begin{lemma}\label{lem:image}
+Let $g\in L^2_{\rm ev}[-\lambda,\lambda]$ with $g|_{[-\lambda,\lambda]}\in C^1([-\lambda,\lambda])$, and put $h_g=U\cE_\lambda g$. Then
+\begin{equation}\label{eq:hg}
+h_g(x)=e^{x/2}\sum_{n=1}^{M_\lambda}\one_{\{x<x_n\}}\,g(ne^x)\qquad(x\in I,\ x\ne x_n).
+\end{equation}
+The function $\tilde h_g$ has bounded variation on $\R$, and its distributional derivative is
+\begin{equation}\label{eq:mu-g}
+\mu_g=D\tilde h_g=h'_g(x)\dd x+h_g(-a+)\,\delta_{-a}-g(\lambda)\sum_{n=1}^{M_\lambda}\Bigl(\frac\lambda n\Bigr)^{1/2}\delta_{x_n},
+\end{equation}
+where $h'_g(x)=e^{x/2}\sum_{n:\,x<x_n}\bigl[\frac12g(ne^x)+ne^xg'(ne^x)\bigr]$ on $I$ off the points $x_n$, and $h_g(-a+)=\lambda^{-1/2}\sum_{n=1}^{M_\lambda}g(n/\lambda)$. Consequently $\cE_\lambda g\in\Dom(A_\lambda)$, and $UA_\lambda\cE_\lambda g=\widetilde A_\lambda h_g$ is given by \eqref{eq:A-BV} with $v=h_g$.
+\end{lemma}
+
+\begin{proof}
+This is \cite{SRB} (\texttt{eq:\allowbreak{}switches} and \texttt{eq:\allowbreak{}image-\allowbreak{}derivative})
+with $h_g=U\cE_\lambda g$. The cited derivative formula includes the
+left trace, the $n=1$ right endpoint, and every internal switching point,
+with the same strict convention $n<\lambda^2$. Its strong-domain
+conclusion and \cite{SRB} (\texttt{eq:\allowbreak{}bv-\allowbreak{}action}) give the asserted action.
+\end{proof}
+
+In particular $\cE_\lambda S_{\lambda,m}\subset\Dom(A_\lambda)$ for every $\lambda>1$ and every $m$, by Lemma~\ref{lem:moment-space}. Lemma~\ref{lem:image} gives $A_\lambda\cE_\lambda f$ as a sum of large terms; the point of this section is that, under the two moment conditions, these terms cancel up to quantities determined by the part of $\hat f$ outside $[-\lambda,\lambda]$.
+
+\subsection{Endpoint correction and Poisson summation}
+Let
+\begin{equation}\label{eq:p-lambda}
+p_\lambda(t)=\one_{[-\lambda,\lambda]}(t)\Bigl[\frac52\Bigl(\frac t\lambda\Bigr)^4-\frac32\Bigl(\frac t\lambda\Bigr)^2\Bigr].
+\end{equation}
+Then $p_\lambda$ is even, $p_\lambda(0)=0$, $p_\lambda(\pm\lambda)=1$ and $\int p_\lambda=2\lambda(\frac12-\frac12)=0$. Let $\cG_\lambda$ be the space of even functions $g$ vanishing outside $[-\lambda,\lambda]$ with $g|_{[-\lambda,\lambda]}\in C^2([-\lambda,\lambda])$, $g(0)=0$ and $\int g=0$. Then $p_\lambda\in\cG_\lambda$ and, by Lemma~\ref{lem:moment-space}, $F_{\lambda,m}\subset\cG_\lambda$ for all $m$. For $f\in\cG_\lambda$ we put
+\begin{equation}\label{eq:beta-v}
+\beta=f(\lambda),\qquad v=f-\beta p_\lambda\in\cG_\lambda,\qquad v(\pm\lambda)=0 .
+\end{equation}
+
+\begin{lemma}\label{lem:poisson}
+Let $v\in\cG_\lambda$ with $v(\lambda)=0$, and put $C_v=(4\pi^2)^{-1}\bigl(\int_{-\lambda}^\lambda\abs{v''}+2\abs{v'(\lambda)}\bigr)$. Then $\abs{\hat v(\xi)}\le C_v\xi^{-2}$ for $\xi\ne0$, and for every $x\in\R$
+\begin{equation}\label{eq:poisson}
+\Phi_v(x):=e^{x/2}\sum_{n\ge1}v(ne^x)=e^{-x/2}\sum_{n\ge1}\hat v(ne^{-x}),
+\end{equation}
+the first sum being finite and the second absolutely convergent. Moreover $\Phi_v(x)=0$ for $x\ge a$, $\abs{\Phi_v(x)}\le2C_ve^{3x/2}$ for all $x$, $\Phi_v$ is locally Lipschitz, and $\Phi_v|_I=U\cE_\lambda v$.
+\end{lemma}
+
+\begin{proof}
+The assumptions on $v$ are exactly the corrected-moment assumptions of
+\cite{SRB} (\texttt{lem:\allowbreak{}poisson}). That lemma proves the Fourier bound,
+absolute convergence, the pointwise identity, local Lipschitz regularity,
+and the bound \cite{SRB} (\texttt{eq:\allowbreak{}phi-\allowbreak{}decay}), with the same $C_v$.
+The restriction to $I$ agrees with $U\cE_\lambda v$ by definition.
+\end{proof}
+
+\subsection{Global cancellation}
+For a function $\Phi$ on $\R$ for which the following integrals and series converge absolutely, put
+\begin{multline}\label{eq:W}
+\fW\Phi(x)=b_\infty\Phi(x)+\int_0^\infty\bigl[2\Phi(x)-\Phi(x-t)-\Phi(x+t)\bigr]\nu(t)\dd t\\
+-\sum_{q\ge2}c_q\bigl[\Phi(x-\log q)+\Phi(x+\log q)\bigr]+\int_\audit_two\cosh\Bigl(\frac{x-y}2\Bigr)\Phi(y)\dd y .
+\end{multline}
+This is the action of the full (not localized) Weil distribution: by Lemma~\ref{lem:explicit}, $\int w(x)\,\fW\Phi(x)\dd x$ is the left side of \eqref{eq:explicit} for $G(t)=\int w(x)\Phi(x+t)\dd x$.
+
+\begin{lemma}\label{lem:cancellation}
+Let $v\in\cG_\lambda$ with $v(\lambda)=0$. Then $\fW\Phi_v(x)$ is defined by absolutely convergent integrals and series for every $x\in\R$, it is locally bounded, and $\fW\Phi_v=0$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+\sloppy
+Use the global cancellation lemma of \cite{SRB}, with source label
+\texttt{lem:global-cancellation}. Its proof has source label
+\texttt{app:global-cancellation}. The operator there is precisely
+\eqref{eq:W}: $m_\infty=b_\infty$ and the prime-power sum is over all
+$q\ge2$. The cited proof establishes absolute convergence of every
+component, local boundedness, and the global distributional cancellation
+for every corrected source in Lemma~\ref{lem:poisson}; no restriction on
+the prolate mode or on a fixed block dimension is used.
+\end{proof}
+
+The lemma uses no information on the location of the zeros of $\zeta$ beyond the fact that they lie in the critical strip with $\sum_\rho(1+\abs{\Ima\rho})^{-2}<\infty$, which enters through Lemma~\ref{lem:explicit}.
+
+\subsection{The residual identity}
+For a measurable function $\ell$ on $(-\infty,-a)$, extended by zero to $\R$, define the \emph{exterior terms}, for $x\in I$,
+\begin{equation}\label{eq:exterior}
+\begin{aligned}
+\cX_\infty\ell(x)&=\int_{-\infty}^{-a}\nu(x-y)\,\ell(y)\dd y, &
+\cX_{\le}\ell(x)&=\sum_{2\le q\le\lambda^2}c_q\,\ell(x-\log q),\\
+\cX_\Pi\ell(x)&=-\int_{-\infty}^{-a}2\cosh\Bigl(\frac{x-y}2\Bigr)\ell(y)\dd y, &
+\cX_{>}\ell(x)&=\sum_{q>\lambda^2}c_q\,\ell(x-\log q),
+\end{aligned}
+\end{equation}
+whenever these converge; Section~\ref{sec:transfer} shows that they define bounded operators from $L^2((-\infty,-a),e^{-2y}\dd y)$ to $L^2(I)$. For $f\in\cG_\lambda$, with $\beta$ and $v$ as in \eqref{eq:beta-v}, define the \emph{grouped exterior tail}
+\begin{equation}\label{eq:ell-f}
+\ell_f(y)=e^{-y/2}\sum_{n\ge1}\bigl(\hat f-\beta\hat p_\lambda\bigr)(ne^{-y})\qquad(y<-a).
+\end{equation}
+By Lemma~\ref{lem:poisson}, $\ell_f=\Phi_v|_{(-\infty,-a)}$, the series converges absolutely, and $\abs{\ell_f(y)}\le2C_ve^{3y/2}$. For $y<-a$ all the arguments $ne^{-y}$ exceed $\lambda$: the tail $\ell_f$ depends only on $\beta$ and on the restriction of $\hat f-\beta\hat p_\lambda$ to $\abs\xi>\lambda$. Finally put
+\begin{equation}\label{eq:C-lambda}
+\cC_\lambda=UA_\lambda\cE_\lambda p_\lambda\in L^2(I).
+\end{equation}
+By Lemma~\ref{lem:image} and \eqref{eq:A-BV}, with $h_p=U\cE_\lambda p_\lambda$ and $\mu_p$ given by \eqref{eq:mu-g} for $g=p_\lambda$,
+\begin{equation}\label{eq:C-explicit}
+\cC_\lambda=b_\infty h_p+(\sk*\mu_p)|_I-\Bigl[\sum_{2\le q\le\lambda^2}c_q\bigl(\tilde h_p(\cdot-\log q)+\tilde h_p(\cdot+\log q)\bigr)\Bigr]\Big|_I+\Pi h_p .
+\end{equation}
+It depends on $\lambda$ only.
+
+\begin{theorem}[Exact residual identity]\label{thm:residual}
+Let $\lambda>1$ and $f\in\cG_\lambda$; in particular $f$ may be any element of $F_{\lambda,m}$, $m\ge1$. Then $\cE_\lambda f\in\Dom(A_\lambda)$ and
+\begin{equation}\label{eq:residual}
+UA_\lambda\cE_\lambda f=\cX_\infty\ell_f+\cX_{\le}\ell_f+\cX_{>}\ell_f+\cX_\Pi\ell_f+f(\lambda)\,\cC_\lambda\qquad\text{in }L^2(I).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The strong-domain assertions follow from Lemma~\ref{lem:image}.
+For $f\in\cG_\lambda$, the corrected source in
+\cite{SRB} (\texttt{eq:\allowbreak{}corrected-\allowbreak{}source}) has $\alpha=f(0)=0$ and
+$v=f-\beta p_\lambda$. The proof of
+\cite{SRB} (\texttt{prop:\allowbreak{}exact-\allowbreak{}action}), before its final application of
+$P_+$, establishes in the strong sense
+$\widetilde A_\lambda h_v=\cX\ell_v$ on the whole logarithmic window.
+Here $h_v=U\cE_\lambda v$, $\ell_v=\ell_f$, and the cited full prime
+operator is $\cX_{\rm pr}=\cX_\le+\cX_>$.
+Thus linearity gives \eqref{eq:residual} without applying any parity
+projection to $h_f$. This application retains every $f\in\cG_\lambda$,
+including every $F_{\lambda,m}$ for fixed $m\ge1$; it does not replace
+that space by the original two-mode candidate used in the main results
+of \cite{SRB}.
+\end{proof}
+
+\begin{remark}\label{rem:residual}
+(i) The right side of \eqref{eq:residual} involves $f$ only through the number $f(\lambda)$ and the out-of-band function $(\hat f-f(\lambda)\hat p_\lambda)|_{\{\abs\xi>\lambda\}}$. If $f$ were supported in $[-\lambda,\lambda]$ and band-limited to $[-\lambda,\lambda]$ the right side would vanish; this is the classical observation that $\cE(f)$ lies in the radical of the Weil form when $f$ and $\hat f$ are supported in $[-\lambda,\lambda]$ \cite{Con99}, \cite[\S3]{CC23}, which never applies to nonzero $f$. Theorem~\ref{thm:residual} is a quantitative, operator-level substitute.
+
+(ii) The subtraction of $\beta p_\lambda$ is essential: $\hat f(\xi)=f(\lambda)\sin(2\pi\lambda\xi)/(\pi\xi)+O(\xi^{-2})$, so for $f(\lambda)\ne0$ the series $\sum_n\hat f(ne^{-y})$ need not converge absolutely; the same leading term occurs in $f(\lambda)\hat p_\lambda$ and cancels in \eqref{eq:ell-f}.
+
+(iii) The terms with $q>\lambda^2$ do not occur in $A_\lambda$; they appear because the cancellation of Lemma~\ref{lem:cancellation} involves the full Weil distribution.
+\end{remark}
+\section{Endpoint traces and grouped weighted tails}\label{sec:tails}
+
+In this section $m\ge1$ is fixed, $N=4m+4$, and we assume
+\begin{equation}\label{eq:Lambda-tr}
+\lambda\ge\Lambda^{\rm tr}_m:=\max\Bigl\{3,\ \bigl(N(N+1)\bigr)^{1/4},\ \bigl(\pi^{-1}\log(16\sC_N)\bigr)^{1/2}\Bigr\},\qquad \sC_N=\frac{3^{N+1}-1}{\sqrt2}.
+\end{equation}
+By Proposition~\ref{prop:leakage-bounds}(a), $1-\chi_j(\lambda)\le8\sC_Ne^{-\pi\lambda^2}\le\frac12$ for $j\le N$, so
+\begin{equation}\label{eq:chi-half}
+\chi_j(\lambda)\ge\tfrac12\qquad(0\le j\le N).
+\end{equation}
+We put $c=2\pi\lambda^2$, $\omega=2\pi\lambda$ (so that $c=\omega\lambda$), and
+\begin{equation}\label{eq:H}
+H=c^2+N(N+1)\le65\lambda^4 ,
+\end{equation}
+where we used $4\pi^2<64$ and $N(N+1)\le\lambda^4$. By Lemma~\ref{lem:theta-bounds}, $0\le\theta_j(c)\le H$ for $j\le N$. For $f\in S_{\lambda,m}$ we write $f=\sum_{j\in J_m}a_j\psi_{j,\lambda}$, $\beta_j=\psi_{j,\lambda}(\lambda)$ and $\beta=f(\lambda)=\sum_ja_j\beta_j$.
+
+\subsection{The band-limited extension}
+For $j\in J_m$ let $g_j=\cF\psi_{j,\lambda}$; it is an even, real, entire function, and $g_j(\xi)=\kappa_j\psi_{j,\lambda}(\xi)$ for $\abs\xi\le\lambda$ by \eqref{eq:finite-Fourier}, with $\kappa_j=\sqrt{\chi_j}>0$ since $4\mid j$. The entire function $q_j(z)=\kappa_j^{-1}\sqrt\lambda\,g_j(\lambda z)$ coincides with $\phi_j(z;c)$ on $[-1,1]$. The function $-((1-z^2)q_j')'+(c^2z^2-\theta_j)q_j$ is entire and vanishes on $(-1,1)$ by \eqref{eq:prolate-ODE}; hence it vanishes identically:
+\begin{equation}\label{eq:ODE-extended}
+\bigl((z^2-1)q_j'(z)\bigr)'=(\theta_j-c^2z^2)\,q_j(z)\qquad(z\in\C).
+\end{equation}
+Since $q_j$ is entire, $(z^2-1)q_j'(z)$ vanishes at $z=1$, and therefore
+\begin{equation}\label{eq:ODE-integrated}
+(z^2-1)\,q_j'(z)=\int_1^z\bigl(\theta_j-c^2t^2\bigr)q_j(t)\dd t .
+\end{equation}
+
+\subsection{Endpoint traces}
+
+\begin{proposition}\label{prop:endpoint}
+Let $\lambda\ge\Lambda^{\rm tr}_m$. For every $f\in S_{\lambda,m}$,
+\[
+\abs{f(\lambda)}\le E_m\lambda^{3/2}\nrm{D_\lambda f}_2,\qquad E_m=\bigl(2080(m+2)\bigr)^{1/2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $j\in J_m$, put $\tau=(8H)^{-1}$ and $M=\sup_{1\le z\le1+\tau}\abs{q_j(z)}$. For $1\le t\le1+\tau\le2$ we have $0\le\theta_j\le H$ and $0\le c^2t^2\le4H$, so $\abs{\theta_j-c^2t^2}\le4H$. By \eqref{eq:ODE-integrated} and $z^2-1\ge2(z-1)$,
+\[
+\abs{q_j'(z)}\le\frac{4HM(z-1)}{2(z-1)}=2HM,\qquad \abs{q_j(z)-q_j(1)}\le2HM\tau=\frac M4
+\]
+for $1\le z\le1+\tau$.
+Hence $M\le\frac43\abs{q_j(1)}$ and $\abs{q_j(z)}\ge\abs{q_j(1)}-\frac13\abs{q_j(1)}\ge\frac12\abs{q_j(1)}$ on $[1,1+\tau]$, and by evenness also on $[-1-\tau,-1]$. Since $g_j(\lambda z)=\kappa_j\lambda^{-1/2}q_j(z)$ and $q_j(1)=\sqrt\lambda\,\beta_j$,
+\[
+1-\chi_j=\int_{\abs\xi>\lambda}\abs{g_j(\xi)}^2\dd\xi=\chi_j\int_{\abs z>1}\abs{q_j(z)}^2\dd z\ge\chi_j\cdot2\tau\cdot\frac{\abs{q_j(1)}^2}4=\frac{\chi_j\lambda\beta_j^2}{16H} .
+\]
+By \eqref{eq:chi-half} and \eqref{eq:H}, $\beta_j^2\le32H\lambda^{-1}(1-\chi_j)\le2080\lambda^3(1-\chi_j)$. By the Cauchy--Schwarz inequality and \eqref{eq:leak-diag},
+\begin{align*}
+\abs{f(\lambda)}&\le\sum_j\abs{a_j}\abs{\beta_j}\le(2080\lambda^3)^{1/2}\sum_j\abs{a_j}(1-\chi_j)^{1/2}\\
+&\le(2080(m+2)\lambda^3)^{1/2}\Bigl(\sum_j\abs{a_j}^2(1-\chi_j)\Bigr)^{1/2}=E_m\lambda^{3/2}\nrm{D_\lambda f}_2 .\qedhere
+\end{align*}
+\end{proof}
+
+The loss $\lambda^{3/2}$ comes from the length $\lambda\tau\asymp\lambda^{-3}$ of the interval beyond $\lambda$ on which the band-limited extension is controlled by its endpoint value.
+
+\subsection{Grouped weighted tails}
+For $f\in\cG_\lambda$ we write
+\begin{equation}\label{eq:r}
+r_f=(1-P_\lambda)\hat f=\cF D_\lambda f,\quad r_v=(1-P_\lambda)\bigl(\hat f-f(\lambda)\hat p_\lambda\bigr),\quad W_f=\nrm{\xi\,r_v(\xi)}_{L^2(\R,d\xi)} .
+\end{equation}
+By Lemma~\ref{lem:poisson}, $\abs{r_v(\xi)}\le C_v\xi^{-2}$, so $W_f<\infty$. Note that $\nrm{r_f}_2=\nrm{D_\lambda f}_2$, but that $W_f$ is not controlled by $\nrm{r_f}_2$ in general: the weight $\xi$ and the subtraction of $f(\lambda)\hat p_\lambda$ both matter. We first record the behaviour of $\hat p_\lambda$.
+
+\begin{lemma}\label{lem:p-hat}
+For $\xi\ne0$, $\bigl\lvert\xi\hat p_\lambda(\xi)-\pi^{-1}\sin(\omega\xi)\bigr\rvert\le10\,(\pi^2\lambda\abs\xi)^{-1}$. If $\lambda\ge3$ and $\abs\xi\ge\lambda$, then $\abs{\xi\hat p_\lambda(\xi)}\le1$.
+\end{lemma}
+
+\begin{proof}
+On $[-\lambda,\lambda]$ we have $p_\lambda(\pm\lambda)=1$, $p_\lambda'(\pm\lambda)=\pm7/\lambda$ and $\int_{-\lambda}^\lambda\abs{p_\lambda''}\le\int_{-\lambda}^\lambda(30t^2\lambda^{-4}+3\lambda^{-2})\dd t=26/\lambda$. Two integrations by parts give $\hat p_\lambda(\xi)=\sin(\omega\xi)/(\pi\xi)+R(\xi)$ with $\abs{R(\xi)}\le(14/\lambda+26/\lambda)/(4\pi^2\xi^2)$. The second claim follows from $\pi^{-1}+10/(9\pi^2)<1$.
+\end{proof}
+
+\begin{proposition}\label{prop:weighted-tail}
+Let $\lambda\ge\Lambda^{\rm tr}_m$. For every $f\in S_{\lambda,m}$,
+\[
+W_f\le W_m\lambda^3\nrm{D_\lambda f}_2,\qquad W_m=44+20E_m .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: phases.} Choose $\tilde a_j$ with $\abs{\tilde a_j}=\abs{a_j}$ and $\tilde a_j\beta_j=\abs{a_j\beta_j}$, and put $\tilde f=\sum_j\tilde a_j\psi_{j,\lambda}$. By \eqref{eq:leak-diag}, $\nrm{D_\lambda\tilde f}=\nrm{D_\lambda f}$, so Proposition~\ref{prop:endpoint} applied to $\tilde f$ gives
+\begin{equation}\label{eq:S-beta}
+S_\beta:=\sum_j\abs{a_j\beta_j}=\tilde f(\lambda)\le E_m\lambda^{3/2}\nrm{D_\lambda f}_2,\qquad\abs\beta\le S_\beta .
+\end{equation}
+
+\emph{Step 2: the equation beyond the band.} Substituting $z=\xi/\lambda$ in \eqref{eq:ODE-extended}, $g_j$ satisfies $((\xi^2-\lambda^2)g_j')'+(\omega^2\xi^2-\theta_j)g_j=0$. For $\xi>\lambda$ put $u_j(\xi)=(\xi^2-\lambda^2)^{1/2}g_j(\xi)$. A direct computation gives
+\begin{equation}\label{eq:u-equation}
+u_j''+(\omega^2+\cV_j)u_j=0,\qquad \cV_j(\xi)=\frac{c^2-\theta_j}{\xi^2-\lambda^2}+\frac{\lambda^2}{(\xi^2-\lambda^2)^2}.
+\end{equation}
+Since $\abs{c^2-\theta_j}\le H$, for $\xi\ge2\lambda$ we get $\abs{\cV_j(\xi)}\le\frac{4H}{3\xi^2}+\frac{4}{9\xi^2}\le\frac{2H}{\xi^2}$.
+
+\emph{Step 3: behaviour at infinity.} Integrating by parts in the formula $g_j(\xi)=\int_{-\lambda}^\lambda\psi_{j,\lambda}(t)e^{-2\pi it\xi}\dd t$, and in the analogous formula for $g_j'$ with the integrand $-2\pi it\,\psi_{j,\lambda}(t)$, we obtain, for fixed $\lambda$ and $j$ and $\xi\to\infty$,
+\[
+g_j(\xi)=\frac{\beta_j}{\pi\xi}\sin(\omega\xi)+O(\xi^{-2}),\qquad g_j'(\xi)=\frac{\omega\beta_j}{\pi\xi}\cos(\omega\xi)+O(\xi^{-2}).
+\]
+Hence, with $\alpha_j=\beta_j/\pi$, $u_j(\xi)=\alpha_j\sin(\omega\xi)+O(\xi^{-1})$ and $u_j'(\xi)=\omega\alpha_j\cos(\omega\xi)+O(\xi^{-1})$. These $O$-terms are only used qualitatively.
+
+\emph{Step 4: a Volterra equation.} Put $X=4H/\omega$. Then $2\lambda\le8\pi\lambda^3\le X\le44\lambda^3$, by $H\ge c^2$ and \eqref{eq:H}. For $X\le\xi<T$, variation of constants in \eqref{eq:u-equation} gives
+\begin{multline*}
+u_j(\xi)=u_j(T)\cos(\omega(T-\xi))-\frac{u_j'(T)}\omega\sin(\omega(T-\xi))\\
+-\frac1\omega\int_\xi^T\sin(\omega(t-\xi))\,\cV_j(t)u_j(t)\dd t .
+\end{multline*}
+By Step 3, $u_j$ is bounded on $[X,\infty)$ and the first two terms tend to $\alpha_j\sin(\omega\xi)$ as $T\to\infty$. Hence
+\[
+u_j(\xi)=\alpha_j\sin(\omega\xi)-\frac1\omega\int_\xi^\infty\sin(\omega(t-\xi))\,\cV_j(t)u_j(t)\dd t\qquad(\xi\ge X).
+\]
+If $M_j=\sup_{t\ge X}\abs{u_j(t)}$, then $M_j\le\abs{\alpha_j}+\frac{2H}{\omega X}M_j=\abs{\alpha_j}+\frac12M_j$, so $M_j\le2\abs{\alpha_j}$ and $\abs{u_j(\xi)-\alpha_j\sin(\omega\xi)}\le\frac{4H\abs{\alpha_j}}{\omega\xi}=\frac{X\abs{\alpha_j}}\xi$ for $\xi\ge X$.
+
+\emph{Step 5: the grouped tail of one mode.} For $\xi\ge X$ put $s=\lambda^2/\xi^2\le\frac14$; then $(1-s)^{-1/2}-1\le s$, and $\xi g_j(\xi)=(1-s)^{-1/2}u_j(\xi)$ gives
+\[
+\abs{\xi g_j(\xi)-\alpha_j\sin(\omega\xi)}\le\abs{\alpha_j}\Bigl(\frac X\xi(1+s)+s\Bigr)\le\abs{\alpha_j}\Bigl(\frac X\xi+\frac{2\lambda^2}{\xi^2}\Bigr).
+\]
+Subtracting $\beta_j$ times the estimate of Lemma~\ref{lem:p-hat}, in which the leading term $\pi^{-1}\sin(\omega\xi)$ is the same, and using $2\lambda^2/\xi\le\lambda\le X/2$ and $10/(\pi\lambda)\le X/2$, we get
+\begin{equation}\label{eq:one-mode-tail}
+\abs{\xi\bigl(g_j(\xi)-\beta_j\hat p_\lambda(\xi)\bigr)}\le\frac{\abs{\beta_j}}{\pi\xi}\Bigl(X+\frac{2\lambda^2}\xi+\frac{10}{\pi\lambda}\Bigr)\le\frac{X\abs{\beta_j}}\xi\qquad(\abs\xi\ge X),
+\end{equation}
+where we used evenness for $\xi\le-X$.
+
+\emph{Step 6: assembly.} Outside $[-\lambda,\lambda]$ we have $r_v=\sum_ja_j(g_j-\beta_j\hat p_\lambda)$. By \eqref{eq:one-mode-tail} and \eqref{eq:S-beta},
+\begin{align*}
+\nrm{\xi r_v}_{L^2(\abs\xi>X)}&\le S_\beta X\Bigl(\int_{\abs\xi>X}\frac{d\xi}{\xi^2}\Bigr)^{1/2}=(2X)^{1/2}S_\beta\\
+&\le10\lambda^{3/2}S_\beta\le10E_m\lambda^3\nrm{D_\lambda f}_2 .
+\end{align*}
+On $\lambda<\abs\xi\le X$ we estimate the two terms separately, using $\nrm{r_f}_2=\nrm{D_\lambda f}_2$ and Lemma~\ref{lem:p-hat}:
+\[
+\nrm{\xi r_v}_{L^2(\lambda<\abs\xi\le X)}\le X\nrm{r_f}_2+\abs\beta(2X)^{1/2}\le(44+10E_m)\lambda^3\nrm{D_\lambda f}_2 .
+\]
+Adding the two bounds proves the proposition.
+\end{proof}
+
+The mechanism is that the exterior equation \eqref{eq:u-equation} is a short-range perturbation of $u''+\omega^2u=0$ beyond $\xi\asymp\lambda^3$; there the tail of each mode is determined, with relative error $O(X/\xi)$, by its endpoint value, and the common leading term is removed by $\hat p_\lambda$. On the remaining range $\lambda<\abs\xi\le\lambda^3$ the weight costs a factor $\lambda^3$.
+
+\subsection{The correction vector}
+
+\begin{proposition}\label{prop:C-bound}
+For $\lambda>1$, the vector $\cC_\lambda=UA_\lambda\cE_\lambda p_\lambda$ of \eqref{eq:C-explicit} satisfies
+\[
+\nrm{\cC_\lambda}_{L^2(I)}\le B\lambda^{7/2},\qquad B=\abs{b_\infty}+184 .
+\]
+\end{proposition}
+
+\begin{proof}
+\sloppy
+Use \cite{SRB}, source label \texttt{eq:fixed-image-bv}, for the bound
+$\abs{D\widetilde h_p}(\R)\le18\lambda^{3/2}$.
+Its proof, using the complete
+derivative measure, applies for every $\lambda>1$; the later threshold
+$\lambda\ge3$ in \cite{SRB} (\texttt{prop:\allowbreak{}fixed-\allowbreak{}corrections}) is not
+needed for this variation estimate. To retain the present constant and
+the full range $\lambda>1$, use $\abs{p_\lambda}\le1$ in the finite
+sum: $\abs{h_p(x)}\le\lambda e^{-x/2}$ and hence
+$\nrm{h_p}_2^2\le\lambda^2\int_{-a}^ae^{-x}\dd x\le\lambda^3$.
+The convolution estimate of \cite{SRB} (\texttt{lem:\allowbreak{}bv-\allowbreak{}action}) gives
+$\nrm{\sk*D\widetilde h_p}_2\le180\lambda^{3/2}$.
+The finite prime bound $c_q\le1$ and contraction of each restricted
+translation give $2\lambda^2\nrm{h_p}_2\le2\lambda^{7/2}$.
+Finally, \cite{SRB} (\texttt{eq:\allowbreak{}pole-\allowbreak{}norm}) gives
+$\nrm{\Pi h_p}\le2\lambda^{5/2}$. Thus the same four terms in
+\eqref{eq:C-explicit} satisfy
+\[
+\nrm{\cC_\lambda}
+\le(\abs{b_\infty}+180)\lambda^{3/2}
++2\lambda^{5/2}+2\lambda^{7/2}
+\le(\abs{b_\infty}+184)\lambda^{7/2}.
+\]
+\end{proof}
+\section{Exterior operators and the transfer theorem}\label{sec:transfer}
+
+\subsection{The exterior operators}
+Let $X_a=L^2((-\infty,-a),e^{-2y}\dd y)$, with norm $\nrm\ell_{X_a}=\bigl(\int_{-\infty}^{-a}e^{-2y}\abs{\ell(y)}^2\dd y\bigr)^{1/2}$. We use Hilbert's inequality in the form
+\begin{equation}\label{eq:hilbert}
+\Bigl\lVert\int_0^\infty\frac{h(s)}{t+s}\dd s\Bigr\rVert_{L^2((0,\infty),\dd t)}\le\pi\nrm h_{L^2(0,\infty)}\qquad(h\ge0),
+\end{equation}
+see \cite[Theorem~316]{HLP}, and the elementary bound
+\begin{equation}\label{eq:S-prime}
+\sum_{q\ge2}\frac{\Lambda(q)}{q^{3/2}}\le2\log2+4<6,
+\end{equation}
+proved in \cite{SRB} (proof of \texttt{prop:\allowbreak{}coarse}).
+
+\begin{lemma}\label{lem:exterior}
+Let $\lambda\ge3$. The formulas \eqref{eq:exterior} define bounded operators $\cX_\infty$, $\cX_\le$, $\cX_>$, $\cX_\Pi$ from $X_a$ to $L^2(I)$; the series over $q$ converge absolutely almost everywhere and in operator norm, and for $\ell\in X_a$
+\begin{gather*}
+\nrm{\cX_\infty\ell}\le\frac{2\pi}\lambda\nrm\ell_{X_a},\qquad
+\nrm{\cX_\le\ell}+\nrm{\cX_>\ell}\le6\lambda\nrm\ell_{X_a},\\
+\nrm{\cX_\Pi\ell}\le\Bigl(1+\frac1{\sqrt3\lambda}\Bigr)\nrm\ell_{X_a},
+\end{gather*}
+so that $\nrm{\cX_\infty\ell}+\nrm{\cX_\le\ell}+\nrm{\cX_>\ell}+\nrm{\cX_\Pi\ell}\le8\lambda\nrm\ell_{X_a}$.
+\end{lemma}
+
+\begin{proof}
+\sloppy
+Use the archimedean and two-pole bounds of \cite{SRB}.
+Their source labels are \texttt{eq:arch-exterior-bound}
+and \texttt{eq:pole-exterior-bound}, respectively.
+Absolute convergence in operator norm, almost everywhere, and in $L^2$
+is proved in \cite{SRB} (\texttt{prop:\allowbreak{}exterior}) for the same weighted
+space $X_a$. The coarser prime estimate in the proof of
+\cite{SRB} (\texttt{prop:\allowbreak{}coarse}) gives the sum of all term norms at most
+$6\lambda\nrm\ell_{X_a}$; splitting the same series at $q=\lambda^2$
+therefore gives the stated joint bound for $\cX_\le$ and $\cX_>$.
+Finally
+$(2\pi/\lambda+6\lambda+1+1/(\sqrt3\lambda))<8\lambda$
+for $\lambda\ge3$, preserving the original transfer constant.
+\end{proof}
+
+The operator $\cX_>$ collects the prime powers beyond $\lambda^2$. Its norm is in fact $O(\log\lambda)$, since $\sum_{q>\lambda^2}\Lambda(q)q^{-3/2}=O(\lambda^{-1}\log\lambda)$; we do not need this.
+
+\subsection{The grouped tail as an exterior datum}
+
+\begin{lemma}\label{lem:tail-in-X}
+Let $\lambda>1$ and $f\in\cG_\lambda$. Then $\ell_f\in X_a$ and $\nrm{\ell_f}_{X_a}\le3W_f$, with $W_f$ as in \eqref{eq:r}.
+\end{lemma}
+
+\begin{proof}
+This is \cite{SRB} (\texttt{lem:\allowbreak{}tail-\allowbreak{}space}, \texttt{eq:\allowbreak{}tail-\allowbreak{}space}).
+For the present double-moment source, $\alpha=0$, the corrected tail
+$r_v^s$ there is the present $r_v$, and $W_v=W_f$.
+The cited proof establishes absolute convergence in $X_a$ and
+identifies its limit with the pointwise Poisson sum, for every
+$\lambda>1$ and every such corrected source.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:transfer}}
+Recall $C_m=BE_m+8W_m=352+(B+160)E_m$, with $E_m$, $W_m$ and $B=\abs{b_\infty}+184$ as in Propositions~\ref{prop:endpoint}, \ref{prop:weighted-tail} and~\ref{prop:C-bound}. Let $\lambda\ge\Lambda^{\rm tr}_m$ and $f\in F_{\lambda,m}$; then $\cE_\lambda f\in\Dom(A_\lambda)$ by Lemma~\ref{lem:image}. By Theorem~\ref{thm:residual}, Lemmas~\ref{lem:exterior} and~\ref{lem:tail-in-X}, and Propositions~\ref{prop:endpoint}, \ref{prop:weighted-tail} and~\ref{prop:C-bound},
+\[
+\nrm{A_\lambda\cE_\lambda f}=\nrm{UA_\lambda\cE_\lambda f}\le8\lambda\cdot3W_f+\abs{f(\lambda)}\,\nrm{\cC_\lambda}\le\bigl(24W_m\lambda^4+BE_m\lambda^5\bigr)\nrm{D_\lambda f}_2 ,
+\]
+and $24\le8\lambda$.\qed
+
+The power $\lambda^5$ arises as $\lambda^{3/2}\cdot\lambda^{7/2}$ from the endpoint term; the four exterior terms together cost only $\lambda\cdot\lambda^3$.
+
+\begin{remark}[An explicit transfer operator]\label{rem:T}
+Since $\chi_j<1$, the map $f\mapsto D_\lambda f$ is injective on $S_{\lambda,m}$, and Theorem~\ref{thm:transfer} can be written as a factorization $A_\lambda\cE_\lambda=T_{\lambda,m}D_\lambda$ on $F_{\lambda,m}$ with $\nrm{T_{\lambda,m}}\le C_m\lambda^5$. The operator $T_{\lambda,m}$ is explicit in terms of the out-of-band data. Indeed, let $r_j=\cF D_\lambda\psi_{j,\lambda}$; these are orthogonal, with $\nrm{r_j}^2=1-\chi_j$. For $r$ in their span put $\tau(r)=\sum_j\beta_j\ip{r_j}r/(1-\chi_j)$, so that $\tau(\cF D_\lambda f)=f(\lambda)$, and let $Z$ be the map $Z\varrho(y)=e^{-y/2}\sum_{n\ge1}\varrho(ne^{-y})$, $y<-a$, which by the proof of Lemma~\ref{lem:tail-in-X} is bounded from the space of $\varrho$ with $\xi\varrho\in L^2(\abs\xi>\lambda)$ to $X_a$. Then, for $d=D_\lambda f$,
+\[
+UT_{\lambda,m}d=(\cX_\infty+\cX_\le+\cX_>+\cX_\Pi)\,Z\bigl(\cF d-\tau(\cF d)(1-P_\lambda)\hat p_\lambda\bigr)+\tau(\cF d)\,\cC_\lambda .
+\]
+Propositions~\ref{prop:endpoint} and~\ref{prop:weighted-tail} bound $\tau$ and $Z(\cF d-\tau(\cF d)(1-P_\lambda)\hat p_\lambda)$ in terms of $\nrm d$, without inverting $D_\lambda$.
+\end{remark}
+\section{Uniform nondegeneracy of the summation map}\label{sec:nondeg}
+
+In this section $m\ge1$ is fixed and $N=4m+4$. We prove that $\cE_\lambda$ is bounded below on $S_{\lambda,m}$, uniformly in $\lambda$. Since the global bound $\nrm{\cE_\lambda}\le\sqrt2\lambda$ grows, it is not enough to know that $S_{\lambda,m}$ is close to a fixed space of Hermite functions; we compare instead on a fixed interval of the multiplicative variable, where the amplification of errors is only $O(\lambda^{1/2})$ (Lemma~\ref{lem:local-bound}).
+
+\subsection{Hermite functions}
+Let $h_n(z)=\pi^{-1/4}(2^nn!)^{-1/2}H_n(z)e^{-z^2/2}$ be the Hermite functions, an orthonormal basis of $L^2(\R)$ with $-h_n''+z^2h_n=\mu_nh_n$, $\mu_n=2n+1$, and
+\begin{equation}\label{eq:hermite-rec}
+zh_n=\sqrt{n/2}\,h_{n-1}+\sqrt{(n+1)/2}\,h_{n+1},\qquad h_n'=\sqrt{n/2}\,h_{n-1}-\sqrt{(n+1)/2}\,h_{n+1}.
+\end{equation}
+In the variable of Section~\ref{sec:prolate} we use $\Phi_n(x)=(2\pi)^{1/4}h_n(\sqrt{2\pi}x)=p_n(x)e^{-\pi x^2}$, where $p_n(x)=2^{1/4}(2^nn!)^{-1/2}H_n(\sqrt{2\pi}x)$; then $\cF\Phi_n=(-i)^n\Phi_n$. Let
+\[
+V_mz=\sum_{j\in J_m}z_j\Phi_j,\qquad \Psi_{\lambda,m}z=\sum_{j\in J_m}z_j\psi_{j,\lambda}\qquad(z\in\C^{J_m});
+\]
+both are isometries from $\C^{J_m}$ into $L^2(\R)$. We use the constants
+\begin{equation}\label{eq:nondeg-constants}
+\begin{gathered}
+d=N+1,\quad Q=2N+3,\quad R_m=16d^2,\quad \fA_N=2d\,N!\,6^N,\\
+\Delta_N=\bigl[(2N+1)\,2^{2N}d^N\bigr]^{-d},\quad \fT_N=d\fA_N^2(2R_m)^{2N},\quad \eps_N=\bigl(\Delta_N\fT_N^{-N}\bigr)^{1/2},\\
+s_m=\tfrac12\eps_Ne^{-4(R_m+1)^2},\quad \fK_N=(2N+7)^2+(2N+3)^2,\\
+\eta_m=\frac{3\fK_N(m+2)^{1/2}}{2\pi},\quad \Lambda^{\rm app}_m=\Bigl(\frac{4096Q^3}{2\pi}\Bigr)^{1/2}.
+\end{gathered}
+\end{equation}
+
+\subsection{A Hermite reference block}
+
+\begin{lemma}\label{lem:reference}
+Let $I_m=[R_m,R_m+1]$ and $Y_m=L^2(I_m,du/u)$. For $\lambda\ge R_m+1$ and $z\in\C^{J_m}$,
+\[
+\nrm{(\cE_\lambda P_\lambda V_mz)|_{I_m}}_{Y_m}\ge s_m\nrm z .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $R=R_m$.
+
+\emph{Step 1: a Gram matrix.} Let $\mathsf G$ be the Gram matrix $\mathsf G_{jk}=\int_R^{R+1}p_jp_k\dd x$, $0\le j,k\le N$. The leading coefficient of $p_j$ is $\ell_j=2^{1/4}(4\pi)^{j/2}(j!)^{-1/2}$, and translation by $R$ does not change it, so $\det\mathsf G=\bigl(\prod_j\ell_j^2\bigr)\det\mathsf M$, where $\mathsf M_{jk}=(j+k+1)^{-1}$ is the Gram matrix of $1,t,\dots,t^N$ on $[0,1]$. The latter equals $\prod_{k=0}^N\nrm{\pi_k}^2$, where $\pi_k=\binom{2k}k^{-1}L_k$ are the monic orthogonal polynomials on $[0,1]$ and $L_k(t)=(k!)^{-1}\frac{d^k}{dt^k}[t^k(t-1)^k]$ the shifted Legendre polynomials, with $\nrm{L_k}^2=(2k+1)^{-1}$. Using $\ell_j^2\ge(j!)^{-1}$, $\prod_{j\le N}j!\le d^{Nd}$, $\prod_k(2k+1)\le(2N+1)^d$ and $\prod_k\binom{2k}k^2\le2^{4\sum_kk}=2^{2Nd}$, we obtain $\det\mathsf G\ge\Delta_N$. For $x\ge1$ the explicit expansion of $H_j$ gives $\abs{p_j(x)}\le2\,j!\,d\,(2\sqrt{2\pi}x)^N\le\fA_Nx^N$, so $\operatorname{tr}\mathsf G\le d\fA_N^2(R+1)^{2N}\le\fT_N$. Since all eigenvalues of $\mathsf G$ are positive and at most $\operatorname{tr}\mathsf G$, the smallest one is at least $\det\mathsf G/(\operatorname{tr}\mathsf G)^N\ge\eps_N^2$. Hence $\nrm{\sum_{j\le N}w_jp_j}_{L^2(R,R+1)}\ge\eps_N\nrm w$ for all $w\in\C^d$.
+
+\emph{Step 2: the term $n=1$.} For $u\in I_m$ we have $u\le\lambda$, so the $n=1$ term of $\cE_\lambda P_\lambda V_mz$ is $u^{1/2}(V_mz)(u)$, and its norm in $Y_m$ is $\nrm{V_mz}_{L^2(I_m,du)}$. Since $e^{-\pi x^2}\ge e^{-4(R+1)^2}$ on $I_m$, Step~1 (with $w_j=z_j$ for $j\in J_m$ and $w_j=0$ otherwise) gives $\nrm{V_mz}_{L^2(I_m,du)}\ge\eps_Ne^{-4(R+1)^2}\nrm z=2s_m\nrm z$.
+
+\emph{Step 3: the terms $n\ge2$.} By the Cauchy--Schwarz inequality, for $x\ge1$
+\[
+\abs{(V_mz)(x)}\le\sqrt d\fA_Nx^Ne^{-\pi x^2}\nrm z .
+\]
+For $x\ge R\ge2N$ we have $N\log x\le Nx\le x^2/2$, hence
+\[
+\abs{(V_mz)(x)}\le\sqrt d\fA_Ne^{-5x^2/2}\nrm z\qquad(x\ge R).
+\] For $u\in I_m$ and $n\ge2$ we have $nu\ge nR$, and $n^2\ge4+(n-2)$ gives $\sum_{n\ge2}e^{-5n^2R^2/2}\le2e^{-10R^2}$. Since $I_m$ has length one and the factor $u^{1/2}$ is compensated by the measure $du/u$, the terms $n\ge2$ (some of which may be removed by $P_\lambda$) contribute at most $2\sqrt d\fA_Ne^{-10R^2}\nrm z$ to the norm in $Y_m$.
+
+\emph{Step 4: comparison.} We claim $2\sqrt d\fA_Ne^{-10R^2}\le s_m$, that is,
+\[
+\log(4\sqrt d\fA_N/\eps_N)\le10R^2-4(R+1)^2 .
+\]
+Using $\log2<1$, $\log6<2$, $\log32<4$, $\log d\le d$, $N!\le d^N$ and $d\ge9$, one checks successively
+\begin{gather*}
+\log\fA_N\le3d^2,\qquad \log\Delta_N^{-1}\le d^3+4d^2\le3d^3,\\
+\log\fT_N\le d+6d^2+2d(4+2d)\le15d^2,\\
+\log\eps_N^{-1}=\tfrac12\bigl(\log\Delta_N^{-1}+N\log\fT_N\bigr)\le9d^3,\\
+\log(4\sqrt d\fA_N/\eps_N)\le12d^3\le5R^2\le6R^2-8R-4 .
+\end{gather*}
+Combining Steps~2--4 with the triangle inequality gives the lemma.
+\end{proof}
+
+The constant $s_m$ is extremely small; the point of the lemma is that it is positive and independent of $\lambda$.
+
+\subsection{A spectral window for the prolate operator}
+Let $\sH_c$ be the operator of Lemma~\ref{lem:smooth-domain} with $\kappa=\sqrt c$, acting in $L^2(-\sqrt c,\sqrt c)$, and $q_c$ its form. The unitary map $f\mapsto c^{-1/4}f(\cdot/\sqrt c)$ from $L^2(-1,1)$ carries $L_c$ to $c\,\sH_c$; hence $\sH_c$ has the simple eigenvalues $E_n(c)=\theta_n(c)/c$ with eigenfunctions $u_{n,c}(z)=c^{-1/4}\phi_n(z/\sqrt c;c)$. The harmonic oscillator form is $q_{\rm osc}[v]=\int_\R(\abs{v'}^2+z^2\abs v^2)$.
+
+\begin{lemma}\label{lem:window}
+If $c\ge4096Q^3$, then $\abs{E_n(c)-\mu_n}\le\frac12$ for $0\le n\le N+1$. Consequently, for $0\le j\le N$, the distance from $\mu_j$ to $\{E_k(c):k\ne j\}$ is at least $\frac32$.
+\end{lemma}
+
+\begin{proof}
+\emph{Upper bound.} For $v\in\spn\{h_0,\dots,h_n\}$ we have $\int z^2\abs v^2\le q_{\rm osc}[v]\le\mu_n\nrm v^2$, hence $\nrm{v|_{(-\sqrt c,\sqrt c)}}^2\ge(1-\mu_n/c)\nrm v^2$, and $q_c[v|_{(-\sqrt c,\sqrt c)}]\le q_{\rm osc}[v]$. The min--max principle gives $E_n\le\mu_n/(1-\mu_n/c)$, so $E_n-\mu_n\le\mu_n^2/(c-\mu_n)\le\frac12$, since $\mu_n\le Q$ and $c\ge2Q^2+Q$.
+
+\emph{Lower bound.} Put $r=8Q$, $t=(16Q)^{-1}$, $\alpha=(1+t)/(1-t)$ and $b=(1+t^{-1})r^{-2}$. Let $\zeta$ be the even Lipschitz function equal to $1$ on $[-r,r]$, to $0$ outside $[-2r,2r]$, and linear in between, so $\abs{\zeta'}\le1/r$. Since $c\ge4r^2/t$, its support lies in $(-\sqrt c,\sqrt c)$ and $1-z^2/c\ge1-t$ there. Let $W$ be the span of $u_{0,c},\dots,u_{n,c}$ and $E=E_n(c)\le Q+\frac12<r^2$; then $q_c[v]\le E\nrm v^2$ for $v\in W$, hence $\int z^2\abs v^2\le E\nrm v^2$ and $\nrm{\zeta v}^2\ge(1-E/r^2)\nrm v^2$. By $\abs{(\zeta v)'}^2\le(1+t)\zeta^2\abs{v'}^2+(1+t^{-1})\abs{\zeta'}^2\abs v^2$,
+\[
+q_{\rm osc}[\zeta v]\le\alpha\,q_c[v]+b\nrm v^2\le(\alpha E+b)\nrm v^2\qquad(v\in W).
+\]
+Since $v\mapsto\zeta v$ is injective on $W$, the min--max principle for the harmonic oscillator gives $\mu_n\le(\alpha E+b)/(1-E/r^2)$, i.e.\ $E\ge(\mu_n-b)/(\alpha+\mu_n/r^2)$. Hence, as the denominator is at least $1$ and $\mu_n\le Q$,
+\[
+\mu_n-E\le\mu_n(\alpha-1)+\frac{\mu_n^2}{r^2}+b\le\frac2{15}+\frac1{64}+\frac{17}{64}<\frac12 .
+\]
+The last assertion follows since $\mu_{j\pm1}=\mu_j\pm2$ and the $E_k$ increase with $k$.
+\end{proof}
+
+\subsection{Approximation of the prolate block}
+
+\begin{lemma}\label{lem:approx}
+Let $\lambda\ge\Lambda^{\rm app}_m$. For $j\in J_m$ the sign of $\psi_{j,\lambda}$ can be chosen so that $\ip{\psi_{j,\lambda}}{P_\lambda\Phi_j}>0$. With this choice,
+\[
+\nrm{\psi_{j,\lambda}-P_\lambda\Phi_j}_2\le\frac{3\fK_N}{2\pi\lambda^2}\quad(j\in J_m),\qquad
+\nrm{\Psi_{\lambda,m}-P_\lambda V_m}\le\eta_m\lambda^{-2}.
+\]
+\end{lemma}
+
+\begin{proof}
+We have $c=2\pi\lambda^2\ge4096Q^3$. Fix $j\in J_m$ and let $v=h_j|_{(-\sqrt c,\sqrt c)}$. By Lemma~\ref{lem:smooth-domain}, $v\in\Dom(\sH_c)$ and, by the Hermite equation,
+\[
+(\sH_c-\mu_j)v=c^{-1}\bigl(z^2h_j'\bigr)'\big|_{(-\sqrt c,\sqrt c)} .
+\]
+From \eqref{eq:hermite-rec}, $z$ and $\partial_z$ map $\spn\{h_0,\dots,h_k\}$ into $\spn\{h_0,\dots,h_{k+1}\}$ with norm at most $\sqrt{2k+1}$ there; since $(z^2h_j')'=z^4h_j-\mu_jz^2h_j+2zh_j'$, we get $\nrm{(z^2h_j')'}\le(2j+7)^2+\mu_j(2j+3)+2(2j+3)\le\fK_N$. Write $v=a\,u_{j,c}+v^\perp$ with $v^\perp\perp u_{j,c}$. By Lemma~\ref{lem:window}, $\frac32\nrm{v^\perp}\le\nrm{(\sH_c-\mu_j)v^\perp}\le\nrm{(\sH_c-\mu_j)v}\le\fK_N/c$. Moreover $\nrm v^2\ge1-\mu_j/c$, because $\int_{\abs z\ge\sqrt c}h_j^2\le c^{-1}\int z^2h_j^2\le\mu_j/c$. Since $\fK_N\le26Q^2$, we have $\fK_N/c\le\frac14$ and $\mu_j/c\le\fK_N/c$; therefore $\abs a^2=\nrm v^2-\nrm{v^\perp}^2>\frac14$, and we may choose the sign of $u_{j,c}$ so that $a>0$. Then
+\[
+\nrm{u_{j,c}-v}\le(1-a)+\nrm{v^\perp}\le\frac{\mu_j}c+\frac{4\fK_N^2}{9c^2}+\frac{2\fK_N}{3c}\le\Bigl(1+\frac19+\frac23\Bigr)\frac{\fK_N}c<\frac{3\fK_N}c .
+\]
+The unitary map $(\mathcal Sf)(z)=(2\pi)^{-1/4}f(z/\sqrt{2\pi})$ on $L^2(\R)$ carries $\psi_{j,\lambda}$ to the extension by zero of $u_{j,c}$ (for the corresponding sign) and $P_\lambda\Phi_j$ to the extension by zero of $v$. This proves the first bound, and $\ip{\psi_{j,\lambda}}{P_\lambda\Phi_j}=a>0$. The second follows by the triangle and Cauchy--Schwarz inequalities, since $\abs{J_m}=m+2$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:nondeg}}
+Recall $c^B_m=s_m/2$ and $\Lambda^B_m=\max\{\Lambda^{\rm app}_m,R_m+1,(2(2/R_m)^{1/2}\eta_m/s_m)^{2/3}\}$. Let $\lambda\ge\Lambda^B_m$ and $f=\Psi_{\lambda,m}z\in S_{\lambda,m}$, so that $\nrm f_2=\nrm z$. By Lemma~\ref{lem:local-bound} with $\alpha=R_m$ and Lemma~\ref{lem:approx},
+\[
+\nrm{\bigl(\cE_\lambda(\Psi_{\lambda,m}-P_\lambda V_m)z\bigr)|_{I_m}}_{Y_m}\le\Bigl(\frac{2\lambda}{R_m}\Bigr)^{1/2}\eta_m\lambda^{-2}\nrm z\le\frac{s_m}2\nrm z ,
+\]
+by the choice of $\Lambda^B_m$. With Lemma~\ref{lem:reference}, $\nrm{\cE_\lambda f}_{\cH_\lambda}\ge\nrm{(\cE_\lambda f)|_{I_m}}_{Y_m}\ge(s_m-\frac{s_m}2)\nrm z=c^B_m\nrm f_2$.\qed
+
+The proof shows more: on the fixed interval $I_m$ the images $\cE_\lambda\Psi_{\lambda,m}$ converge, in operator norm and with rate $O(\lambda^{-3/2})$, to the images of the truncated Hermite block. The constant $c^B_m$ is far from optimal; for $m=1$ a much better constant is obtained on the line $F_{\lambda,1}$ in Section~\ref{sec:m1}.
+\section{Near-zero spectral clusters}\label{sec:clusters}
+
+\subsection{A spectral counting lemma}
+
+\begin{lemma}\label{lem:counting}
+Let $A$ be a self-adjoint operator on a Hilbert space, $\delta\ge0$, and let $\mathsf V\subset\Dom(A)$ be a subspace of dimension at least $m$ such that $\nrm{Ag}\le\delta\nrm g$ for all $g\in\mathsf V$. Then $\rank\one_{[-\delta,\delta]}(A)\ge m$. Moreover, $\nrm{(1-\one_{[-R,R]}(A))g}\le(\delta/R)\nrm g$ for all $g\in\mathsf V$ and $R>0$.
+\end{lemma}
+
+\begin{proof}
+Let $E=\one_{[-\delta,\delta]}(A)$ and suppose $\rank E<m$. Then the map $g\mapsto Eg$ from $\mathsf V$ to $\Ran E$ has a nonzero kernel; let $g\in\mathsf V$, $g\ne0$, with $Eg=0$. Its spectral measure $\mu_g$ is a nonzero measure carried by $\{\abs t>\delta\}$, so $\nrm{Ag}^2=\int t^2\dd\mu_g(t)>\delta^2\mu_g(\R)=\delta^2\nrm g^2$, a contradiction. For the second claim, $\nrm{(1-\one_{[-R,R]}(A))g}^2=\int_{\abs t>R}\dd\mu_g\le R^{-2}\int t^2\dd\mu_g=R^{-2}\nrm{Ag}^2$.
+\end{proof}
+
+The lemma is a form of the min--max principle for $A^2$; note that it requires only $\mathsf V\subset\Dom(A)$, not $\mathsf V\subset\Dom(A^2)$. It would not suffice to know that the quadratic form $\ip g{Ag}$ is small on $\mathsf V$: positive and negative parts of the spectrum could compensate.
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Let $m\ge1$, $\lambda\ge\Lambda_m=\max\{\Lambda^{\rm tr}_m,\Lambda^B_m\}$, and $\mathsf V=\cE_\lambda F_{\lambda,m}$. By Theorem~\ref{thm:nondeg}, $\cE_\lambda$ is injective on $S_{\lambda,m}$, so $\dim\mathsf V=\dim F_{\lambda,m}\ge m$ by Lemma~\ref{lem:moment-space}. By Theorem~\ref{thm:transfer}, $\mathsf V\subset\Dom(A_\lambda)$, and for $g=\cE_\lambda f$, $f\in F_{\lambda,m}$, Lemma~\ref{lem:leakage-norm} and Theorem~\ref{thm:nondeg} give
+\begin{align*}
+\nrm{A_\lambda g}&\le C_m\lambda^5\nrm{D_\lambda f}_2\le C_m\lambda^5\bigl(1-\chi_N(\lambda)\bigr)^{1/2}\nrm f_2\\
+&\le\frac{C_m}{c^B_m}\lambda^5\bigl(1-\chi_N(\lambda)\bigr)^{1/2}\nrm g=\delta_m(\lambda)\nrm g .
+\end{align*}
+Lemma~\ref{lem:counting} gives $\rank\one_{[-\delta_m(\lambda),\delta_m(\lambda)]}(A_\lambda)\ge m$; the rank is finite because $A_\lambda$ has compact resolvent (Lemma~\ref{lem:closed}). Since the spectrum is discrete, the range of this spectral projection is spanned by eigenvectors.\qed
+
+\subsection{Proofs of the corollaries}
+
+\begin{proof}[Proof of Corollary~\ref{cor:radii}]
+(a) We have $\Lambda^{\rm tr}_m\ge(\pi^{-1}\log(2\sC_N))^{1/2}$, so Proposition~\ref{prop:leakage-bounds}(a) applies and gives $1-\chi_N(\lambda)\le8\sC_Ne^{-\pi\lambda^2}$. (b) Since $\lambda\ge\Lambda^{\rm app}_m=(4096Q^3/(2\pi))^{1/2}$ and $4096Q^3\ge2.7N$, Proposition~\ref{prop:leakage-bounds}(b) applies with $n=N$ and gives
+\[
+(1-\chi_N(\lambda))^{1/2}\le\sqrt7(2\pi)^{-1/4}(4\pi)^{N/2}(N!)^{-1/2}\lambda^{N-1/2}e^{-\pi\lambda^2},
+\]
+and $N/2=2m+2$, $N+\frac92=4m+\frac{17}2$. (c) By Proposition~\ref{prop:leakage-bounds}(c), $(1-\chi_N(\lambda))^{1/2}\sim(4\sqrt\pi\,8^N/N!)^{1/2}c^{N/2+1/4}e^{-c}$ with $c=2\pi\lambda^2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:RH}]
+By Theorem~\ref{thm:main}, at least $m$ eigenvalues, counted with multiplicity, lie in $[-\delta_m(\lambda),\delta_m(\lambda)]$; hence $\mu_{m-1}(\lambda)\le\delta_m(\lambda)$. Under the Riemann hypothesis $A_\lambda\ge0$ by Corollary~\ref{cor:RH-positive}.
+\end{proof}
+
+For Corollary~\ref{cor:many} we need the size of the constants. Recall $d=N+1=4m+5\ge9$ and $R_m=16d^2$.
+
+\begin{lemma}\label{lem:growth}
+For every $m\ge1$, $\log\Lambda_m\le700\,d^4$ and $\log\bigl(\cK_m(8\sC_N)^{1/2}\bigr)\le1030\,d^4$.
+\end{lemma}
+
+\begin{proof}
+From Step~4 of the proof of Lemma~\ref{lem:reference}, $\log\eps_N^{-1}\le9d^3$, so $\log s_m^{-1}\le\log2+9d^3+4(16d^2+1)^2\le1024d^4+9d^3+128d^2+5\le1027d^4$, using $d\ge9$. Since $B<190$ and $E_m\le(2080d)^{1/2}$, we have $C_m=352+(B+160)E_m\le16300\,d^{1/2}$, so $\log C_m\le d^2$, and $\log\cK_m=\log C_m+\log2+\log s_m^{-1}\le1029d^4$. Also $\log(8\sC_N)^{1/2}\le\frac12\log(4\sqrt2)+\frac d2\log3\le d$. For the threshold, $\fK_N\le26Q^2\le234d^2$ gives $2(2/R_m)^{1/2}\eta_m\le\frac{3\cdot234}{2\sqrt2\pi}d^{3/2}\le80d^{3/2}$, so the last entry of $\Lambda^B_m$ has logarithm at most $\frac23(\log80+\frac32\log d+1027d^4)\le686d^4$. The other entries of $\Lambda^B_m$ and of $\Lambda^{\rm tr}_m$ are at most $e^{d^2}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:many}]
+Let $\log\lambda\ge700\cdot9^4$ and put $x=(\log\lambda/700)^{1/4}\ge9$ and $m=\lfloor(x-5)/4\rfloor\ge1$. Then $d=4m+5\le x$, so $\log\lambda\ge700d^4$. By Lemma~\ref{lem:growth}, $\lambda\ge\Lambda_m$ and $\cK_m(8\sC_N)^{1/2}\le\lambda^2$. By Corollary~\ref{cor:radii}(a), $\delta_m(\lambda)\le\lambda^7e^{-\pi\lambda^2/2}$, and Theorem~\ref{thm:main} gives at least $m$ eigenvalues in the stated interval. Finally $m>(x-5)/4-1$, so $m\ge\max\{1,(x-9)/4\}\ge x/13\ge(\log\lambda)^{1/4}/67$, since $700^{1/4}<5.15$.
+
+For the second assertion keep the same $m$. Then $N\le d\le(\log\lambda)^{1/4}$, and Corollary~\ref{cor:radii}(b) together with Lemma~\ref{lem:growth} gives $\log\delta_m(\lambda)\le-\pi\lambda^2+\bigl((\log\lambda)^{1/4}+12\bigr)\log\lambda+O(1)$, which is at most $-(\pi-\eps)\lambda^2$ for $\lambda\ge\lambda_0(\eps)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:approx}]
+This is the second statement of Lemma~\ref{lem:counting}, applied to $\mathsf V=\cE_\lambda F_{\lambda,m}$ with $\delta=\delta_m(\lambda)$, as in the proof of Theorem~\ref{thm:main}. For $R=\delta^{1/2}$ the bound reads $\nrm{(1-\one_{[-R,R]}(A_\lambda))g}\le\delta^{1/2}\nrm g$, which is the assertion about the distance, since the distance from $g$ to the range of $\one_{[-R,R]}(A_\lambda)$ is $\nrm{(1-\one_{[-R,R]}(A_\lambda))g}$.
+\end{proof}
+\section{The case \texorpdfstring{$m=1$}{m=1}}\label{sec:m1}
+
+For $m=1$ the moment space is a line, and the general estimates can be replaced by sharper ones. Throughout this section $J_1=\{0,4,8\}$, $c=2\pi\lambda^2$, $b_j=\psi_{j,\lambda}(0)$ and $\kappa_j=\kappa_j(\lambda)$.
+
+\subsection{The moment line}\label{ss:moment-line}
+By \ref{P1}, \ref{P2} and \ref{P4}, $1>\kappa_0>\kappa_4>\kappa_8>0$ and $b_0b_4b_8\ne0$. Put
+\begin{equation}\label{eq:R-lambda}
+R_\lambda=\frac{\kappa_0-\kappa_4}{\kappa_4-\kappa_8}>0,\qquad d_\lambda=\Bigl(\frac1{b_0},-\frac{1+R_\lambda}{b_4},\frac{R_\lambda}{b_8}\Bigr).
+\end{equation}
+A direct computation shows that $f=\sum_ja_j\psi_{j,\lambda}$ with $a=d_\lambda$ satisfies $f(0)=\sum_ja_jb_j=0$ and $\hat f(0)=\sum_ja_j\kappa_jb_j=0$. Since the two moment functionals are independent on $S_{\lambda,1}$, the space $F_{\lambda,1}$ is the line spanned by $\Psi_{\lambda,1}d_\lambda$, for every $\lambda>1$. As $d_j$ is a sign-independent multiple of $1/\psi_{j,\lambda}(0)$, the function $\Psi_{\lambda,1}d_\lambda=\sum_jd_j\psi_{j,\lambda}$ does not depend on the choice of signs of the $\psi_{j,\lambda}$. The behaviour of this line as $\lambda\to\infty$ is governed by the ratio $R_\lambda$ of two exponentially small spectral gaps.
+
+\subsection{A relative spectral gap}
+Let $\rho_n(c)=\chi_n(\lambda)$ with $c=2\pi\lambda^2$, i.e.\ the eigenvalues of the operator $Q_c$ on $L^2(-1,1)$ with kernel $\sin(c(x-y))/(\pi(x-y))$.
+
+\begin{lemma}[Slepian's identity]\label{lem:slepian}
+For each $n$, $\rho_n$ is differentiable on $(0,\infty)$ and $\frac d{dc}\log\rho_n(c)=2\phi_n(1;c)^2/c$.
+\end{lemma}
+
+\begin{proof}
+The kernel of $Q_c$ is $(2\pi)^{-1}\int_{-c}^ce^{i\tau(x-y)}\dd\tau$, so $c\mapsto Q_c$ is differentiable in operator norm with derivative of kernel $(2\pi)^{-1}(e^{ic(x-y)}+e^{-ic(x-y)})$. Since $\rho_n(c)$ is a simple eigenvalue, first-order perturbation theory \cite[Ch.~II, \S2]{Kato} gives $\rho_n'(c)=\ip{\phi_n}{Q_c'\phi_n}=(2\pi)^{-1}\bigl(\abs{\int\phi_ne^{-icy}}^2+\abs{\int\phi_ne^{icy}}^2\bigr)$. By \eqref{eq:finite-Fourier} in the variable $z=x/\lambda$, $\int_{-1}^1\phi_n(y)e^{-icyz}\dd y=\lambda^{-1}\kappa_n\phi_n(z)$, and $\lambda^{-2}\abs{\kappa_n}^2=2\pi\rho_n/c$. Taking $z=\pm1$ and using $\phi_n(-1)^2=\phi_n(1)^2$ gives the claim.
+\end{proof}
+
+Put $A_n(c)=-\frac12\log\rho_n(c)>0$, so that $\kappa_n=e^{-A_n}$ for $4\mid n$. Since $\rho_n(t)\to1$ as $t\to\infty$ (Proposition~\ref{prop:leakage-bounds}(a)), Lemma~\ref{lem:slepian} gives
+\begin{equation}\label{eq:A-integral}
+A_n(c)=\int_c^\infty\phi_n(1;t)^2\,\frac{dt}t .
+\end{equation}
+Let $\mathsf D=13045425792/423567974041=0.03079\ldots$ and $\lambda_*=2^{15}(2\pi)^{-1/2}$, so that $\lambda\ge\lambda_*$ means $c\ge2^{30}$.
+
+\begin{proposition}\label{prop:relative-gap}
+If $c\ge2^{30}$, then $\phi_4(1;c)^2\le\mathsf Dc^{-1/2}\phi_8(1;c)^2$. Consequently, for $\lambda\ge\lambda_*$,
+\[
+0<R_\lambda\le\frac{2\mathsf D}{\sqrt\pi\,\lambda}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: values at $z=5$.} We apply Lemma~\ref{lem:window} with $N=8$, so $Q=19$ and $4096Q^3<2^{30}\le c$; thus $\abs{E_n-\mu_n}\le\frac12$ for $n\le9$. Let $K=1024\ge\fK_8$. For $j\in\{0,4,8\}$, with $v_j=h_j|_{(-\sqrt c,\sqrt c)}$ and the sign of $u_{j,c}$ chosen as in the proof of Lemma~\ref{lem:approx}, that proof gives $\nrm{w_j}\le3K/c$ for $w_j=u_{j,c}-v_j$, and $\abs{E_j-\mu_j}\le2\abs{\ip{u_{j,c}}{(\sH_c-\mu_j)v_j}}\le2K/c$. Since $\sH_cw_j=E_jw_j+(E_j-\mu_j)v_j-(\sH_c-\mu_j)v_j$ and $E_j<18$, we get $q_c[w_j]\le18(3K/c)^2+(3K/c)^2=171K^2/c^2$. On an interval $J$ of length $2$ contained in $[-6,6]$ we have $1-z^2/c\ge\frac12$, hence $\nrm{w_j'}_{L^2(J)}\le\sqrt{342}\,K/c$; choosing $t\in J$ with $\abs{w_j(t)}\le\nrm{w_j}_{L^2(J)}/\sqrt2$ and integrating $w_j'$, we obtain
+\begin{equation}\label{eq:pointwise}
+\abs{u_{j,c}(z)-h_j(z)}<32K/c\le2^{-15}\qquad(z\in J).
+\end{equation}
+We use this for $J=[4,6]$ and for $J=[-1,1]$. Now $H_4(5)=8812$ and $H_8(5)=52065680$, so $h_8(5)>h_4(5)>2^{-13}$ (using $e<3$ and $\pi^{1/4}<2$). Hence $u_{4,c}(5)$ and $u_{8,c}(5)$ are positive and $u_{8,c}(5)/u_{4,c}(5)\ge\frac35h_8(5)/h_4(5)>\mathsf d$, where $\mathsf d=h_8(5)/(2h_4(5))$; note $\mathsf D=10/\mathsf d^2$.
+
+\emph{Step 2: no zeros beyond $x_0=5/\sqrt c$.} Write $f_n=\phi_n(\cdot;c)$, $n\in\{4,8\}$, $p(x)=1-x^2$ and $\theta_n=\theta_n(c)=cE_n<18c$. Then $f_n(x_0)=c^{1/4}u_{n,c}(5)>0$, and $c^2x^2-\theta_n\ge7c>0$ for $x\ge x_0$. If $f_n(b)=0$ for some $b\in[x_0,1)$, multiplying \eqref{eq:prolate-ODE} by $f_n$ and integrating over $[b,1]$ gives $\int_b^1(p\abs{f_n'}^2+(c^2x^2-\theta_n)f_n^2)=0$, which is impossible; and $f_n(1)\ne0$ by \ref{P3}. Hence $f_n>0$ on $[x_0,1]$. Integrating \eqref{eq:prolate-ODE} from $x$ to $1$ gives $p(x)f_n'(x)=-\int_x^1(c^2t^2-\theta_n)f_n(t)\dd t<0$.
+
+\emph{Step 3: a Riccati barrier.} The function $r_n=-f_n'/f_n>0$ satisfies $r_n'=F_n(x,r_n)$ with $F_n(x,r)=r^2+2xr/p+(\theta_n-c^2x^2)/p$. For $S(x)=2cx\,p^{-1/2}$ one computes
+\[
+F_n(x,S(x))-S'(x)=p^{-3/2}\bigl[(3c^2x^2+\theta_n)p^{1/2}+2c(2x^2-1)\bigr]>0\qquad(x_0\le x<1),
+\]
+because for $x\le2^{-1/2}$ the bracket is at least $c(75/\sqrt2-2)$, using $cx^2\ge25$, and for $x\ge2^{-1/2}$ both terms are nonnegative and the first is positive. Since $r_n(1)=(c^2-\theta_n)/2$ is finite and $S(x)\to\infty$ as $x\to1$, we have $r_n<S$ near $1$. If $r_n>S$ somewhere in $[x_0,1)$, then at the right end $x_2$ of a maximal interval where this holds we would have $r_n(x_2)=S(x_2)$ and $(r_n-S)'(x_2)\le0$, contradicting $F_n(x_2,S(x_2))>S'(x_2)$. Hence $0<r_n\le S$ on $[x_0,1)$.
+
+\emph{Step 4: the Wronskian.} By Lemma~\ref{lem:window}, $\theta_8-\theta_4=c(E_8-E_4)\ge4c$. The two equations give $\bigl[p(f_4f_8'-f_4'f_8)\bigr]'=-(\theta_8-\theta_4)f_4f_8$, and integration over $[x,1]$ yields, for $x_0\le x<1$,
+\[
+\Bigl(\log\frac{f_8}{f_4}\Bigr)'(x)=\frac{\theta_8-\theta_4}{p(x)}\int_x^1\frac{f_4(y)f_8(y)}{f_4(x)f_8(x)}\dd y>0 .
+\]
+For $x_0\le x\le\frac12$ and $y\in[x,x+x/100]$, Step~3 gives $r_n(y)\le2.02\,cx/(1-0.505^2)^{1/2}<3cx$, hence $f_4(y)f_8(y)\ge e^{-6cx(y-x)}f_4(x)f_8(x)$, and the integral is at least $(1-e^{-6cx^2/100})/(6cx)\ge1/(8cx)$, since $6cx^2/100\ge\frac32$. Therefore $(\log(f_8/f_4))'\ge1/(2x)$ on $[x_0,\frac12]$, and, since $f_8/f_4$ increases on $[\frac12,1]$,
+\[
+\frac{f_8(1)}{f_4(1)}\ge\frac{f_8(1/2)}{f_4(1/2)}\ge\frac{f_8(x_0)}{f_4(x_0)}\Bigl(\frac1{2x_0}\Bigr)^{1/2}\ge\mathsf d\Bigl(\frac{\sqrt c}{10}\Bigr)^{1/2}.
+\]
+Squaring gives the first claim.
+
+\emph{Step 5: the gap ratio.} The first claim holds for every $t\ge2^{30}$, so \eqref{eq:A-integral} gives $A_4(c)\le\eps A_8(c)$ with $\eps=\mathsf Dc^{-1/2}<2^{-15}$. Put $G_{04}=A_4-A_0$ and $G_{48}=A_8-A_4$; then $0<G_{04}<A_4\le\eps A_8$ and $G_{48}\ge(1-\eps)A_8$. Since $\kappa_n=e^{-A_n}$,
+\[
+R_\lambda=\frac{e^{G_{04}}-1}{1-e^{-G_{48}}}\le\frac{G_{04}}{G_{48}}e^{G_{04}+G_{48}}\le\frac\eps{1-\eps}e^{A_8}\le2\sqrt2\,\eps ,
+\]
+because $A_8=-\frac12\log\rho_8\le\frac12\log2$ by Proposition~\ref{prop:leakage-bounds}(a). Finally $2\sqrt2\mathsf Dc^{-1/2}=2\mathsf D/(\sqrt\pi\lambda)$.
+\end{proof}
+
+The true size of $R_\lambda$ is much smaller: the asymptotics of Proposition~\ref{prop:leakage-bounds}(c) suggest $R_\lambda\asymp c^{-4}$. Proposition~\ref{prop:direction} below only needs that $R_\lambda\to0$ with an explicit rate.
+
+\subsection{The unit direction}
+Let $\Phi_j$ be as in Section~\ref{sec:nondeg}, and fix the signs of $\psi_{0,\lambda},\psi_{4,\lambda},\psi_{8,\lambda}$ as in Lemma~\ref{lem:approx} (for $\lambda\ge\lambda_*\ge\Lambda^{\rm app}_1$). Put
+\begin{equation}\label{eq:f-infty}
+f_\lambda=\frac{\Psi_{\lambda,1}d_\lambda}{\nrm{d_\lambda}},\qquad f_\infty=\frac{\sqrt3\,\Phi_0-2\sqrt2\,\Phi_4}{\sqrt{11}} .
+\end{equation}
+Then $\nrm{f_\lambda}=\nrm{f_\infty}=1$ and $F_{\lambda,1}=\C f_\lambda$.
+
+\begin{proposition}\label{prop:direction}
+For $\lambda\ge\lambda_*$, $\nrm{f_\lambda-f_\infty}_2\le64(2\pi)^{-1/2}\lambda^{-1}$.
+\end{proposition}
+
+\begin{proof}
+Let $K=1024$, $\eps=128K/c\le2^{-13}$ and $t_j=u_{j,c}(0)$, so that $b_j=(2\pi)^{1/4}t_j$. The values $a_j=h_j(0)$ are $a_0=\pi^{-1/4}$, $a_4=\frac{\sqrt6}4\pi^{-1/4}$ and $a_8=\frac{\sqrt{70}}{16}\pi^{-1/4}$; all lie in $(\frac14,1)$. By \eqref{eq:pointwise} with $J=[-1,1]$, $t_j=a_j(1+e_j)$ with $\abs{e_j}\le\eps$, hence $\abs{a_j/t_j-1}\le2\eps$. The vector $d_\lambda$ is a positive multiple of $q=(t_0^{-1},-(1+R_\lambda)t_4^{-1},R_\lambda t_8^{-1})$. Put $q_\infty=(a_0^{-1},-a_4^{-1},0)$, so that $q_\infty/\nrm{q_\infty}=v_\infty:=(\sqrt3,-2\sqrt2,0)/\sqrt{11}$, and $q_R=(a_0^{-1},-(1+R_\lambda)a_4^{-1},R_\lambda a_8^{-1})$. Then
+\begin{gather*}
+\frac{\nrm{q_R-q_\infty}}{\nrm{q_\infty}}=R_\lambda\Bigl(\frac{a_4^{-2}+a_8^{-2}}{a_0^{-2}+a_4^{-2}}\Bigr)^{1/2}=R_\lambda\Bigl(\frac{664}{385}\Bigr)^{1/2}<2R_\lambda,\\
+\nrm{q-q_R}\le2\eps\nrm{q_R}\le4\eps\nrm{q_\infty},
+\end{gather*}
+where we used $R_\lambda<\frac12$. Since $\nrm{x/\nrm x-y/\nrm y}\le2\nrm{x-y}/\nrm y$, the unit vector $v_\lambda=d_\lambda/\nrm{d_\lambda}$ satisfies $\nrm{v_\lambda-v_\infty}\le4R_\lambda+8\eps$. Next, with $\mathcal S$ as in the proof of Lemma~\ref{lem:approx}, $\mathcal S\psi_{j,\lambda}=\tilde u_{j,c}$ and $\mathcal S\Phi_j=h_j$. By that proof and $\int_{\abs z\ge\sqrt c}h_j^2\le c^{-2}\nrm{z^2h_j}^2\le(19/c)^2$, we have $\nrm{\tilde u_{j,c}-h_j}\le(3K+19)/c$, hence $\nrm{\Psi_{\lambda,1}-V_1}\le\sqrt3(3K+19)/c<8K/c$. Therefore
+\begin{align*}
+\nrm{f_\lambda-f_\infty}&\le\nrm{v_\lambda-v_\infty}+\nrm{(\Psi_{\lambda,1}-V_1)v_\infty}\le4R_\lambda+\frac{1032K}c\\
+&\le\Bigl(8\sqrt2\mathsf D+\frac{1032K}{2^{15}}\Bigr)c^{-1/2}<64c^{-1/2},
+\end{align*}
+by Proposition~\ref{prop:relative-gap} and $c^{1/2}\ge2^{15}$.
+\end{proof}
+
+A computation with $H_4(z)=16z^4-48z^2+12$ gives
+\begin{equation}\label{eq:f-infty-explicit}
+f_\infty(x)=C_0\,x^2(3-2\pi x^2)e^{-\pi x^2},\qquad C_0=\frac{8\cdot2^{1/4}\pi}{\sqrt{33}}>4 .
+\end{equation}
+
+\subsection{Nondegeneracy and a near-zero eigenvalue}
+
+\begin{proposition}\label{prop:m1-nondeg}
+For $\lambda\ge2^{32}$ and every $f\in F_{\lambda,1}$,
+\[
+\nrm{\cE_\lambda f}_{\cH_\lambda}\ge\nrm{(\cE_\lambda f)|_{[1,5/4]}}_{L^2([1,5/4],du/u)}\ge\nrm f_2/6 .
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices to take $f=f_\lambda$. By \eqref{eq:f-infty-explicit}, $f_\infty<0$ on $[1,\infty)$ and $\abs{f_\infty(u)}=C_0\,g(u^2)$ there, where $g(s)=s(2\pi s-3)e^{-\pi s}$ satisfies $g'(s)=-(2\pi s-1)(\pi s-3)e^{-\pi s}<0$ for $s\ge1$. Hence, for $u\in[1,\frac54]$, using $C_0>5.2$, $\frac{25\pi}8-3>6.8$ and $e^{-25\pi/16}>0.0073$,
+\[
+\abs{f_\infty(u)}\ge C_0\,g\bigl(\tfrac{25}{16}\bigr)>5.2\cdot\tfrac{25}{16}\cdot6.8\cdot0.0073>\tfrac25 .
+\]
+For $u\in[1,\frac54]$ all terms of $\sum_n(P_\lambda f_\infty)(nu)$ are nonpositive and the term $n=1$ is present, so $\abs{(\cE_\lambda P_\lambda f_\infty)(u)}\ge u^{1/2}\abs{f_\infty(u)}$ and
+\[
+\nrm{(\cE_\lambda P_\lambda f_\infty)|_{[1,5/4]}}^2\ge\int_1^{5/4}\abs{f_\infty(u)}^2\dd u>\frac14\Bigl(\frac25\Bigr)^2=\frac1{25} .
+\] On the other hand, $f_\lambda-P_\lambda f_\infty=P_\lambda(f_\lambda-f_\infty)$, so by Lemma~\ref{lem:local-bound} with $\alpha=1$ and Proposition~\ref{prop:direction},
+\[
+\nrm{(\cE_\lambda(f_\lambda-P_\lambda f_\infty))|_{[1,5/4]}}\le(2\lambda)^{1/2}\frac{64}{(2\pi)^{1/2}\lambda}=\frac{64}{(\pi\lambda)^{1/2}}\le\frac1{1024\sqrt\pi}<\frac1{30}.
+\]
+Hence $\nrm{(\cE_\lambda f_\lambda)|_{[1,5/4]}}>\frac15-\frac1{30}=\frac16$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:m1}]
+Part (a) was shown in \S\ref{ss:moment-line}, (b) is Proposition~\ref{prop:relative-gap}, (c) is Proposition~\ref{prop:direction}, and (d) is Proposition~\ref{prop:m1-nondeg}. For (e), let $\lambda\ge2^{32}$ and $g=\cE_\lambda f$ with $f\in F_{\lambda,1}$. By Theorem~\ref{thm:transfer} (note $\Lambda^{\rm tr}_1=3$), Lemma~\ref{lem:leakage-norm} and Proposition~\ref{prop:m1-nondeg}, $\nrm{A_\lambda g}\le6C_1\lambda^5(1-\chi_8(\lambda))^{1/2}\nrm g$, and Lemma~\ref{lem:counting} applies with $m=1$. The final bound follows from Proposition~\ref{prop:leakage-bounds}(b) with $n=8$.
+\end{proof}
+
+For comparison, let $k_\lambda=\cE(h_\lambda)$, where $h_\lambda$ is the combination of $\psi_{0,\lambda}$ and $\psi_{4,\lambda}$ with $\hat h_\lambda(0)=0$. For this vector Mori proved $\nrm{k_\lambda}^2\ge0.109\nrm{h_\lambda}^2$ for $\lambda^2\ge50$ \cite[Theorem~D]{Mor-II}; the vector and the moment conditions there differ from ours.
+\section{Remarks and open problems}\label{sec:remarks}
+
+\subsection{Operator residuals and Rayleigh quotients}
+For $g=\cE_\lambda f$, $f\in F_{\lambda,m}$, the exact residual identity expresses $A_\lambda g$ linearly in the out-of-band data $\cF D_\lambda f$; accordingly our bound for $\nrm{A_\lambda g}$ is linear in the leakage amplitude $(1-\chi_N)^{1/2}$, which by Proposition~\ref{prop:leakage-bounds}(c) is of order $e^{-2\pi\lambda^2}$ up to powers of $\lambda$. The Rayleigh quotient $\ip g{A_\lambda g}/\nrm g^2$ is quadratic in these data, and upper bounds for the bottom $\mu_0(\lambda)$ of the spectrum obtained by evaluating the quadratic form on a single prolate vector, as in \cite{Mor-W,Mor-II,Mor-III}, accordingly have the better exponent $e^{-4\pi\lambda^2}$. Such bounds, however, do not locate an eigenvalue from below: without positivity, a small Rayleigh quotient is compatible with eigenvalues far below zero, and it does not produce several eigenvalues. Theorem~\ref{thm:main} pays for two-sided and multiple localization with the square root. Under the Riemann hypothesis the two kinds of results combine: for $\lambda\ge2^{32}$ and every nonzero $g\in\Dom(A_\lambda)$, $0\le\mu_0(\lambda)\le\min\{\delta,\ip g{A_\lambda g}/\nrm g^2\}$, with $\delta$ as in Theorem~\ref{thm:m1}(e).
+
+\subsection{The radius}
+The power $\lambda^5$ in Theorem~\ref{thm:transfer} is not optimal. Its main source is the endpoint bound of Proposition~\ref{prop:endpoint}, which loses $\lambda^{3/2}$. For $n\in\{0,4\}$ and $c\ge10\pi$, Mori proved $\phi_n(1;c)^2\le4c(1-\chi_n)/\chi_n$ \cite[Lemma~3.3]{Mor-II}, which corresponds to a loss of $\lambda^{1/2}$ only; a bound of this type for all $n\le N$ would lower the power $\lambda^5$ to $\lambda^4$. The constants $c^B_m$ of Theorem~\ref{thm:nondeg} are extremely small (of size $e^{-1024d^4}$, $d=4m+5$), because Lemma~\ref{lem:reference} uses a crude Gram determinant on a far-out interval; for $m=1$, Proposition~\ref{prop:m1-nondeg} gives $1/6$. The numerical evidence in \cite{CC23,CCM25} suggests that the near-zero eigenvalues are much smaller than $\delta_m(\lambda)$; we make no claim of optimality.
+
+\subsection{Growing multiplicity}
+The method fixes $m$ and lets $\lambda\to\infty$. The eigenvalues $\chi_n(\lambda)$ stay exponentially close to $1$ until they plunge near $n=2c/\pi=4\lambda^2$, so about $4\lambda^2$ prolate functions have exponentially small leakage, and about $\lambda^2$ of them have $4\mid n$. Corollary~\ref{cor:many} gives only $(\log\lambda)^{1/4}/67$ eigenvalues in an exponentially small window, because the constants $\Lambda_m$ and $\cK_m$ grow like $\exp(O(m^4))$. Uniform versions of Theorems~\ref{thm:transfer} and~\ref{thm:nondeg} for $m$ of order $\lambda^2$ would give a number of near-zero eigenvalues proportional to $\lambda^2$. This is the main open problem suggested by the present work.
+
+\subsection{The ground state}
+For the strategy proposed in \cite[\S8]{CCM25}, two steps remain open: that the bottom eigenvalue of $A_\lambda$ is simple with an even eigenvector, and that this eigenvector is approximated by the prolate vector. Our results do not address the first step. They do reduce a form of the second to a spectral gap statement: if, for some $R>\delta_1(\lambda)$, the interval $[-R,R]$ contains exactly one eigenvalue of $A_\lambda$, counted with multiplicity, with unit eigenvector $\xi$, then by Corollary~\ref{cor:approx} the unit vector $g$ in $\cE_\lambda F_{\lambda,1}$ satisfies $\nrm{g-\ip\xi g\xi}\le\delta_1(\lambda)/R$. Note that $\cE_\lambda F_{\lambda,1}$ is built from the three prolate functions $\psi_0,\psi_4,\psi_8$ and two exact moment conditions, whereas the vector of \cite{CCM25} uses $\psi_0,\psi_4$ and one moment condition; both have the same limit direction (Remark~\ref{rem:intro-limit}).
+\appendix
+\section{Gaussian leakage via Hermite trial spaces}\label{app:hermite}
+
+We prove Proposition~\ref{prop:leakage-bounds}(a). Let $\Phi_k$ be as in Section~\ref{sec:nondeg}, so that $\cF\Phi_k=(-i)^k\Phi_k$ and $(\Phi_k)$ is orthonormal.
+
+\begin{lemma}\label{lem:gauss-moment}
+For every $k\ge0$,
+\[
+W_k:=\int_\R e^{\pi x^2}\Phi_k(x)^2\dd x=\sqrt2\sum_{0\le i\le k/2}\frac{k!\,2^{k-4i}}{(k-2i)!\,(i!)^2}\le\sqrt2\,3^k .
+\]
+\end{lemma}
+
+\begin{proof}
+With $y=\sqrt{2\pi}x$, $W_k=(\sqrt\pi\,2^kk!)^{-1}\int H_k(y)^2e^{-y^2/2}\dd y$. Since $\sum_kH_k(y)u^k/k!=e^{2uy-u^2}$ and $\int e^{-y^2/2}e^{2uy-u^2}e^{2vy-v^2}\dd y=\sqrt{2\pi}\,e^{u^2+v^2+4uv}$, comparing the coefficients of $u^kv^k$ gives the formula. The sum is the constant term of $(2+z/2+z^{-1}/2)^k$, a Laurent polynomial with nonnegative coefficients, so it is at most the value $3^k$ at $z=1$.
+\end{proof}
+
+\begin{proposition}\label{prop:hermite-leakage}
+Let $n\ge0$, $\lambda>0$, and $\sigma=\sC_ne^{-\pi\lambda^2}$ with $\sC_n=(3^{n+1}-1)/\sqrt2$. If $\sigma\le\frac12$, then $1-\chi_j(\lambda)\le4\sigma/(1-\sigma)\le8\sigma$ for $0\le j\le n$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathscr E_n=\spn\{\Phi_0,\dots,\Phi_n\}$; it is invariant under $\cF$. For $u=\sum_ka_k\Phi_k\in\mathscr E_n$, the Cauchy--Schwarz inequality and Lemma~\ref{lem:gauss-moment} give
+\[
+\nrm{(1-P_\lambda)u}^2\le\nrm u^2\sum_{k\le n}\int_{\abs x>\lambda}\Phi_k^2\le\nrm u^2e^{-\pi\lambda^2}\sum_{k\le n}W_k\le\sigma\nrm u^2 ,
+\]
+and the same bound holds for $\cF u\in\mathscr E_n$. Let $v=P_\lambda u$. Then $\nrm v^2\ge(1-\sigma)\nrm u^2>0$, so $P_\lambda\mathscr E_n$ has dimension $n+1$, and
+\[
+\nrm{D_\lambda v}=\nrm{(1-P_\lambda)\cF v}\le\nrm{(1-P_\lambda)\cF u}+\nrm{v-u}\le2\sqrt\sigma\,\nrm u\le2\Bigl(\frac\sigma{1-\sigma}\Bigr)^{1/2}\nrm v .
+\]
+Since $\ip v{K_\lambda v}=\nrm v^2-\nrm{D_\lambda v}^2$, the Rayleigh quotient of $K_\lambda$ on the $(n+1)$-dimensional space $P_\lambda\mathscr E_n$ is at least $1-4\sigma/(1-\sigma)$. By the min--max principle for the compact operator $K_\lambda$, $\chi_n\ge1-4\sigma/(1-\sigma)$, and $\chi_j\ge\chi_n$ for $j\le n$.
+\end{proof}
+
+Taking $n$ instead of only the indices $j\in J_m$ in the trial space is necessary: the min--max principle bounds the $(n+1)$-st eigenvalue only through an $(n+1)$-dimensional trial space. The bound has the exponent $e^{-\pi\lambda^2}$, whereas by Proposition~\ref{prop:leakage-bounds}(c) the true order of $1-\chi_n(\lambda)$ is $e^{-4\pi\lambda^2}$ up to powers of $\lambda$; in exchange it holds for all $n$ with the simple threshold $\lambda\ge(\pi^{-1}\log(2\sC_n))^{1/2}$.
+\begin{thebibliography}{99}
+
+\bibitem{BJK21}
+A.~Bonami, P.~Jaming, and A.~Karoui, Non-asymptotic behavior of the spectrum of the sinc-kernel operator and related applications, \emph{J. Math. Phys.} \textbf{62} (2021), no.~3, Paper No.~033511; arXiv:1804.01257v1.
+
+\bibitem{Bom00}
+E.~Bombieri, Remarks on Weil's quadratic functional in the theory of prime numbers.~I, \emph{Atti Accad. Naz. Lincei Rend. Lincei (9) Mat. Appl.} \textbf{11} (2000), no.~3, 183--233.
+
+\bibitem{Bom06}
+E.~Bombieri, The Riemann hypothesis, in: \emph{The Millennium Prize Problems}, Clay Math. Inst., Cambridge, MA, 2006, pp.~107--124.
+
+\bibitem{CC21}
+A.~Connes and C.~Consani, Weil positivity and trace formula, the archimedean place, \emph{Selecta Math. (N.S.)} \textbf{27} (2021), Paper No.~77.
+
+\bibitem{CC23}
+A.~Connes and C.~Consani, Spectral triples and $\zeta$-cycles, \emph{Enseign. Math.} \textbf{69} (2023), no.~1--2, 93--148; arXiv:2106.01715. \url{https://doi.org/10.4171/lem/1049}
+
+\bibitem{CCM25}
+A.~Connes, C.~Consani, and H.~Moscovici, Zeta spectral triples, preprint, arXiv:2511.22755, 2025.
+
+\bibitem{Con99}
+A.~Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, \emph{Selecta Math. (N.S.)} \textbf{5} (1999), 29--106.
+
+\bibitem{Fuc64}
+W.~H.~J. Fuchs, On the eigenvalues of an integral equation arising in the theory of band-limited signals, \emph{J. Math. Anal. Appl.} \textbf{9} (1964), 317--330.
+
+\bibitem{Guo26}
+C.~Guo, A Dirichlet-form rewriting of the Weil explicit formula and an unconditional Hilbert--P\'olya candidate, preprint, 2026. \url{https://doi.org/10.5281/zenodo.19981531}
+
+\bibitem{HLP}
+G.~H. Hardy, J.~E. Littlewood, and G.~P\'olya, \emph{Inequalities}, 2nd ed., Cambridge University Press, Cambridge, 1952.
+
+\bibitem{HL12}
+J.~A. Hogan and J.~D. Lakey, \emph{Duration and Bandwidth Limiting: Prolate Functions, Sampling, and Applications}, Appl. Numer. Harmon. Anal., Birkh\"auser, New York, 2012.
+
+\bibitem{Kato}
+T.~Kato, \emph{Perturbation Theory for Linear Operators}, reprint of the 1980 edition, Classics Math., Springer-Verlag, Berlin, 1995.
+
+\bibitem{LP61}
+H.~J. Landau and H.~O. Pollak, Prolate spheroidal wave functions, Fourier analysis and uncertainty.~II, \emph{Bell System Tech. J.} \textbf{40} (1961), 65--84.
+
+\bibitem{Liu26}
+V.~Liu, Certified Weil positivity beyond the unit window: source-exact block-Schur and tail-compensation bounds for the Riemann zeta function, manuscript, 2026.
+
+\bibitem{Mor-W}
+R.~Mori, Unconditional doubly exponential upper bounds for the bottom of windowed Weil quadratic forms, preprint, Zenodo, 2026, version~4. \url{https://doi.org/10.5281/zenodo.23282883}
+
+\bibitem{Mor-I}
+R.~Mori, A non-asymptotic bound with the sharp power of $c$ for the eigenvalue defect $1-\lambda_n(c)$ of time and frequency limiting, preprint, Zenodo, 2026, version~2. \url{https://doi.org/10.5281/zenodo.23282841}
+
+\bibitem{Mor-II}
+R.~Mori, The Weil quadratic form of the Connes--Consani--Moscovici prolate vector, and a $\mu^8$ upper bound for windowed Weil forms, preprint, Zenodo, 2026, version~3. \url{https://doi.org/10.5281/zenodo.23282913}
+
+\bibitem{Mor-III}
+R.~Mori, An endpoint-smoothed prolate vector and a $\mu^{9/2}(\log\mu)^4$ upper bound for windowed Weil forms, preprint, Zenodo, 2026, version~3. \url{https://doi.org/10.5281/zenodo.23282857}
+
+\bibitem{ORX13}
+A.~Osipov, V.~Rokhlin, and H.~Xiao, \emph{Prolate Spheroidal Wave Functions of Order Zero}, Appl. Math. Sci., vol.~187, Springer, New York, 2013.
+
+\bibitem{RS4}
+M.~Reed and B.~Simon, \emph{Methods of Modern Mathematical Physics. IV. Analysis of Operators}, Academic Press, New York, 1978.
+
+\bibitem{Sch12}
+K.~Schm\"udgen, \emph{Unbounded Self-adjoint Operators on Hilbert Space}, Grad. Texts in Math., vol.~265, Springer, Dordrecht, 2012.
+
+\bibitem{Sle65}
+D.~Slepian, Some asymptotic expansions for prolate spheroidal wave functions, \emph{J. Math. and Phys.} \textbf{44} (1965), 99--140.
+
+\bibitem{SP61}
+D.~Slepian and H.~O. Pollak, Prolate spheroidal wave functions, Fourier analysis and uncertainty.~I, \emph{Bell System Tech. J.} \textbf{40} (1961), 43--63.
+
+
+\bibitem{SRB}
+C.~Guo, \emph{An Explicit Strong Residual Bound for the Semilocal Weil Operator},
+repository manuscript, 2026.
+\href{strong-residual.tex}{Repository source},
+\href{strong-residual.pdf}{compiled paper}.
+Stable source labels are used in the citations above.
+
+\bibitem{Suz26}
+M.~Suzuki, Weil's quadratic form via the screw function, preprint, arXiv:2606.09096, 2026.
+
+\bibitem{Titchmarsh}
+E.~C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D.~R. Heath-Brown, Clarendon Press, Oxford, 1986.
+
+\bibitem{Weil52}
+A.~Weil, Sur les ``formules explicites'' de la th\'eorie des nombres premiers, \emph{Comm. S\'em. Math. Univ. Lund} (1952), Tome Suppl\'ementaire, 252--265.
+
+\bibitem{WW}
+E.~T. Whittaker and G.~N. Watson, \emph{A Course of Modern Analysis}, 4th ed., Cambridge University Press, Cambridge, 1927.
+
+\bibitem{Yos92}
+H.~Yoshida, On Hermitian forms attached to zeta functions, in: \emph{Zeta Functions in Geometry (Tokyo, 1990)}, Adv. Stud. Pure Math., vol.~21, Kinokuniya, Tokyo, 1992, pp.~281--325.
+
+\bibitem{Zhu26}
+X.~Zhu, Weil positivity in compact windows: a finite reduction, certified two-sided bounds, and a Landau--Widom decay law, preprint, arXiv:2608.24827, 2026.
+
+\end{thebibliography}
+
+\end{document}

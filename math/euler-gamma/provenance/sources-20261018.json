@@ -1,0 +1,115 @@
+{
+  "kind": "euler_gamma_session_research_archive",
+  "date": "2026-10-18",
+  "user_timezone": "America/Los_Angeles",
+  "repository": "Lorie-nyan/RH",
+  "base_branch": "main",
+  "base_commit": "5e9df87cbd1123154b48c7e20a2689e8a8c3b774",
+  "base_tree": "45712556a680eda8d81da1a4d2a92f76a40cec20",
+  "publication_scope": "Five previously delivered Markdown artifacts, a paper revision plan, provenance and navigation; source TeX unchanged.",
+  "user_authorization": {
+    "github_commit_and_push": true,
+    "both_existing_next_research_prompts_included": true,
+    "tex_revision_scheduled_for_next_turn": true,
+    "merge_or_direct_main_write_not_assumed": true
+  },
+  "paper": {
+    "repository_path": "route-c/papers/Orthogonal Polynomials of the Semilocal Euler-Gamma Measure-Effective Reconstruction of the Weil Form and an Arcsine Limit Theorem at the Prime Two.tex",
+    "read_at_commit": "5e9df87cbd1123154b48c7e20a2689e8a8c3b774",
+    "git_blob_sha": "e693a114aef42a72ba18644f0cfe150996aabca0",
+    "size_bytes": 146023,
+    "sha256": "dc7bc6a2ce5b07c84f03e442bd24676637b52b47fb94b2e2e3a21eb6c2ba9220",
+    "modified_in_this_archive": false,
+    "attachment_pdf": {
+      "filename": "Orthogonal Polynomials of the Semilocal Euler–Gamma Measure.pdf",
+      "size_bytes": 617150,
+      "sha256": "2268a729442f6cd27426b16344c0f755f61d342c84937553d92927431323f356",
+      "identity_scope": "Original attachment identity retained in EG-DINF-5; PDF not added by this commit."
+    }
+  },
+  "research_manuscript": {
+    "version": "EG-DINF-5",
+    "mathematical_body_size_bytes": 286332,
+    "mathematical_body_sha256": "7cb4b77f081655377d412b177abc38de26e918dfefa3a7b02d4620c2078a629f",
+    "independent_mathematical_reviews": "See the actual version-bound reports and coverage in the manuscript, Appendix B. No mathematical status is upgraded by this archive."
+  },
+  "delivered_files": [
+    {
+      "filename": "Euler-Gamma-d-infinity-main.md",
+      "repository_path": "euler-gamma/Euler-Gamma-d-infinity-main.md",
+      "size_bytes": 362868,
+      "sha256": "c2f499e4fa57b1571c9051f8c54135a00d72f27d476199b121ce05341d051f3e",
+      "original_delivered_bytes_preserved": true
+    },
+    {
+      "filename": "Euler-Gamma-d-infinity-next-research-prompt-2026-10-17.md",
+      "repository_path": "euler-gamma/Euler-Gamma-d-infinity-next-research-prompt-2026-10-17.md",
+      "size_bytes": 64008,
+      "sha256": "02df871484dd8318cb1ad8d18eef23eb5edae949ccabfe5439c2ab0fc67a390c",
+      "original_delivered_bytes_preserved": true
+    },
+    {
+      "filename": "Euler-Gamma-d-infinity-research-plan-2026-10-17.md",
+      "repository_path": "euler-gamma/Euler-Gamma-d-infinity-research-plan-2026-10-17.md",
+      "size_bytes": 67921,
+      "sha256": "d94cee4891d0a949229c01767ac902370c0f1cd3b0c796e578939cde8a8bc323",
+      "original_delivered_bytes_preserved": true
+    },
+    {
+      "filename": "Euler-Gamma-multiple-primes-next-research-prompt-2026-10-18.md",
+      "repository_path": "euler-gamma/Euler-Gamma-multiple-primes-next-research-prompt-2026-10-18.md",
+      "size_bytes": 31887,
+      "sha256": "3f77142d4f2c6249c42ed70d08c9652d1c345589a7bde8d90ad27108a4a15356",
+      "original_delivered_bytes_preserved": true
+    },
+    {
+      "filename": "Euler-Gamma-paper-chapter-summary-2026-10-17.md",
+      "repository_path": "euler-gamma/Euler-Gamma-paper-chapter-summary-2026-10-17.md",
+      "size_bytes": 43084,
+      "sha256": "b368de8c861ee90853b978ab872f908a34076867ead9eb96840934aa6d3faefe",
+      "original_delivered_bytes_preserved": true
+    }
+  ],
+  "current_writing_scope": {
+    "source": "Euler-Gamma-d-infinity-research-plan-2026-10-17.md, section 6, table rows 2-3",
+    "included": [
+      "Closed inverse Gram limit, a single operator realization, exact Schur elimination and strict Toeplitz comparison",
+      "Qualitative actual convergence for each fixed single prime, compact parameter interval and fixed finite derivative order"
+    ],
+    "excluded": [
+      "The new F1/F2/F3 degree-rate package until full closure",
+      "Multiple primes simultaneously, still open",
+      "Uniform reconstruction for growing prime sets and lambda"
+    ],
+    "effective_scope": "Original prime 2 and I=[1/4,3/4] effectiveness remains as proved; arbitrary p,J,k extension is qualitative."
+  },
+  "read_scope": [
+    "Root AGENTS.md and WRITE-RULES.md at the base commit",
+    "Root and Route C navigation, route-c/papers source inventory and current hashes",
+    "Full target TeX at the base commit",
+    "Complete route-c Git tree for relevant path and instruction discovery; no whole-repository content audit claimed",
+    "Five delivered Markdown files, matched to retained version identities and SHA-256 fingerprints"
+  ],
+  "historical_instruction_note": "The five imported files preserve their original wording and bytes. Current user instructions and euler-gamma/README.md govern this archive and the next paper revision; older no-GitHub and next-round scheduling sentences are historical.",
+  "archive_record_scope": "All original fields above retain their historical archive meaning. Current paper content, labels and review status are recorded separately below and in PAPER-REFERENCES.json.",
+  "paper_revision": {
+    "version": "EG-TEX-1",
+    "date_utc": "2026-10-18",
+    "base_commit": "2f59b28bf1852404efdeaefce22ed8daeb2fc69c",
+    "base_tree": "84ffbd3181120a8d452e0265cf576ae53d07bfee",
+    "prior_archive_pr": 80,
+    "prior_archive_pr_state_at_read": "merged",
+    "current_tex": {
+      "repository_path": "route-c/papers/Orthogonal Polynomials of the Semilocal Euler-Gamma Measure-Effective Reconstruction of the Weil Form and an Arcsine Limit Theorem at the Prime Two.tex",
+      "size_bytes": 223470,
+      "sha256": "b4669f985565850f402a94e250d5ab0661caf9b6efcd313a665ea9a0143f90e3",
+      "git_blob_sha": "111388abc61af6b847a722ffc11b601949b5c438"
+    },
+    "reference_record": "PAPER-REFERENCES.json",
+    "execution_record": "Euler-Gamma-paper-revision-report-2026-10-18.md",
+    "plan_execution_status": "completed",
+    "original_delivered_files_and_plan_bytes_preserved": true,
+    "independent_audit_scope": "Actual English additions and used interfaces; see version-bound reports in PAPER-REFERENCES.json.",
+    "publication_scope": "Canonical TeX, current references, provenance, revision report and actual review/build records on a dedicated branch."
+  }
+}

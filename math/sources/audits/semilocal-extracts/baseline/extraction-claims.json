@@ -1,0 +1,951 @@
+{
+  "stage": "analytical-and-domain-extraction",
+  "local_anchor_count": 41,
+  "local_anchor_count_is_not_accepted_theorem_count": true,
+  "manuscript_count": 6,
+  "module_count": 9,
+  "claims": [
+    {
+      "anchor": "M1",
+      "module": "J-MOMENT",
+      "file": "jacobi-moment-enclosures.md",
+      "link": "jacobi-moment-enclosures.md#m1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/chapters/03_lattice.tex",
+          "first_line": 95,
+          "last_line": 210,
+          "source_sha256": "f3f635a6c5e01b47a1f940f400927c792201eb52afa0f9370bc47480a13a8a93"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "M2",
+      "module": "J-MOMENT",
+      "file": "jacobi-moment-enclosures.md",
+      "link": "jacobi-moment-enclosures.md#m2",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/chapters/06_interval_algorithm.tex",
+          "first_line": 1,
+          "last_line": 180,
+          "source_sha256": "595715f6eb549a193a62226407400fe8dbef6df028dfc3e3c3896d9f32d971e5"
+        },
+        {
+          "source": "SJW",
+          "path": "code/ccm_finite_S_intervals.py",
+          "first_line": 368,
+          "last_line": 510,
+          "source_sha256": "bf0f68eff70903413c5a0cfc21b4a11e8588bc5a8208edc37517199241f644da"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "M3",
+      "module": "J-MOMENT",
+      "file": "jacobi-moment-enclosures.md",
+      "link": "jacobi-moment-enclosures.md#m3",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/chapters/06_interval_algorithm.tex",
+          "first_line": 1,
+          "last_line": 180,
+          "source_sha256": "595715f6eb549a193a62226407400fe8dbef6df028dfc3e3c3896d9f32d971e5"
+        },
+        {
+          "source": "SJW",
+          "path": "code/ccm_finite_S_intervals.py",
+          "first_line": 756,
+          "last_line": 808,
+          "source_sha256": "bf0f68eff70903413c5a0cfc21b4a11e8588bc5a8208edc37517199241f644da"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "M4",
+      "module": "J-MOMENT",
+      "file": "jacobi-moment-enclosures.md",
+      "link": "jacobi-moment-enclosures.md#m4",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/chapters/06_interval_algorithm.tex",
+          "first_line": 1,
+          "last_line": 180,
+          "source_sha256": "595715f6eb549a193a62226407400fe8dbef6df028dfc3e3c3896d9f32d971e5"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "proof of enclosure logic, no run certification"
+    },
+    {
+      "anchor": "A1",
+      "module": "J-NORM",
+      "file": "jacobi-asymptotic-gates.md",
+      "link": "jacobi-asymptotic-gates.md#a1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/D_prompt01_asymptotic_truth_gate.tex",
+          "first_line": 111,
+          "last_line": 223,
+          "source_sha256": "d8fad218faecae85302271c36139430f7182aa78108cdf68544d869eb11ce7c0"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "A2",
+      "module": "J-NORM",
+      "file": "jacobi-asymptotic-gates.md",
+      "link": "jacobi-asymptotic-gates.md#a2",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/D_prompt01_asymptotic_truth_gate.tex",
+          "first_line": 224,
+          "last_line": 330,
+          "source_sha256": "d8fad218faecae85302271c36139430f7182aa78108cdf68544d869eb11ce7c0"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "A3",
+      "module": "J-NORM",
+      "file": "jacobi-asymptotic-gates.md",
+      "link": "jacobi-asymptotic-gates.md#a3",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/E_prompt02_block_asymptotics.tex",
+          "first_line": 414,
+          "last_line": 510,
+          "source_sha256": "1b76299a59a11bbc246c72ecbc0db1b32463917b8229368ab2fc702e1d3359a9"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "A4",
+      "module": "J-Q",
+      "file": "jacobi-asymptotic-gates.md",
+      "link": "jacobi-asymptotic-gates.md#a4",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/D_prompt01_asymptotic_truth_gate.tex",
+          "first_line": 331,
+          "last_line": 446,
+          "source_sha256": "d8fad218faecae85302271c36139430f7182aa78108cdf68544d869eb11ce7c0"
+        }
+      ],
+      "external_inputs": [
+        "CCMq24-v1"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "A5",
+      "module": "J-Q",
+      "file": "jacobi-asymptotic-gates.md",
+      "link": "jacobi-asymptotic-gates.md#a5",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/E_prompt02_block_asymptotics.tex",
+          "first_line": 541,
+          "last_line": 647,
+          "source_sha256": "1b76299a59a11bbc246c72ecbc0db1b32463917b8229368ab2fc702e1d3359a9"
+        }
+      ],
+      "external_inputs": [
+        "CCMq24-v1"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "A6",
+      "module": "J-WEYL",
+      "file": "jacobi-asymptotic-gates.md",
+      "link": "jacobi-asymptotic-gates.md#a6",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/E_prompt02_block_asymptotics.tex",
+          "first_line": 149,
+          "last_line": 247,
+          "source_sha256": "1b76299a59a11bbc246c72ecbc0db1b32463917b8229368ab2fc702e1d3359a9"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "A7",
+      "module": "J-WEYL",
+      "file": "jacobi-asymptotic-gates.md",
+      "link": "jacobi-asymptotic-gates.md#a7",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/E_prompt02_block_asymptotics.tex",
+          "first_line": 325,
+          "last_line": 413,
+          "source_sha256": "1b76299a59a11bbc246c72ecbc0db1b32463917b8229368ab2fc702e1d3359a9"
+        },
+        {
+          "source": "SJW",
+          "path": "paper/appendices/F_prompt03_weyl_and_boundary.tex",
+          "first_line": 62,
+          "last_line": 241,
+          "source_sha256": "285446c4494b49678fca255dd85e84cc0f4848fd94de240b16ce922db600f2f8"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "A8",
+      "module": "J-WEYL",
+      "file": "jacobi-asymptotic-gates.md",
+      "link": "jacobi-asymptotic-gates.md#a8",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/F_prompt03_weyl_and_boundary.tex",
+          "first_line": 242,
+          "last_line": 534,
+          "source_sha256": "285446c4494b49678fca255dd85e84cc0f4848fd94de240b16ce922db600f2f8"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "actual fixed finite-place strong asymptotic hypotheses not verified"
+    },
+    {
+      "anchor": "A9",
+      "module": "J-WEYL",
+      "file": "jacobi-asymptotic-gates.md",
+      "link": "jacobi-asymptotic-gates.md#a9",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/F_prompt03_weyl_and_boundary.tex",
+          "first_line": 584,
+          "last_line": 620,
+          "source_sha256": "285446c4494b49678fca255dd85e84cc0f4848fd94de240b16ce922db600f2f8"
+        },
+        {
+          "source": "SJW",
+          "path": "paper/appendices/F_prompt03_weyl_and_boundary.tex",
+          "first_line": 242,
+          "last_line": 340,
+          "source_sha256": "285446c4494b49678fca255dd85e84cc0f4848fd94de240b16ce922db600f2f8"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "fixed positive pure Archimedean parameter; explicit tail-sum proof; no critical or full WKB gate closure"
+    },
+    {
+      "anchor": "Z1",
+      "module": "J-ZERO",
+      "file": "zero-parameter-domain-and-limit.md",
+      "link": "zero-parameter-domain-and-limit.md#z1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/F_prompt03_weyl_and_boundary.tex",
+          "first_line": 537,
+          "last_line": 581,
+          "source_sha256": "285446c4494b49678fca255dd85e84cc0f4848fd94de240b16ce922db600f2f8"
+        },
+        {
+          "source": "SJW",
+          "path": "paper/appendices/H_prompt05_lambda_and_spectral_flow.tex",
+          "first_line": 90,
+          "last_line": 206,
+          "source_sha256": "44a8729672159b3bb9168845a6d281c62b717775e549094d4294708b791c6bc2"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "Z2",
+      "module": "J-ZERO",
+      "file": "zero-parameter-domain-and-limit.md",
+      "link": "zero-parameter-domain-and-limit.md#z2",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/H_prompt05_lambda_and_spectral_flow.tex",
+          "first_line": 90,
+          "last_line": 206,
+          "source_sha256": "44a8729672159b3bb9168845a6d281c62b717775e549094d4294708b791c6bc2"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "Z3",
+      "module": "J-ZERO",
+      "file": "zero-parameter-domain-and-limit.md",
+      "link": "zero-parameter-domain-and-limit.md#z3",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/H_prompt05_lambda_and_spectral_flow.tex",
+          "first_line": 207,
+          "last_line": 315,
+          "source_sha256": "44a8729672159b3bb9168845a6d281c62b717775e549094d4294708b791c6bc2"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "Z4",
+      "module": "J-TOPOLOGY",
+      "file": "zero-parameter-domain-and-limit.md",
+      "link": "zero-parameter-domain-and-limit.md#z4",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/H_prompt05_lambda_and_spectral_flow.tex",
+          "first_line": 756,
+          "last_line": 833,
+          "source_sha256": "44a8729672159b3bb9168845a6d281c62b717775e549094d4294708b791c6bc2"
+        },
+        {
+          "source": "SJW",
+          "path": "paper/appendices/H_prompt05_lambda_and_spectral_flow.tex",
+          "first_line": 316,
+          "last_line": 436,
+          "source_sha256": "44a8729672159b3bb9168845a6d281c62b717775e549094d4294708b791c6bc2"
+        }
+      ],
+      "external_inputs": [
+        "CM-prolate-v1"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "Z5",
+      "module": "J-TOPOLOGY",
+      "file": "zero-parameter-domain-and-limit.md",
+      "link": "zero-parameter-domain-and-limit.md#z5",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/H_prompt05_lambda_and_spectral_flow.tex",
+          "first_line": 316,
+          "last_line": 436,
+          "source_sha256": "44a8729672159b3bb9168845a6d281c62b717775e549094d4294708b791c6bc2"
+        }
+      ],
+      "external_inputs": [
+        "CM-prolate-v1"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "Z6",
+      "module": "J-TOPOLOGY",
+      "file": "zero-parameter-domain-and-limit.md",
+      "link": "zero-parameter-domain-and-limit.md#z6",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/H_prompt05_lambda_and_spectral_flow.tex",
+          "first_line": 437,
+          "last_line": 672,
+          "source_sha256": "44a8729672159b3bb9168845a6d281c62b717775e549094d4294708b791c6bc2"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "Z7",
+      "module": "J-TOPOLOGY",
+      "file": "zero-parameter-domain-and-limit.md",
+      "link": "zero-parameter-domain-and-limit.md#z7",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/H_prompt05_lambda_and_spectral_flow.tex",
+          "first_line": 756,
+          "last_line": 806,
+          "source_sha256": "44a8729672159b3bb9168845a6d281c62b717775e549094d4294708b791c6bc2"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "S1",
+      "module": "J-SONIN",
+      "file": "sonin-boundary-and-metric.md",
+      "link": "sonin-boundary-and-metric.md#s1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/I_prompt06_sonin_projection.tex",
+          "first_line": 193,
+          "last_line": 300,
+          "source_sha256": "d7d595bca833f347a963b1bfedb9163b803975943004da385b2afc29483c935d"
+        }
+      ],
+      "external_inputs": [
+        "CCM24-v2"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "S2",
+      "module": "J-SONIN",
+      "file": "sonin-boundary-and-metric.md",
+      "link": "sonin-boundary-and-metric.md#s2",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/G_prompt04_extension_selection.tex",
+          "first_line": 185,
+          "last_line": 257,
+          "source_sha256": "c574dcef8f4d4c843faaadc3ab06973769e43c4fec60f03796f0a8bb6f2c3643"
+        },
+        {
+          "source": "SJW",
+          "path": "paper/appendices/I_prompt06_sonin_projection.tex",
+          "first_line": 193,
+          "last_line": 300,
+          "source_sha256": "d7d595bca833f347a963b1bfedb9163b803975943004da385b2afc29483c935d"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "S3",
+      "module": "J-SONIN",
+      "file": "sonin-boundary-and-metric.md",
+      "link": "sonin-boundary-and-metric.md#s3",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/I_prompt06_sonin_projection.tex",
+          "first_line": 409,
+          "last_line": 500,
+          "source_sha256": "d7d595bca833f347a963b1bfedb9163b803975943004da385b2afc29483c935d"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "S4",
+      "module": "J-SONIN",
+      "file": "sonin-boundary-and-metric.md",
+      "link": "sonin-boundary-and-metric.md#s4",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/G_prompt04_extension_selection.tex",
+          "first_line": 400,
+          "last_line": 683,
+          "source_sha256": "c574dcef8f4d4c843faaadc3ab06973769e43c4fec60f03796f0a8bb6f2c3643"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "actual maximal-domain invariance and commutation are hypotheses, not verified"
+    },
+    {
+      "anchor": "S5",
+      "module": "J-SONIN",
+      "file": "sonin-boundary-and-metric.md",
+      "link": "sonin-boundary-and-metric.md#s5",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/I_prompt06_sonin_projection.tex",
+          "first_line": 409,
+          "last_line": 500,
+          "source_sha256": "d7d595bca833f347a963b1bfedb9163b803975943004da385b2afc29483c935d"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "S6",
+      "module": "J-SONIN",
+      "file": "sonin-boundary-and-metric.md",
+      "link": "sonin-boundary-and-metric.md#s6",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "SJW",
+          "path": "paper/appendices/I_prompt06_sonin_projection.tex",
+          "first_line": 794,
+          "last_line": 871,
+          "source_sha256": "d7d595bca833f347a963b1bfedb9163b803975943004da385b2afc29483c935d"
+        }
+      ],
+      "external_inputs": [
+        "CCM24-v2"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "T1",
+      "module": "T-ANOMALY",
+      "file": "finite-type-trace-anomaly.md",
+      "link": "finite-type-trace-anomaly.md#t1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 840,
+          "last_line": 1022,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "T2",
+      "module": "T-ANOMALY",
+      "file": "finite-type-trace-anomaly.md",
+      "link": "finite-type-trace-anomaly.md#t2",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 1140,
+          "last_line": 1356,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "Connes98-v1"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "T3",
+      "module": "T-ANOMALY",
+      "file": "finite-type-trace-anomaly.md",
+      "link": "finite-type-trace-anomaly.md#t3",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 1357,
+          "last_line": 1442,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 1633,
+          "last_line": 1740,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "Connes98-v1"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "T4",
+      "module": "T-ANOMALY",
+      "file": "finite-type-trace-anomaly.md",
+      "link": "finite-type-trace-anomaly.md#t4",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 1633,
+          "last_line": 1740,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "T5",
+      "module": "T-ANOMALY",
+      "file": "finite-type-trace-anomaly.md",
+      "link": "finite-type-trace-anomaly.md#t5",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 1741,
+          "last_line": 1847,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "T6",
+      "module": "T-ANOMALY",
+      "file": "finite-type-trace-anomaly.md",
+      "link": "finite-type-trace-anomaly.md#t6",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 1848,
+          "last_line": 1891,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "T7",
+      "module": "T-ANOMALY",
+      "file": "finite-type-trace-anomaly.md",
+      "link": "finite-type-trace-anomaly.md#t7",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 1023,
+          "last_line": 1139,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 1357,
+          "last_line": 1442,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "Connes98-v1"
+      ],
+      "certificate_replay_dependency": false,
+      "scope_check": "ordinary trace conclusions require separate trace-class measurability, local integrability and equality gate"
+    },
+    {
+      "anchor": "K1",
+      "module": "T-KERNEL",
+      "file": "local-overlap-and-precision.md",
+      "link": "local-overlap-and-precision.md#k1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 1895,
+          "last_line": 2032,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "K2",
+      "module": "T-KERNEL",
+      "file": "local-overlap-and-precision.md",
+      "link": "local-overlap-and-precision.md#k2",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 2033,
+          "last_line": 2180,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "K3",
+      "module": "T-KERNEL",
+      "file": "local-overlap-and-precision.md",
+      "link": "local-overlap-and-precision.md#k3",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 2181,
+          "last_line": 2340,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "K4",
+      "module": "T-KERNEL",
+      "file": "local-overlap-and-precision.md",
+      "link": "local-overlap-and-precision.md#k4",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 2341,
+          "last_line": 2491,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "K5",
+      "module": "T-KERNEL",
+      "file": "local-overlap-and-precision.md",
+      "link": "local-overlap-and-precision.md#k5",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 2341,
+          "last_line": 2491,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "K6",
+      "module": "T-KERNEL",
+      "file": "local-overlap-and-precision.md",
+      "link": "local-overlap-and-precision.md#k6",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 2492,
+          "last_line": 2693,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "K7",
+      "module": "T-KERNEL",
+      "file": "local-overlap-and-precision.md",
+      "link": "local-overlap-and-precision.md#k7",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 2695,
+          "last_line": 2789,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    },
+    {
+      "anchor": "K8",
+      "module": "T-KERNEL",
+      "file": "local-overlap-and-precision.md",
+      "link": "local-overlap-and-precision.md#k8",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 2791,
+          "last_line": 2898,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "certificate_replay_dependency": false,
+      "scope_check": "use complete HYP and CHECK in linked manuscript"
+    }
+  ]
+}

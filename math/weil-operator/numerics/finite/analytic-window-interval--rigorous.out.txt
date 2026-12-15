@@ -1,0 +1,42 @@
+# analytic-window-interval rigorous (arb, prec=128)
+# Theta_arch(0) = -5.3721834192256655822   z1 in [4.493409457909064175307034, 4.493409457909064175308728]
+## (A) U strictly convex on (0, log 2]; unique minimiser L*
+   U''>0 on [0.05, log 2]: True  (55 balls)
+   U'(0.548774617000) = -1.9675e-9 < 0 : True;   U'(0.548774618000) = 1.5981e-9 > 0 : True
+   => L* in [0.548774617000, 0.548774618000],  lambda*^2 in [1.73113041985, 1.73113042158],  U(L*) in [0.15933236 +/- 5.68e-9]
+## Theta''<0 on [0.3, 200.0] (Hurwitz zeta balls): True  (400 balls, 0.0s)
+   (and Theta''(0.2) = 10.9822 > 0: the inflection is in (0.2, 0.3))
+## coarse grid h=2^-8: 1250 intervals, 2498 rigorous integrals, 0.5s;  m(c_n) enclosure [0.999999999999884 +/- 1.14e-16]
+## (D) asymptotic segment 0 < L <= L0 = 0.05 (a <= a0 = 0.025)
+   kappa_E(a0) >= -1.124505836   kappa_U(L0) <= -2.008217342   margin 0.88371151
+   => E - U >= kappa_E - kappa_U > 0 on (0, L0]: True
+## (C) decreasing segment [L0, L-]: partition with E_low(L_i) > U(L_{i-1})
+   22 pieces, all E_low(L_i) - U_up(L_(i-1)) > 0;  smallest margin 0.0886677 on [0.540192, 0.548775]  (0.5s)
+     L in [0.0500000, 0.0560000]  (lambda^2 in [1.05127, 1.05760])  margin >= 0.871335
+     L in [0.0627200, 0.0702464]  (lambda^2 in [1.06473, 1.07277])  margin >= 0.849040
+     L in [0.0786760, 0.0881171]  (lambda^2 in [1.08185, 1.09212])  margin >= 0.821056
+     L in [0.0986911, 0.110534]  (lambda^2 in [1.10373, 1.11687])  margin >= 0.785920
+     L in [0.123798, 0.138654]  (lambda^2 in [1.13179, 1.14873])  margin >= 0.741784
+     L in [0.155292, 0.173927]  (lambda^2 in [1.16800, 1.18997])  margin >= 0.686304
+     L in [0.194799, 0.218175]  (lambda^2 in [1.21507, 1.24380])  margin >= 0.616491
+     L in [0.244356, 0.273678]  (lambda^2 in [1.27680, 1.31479])  margin >= 0.528500
+     L in [0.306520, 0.343302]  (lambda^2 in [1.35869, 1.40959])  margin >= 0.417322
+     L in [0.384498, 0.430638]  (lambda^2 in [1.46888, 1.53824])  margin >= 0.276317
+     L in [0.482315, 0.540192]  (lambda^2 in [1.61982, 1.71634])  margin >= 0.0964546
+     L in [0.540192, 0.548775]  (lambda^2 in [1.71634, 1.73113])  margin >= 0.0886677
+   gap [L-, L+]: E_low(L+) - max U = 0.0888003 > 0 : True
+## (B) increasing segment [L+, L_end]: E-U decreasing -> endpoint value suffices
+   coarse grid, lambda^2=1.5: E_low = 0.556002988678   E_low-U = 0.3528403532
+   coarse grid, lambda^2=1.8: E_low = 0.177490156869   E_low-U = 0.01555434996
+   fine grid h=2^-14: 79865 intervals, 159728 rigorous integrals, 23.0s;  m(c_n) enclosure [0.999999999999884 +/- 1.14e-16]
+   fine grid, lambda^2=1.5      : E_low = 0.5560149616442   E_low - U >= 0.35285233   certified: True   E_num - E_low = 1.43e-8   [1.6s, 78868 concave intervals]
+   fine grid, lambda^2=1.8      : E_low = 0.1775031767902   E_low - U >= 0.015567370   certified: True   E_num - E_low = 2.71e-8   [1.6s, 78420 concave intervals]
+   fine grid, lambda^2=1.8149   : E_low = 0.1631267374619   E_low - U >= 6.3452158e-6   certified: True   E_num - E_low = 2.78e-8   [1.8s, 78400 concave intervals]
+   fine grid, lambda^2=1.814905 : E_low = 0.1631219632641   E_low - U >= 1.1398881e-6   certified: True   [1.7s, 78400 concave intervals]
+   fine grid, lambda^2=1.814906 : E_low = 0.1631210084285   E_low - U >= 9.8823912e-8   certified: True   [1.7s, 78400 concave intervals]
+   fine grid, lambda^2=1.8149061: E_low = 0.1631209129451   E_low - U >= -5.2824854e-9   certified: False   [1.7s, 78400 concave intervals]
+## (E) side check, A1*(i): U(L) < Lambda_8(L) on (0, log 2]  (same monotonicity gap as (ii) on U's decreasing segment)
+   (0, 0.01]: Lambda_8 - U >= 1.3329595 > 0 : True   [limit L->0 is 1.3532, NOT 2.354 as §7.1 states]
+   [0.01, log 2]: Lambda_8 - U > 0 on all 185 balls: True  (smallest ball lower bound 0.00497349)
+   margin at L=log2: 0.1596296353
+# total 34.5s

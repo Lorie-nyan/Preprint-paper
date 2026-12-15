@@ -1,0 +1,117 @@
+{
+  "date": "2026-10-25",
+  "source_main": "a7396fd6e5de7fe451e34c4b843916a690f7f3cd",
+  "scope": "只记录实际保留证明的历史审查范围；旧项目工作流和未保留命题不随记录复活。Quasi-RH 按用户已提供并核对的 OpenAI 无条件定理消费，旧版本中 permitted hypothesis 不是现行状态。",
+  "records": [
+    {
+      "unit": "T2-NORMALIZED-MOMENT-KERNEL",
+      "source": "route-c/proofs/route-c-t2-normalized-moment-kernel.md",
+      "source_sha256": "f10d23b6e8d3a2656cb1530580c29dcb2a7e50606e9d7df7771a04fb9e8200ee",
+      "current": "prolate-residuals/supplements/moment-kernel-stability.md",
+      "status": "原矩核工具的独立复核通过；本次迁移没有新增独立复核。",
+      "original_reviews": [
+        {
+          "path": "route-c/reviews/route-c-t2-review-disposition.md",
+          "sha256": "cf7e87c5105e92a00ba778e107116ac66b439a4611ed55662ece043e298435b5",
+          "url": "https://github.com/Lorie-nyan/RH/blob/a7396fd6e5de7fe451e34c4b843916a690f7f3cd/route-c/reviews/route-c-t2-review-disposition.md"
+        },
+        {
+          "path": "route-c/reviews/route-c-t2-normalization-adversarial-review.md",
+          "sha256": "7ad95c4ef6e25ec5c4f9bada89b006470c56ab847c5bd9b856049591927805e5",
+          "url": "https://github.com/Lorie-nyan/RH/blob/a7396fd6e5de7fe451e34c4b843916a690f7f3cd/route-c/reviews/route-c-t2-normalization-adversarial-review.md"
+        },
+        {
+          "path": "route-c/reviews/route-c-t2-normalization-incremental-review.md",
+          "sha256": "4b3b5872013cc4491569e072604dfcd8829b51cabbd33dcad3a2c180cf05f515",
+          "url": "https://github.com/Lorie-nyan/RH/blob/a7396fd6e5de7fe451e34c4b843916a690f7f3cd/route-c/reviews/route-c-t2-normalization-incremental-review.md"
+        }
+      ]
+    },
+    {
+      "unit": "T8-HERMITE-REFERENCE-BLOCK",
+      "source": "route-c/proofs/route-c-t8-hermite-reference-block.md",
+      "source_sha256": "3823d402afc7aae3e6b93bec82ed95de9ff7bac7b91598f4074b544ebd792971",
+      "current": "prolate-residuals/supplements/hermite-reference-truncation.md",
+      "status": "原 Hermite 参考块命题的独立复核通过，不包含后续实际 prolate 块定理。",
+      "original_reviews": [
+        {
+          "path": "route-c/reviews/route-c-t8-reference-review-disposition.md",
+          "sha256": "d507181957e8735c1b218cd4765ac230bbe18eb933ff79c28d253dabcaba8415",
+          "url": "https://github.com/Lorie-nyan/RH/blob/a7396fd6e5de7fe451e34c4b843916a690f7f3cd/route-c/reviews/route-c-t8-reference-review-disposition.md"
+        },
+        {
+          "path": "route-c/reviews/route-c-t8-reference-adversarial-review.md",
+          "sha256": "bb9758efce7db5fa2908cdee5f2b5523d2dbe7119266b7ccf66733ef68c74e29",
+          "url": "https://github.com/Lorie-nyan/RH/blob/a7396fd6e5de7fe451e34c4b843916a690f7f3cd/route-c/reviews/route-c-t8-reference-adversarial-review.md"
+        },
+        {
+          "path": "route-c/reviews/route-c-t8-reference-incremental-review.md",
+          "sha256": "bcb411baf5ff5eb57dcfd21badcfb61ab79293b44df20c298c25a8512441d44f",
+          "url": "https://github.com/Lorie-nyan/RH/blob/a7396fd6e5de7fe451e34c4b843916a690f7f3cd/route-c/reviews/route-c-t8-reference-incremental-review.md"
+        }
+      ]
+    },
+    {
+      "unit": "T2-PROLATE-PHASE-RANK",
+      "source": "route-c/proofs/route-c-t2-prolate-phase-rank.md",
+      "source_sha256": "d95132769427e3778fe5e1f2ee7a4fccb1dc1afe9f3b72fbf1f378278975cacf",
+      "current": "prolate-residuals/supplements/prolate-phase-and-rank.md",
+      "status": "原相位/秩与端点积分命题的独立复核通过；备选 Gram 域澄清在原增量中核验。",
+      "original_reviews": [
+        {
+          "path": "route-c/reviews/route-c-t2-prolate-review-disposition.md",
+          "sha256": "8c8e7cab9c5b1b40a36df02d65b6ea251ea8a0b3fcfb9efbd3f6e782284dd36f",
+          "url": "https://github.com/Lorie-nyan/RH/blob/a7396fd6e5de7fe451e34c4b843916a690f7f3cd/route-c/reviews/route-c-t2-prolate-review-disposition.md"
+        },
+        {
+          "path": "route-c/reviews/route-c-t2-prolate-adversarial-review.md",
+          "sha256": "d4d7514bbbca65edeaa52864aefb2524578772eaf709e4da7d427040f3d4d5bf",
+          "url": "https://github.com/Lorie-nyan/RH/blob/a7396fd6e5de7fe451e34c4b843916a690f7f3cd/route-c/reviews/route-c-t2-prolate-adversarial-review.md"
+        },
+        {
+          "path": "route-c/reviews/route-c-t2-prolate-incremental-review.md",
+          "sha256": "339ebb1e16d441dea3861c932a7bb46eef578773c4eb91b8555bd40003ddea17",
+          "url": "https://github.com/Lorie-nyan/RH/blob/a7396fd6e5de7fe451e34c4b843916a690f7f3cd/route-c/reviews/route-c-t2-prolate-incremental-review.md"
+        }
+      ]
+    },
+    {
+      "unit": "KSG7A.000007",
+      "source": "deleted-project-historical-source",
+      "source_sha256": "ac09946049745fe28ab25f1f083dd733e1e04e80b2bf844abc7449c53e6619a9",
+      "current": "prolate-residuals/supplements/power-growing-source-tests.md",
+      "status": "作者自查，独立复核待完成；保留全部源稿，现有 WS-NX-007 消费其计数误差界。",
+      "original_reviews": [
+        {
+          "path": "deleted-project-historical-source",
+          "sha256": "5ecdacaca5803e88df25bcdb1f5bc5942129b2ffcb328e8b89a1cf89c1d5c342",
+          "url": "deleted-project-historical-source"
+        },
+        {
+          "path": "deleted-project-historical-source",
+          "sha256": "ef0d053b6caca691c132e87868ad1fab5495cbb598578769a8a3011d6e810c78",
+          "url": "deleted-project-historical-source"
+        }
+      ]
+    },
+    {
+      "unit": "KSG7A.000013",
+      "source": "deleted-project-historical-source",
+      "source_sha256": "07f02a74b0280188c7d5b6177d56ee13d020b1dab27b1d23931fd30a4293d84a",
+      "current": "prolate-residuals/supplements/physical-source-elimination.md",
+      "status": "作者自查，独立复核待完成；WS-NX-007 消费附 C 的完整 prime–pole 身份。",
+      "original_reviews": [
+        {
+          "path": "deleted-project-historical-source",
+          "sha256": "31c575b845e01709fff9439d04d06a5fc3f12795db7d6a149eabcf732ddce744",
+          "url": "deleted-project-historical-source"
+        },
+        {
+          "path": "deleted-project-historical-source",
+          "sha256": "d084009a42335abe53d08a582e5b676f9e350bb296db823eef8cf99a61ea534b",
+          "url": "deleted-project-historical-source"
+        }
+      ]
+    }
+  ]
+}

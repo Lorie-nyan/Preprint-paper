@@ -1,0 +1,179 @@
+{
+  "kind": "current_euler_gamma_sources",
+  "baseline": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+  "original_files": [
+    {
+      "path": "euler-gamma/Euler-Gamma-d-infinity-main.md",
+      "bytes": 362868,
+      "sha256": "c2f499e4fa57b1571c9051f8c54135a00d72f27d476199b121ce05341d051f3e",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/Euler-Gamma-d-infinity-main.md",
+      "action": "split/removed",
+      "destination": "euler-gamma/source-map.md"
+    },
+    {
+      "path": "euler-gamma/Euler-Gamma-d-infinity-next-research-prompt-2026-10-17.md",
+      "bytes": 64008,
+      "sha256": "02df871484dd8318cb1ad8d18eef23eb5edae949ccabfe5439c2ab0fc67a390c",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/Euler-Gamma-d-infinity-next-research-prompt-2026-10-17.md",
+      "action": "split/removed",
+      "destination": null
+    },
+    {
+      "path": "euler-gamma/Euler-Gamma-d-infinity-research-plan-2026-10-17.md",
+      "bytes": 67921,
+      "sha256": "d94cee4891d0a949229c01767ac902370c0f1cd3b0c796e578939cde8a8bc323",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/Euler-Gamma-d-infinity-research-plan-2026-10-17.md",
+      "action": "split/removed",
+      "destination": null
+    },
+    {
+      "path": "euler-gamma/Euler-Gamma-multiple-primes-next-research-prompt-2026-10-18.md",
+      "bytes": 31887,
+      "sha256": "3f77142d4f2c6249c42ed70d08c9652d1c345589a7bde8d90ad27108a4a15356",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/Euler-Gamma-multiple-primes-next-research-prompt-2026-10-18.md",
+      "action": "split/removed",
+      "destination": null
+    },
+    {
+      "path": "euler-gamma/Euler-Gamma-paper-chapter-summary-2026-10-17.md",
+      "bytes": 43084,
+      "sha256": "b368de8c861ee90853b978ab872f908a34076867ead9eb96840934aa6d3faefe",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/Euler-Gamma-paper-chapter-summary-2026-10-17.md",
+      "action": "split/removed",
+      "destination": null
+    },
+    {
+      "path": "euler-gamma/Euler-Gamma-paper-revision-plan-2026-10-18.md",
+      "bytes": 28395,
+      "sha256": "1b1d1f9e3c1383f57b654347b4d6971fcb64c2660903d284f41171762ff3e0ee",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/Euler-Gamma-paper-revision-plan-2026-10-18.md",
+      "action": "split/removed",
+      "destination": null
+    },
+    {
+      "path": "euler-gamma/Euler-Gamma-paper-revision-report-2026-10-18.md",
+      "bytes": 13467,
+      "sha256": "ef007e92d1178c59dc22c8e8282186a25a1e5d5dbf7b017b728ca93bc84c6a74",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/Euler-Gamma-paper-revision-report-2026-10-18.md",
+      "action": "split/removed",
+      "destination": null
+    },
+    {
+      "path": "euler-gamma/PAPER-REFERENCES.json",
+      "bytes": 10622,
+      "sha256": "f8710ee912a50538599967dbad84a23a2e32f85367de46661911511a54a3179a",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/PAPER-REFERENCES.json",
+      "action": "retained/moved",
+      "destination": "euler-gamma/PAPER-REFERENCES.json"
+    },
+    {
+      "path": "euler-gamma/README.md",
+      "bytes": 5748,
+      "sha256": "35ebed4f7657a389e82837160e0ccf877acd9fcfcb53fc3d3d4d3aeb6bc43233",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/README.md",
+      "action": "retained/moved",
+      "destination": "euler-gamma/README.md"
+    },
+    {
+      "path": "euler-gamma/SHA256SUMS",
+      "bytes": 1679,
+      "sha256": "f6bee150ee9f81c1a10cfd73f55f62e5bdf9373a9f5eddf15368687db5bd4af9",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/SHA256SUMS",
+      "action": "split/removed",
+      "destination": null
+    },
+    {
+      "path": "euler-gamma/SOURCES.json",
+      "bytes": 6416,
+      "sha256": "a153829b92d855912c159b81ef7e2a4a369fcbfe6b20f0ab083bf70367221f82",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/SOURCES.json",
+      "action": "retained/moved",
+      "destination": "euler-gamma/provenance/sources-20261018.json"
+    },
+    {
+      "path": "euler-gamma/build/2026-10-18/BUILD.json",
+      "bytes": 2919,
+      "sha256": "a64cd2488f47e7f45b4b6261f40cf271f4519f898942a18c0ce6ffa106f98134",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/build/2026-10-18/BUILD.json",
+      "action": "retained/moved",
+      "destination": "euler-gamma/build/2026-10-18/BUILD.json"
+    },
+    {
+      "path": "euler-gamma/build/2026-10-18/DEPENDENCIES.json",
+      "bytes": 53132,
+      "sha256": "a4ab885225d93d39174ac043fce2b1b4ddac2e3db51a3a5dda09acb3de3bc3b3",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/build/2026-10-18/DEPENDENCIES.json",
+      "action": "retained/moved",
+      "destination": "euler-gamma/build/2026-10-18/DEPENDENCIES.json"
+    },
+    {
+      "path": "euler-gamma/reviews/2026-10-18/closed-independent.md",
+      "bytes": 9576,
+      "sha256": "df475f61bc29adcc750c91b85cf949b759147bbdd3aa7ea27e66db35d6ccde6e",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/reviews/2026-10-18/closed-independent.md",
+      "action": "retained/moved",
+      "destination": "euler-gamma/reviews/2026-10-18/closed-independent.md"
+    },
+    {
+      "path": "euler-gamma/reviews/2026-10-18/delivery-independent.md",
+      "bytes": 17981,
+      "sha256": "ccb220358987b4686d1fc0c01a722b21df90727cbda469f59f24eee505e22ff0",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/reviews/2026-10-18/delivery-independent.md",
+      "action": "retained/moved",
+      "destination": "euler-gamma/reviews/2026-10-18/delivery-independent.md"
+    },
+    {
+      "path": "euler-gamma/reviews/2026-10-18/layout-independent.md",
+      "bytes": 8606,
+      "sha256": "60bbf857f88d85d12a88af0f99bff6be86a4a1d06b45c1ec078cd5a7edb817f4",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/reviews/2026-10-18/layout-independent.md",
+      "action": "retained/moved",
+      "destination": "euler-gamma/reviews/2026-10-18/layout-independent.md"
+    },
+    {
+      "path": "euler-gamma/reviews/2026-10-18/parameters-independent.md",
+      "bytes": 14569,
+      "sha256": "6fbedab03f29eaed18bf5e9fe317c33c509023728e090699ca39157c87a55c52",
+      "fixed_source": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/euler-gamma/reviews/2026-10-18/parameters-independent.md",
+      "action": "retained/moved",
+      "destination": "euler-gamma/reviews/2026-10-18/parameters-independent.md"
+    }
+  ],
+  "canonical_tex": {
+    "repository_path": "euler-gamma/papers/euler-gamma.tex",
+    "title": "Orthogonal Polynomials of the Semilocal Euler–Gamma Measure: Effective Reconstruction of the Weil Form and Closed Inverse Gram Limits for a Single Prime",
+    "size_bytes": 223470,
+    "sha256": "b4669f985565850f402a94e250d5ab0661caf9b6efcd313a665ea9a0143f90e3",
+    "git_blob_sha": "111388abc61af6b847a722ffc11b601949b5c438",
+    "repository_filename_retained": false,
+    "canonical_repository_path_retained": false,
+    "mathematical_bytes_unchanged": true
+  },
+  "code_extraction": [
+    {
+      "path": "euler-gamma/computations/eg_f3_gram.cpp",
+      "bytes": 2373,
+      "sha256": "d0f38febb46f895ebc7b0a90278fef0c537e207a736b0b60e6e8a1ee287bd504",
+      "matches_original_declared_hash": true
+    },
+    {
+      "path": "euler-gamma/computations/eg_f3_analyze.py",
+      "bytes": 1864,
+      "sha256": "ea60f875f537e12e7279a579a2d58638792c08d3ec779a0a4f42b556a2da6272",
+      "matches_original_declared_hash": true
+    },
+    {
+      "path": "euler-gamma/computations/eg_f3_fit.py",
+      "bytes": 2985,
+      "sha256": "30b851ee5f00309261338ba00b2bb5a0814982fb46bd429ac81ca133a6cdf95b",
+      "matches_original_declared_hash": true
+    },
+    {
+      "path": "euler-gamma/computations/eg_f3_coefficients.py",
+      "bytes": 1274,
+      "sha256": "c1afe23656c49eff1c3f939bc4c4333ee6c0263d1869c4f51eaae6c92e97f0cf",
+      "matches_original_declared_hash": true
+    }
+  ],
+  "proof_and_state_policy": "No mathematical status upgraded; original reviews retain their version bindings."
+}

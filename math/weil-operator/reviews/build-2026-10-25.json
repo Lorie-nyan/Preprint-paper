@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-25",
+  "scope": "同源编译检查；ground-parity仅删难易比较措辞，数学证明未变，历史审查仍绑定原版本。MT仅编译校验不另增规范PDF。",
+  "results": [
+    {
+      "source": "weil-operator/papers/ground-parity-noncrossing.tex",
+      "engine": "XeLaTeX",
+      "shell_escape": false,
+      "texmfhome": "/workspace/work/texmf-debian/usr/share/texlive/texmf-dist",
+      "passes": [
+        {
+          "pass": 1,
+          "returncode": 0
+        },
+        {
+          "pass": 2,
+          "returncode": 0
+        },
+        {
+          "pass": 3,
+          "returncode": 0
+        }
+      ],
+      "source_sha256": "c36a88807566d7d5f71189dce6a721e58b3c71499c5785cd85145d6d6edbcdac",
+      "success": true,
+      "work_output": "/workspace/work/formal-restructure/build-weil-operator/ground-parity-noncrossing",
+      "warnings": [
+        "Class aomart Warning: The package mdputu is not found.",
+        "Underfull \\vbox (badness 3514) has occurred while \\output is active []"
+      ],
+      "unresolved_references": false,
+      "pdf_sha256": "085bdeaa35797ced74ba26d0dad1231bbb8e053114ada8f28d415831c88e404b",
+      "pdfinfo": "Title:           完整半局部 Weil 算子的基态宇称与无交叉：既有结果、比较机制及其障碍\nAuthor:          Chen Guo\nCreator:         LaTeX with hyperref\nProducer:        xdvipdfmx (20240305)\nCreationDate:    Sun Oct 25 09:21:20 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           49\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       709977 bytes\nOptimized:       no\nPDF version:     1.5\n",
+      "retained_pdf": "weil-operator/papers/ground-parity-noncrossing.pdf"
+    },
+    {
+      "source": "weil-operator/papers/multiplicity-regularity.tex",
+      "engine": "XeLaTeX",
+      "shell_escape": false,
+      "texmfhome": "/workspace/work/texmf-debian/usr/share/texlive/texmf-dist",
+      "passes": [
+        {
+          "pass": 1,
+          "returncode": 0
+        },
+        {
+          "pass": 2,
+          "returncode": 0
+        },
+        {
+          "pass": 3,
+          "returncode": 0
+        }
+      ],
+      "source_sha256": "2627e00299cf5daa8eb8a3277ec9460d3f74be1cb3feb42ca1539b57f441189d",
+      "success": true,
+      "work_output": "/workspace/work/formal-restructure/build-weil-operator/multiplicity-regularity",
+      "warnings": [
+        "Class aomart Warning: The package mdputu is not found."
+      ],
+      "unresolved_references": false,
+      "pdf_sha256": "5c5ba93607ab0e4adb8a822449b4ec1651cf076000d25a00c74749964c4bc21e",
+      "pdfinfo": "Creator:         LaTeX with hyperref\nProducer:        xdvipdfmx (20240305)\nCreationDate:    Sun Oct 25 09:19:34 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           22\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       180255 bytes\nOptimized:       no\nPDF version:     1.5\n"
+    }
+  ],
+  "additional_dependencies": [
+    {
+      "package": "texlive-lang-chinese_2024.20250309-1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/t/texlive-lang/texlive-lang-chinese_2024.20250309-1_all.deb",
+      "sha256": "583cd26483b79d32191a8d0a198e80546415d6eca4f23a4bedd253ebdb661291",
+      "bytes": 53581492
+    },
+    {
+      "package": "texlive-lang-cjk_2024.20250309-1_all.deb",
+      "url": "https://deb.debian.org/debian/pool/main/t/texlive-lang/texlive-lang-cjk_2024.20250309-1_all.deb",
+      "sha256": "56c795c17b392766c66132f469aab024c374eb92848685ab1d66072a14115b66",
+      "bytes": 3944532
+    }
+  ],
+  "visual_check": {
+    "scope": "人工查看生成PDF第4页，确认中文/公式布局及改动段无明显截断；非全页视觉审校。",
+    "page": 4,
+    "work_render": "/workspace/work/formal-restructure/build-weil-operator/page-4.png"
+  }
+}

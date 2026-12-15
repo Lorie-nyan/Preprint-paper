@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "initiative": "SB",
+  "name": "半局部集中桥（Semilocal Concentration Bridge）",
+  "parent_route": "C",
+  "status": "in_progress",
+  "research_status": "in_progress",
+  "research_started": true,
+  "plan_file": "SB-Research-plan.md",
+  "source_commit": "2ea0757baeed9f80dd5e49fa8c982cf68190d3b8",
+  "source_repository_historical": "ecebudak78-jpg/RH",
+  "current_repository": "Lorie-nyan/RH",
+  "integration_base_commit": "6d6e2a0786386fee1235e685a54db38285aba633",
+  "imported_utc": "2026-10-15T09:31:15.520062+00:00",
+  "plan_sha256": "b211c99f1ede481cf0d5ecaef40b2ad23e698ba1db2f8677b2a6b2917df19833",
+  "plan_bytes_preserved": false,
+  "recommended_first_substantive_unit": "B1",
+  "prerequisite_conventions": "按实际使用范围补充 B0 的来源、约定与定义域核对；B1 已完成所需子集。",
+  "units": [
+    {
+      "id": "B0",
+      "title": "来源与约定",
+      "status": "in_progress",
+      "checked_scope": "仅 B1 所需：Fourier/伸缩/酉性、测度及截断/奇偶区分。",
+      "remaining": "完整 Mellin/导子/极点字典，以及求和和双度量的应用接口。"
+    },
+    {
+      "id": "B1",
+      "title": "Euler 通道",
+      "status": "proved_pending_review",
+      "result": "T1",
+      "manuscript": "proofs/sb-b1-euler-channels.md",
+      "acceptance": "evidence/sb-b1-acceptance-matrix.md"
+    },
+    {
+      "id": "B2",
+      "title": "临界算子理想类",
+      "status": "proved_pending_review",
+      "proved_pending_review": [
+        "T2：真实无限算子非 HS / 非迹类。",
+        "C3：强 Schatten 临界指数恰为 1，及带对数损失的特征值显式上界。",
+        "T4：显式有限秩近似和弱迹类端点，对 0<lambda<=Lambda 一致。"
+      ],
+      "remaining": "指定 B2 范围内无余项；谱均值、计数与轮廓属于 B3。",
+      "result": "T4",
+      "manuscript": "proofs/sb-b2-critical-ideal.md",
+      "acceptance": "evidence/sb-b2-acceptance-matrix.md"
+    },
+    {
+      "id": "B3",
+      "title": "谱律与典范均值",
+      "status": "partially_proved",
+      "proved_pending_review": [
+        "T5：H2 系数 lambda^2/(2 ln2)，及显式有界谱指标余项。",
+        "T6：全指标双侧特征值界、计数尺度、阈值归一化及对数平均。",
+        "T7：精确带符号环带标准形，三组正比较满足 s_j(error)<=L j^(-16/15)。",
+        "T8：二进模糊律、连续相位计数、常数计数极限不存在、周期补偿及两种普通有限部不存在。",
+        "T9：对数 Hankel 无初始空段引理；全部 mu_j 连续严格递增；唯一二进交叉与可数共振集。",
+        "T10：定量收缩窗口分裂；精确相等饱和的充要判据；余可数强 H3 反驳及 sqrt(2) 分离成立集。",
+        "T12：真实中心的双符号 Schur 惯性、4epsilon_T 有限数据误差、精确重数窗及非共振逐层认证；同有限部的无符号误差障碍。",
+        "T13：构造大测度紧非共振类及共同有限精度表；误差窗消失的重数充要条件；保持中心计数的有限余维滤波及真实伸缩超小窗比较。",
+        "T14：无主体偏移的有限惯性比较；真实平方误差 j^(-3/2)sqrt(1+log2 j)；明确尺度 h=Theta(n+1)^3 2^(-n/2) 上的退化内窗律及全部非零连续点阈值律。",
+        "T15：同空间真实误差与小秩删除；第 n 通道上的精确 Schur 消元；三种中心质量的三惯性归约；低高能级符号竞争及两类直接模型障碍。",
+        "T16：任意多步真实伸缩的一次秩损失；固定重标定紧算子及精确单区间表示；亚宏观滤波窄窗日程的临界反集中充要判据；紧支撑 Cauchy 直接模型障碍。",
+        "T17：B-W 的真实核心与中心闭窗等价；显式带权 Gamma 圆周核心；有尾逆预算和单调阈值导数的有限 Gamma–Cauchy 铅笔。"
+      ],
+      "manuscript": "proofs/sb-b3-ra27-bw-core-pencil.md",
+      "acceptance": "evidence/sb-b3-ra27-bw-acceptance.md",
+      "remaining": "RA27：实际中心正惯性密度与结构性 u_lambda；B-W：真实全部 epsilon 临界反集中。T17 CP34 截尾负对数预算未证，B-C 仍开放，无真实振荡反例。",
+      "dependency_appendix": "proofs/sb-b3-dyadic-appendix.md",
+      "previous_manuscript": "proofs/sb-b3-route-b-renormalization.md",
+      "current_subgoal": "B3-O1",
+      "current_subgoal_status": "partially_proved"
+    },
+    {
+      "id": "B4",
+      "title": "双度量集中端",
+      "status": "not_started"
+    },
+    {
+      "id": "B5",
+      "title": "跨尺度 Weil 响应",
+      "status": "not_started"
+    },
+    {
+      "id": "B6",
+      "title": "增长素数集接口",
+      "status": "not_started"
+    },
+    {
+      "id": "B7",
+      "title": "原低谱接口",
+      "status": "not_started"
+    }
+  ],
+  "hypotheses": {
+    "H1": "proved_pending_review",
+    "H2": "proved_pending_review",
+    "H3": "partially_proved"
+  },
+  "new_proofs": 16,
+  "independent_reviews": 0,
+  "formal_revision_changed": false,
+  "nx_status_changed_by_sb": false,
+  "proof_count_basis": "基线十条加本分支累计发布的 T12—T17，共十六条综合记录；十一份主证明及一份定量附录。B0/T11 另行保留，内部定理不另计。",
+  "new_proof_manuscripts": 11,
+  "hypothesis_partial_results": {
+    "H1": {
+      "non_trace_class": "proved_pending_review",
+      "weak_trace_class": "proved_pending_review"
+    },
+    "H2": {
+      "canonical_mean": "proved_pending_review",
+      "coefficient": "lambda^2/(2 ln 2)",
+      "remainder": "abs(S_M-c_lambda ln M)<=B_Lambda",
+      "ordinary_spectral_finite_part": "不存在，待独立复核；显式连续周期补偿已给出。"
+    },
+    "H3": {
+      "vague_rescaled_eigenvalue_measure": "已证待复核：2^(-n) sum delta_(2^n mu_j) -> (lambda^2/2) sum_(k in Z) 2^k delta_(2^(-k))。",
+      "continuity_phase_profile": "已证待复核：lambda^2 2^(-t)，0<t<1；局部一致且有定量误差。",
+      "least_period_log2": "连续相位上最小周期为 1。",
+      "constant_limit": "不存在，待复核；liminf=lambda^2/2，limsup=lambda^2。",
+      "ordinary_index_finite_part": "不存在，待复核；有全局连续周期补偿。",
+      "ordinary_strict_threshold_finite_part": "不存在，待复核；补偿在远离二进跳跃时成立。",
+      "clipped_energy_compensation": "global_continuous_periodic_proved_pending_review",
+      "literal_unrestricted_all_threshold_H3": "周期 1 的强版本在可数实际共振集外失败；固定截断处等价于归一化精确相等质量饱和。例外参数成员未定。",
+      "exact_dyadic_multiplicity": "已证可数共振集外所有层均为零；共振参数尚未逐一分类。饱和是强周期 1 H3 的充要条件。",
+      "audit_status": "所有已证结果待独立复核；尚无独立复核。",
+      "universal_all_cutoff_period_one_H3": "refuted_proved_pending_review",
+      "possible_strong_validity_parameters": "实际成立集按乘法 sqrt(2) 分离；成员及空性未定，须与更大的共振集区分。",
+      "actual_center_count": "T15 将真实 U_n、theta_n、V_n 分别归约到第 n 通道矩阵 S 的正、零、负惯性，误差一致趋零；AB31 等价于 RA27，但正惯性极限与结构性 u_lambda 仍未证明。",
+      "inner_window_law": "T14 已证 h=Theta_Lambda(n+1)^3 2^(-n/2) 上 nu_n→alpha_lambda delta_0，紧性和所有 C_b 测试收敛；x≠0 阈值律成立。原点三向分配未证。",
+      "route_b_renormalization": "T16 已构造固定重标定核心并给任意步一次秩预算；原滤波窗消失等价于所有 epsilon 的 exp(-epsilon*n*2^n) 相对尺度反集中。真实条件、固定核心中心律均未证。",
+      "ra27_bw_explicit_core": "T17 新增真实闭窗等价、Gamma 系数与有限阈值铅笔；没有证明 RA27、B-W 或 CP34。"
+    }
+  },
+  "current_research": {
+    "cycle": "SB-B3-RA27-BW-20261017",
+    "date_utc": "2026-10-17",
+    "scope": "T15_RA27_and_T16_B-W",
+    "source_main": "2fcce783b44d19226e57ab72c2730d4fe5c601f1",
+    "opening_main": "2fcce783b44d19226e57ab72c2730d4fe5c601f1",
+    "closing_main": "2fcce783b44d19226e57ab72c2730d4fe5c601f1",
+    "research_branch": "codex/sb-ra27-bw-20261017",
+    "main_advanced_during_work": false,
+    "manuscript": "proofs/sb-b3-ra27-bw-core-pencil.md",
+    "author_check": "reviews/sb-b3-ra27-bw-author-check.md",
+    "source_dependencies": "evidence/sb-b3-ra27-bw-source-dependencies.md",
+    "acceptance": "evidence/sb-b3-ra27-bw-acceptance.md",
+    "goal_status": "partially_proved",
+    "result": "T17",
+    "result_status": "proved_pending_review",
+    "acceptance_items": {
+      "actual_core_BW_equivalence": "proved_pending_review",
+      "center_Schur_closed_window_equivalence": "proved_pending_review",
+      "explicit_weighted_Gamma_core": "proved_pending_review",
+      "finite_Gamma_Cauchy_pencil_and_tail_budget": "proved_pending_review",
+      "RA27_positive_inertia_limit": "open",
+      "structural_u_lambda": "open",
+      "B-W_true_anticoncentration": "open",
+      "trimmed_log_distance_budget": "unproved_hypothesis",
+      "actual_counterexample": "not_obtained"
+    },
+    "next_subseries": "T17_CP34_true_trimmed_log_budget_and_RA27_signed_density",
+    "audit_status": "author_checked_not_independently_reviewed",
+    "numerical_experiments": 0,
+    "finite_parameter_set_construction_actually_executed": false,
+    "publication": {
+      "branch_created": true,
+      "branch_sha": "2fcce783b44d19226e57ab72c2730d4fe5c601f1",
+      "research_commit": "4742210894f3b53d2e5ff805c65859d6d377291d",
+      "research_content_pushed": true,
+      "pull_request": null,
+      "merged": false,
+      "verified_research_branch_head": "4742210894f3b53d2e5ff805c65859d6d377291d",
+      "publication_receipt": "evidence/sb-b3-ra27-bw-publication.json",
+      "verification": "All 42 cumulative research file Git blobs match delivered content; no unrelated existing blob changed."
+    }
+  },
+  "history": [
+    {
+      "stage": "proposal_import",
+      "status": "proposed / not_started",
+      "units": "B0-B7 not_started",
+      "hypotheses": "H1-H3 proposed_not_proved",
+      "new_proofs": 0,
+      "snapshot": "evidence/sb-b1-baseline-progress.json"
+    },
+    {
+      "stage": "SB-audit_zero",
+      "kind": "baseline_audit_only",
+      "new_proofs": 0,
+      "library": "/RH/SB/2026-10-15-audit_zero/"
+    },
+    {
+      "stage": "SB-audit_one",
+      "kind": "whole_B1_plus_B2_entry",
+      "result_records": [
+        "T1",
+        "T2",
+        "C3"
+      ],
+      "independent_reviews": 0
+    },
+    {
+      "stage": "SB-audit_two",
+      "kind": "whole_remaining_B2",
+      "result_records": [
+        "T4"
+      ],
+      "reused_result_records": [
+        "T1",
+        "T2",
+        "C3"
+      ],
+      "H1": "proved_pending_review",
+      "H2_H3": "proposed_not_proved",
+      "independent_reviews": 0,
+      "before_progress": "evidence/sb-b2-before-progress.json",
+      "before_readme": "evidence/sb-b2-before-readme.md",
+      "parent_research_head": "470138e02ebdaf02011a99eb0c9f00bb464b6233"
+    },
+    {
+      "stage": "SB-audit_three",
+      "kind": "whole_B3_attempt_with_H2_and_counting_scale",
+      "result_records": [
+        "T5",
+        "T6"
+      ],
+      "B3": "partially_proved",
+      "H2": "proved_pending_review",
+      "H3": "open",
+      "independent_reviews": 0,
+      "before_progress": "evidence/sb-b3-before-progress.json",
+      "before_readme": "evidence/sb-b3-before-readme.md",
+      "previous_current_research": {
+        "cycle": "SB-audit_two",
+        "date_local": "2026-10-15",
+        "source_main": "b6e3a590dad5e062abfa6e0b0e5b7e59bea89ba4",
+        "parent_research_head": "470138e02ebdaf02011a99eb0c9f00bb464b6233",
+        "research_branch": "codex/sb-plan",
+        "manuscript": "proofs/sb-b2-critical-ideal.md",
+        "author_check": "reviews/sb-b2-author-check.md",
+        "governing_prompt": "prompts/v1/SB-FIRST-PROMPT-AND-SESSION-RULES.md",
+        "source_dependencies": "evidence/sb-b2-source-dependencies.md",
+        "acceptance": "evidence/sb-b2-acceptance-matrix.md",
+        "error_budget": "evidence/sb-b2-error-budget.md",
+        "next_subseries": "B3",
+        "next_prompt": null,
+        "publication_receipt": "evidence/sb-b2-publication-record.md",
+        "library": "/RH/SB/2026-10-15-audit_two-B2/",
+        "audit_status": "author_checked_not_independently_reviewed",
+        "numerical_experiments": 0
+      }
+    },
+    {
+      "stage": "SB-audit_four",
+      "kind": "whole_remaining_B3_attempt_with_actual_dyadic_fine_law",
+      "result_records": [
+        "T7",
+        "T8"
+      ],
+      "B3": "partially_proved",
+      "H3": "partially_proved_continuity_phase",
+      "ordinary_finite_parts": "nonexistence_proved_pending_review",
+      "independent_reviews": 0,
+      "before_progress": "evidence/sb-b3-dyadic-before-progress.json",
+      "before_readme": "evidence/sb-b3-dyadic-before-readme.md",
+      "previous_current_research": {
+        "cycle": "SB-audit_three",
+        "date_local": "2026-10-15",
+        "source_main": "7b54769257e2497076a8d81043bfbe49b8113bd8",
+        "parent_research_head": "0fc073dfcfa2a74f9e9af66142e501aa8c3b4af6",
+        "research_branch": "codex/sb-plan",
+        "manuscript": "proofs/sb-b3-canonical-mean.md",
+        "author_check": "reviews/sb-b3-author-check.md",
+        "governing_prompt": "prompts/v1/SB-FIRST-PROMPT-AND-SESSION-RULES.md",
+        "source_dependencies": "evidence/sb-b3-source-dependencies.md",
+        "acceptance": "evidence/sb-b3-acceptance-matrix.md",
+        "error_budget": "evidence/sb-b3-error-budget.md",
+        "next_subseries": "B3_remaining_fine_law",
+        "next_prompt": null,
+        "publication_receipt": "evidence/sb-b3-publication-record.md",
+        "library": "/RH/SB/2026-10-15-audit_three-B3/",
+        "audit_status": "author_checked_not_independently_reviewed",
+        "numerical_experiments": 0
+      }
+    },
+    {
+      "stage": "SB-audit_five",
+      "kind": "whole_remaining_B3_jump_attempt_with_generic_obstruction",
+      "result_records": [
+        "T9",
+        "T10"
+      ],
+      "B3": "partially_proved",
+      "new_scope": "严格截断单调性、共振参数、精确相等充要判据、余可数障碍及参数分离。",
+      "independent_reviews": 0,
+      "before_progress": "evidence/sb-b3-jump-before-progress.json",
+      "before_readme": "evidence/sb-b3-jump-before-readme.md",
+      "previous_current_research": {
+        "cycle": "SB-audit_four",
+        "date_local": "2026-10-15",
+        "source_main": "2e6908c433bd8be9438fc332ddd519b25496f39b",
+        "parent_research_head": "8d1bc0c8d236eef54d0ef05997e029dddc2011ed",
+        "research_branch": "codex/sb-plan",
+        "manuscript": "proofs/sb-b3-dyadic-fine-law.md",
+        "appendix": "proofs/sb-b3-dyadic-appendix.md",
+        "author_check": "reviews/sb-b3-dyadic-author-check.md",
+        "governing_prompt": "prompts/v1/SB-FIRST-PROMPT-AND-SESSION-RULES.md",
+        "source_dependencies": "evidence/sb-b3-dyadic-source-dependencies.md",
+        "acceptance": "evidence/sb-b3-dyadic-acceptance-matrix.md",
+        "error_budget": "evidence/sb-b3-dyadic-error-budget.md",
+        "next_subseries": "B3_remaining_jump_law",
+        "next_prompt": null,
+        "publication_receipt": "evidence/sb-b3-dyadic-publication-record.md",
+        "library": "/RH/SB/2026-10-15-audit_four-B3/",
+        "audit_status": "author_checked_not_independently_reviewed",
+        "numerical_experiments": 0
+      }
+    },
+    {
+      "stage": "SB-B3-O1-20261017",
+      "kind": "actual_center_inertia_certification_and_method_obstruction",
+      "result_records": [
+        "T12"
+      ],
+      "B3": "partially_proved",
+      "B3-O1": "partially_proved",
+      "independent_reviews": 0,
+      "previous_current_research": {
+        "cycle": "SB-audit_five",
+        "date_local": "2026-10-15",
+        "source_main": "eef2e8b550fe530c1e494fe51a2998bf520510e2",
+        "parent_research_head": "917f8d3d9e42e8fd69323e2ee2f23e76a880f9cb",
+        "research_branch": "codex/sb-plan",
+        "manuscript": "proofs/sb-b3-jump-obstruction.md",
+        "author_check": "reviews/sb-b3-jump-author-check.md",
+        "governing_prompt": "prompts/v1/SB-FIRST-PROMPT-AND-SESSION-RULES.md",
+        "source_dependencies": "evidence/sb-b3-jump-source-dependencies.md",
+        "acceptance": "evidence/sb-b3-jump-acceptance-matrix.md",
+        "error_budget": "evidence/sb-b3-jump-error-budget.md",
+        "next_subseries": "B3_remaining_actual_center_splitting",
+        "next_prompt": null,
+        "publication_receipt": "evidence/sb-b3-jump-publication-record.md",
+        "library": "/RH/SB/2026-10-15-audit_five-B3/",
+        "audit_status": "author_checked_not_independently_reviewed",
+        "numerical_experiments": 0
+      }
+    },
+    {
+      "stage": "SB-B3-O1-AB-20261017",
+      "kind": "uniform_parameter_certification_and_center_safe_filtering",
+      "result_records": [
+        "T13"
+      ],
+      "B3": "partially_proved",
+      "B3-O1": "partially_proved",
+      "previous_current_research": {
+        "cycle": "SB-B3-O1-20261017",
+        "date_local": "2026-10-16",
+        "timezone": "America/Los_Angeles",
+        "date_utc": "2026-10-17",
+        "source_main": "03f06276326ba2ba8dbd99195a6a3366565e2fd0",
+        "research_branch": "codex/sb-b3-o1-center-20261017",
+        "scope": "B3-O1",
+        "manuscript": "proofs/sb-b3-center-inertia.md",
+        "author_check": "reviews/sb-b3-center-author-check.md",
+        "source_dependencies": "evidence/sb-b3-center-source-dependencies.md",
+        "acceptance": "evidence/sb-b3-center-acceptance.md",
+        "next_subseries": "B3-O1_actual_cross_level_signed_inertia",
+        "goal_status": "partially_proved",
+        "result": "T12",
+        "audit_status": "author_checked_not_independently_reviewed",
+        "numerical_experiments": 0,
+        "publication": {
+          "branch_created": true,
+          "research_commit": null,
+          "research_content_pushed": false,
+          "pull_request": null,
+          "merged": false
+        }
+      },
+      "independent_reviews": 0
+    },
+    {
+      "stage": "SB-B3-O2-20261017",
+      "kind": "signed_finite_entry_and_stronger_true_error_with_collapsing_inner_law",
+      "result_records": [
+        "T14"
+      ],
+      "B3": "partially_proved",
+      "B3-O2": "partially_proved",
+      "previous_current_research": {
+        "cycle": "SB-B3-O1-AB-20261017",
+        "date_utc": "2026-10-17",
+        "scope": "B3-O1_routes_A_B",
+        "source_main": "03f06276326ba2ba8dbd99195a6a3366565e2fd0",
+        "opening_main": "03f06276326ba2ba8dbd99195a6a3366565e2fd0",
+        "closing_main": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+        "source_subtree_unchanged_at_closing": true,
+        "research_branch": "codex/sb-b3-o1-ab-20261017",
+        "manuscript": "proofs/sb-b3-ab-continuation.md",
+        "author_check": "reviews/sb-b3-ab-author-check.md",
+        "source_dependencies": "evidence/sb-b3-ab-source-dependencies.md",
+        "acceptance": "evidence/sb-b3-ab-acceptance.md",
+        "goal_status": "partially_proved",
+        "result": "T13",
+        "result_status": "proved_pending_review",
+        "next_subseries": "B3-O1_actual_signed_inertia_limit_and_thin_window_mass",
+        "audit_status": "author_checked_not_independently_reviewed",
+        "numerical_experiments": 0,
+        "finite_parameter_set_construction_actually_executed": false,
+        "publication": {
+          "branch_created": true,
+          "branch_sha": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+          "research_commit": null,
+          "research_content_pushed": false,
+          "pull_request": null,
+          "merged": false
+        }
+      },
+      "independent_reviews": 0
+    },
+    {
+      "stage": "SB-B3-ROUTE-A-20261017",
+      "kind": "actual_single_channel_three_inertia_reduction_and_sign_mechanisms",
+      "result_records": [
+        "T15"
+      ],
+      "B3": "partially_proved",
+      "B3-O1": "partially_proved",
+      "previous_current_research": {
+        "cycle": "SB-B3-O2-20261017",
+        "date_utc": "2026-10-17",
+        "scope": "B3-O2_signed_finite_comparison_and_inner_window",
+        "source_main": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+        "opening_main": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+        "closing_main": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+        "research_branch": "codex/sb-b3-o2-signed-inner-20261017",
+        "manuscript": "proofs/sb-b3-signed-inner.md",
+        "author_check": "reviews/sb-b3-signed-inner-author-check.md",
+        "source_dependencies": "evidence/sb-b3-signed-inner-source-dependencies.md",
+        "acceptance": "evidence/sb-b3-signed-inner-acceptance.md",
+        "goal_status": "partially_proved",
+        "result": "T14",
+        "result_status": "proved_pending_review",
+        "acceptance_items": {
+          "B3-O5": "proved_pending_review",
+          "B3-O6_window": "proved_on_constructed_parameter_classes; general_parameters_open",
+          "B3-O6_positive_inertia_limit": "open",
+          "B3-O7": "proved_pending_audit_at_declared_collapsing_scale",
+          "B3-O8": "proved_pending_audit_for_x_nonzero",
+          "origin_mass_splitting": "open"
+        },
+        "next_subseries": "B3-O6_actual_positive_inertia_asymptotics_and_origin_splitting",
+        "audit_status": "author_checked_not_independently_reviewed",
+        "numerical_experiments": 0,
+        "finite_parameter_set_construction_actually_executed": false,
+        "publication": {
+          "branch_created": true,
+          "branch_sha": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+          "research_commit": null,
+          "research_content_pushed": false,
+          "pull_request": null,
+          "merged": false
+        }
+      },
+      "independent_reviews": 0
+    },
+    {
+      "stage": "SB-B3-ROUTE-B-20261017",
+      "kind": "true_renormalization_and_critical_anticoncentration_equivalence",
+      "result_records": [
+        "T16"
+      ],
+      "B3": "partially_proved",
+      "B3-O1": "partially_proved",
+      "previous_current_research": {
+        "cycle": "SB-B3-ROUTE-A-20261017",
+        "date_utc": "2026-10-17",
+        "scope": "T13_AB31_actual_center_positive_inertia",
+        "source_main": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+        "opening_main": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+        "closing_main": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+        "research_branch": "codex/sb-b3-route-a-20261017",
+        "manuscript": "proofs/sb-b3-route-a-center-channel.md",
+        "author_check": "reviews/sb-b3-route-a-author-check.md",
+        "source_dependencies": "evidence/sb-b3-route-a-source-dependencies.md",
+        "acceptance": "evidence/sb-b3-route-a-acceptance.md",
+        "goal_status": "partially_proved",
+        "result": "T15",
+        "result_status": "proved_pending_review",
+        "acceptance_items": {
+          "common_space_true_error": "proved_pending_review",
+          "single_channel_three_inertias": "proved_pending_review",
+          "signed_second_order_expansion": "proved_pending_review",
+          "direct_HS_model_obstructions": "proved_pending_review",
+          "AB31_positive_inertia_limit": "open",
+          "structural_u_lambda": "open",
+          "actual_counterexample": "not_obtained"
+        },
+        "next_subseries": "T15_RA27_actual_single_channel_sign_distribution",
+        "audit_status": "author_checked_not_independently_reviewed",
+        "numerical_experiments": 0,
+        "finite_parameter_set_construction_actually_executed": false,
+        "publication": {
+          "branch_created": true,
+          "branch_sha": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+          "research_commit": null,
+          "research_content_pushed": false,
+          "pull_request": null,
+          "merged": false
+        }
+      },
+      "independent_reviews": 0
+    },
+    {
+      "stage": "SB-B3-RA27-BW-20261017",
+      "kind": "actual_center_windows_and_explicit_gamma_core_pencils",
+      "result_records": [
+        "T17"
+      ],
+      "B3": "partially_proved",
+      "RA27": "partially_proved",
+      "B-W": "partially_proved",
+      "previous_current_research": {
+        "cycle": "SB-B3-ROUTE-B-20261017",
+        "date_utc": "2026-10-17",
+        "scope": "T13_section8_route_B_remaining",
+        "source_main": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+        "opening_main": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+        "closing_main": "2fcce783b44d19226e57ab72c2730d4fe5c601f1",
+        "research_branch": "codex/sb-b3-route-b-20261017",
+        "main_advanced_during_work": true,
+        "main_advance_affects_SB_or_rules": false,
+        "manuscript": "proofs/sb-b3-route-b-renormalization.md",
+        "author_check": "reviews/sb-b3-route-b-author-check.md",
+        "source_dependencies": "evidence/sb-b3-route-b-source-dependencies.md",
+        "acceptance": "evidence/sb-b3-route-b-acceptance.md",
+        "goal_status": "partially_proved",
+        "result": "T16",
+        "result_status": "proved_pending_review",
+        "acceptance_items": {
+          "arbitrary_iteration_single_rank_budget": "proved_pending_review",
+          "fixed_renormalized_core": "proved_pending_review",
+          "critical_anticoncentration_equivalence": "proved_pending_review",
+          "direct_Cauchy_HS_obstruction": "proved_pending_review",
+          "general_exact_multiplicity_decay": "open",
+          "actual_filtered_window_decay": "open",
+          "fixed_parameter_center_limit": "open",
+          "structural_u_lambda": "open",
+          "actual_counterexample": "not_obtained"
+        },
+        "next_subseries": "T16_B-W_true_critical_anticoncentration_and_B-C_fixed_core_center_count",
+        "audit_status": "author_checked_not_independently_reviewed",
+        "numerical_experiments": 0,
+        "finite_parameter_set_construction_actually_executed": false,
+        "publication": {
+          "branch_created": true,
+          "branch_sha": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+          "research_commit": null,
+          "research_content_pushed": false,
+          "pull_request": null,
+          "merged": false
+        }
+      },
+      "independent_reviews": 0
+    }
+  ],
+  "proof_counting_note": "计数按实际记录列表，非最大 T 编号；本次记录新增 T17 一条，RA27 和 B-W 本身未完成。",
+  "plan_sha256_scope": "原导入提案的历史摘要；当前文件是附编辑说明的中文阅读版本。",
+  "original_plan_url": "https://github.com/Lorie-nyan/RH/blob/a1f3c4d8bb4d15481194596a4d30c47eeaf1b6cb/route-c/sb/SB-Research-plan.md",
+  "reader_navigation": {
+    "main_manuscript": "main.md",
+    "session_start": "READING.md",
+    "dependencies": "dependencies.json",
+    "editorial_state": "EDITORIAL-STATE.json",
+    "historical_current_research_note": "current_research 为本次记录 B3-O1；audit_five 与之前数学来源保存在 history，旧发布安排不产生新授权。",
+    "current_proof": "proofs/sb-b3-ra27-bw-core-pencil.md",
+    "current_author_check": "reviews/sb-b3-ra27-bw-author-check.md",
+    "current_acceptance": "evidence/sb-b3-ra27-bw-acceptance.md",
+    "next_mathematical_target": "T17 §7：RA27 的实际符号密度；B-W 等价形式 CP12/CP31，具体充分预算 CP34 未证。"
+  },
+  "plan_current_sha256": "e2912ac694640e660950f1ee12c9973c68bc943d924a58bf39d851bdafd5668d",
+  "parallel_local_work": {
+    "unit": "B0",
+    "result": "T11",
+    "base_main": "03f06276326ba2ba8dbd99195a6a3366565e2fd0",
+    "state": "separately_delivered_not_in_this_main_baseline",
+    "preserved": true,
+    "not_imported_by_this_patch": true
+  },
+  "last_publication": {
+    "date_utc": "2026-10-17",
+    "research_commit": "4742210894f3b53d2e5ff805c65859d6d377291d",
+    "research_branch": "codex/sb-ra27-bw-20261017",
+    "records": [
+      "T12",
+      "T13",
+      "T14",
+      "T15",
+      "T16",
+      "T17"
+    ],
+    "receipt": "evidence/sb-b3-ra27-bw-publication.json",
+    "historical_publication_snapshots_preserved": true
+  }
+}

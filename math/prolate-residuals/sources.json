@@ -1,0 +1,167 @@
+{
+  "migration_date": "2026-10-25",
+  "source_main": "a7396fd6e5de7fe451e34c4b843916a690f7f3cd",
+  "sources": [
+    {
+      "id": "PL_attachment",
+      "path": "/workspace/attachments/fe859d4f-614c-489b-b8ec-d6b0bce84cec/Prolate Leakage and Near-Zero Spectral Clusters of the Semilocal Weil Operator.tex",
+      "sha256": "8e059ae822cfbef2af1751ff44c6802fd3bccd7909a7b27d7bda40fd9825676e",
+      "lines": 1339
+    },
+    {
+      "id": "PL_route_c",
+      "path": "route-c/papers/Prolate Leakage and Near-Zero Spectral Clusters of the Semilocal Weil Operator.tex",
+      "sha256": "42e7925a9473cc9c450748c78f54ac352341debe59344102f464b3afe5f94487",
+      "lines": 1385
+    },
+    {
+      "id": "PL_nx",
+      "path": "nx-kt-dir/papers/Prolate Leakage and Near-Zero Spectral Clusters of the Semilocal Weil Operator.tex",
+      "sha256": "8e059ae822cfbef2af1751ff44c6802fd3bccd7909a7b27d7bda40fd9825676e",
+      "lines": 1339
+    },
+    {
+      "id": "SRB",
+      "path": "deleted-project-historical-source",
+      "sha256": "5022180c8ac377d9b23100bd04200e239129f7441e92ac9de1476ed7ff280480",
+      "lines": 5172
+    }
+  ],
+  "pl_choice": "route-c正文的SRB唯一证明引用与参数说明，合入附件摘要；两处引言校准为对称区间总计数；附件与nx版相同。42个定理类陈述及标签、数学状态不变。",
+  "checks": {
+    "attachment_equals_nx": true,
+    "all_statement_blocks_equal": true,
+    "statement_blocks": 42,
+    "attachment_statement_blocks": 42,
+    "labels_equal": true
+  },
+  "supplements": [
+    {
+      "original": "deleted-project-historical-source",
+      "current": "prolate-residuals/papers/strong-residual.tex",
+      "source_sha256": "5022180c8ac377d9b23100bd04200e239129f7441e92ac9de1476ed7ff280480",
+      "current_sha256": "5022180c8ac377d9b23100bd04200e239129f7441e92ac9de1476ed7ff280480",
+      "changes": "论文原文保持；补充仅迁移说明、引用和Quasi-RH已证身份校准；历史审查记录字节保持"
+    },
+    {
+      "original": "deleted-project-historical-source",
+      "current": "prolate-residuals/supplements/power-growing-source-tests.md",
+      "source_sha256": "ac09946049745fe28ab25f1f083dd733e1e04e80b2bf844abc7449c53e6619a9",
+      "current_sha256": "8a8fe585636b8ac9c18b1ecd1ea1817d3177063f2624838b39e736b4012d2cb4",
+      "changes": "论文原文保持；补充仅迁移说明、引用和Quasi-RH已证身份校准；历史审查记录字节保持"
+    },
+    {
+      "original": "deleted-project-historical-source",
+      "current": "prolate-residuals/supplements/physical-source-elimination.md",
+      "source_sha256": "07f02a74b0280188c7d5b6177d56ee13d020b1dab27b1d23931fd30a4293d84a",
+      "current_sha256": "53cca11b67e0c107c831f4e59d99ea2a4b8e6458a7eb522add5223c60bce7fb4",
+      "changes": "论文原文保持；补充仅迁移说明、引用和Quasi-RH已证身份校准；历史审查记录字节保持"
+    },
+    {
+      "original": "deleted-project-historical-source",
+      "current": "prolate-residuals/supplements/auxiliary-source-completion.md",
+      "source_sha256": "73a270e21effecf3e97b30100646b0cbe9d86f8d31aceb4e8b101442d5fcb4a2",
+      "current_sha256": "eb3f14408c2770fd8060cd305a260dd85dcd1d5aade07599130455efd1bbef89",
+      "changes": "论文原文保持；补充仅迁移说明、引用和Quasi-RH已证身份校准；历史审查记录字节保持"
+    },
+    {
+      "original": "reorganization/chat-drafts/03-prolate-leakage-spectral-clusters-and-weil-reconstruction.md",
+      "current": "prolate-residuals/supplements/prolate-spectral-transfer.md",
+      "source_sha256": "51d07ea17d18a81a9e50cfd037c3f04a759f6e0c7ab143c31d4d7f24d127a4e6",
+      "current_sha256": "adb5d828574cd0bbc5121632a204047bb84926503d36587c2e0a70baed35ee3b",
+      "changes": "论文原文保持；补充仅迁移说明、引用和Quasi-RH已证身份校准；历史审查记录字节保持"
+    },
+    {
+      "original": "route-c/proofs/route-c-t2-normalized-moment-kernel.md",
+      "current": "prolate-residuals/supplements/moment-kernel-stability.md",
+      "source_sha256": "f10d23b6e8d3a2656cb1530580c29dcb2a7e50606e9d7df7771a04fb9e8200ee",
+      "source_lines": [
+        7,
+        276
+      ],
+      "current_sha256": "84f6d0fd916389b463d0dc60f8e23385f1f7c3a2e152ec5693381ee5f66a00c7",
+      "changes": "保留所列数学节全文；新增迁移说明；旧相对链接固定到原提交；移除后续编号计划。"
+    },
+    {
+      "original": "route-c/proofs/route-c-t8-hermite-reference-block.md",
+      "current": "prolate-residuals/supplements/hermite-reference-truncation.md",
+      "source_sha256": "3823d402afc7aae3e6b93bec82ed95de9ff7bac7b91598f4074b544ebd792971",
+      "source_lines": [
+        7,
+        226
+      ],
+      "current_sha256": "2722d686f53ca0e74ae83dc00558e8f3e83aa7160f2dfc9edcea716bed131323",
+      "changes": "保留所列数学节全文；新增迁移说明；旧相对链接固定到原提交；移除后续编号计划。"
+    },
+    {
+      "original": "route-c/proofs/route-c-t2-prolate-phase-rank.md",
+      "current": "prolate-residuals/supplements/prolate-phase-and-rank.md",
+      "source_sha256": "d95132769427e3778fe5e1f2ee7a4fccb1dc1afe9f3b72fbf1f378278975cacf",
+      "source_lines": [
+        9,
+        349
+      ],
+      "current_sha256": "dd346cc5ec779499d576a9c52ac12eddb1600c01e9983c4a9bc99ba009447191",
+      "changes": "保留所列数学节全文；新增迁移说明；旧相对链接固定到原提交；移除后续编号计划。"
+    },
+    {
+      "original": "deleted-project-historical-source",
+      "current": "prolate-residuals/supplements/bessel-volterra-source-model.md",
+      "source_sha256": "619fc7fd075effa62f3a95e4334260d9d9c1be74b7ba1ee8f2497add08bf3c56",
+      "source_lines": [
+        [
+          9,
+          16
+        ],
+        [
+          340,
+          914
+        ]
+      ],
+      "current_sha256": "2f5ea4f6d471f8f229724578bcafd73916c04a5f25adcde22518cfb91792c454",
+      "changes": "按明列范围提取完整数学证明；未迁移残差优化任务及无现行用途的后续平方预算；SRB引用与当前对象链接更新。"
+    },
+    {
+      "original": "deleted-project-historical-source",
+      "current": "prolate-residuals/supplements/exterior-truncation.md",
+      "source_sha256": "3edf9d51c335f44b1dd42f9306ac61dc562049307d2e5a4bb8c806d4f83aeecd",
+      "source_lines": [
+        [
+          9,
+          91
+        ],
+        [
+          128,
+          234
+        ],
+        [
+          238,
+          251
+        ]
+      ],
+      "current_sha256": "ec2eefb67678a356a9712fabf2ce0d780c1c50793875dd19b22f1d0ab61be6d6",
+      "changes": "按明列范围提取完整数学证明；未迁移残差优化任务及无现行用途的后续平方预算；SRB引用与当前对象链接更新。"
+    },
+    {
+      "original": "deleted-project-historical-source",
+      "current": "prolate-residuals/supplements/adjacent-source-gram.md",
+      "source_sha256": "9e13614b45d1cac7cec5c080e26ae1f8ae4eccdcbfbb9c7b1c90cb973f6ee19e",
+      "source_lines": [
+        416,
+        581
+      ],
+      "current_sha256": "0257041a0d46e2e044fc572ed093ca7068f868598f8ce2cafeb60b95b7b4d2cd",
+      "changes": "完整提取H-A/H-B及H1–H5，补独立记号入口；未迁H-C和后续方向优化。"
+    }
+  ],
+  "current_papers": [
+    {
+      "path": "prolate-residuals/papers/near-zero-clusters.tex",
+      "sha256": "f3ddd4ba9118bdc8ea881b7acd3d283bddedc1ee2b84df24cff6a6e0cd9baa77"
+    },
+    {
+      "path": "prolate-residuals/papers/strong-residual.tex",
+      "sha256": "5022180c8ac377d9b23100bd04200e239129f7441e92ac9de1476ed7ff280480"
+    }
+  ]
+}

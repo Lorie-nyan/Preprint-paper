@@ -1,0 +1,814 @@
+{
+  "stage": "full-compression-and-certificate-intake",
+  "stage_complete_under_frozen_missing_certificate_policy": true,
+  "module_count": 4,
+  "manuscript_count": 3,
+  "local_anchor_count": 27,
+  "local_anchor_count_is_not_accepted_theorem_count": true,
+  "proof_type_counts": {
+    "THM": 18,
+    "PLAN": 4,
+    "THM-COND": 5
+  },
+  "numerical_cases_accepted": 0,
+  "claims": [
+    {
+      "anchor": "W1",
+      "module": "T-COMPRESSION",
+      "file": "smooth-weil-compression.md",
+      "link": "smooth-weil-compression.md#w1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3926,
+          "last_line": 3977,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "CC20-v1"
+      ],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "dx Hilbert measure; multiplicative Haar convolution and weighted involution",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "W2",
+      "module": "T-COMPRESSION",
+      "file": "smooth-weil-compression.md",
+      "link": "smooth-weil-compression.md#w2",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 3979,
+          "last_line": 4077,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "fixed smooth bump; actual isometry and exact samples, not atomic approximation",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "W3",
+      "module": "T-COMPRESSION",
+      "file": "smooth-weil-compression.md",
+      "link": "smooth-weil-compression.md#w3",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4079,
+          "last_line": 4152,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "CC20-v1"
+      ],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "declared finite-place sign and no privileged diagonal rescaling",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "W4",
+      "module": "T-COMPRESSION",
+      "file": "smooth-weil-compression.md",
+      "link": "smooth-weil-compression.md#w4",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4154,
+          "last_line": 4243,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "CC20-v1"
+      ],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "full Gamma multiplier, 1/(2pi), real even Toeplitz block",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "W5",
+      "module": "T-COMPRESSION",
+      "file": "smooth-weil-compression.md",
+      "link": "smooth-weil-compression.md#w5",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4245,
+          "last_line": 4403,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "CC20-v1"
+      ],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "two analytic Mellin moments, exact kernel/basis/projection and inherited Gram",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "W6",
+      "module": "T-COMPRESSION",
+      "file": "smooth-weil-compression.md",
+      "link": "smooth-weil-compression.md#w6",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4405,
+          "last_line": 4458,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "full two-place plus pole form; exact primitive annihilation, no full all-prime form",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "W7",
+      "module": "T-COMPRESSION",
+      "file": "smooth-weil-compression.md",
+      "link": "smooth-weil-compression.md#w7",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4460,
+          "last_line": 4548,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "DLMF-gamma"
+      ],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "1/L periodization; finite coefficient boundary audit; bounded symbol excludes pole",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "W8",
+      "module": "T-COMPRESSION",
+      "file": "smooth-weil-compression.md",
+      "link": "smooth-weil-compression.md#w8",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4550,
+          "last_line": 4666,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "DLMF-gamma"
+      ],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "strict negative nonzero lags; signed exponential series and Fourier tails",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "W9",
+      "module": "T-COMPRESSION",
+      "file": "smooth-weil-compression.md",
+      "link": "smooth-weil-compression.md#w9",
+      "proof_type": "PLAN",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4669,
+          "last_line": 4672,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4954,
+          "last_line": 4969,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5057,
+          "last_line": 5173,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "intrinsic spectrum versus ordinary spectrum versus bare geometric comparison",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "B1",
+      "module": "T-BUDGET",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#b1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4712,
+          "last_line": 4750,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7411,
+          "last_line": 7466,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "endpoint-safe finite integrals, normalization and exponential-moment tails",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "B2",
+      "module": "T-BUDGET",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#b2",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4799,
+          "last_line": 4815,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7468,
+          "last_line": 7531,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "DLMF-gamma"
+      ],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "uniform digamma bound and holomorphic symmetrization",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "B3",
+      "module": "T-BUDGET",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#b3",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4752,
+          "last_line": 4779,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "signed off-diagonal enclosure implication with actual outward partial sum hypothesis",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "B4",
+      "module": "T-BUDGET",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#b4",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4829,
+          "last_line": 4841,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7533,
+          "last_line": 7591,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "two-sided frequency tail; derivative norm scaling and explicitly derived optional majorant",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": true
+    },
+    {
+      "anchor": "B5",
+      "module": "T-BUDGET",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#b5",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4781,
+          "last_line": 4798,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4817,
+          "last_line": 4844,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7593,
+          "last_line": 7650,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "Taylor, validated finite-frequency ball, two-sided tail and coefficient errors separately",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "B6",
+      "module": "T-BUDGET",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#b6",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7652,
+          "last_line": 7738,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "direct periodization tail, distinct from lag-series tail",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "B7",
+      "module": "T-BUDGET",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#b7",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4889,
+          "last_line": 4952,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7912,
+          "last_line": 7921,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7981,
+          "last_line": 7986,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "Arb-v1"
+      ],
+      "concrete_numerical_conclusion_requires_payload": true,
+      "certificate_gate_satisfied": false,
+      "scope_check": "actual complete matrix ball and rigorous midpoint isolation; LDL ambiguity is uncertified",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "B8",
+      "module": "T-BUDGET",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#b8",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4954,
+          "last_line": 4969,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7944,
+          "last_line": 7974,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": true,
+      "certificate_gate_satisfied": false,
+      "scope_check": "verified Cholesky/solve and inverse-norm gap; two Gram matrices kept separate",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "B9",
+      "module": "T-BUDGET",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#b9",
+      "proof_type": "PLAN",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7740,
+          "last_line": 7921,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7988,
+          "last_line": 8017,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "Arb-v1",
+        "Integration-v1"
+      ],
+      "concrete_numerical_conclusion_requires_payload": true,
+      "certificate_gate_satisfied": false,
+      "scope_check": "proof-bearing input schema, original declared hashes and rejection semantics",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "F1",
+      "module": "T-FINITE",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#f1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5057,
+          "last_line": 5142,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "bare coefficient-map Gram, exact determinant and positive eigenvalue formula",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "F2",
+      "module": "T-FINITE",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#f2",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5144,
+          "last_line": 5173,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7975,
+          "last_line": 7978,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": true,
+      "certificate_gate_satisfied": false,
+      "scope_check": "certified negative inertia excludes positive congruence; proportionality has separate Gram gate",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "F3",
+      "module": "T-FINITE",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#f3",
+      "proof_type": "PLAN",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4683,
+          "last_line": 4691,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4980,
+          "last_line": 5009,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": true,
+      "certificate_gate_satisfied": false,
+      "scope_check": "all twelve rows remain reported-only; no numerical case accepted",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "F4",
+      "module": "T-FINITE",
+      "file": "compression-certificates.md",
+      "link": "compression-certificates.md#f4",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7923,
+          "last_line": 8017,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "Arb-v1",
+        "Integration-v1"
+      ],
+      "concrete_numerical_conclusion_requires_payload": true,
+      "certificate_gate_satisfied": false,
+      "scope_check": "all actual proof obligations plus byte identity imply complete table; success flag alone is insufficient",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "D1",
+      "module": "T-DENSITY",
+      "file": "signed-inertia-density.md",
+      "link": "signed-inertia-density.md#d1",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5194,
+          "last_line": 5251,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "codimension-two and pole signature rank-two inertia effects, no bounded pole norm assumption",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "D2",
+      "module": "T-DENSITY",
+      "file": "signed-inertia-density.md",
+      "link": "signed-inertia-density.md#d2",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 4563,
+          "last_line": 4655,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5268,
+          "last_line": 5293,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 7727,
+          "last_line": 7738,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "analytic nonzero symbol from negative first coefficient; zero set finite; C08",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": true
+    },
+    {
+      "anchor": "D3",
+      "module": "T-DENSITY",
+      "file": "signed-inertia-density.md",
+      "link": "signed-inertia-density.md#d3",
+      "proof_type": "THM",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5253,
+          "last_line": 5266,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5295,
+          "last_line": 5338,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [
+        "Gray-Toeplitz"
+      ],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "signed proportions and zero nullity density; rho_minus positivity not asserted",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": true
+    },
+    {
+      "anchor": "D4",
+      "module": "T-DENSITY",
+      "file": "signed-inertia-density.md",
+      "link": "signed-inertia-density.md#d4",
+      "proof_type": "THM-COND",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5340,
+          "last_line": 5380,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": true,
+      "certificate_gate_satisfied": false,
+      "scope_check": "one actual strict finite negative direction gives open negative arc and rho_minus > 0",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    },
+    {
+      "anchor": "D5",
+      "module": "T-DENSITY",
+      "file": "signed-inertia-density.md",
+      "link": "signed-inertia-density.md#d5",
+      "proof_type": "PLAN",
+      "formal_record": false,
+      "audit_state": "awaiting-stage-five",
+      "source_spans": [
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 5361,
+          "last_line": 5380,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 8012,
+          "last_line": 8017,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        },
+        {
+          "source": "FTA",
+          "path": "finite-type-trace-anomalies.tex",
+          "first_line": 8170,
+          "last_line": 8188,
+          "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff"
+        }
+      ],
+      "external_inputs": [],
+      "concrete_numerical_conclusion_requires_payload": false,
+      "certificate_gate_satisfied": null,
+      "scope_check": "minimal dependency split; no actual density value or effective threshold or global RH result",
+      "scope_check_requires_full_manuscript_hypotheses": true,
+      "derived_step_disclosed": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "command": [
+    "pdflatex",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-file-line-error",
+    "-recorder",
+    "-jobname=Euler-Gamma-revised",
+    "\\pdfmapfile{+yhmath.map}\\pdfmapfile{+cm-super-ts1.map}\\input{Euler-Gamma-revised.tex}"
+  ],
+  "auxiliary_files_stable": true,
+  "page_count": 79,
+  "overfull_hbox": 0,
+  "overfull_vbox": 0,
+  "underfull_hbox": 0,
+  "underfull_vbox": 10,
+  "undefined_references": false,
+  "multiply_defined_labels": false,
+  "rerun_warnings": false,
+  "warning_lines": [
+    "Package hyperref Warning: Token not allowed in a PDF string (Unicode):",
+    "Package hyperref Warning: Token not allowed in a PDF string (Unicode):"
+  ],
+  "type3_fonts": 0,
+  "tex_engine": "pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)",
+  "kind": "actual_english_manuscript_build",
+  "date_utc": "2026-10-18",
+  "paper_revision": "EG-TEX-1",
+  "tex": {
+    "repository_path": "route-c/papers/Orthogonal Polynomials of the Semilocal Euler-Gamma Measure-Effective Reconstruction of the Weil Form and an Arcsine Limit Theorem at the Prime Two.tex",
+    "size_bytes": 223470,
+    "sha256": "b4669f985565850f402a94e250d5ab0661caf9b6efcd313a665ea9a0143f90e3",
+    "git_blob_sha": "111388abc61af6b847a722ffc11b601949b5c438"
+  },
+  "pdf": {
+    "delivery_filename": "Euler-Gamma-revised.pdf",
+    "size_bytes": 751799,
+    "sha256": "894501027f444e75589eea9749bfffedd02ad703b169b85bf98c9c74e4f0fad2",
+    "git_blob_sha": "4f15ff4635f3b105e53a6a208cccd9f106fc0b34",
+    "in_repository": false
+  },
+  "final_compile_passes": [
+    {
+      "pass": 1,
+      "returncode": 0
+    },
+    {
+      "pass": 2,
+      "returncode": 0
+    }
+  ],
+  "errors": 0,
+  "baseline": {
+    "tex": {
+      "size_bytes": 146023,
+      "sha256": "dc7bc6a2ce5b07c84f03e442bd24676637b52b47fb94b2e2e3a21eb6c2ba9220",
+      "git_blob_sha": "e693a114aef42a72ba18644f0cfe150996aabca0"
+    },
+    "page_count": 51,
+    "underfull_vbox": 8,
+    "hyperref_metadata_warnings": 2,
+    "overfull_hbox": 0,
+    "overfull_vbox": 0
+  },
+  "warning_disposition": "All 10 underfull pages were visually checked. Both hyperref unskip metadata warnings also occur in the unchanged baseline. No visible blocking defect.",
+  "visual_review": "../../reviews/2026-10-18/layout-independent.md",
+  "dependencies": "DEPENDENCIES.json",
+  "reproduction": {
+    "engine": "pdflatex",
+    "class": "aomart 2026/08/12 v1.38",
+    "notes": [
+      "The actual driver explicitly loads yhmath.map and cm-super-ts1.map and inputs an unchanged copy of the canonical TeX under the short filename Euler-Gamma-revised.tex.",
+      "With the listed class, packages and font maps installed, compile using pdflatex repeatedly until auxiliary files stabilize. The source uses its existing in-file bibliography.",
+      "PDF byte identity includes build metadata; mathematical-source identity and page/layout checks are separately recorded."
+    ]
+  }
+}

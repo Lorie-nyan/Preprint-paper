@@ -1,0 +1,2889 @@
+% !TeX program = xelatex
+% 中文数学论文正式稿，2026-10-17；原始资料固定版本与本次迁移见论文外来源映射。
+% Repository destination: route-a/papers/.
+\documentclass[twoside,final]{aomart}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amssymb,mathtools,mathrsfs}
+\usepackage{needspace}\usepackage{enumitem}\usepackage{booktabs,longtable,array}
+
+% 保持与 MT 相同的首页版权空置和作者声明脚注机制。
+\copyrightnote{}
+\makeatletter
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyhead[C]{\scriptsize\shorttitle}%
+  \fancyhead[R]{\footnotesize\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}}
+\makeatother
+
+% 奇数页页码在右，偶数页页码在左；所有页脚留空。
+\fancypagestyle{nxbody}{%
+  \fancyhf{}%
+  \fancyhead[CO]{\scriptsize\shorttitle}%
+  \fancyhead[CE]{\scriptsize\MakeUppercase\shortauthors}%
+  \fancyhead[RO,LE]{\footnotesize\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[RO,LE]{\footnotesize\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}}
+\setlength{\headheight}{18pt}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+ {1.4ex plus .3ex minus .2ex}{.6ex plus .2ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\AtBeginDocument{\pagestyle{nxbody}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+
+\newtheoremstyle{cnplain}{8pt}{8pt}{\normalfont}{}{\bfseries}{.}{0.6em}{}
+\theoremstyle{cnplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Qq}{\mathcal Q}
+\newcommand{\FF}{\mathscr F}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rankone}[2]{\lvert #1\rangle\langle #2\rvert}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{problem}[theorem]{问题}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\title[完整 Weil 算子的基态宇称与无交叉]
+{完整半局部 Weil 算子的基态宇称与无交叉：\\
+既有结果、比较机制及其障碍}
+
+% 作者信息与声明逐字沿用指定 MT 原稿，不复制旧关键词、MSC 或摘要。
+\author{Chen Guo}
+\address{No. 2 Yangwangling Street, Yangling Town, Yingcheng, Xiaogan, Hubei 432400, China}
+\email{loc-re@outlook.com}
+\thanks{The author is an independent researcher and declares no conflict of interest.}
+\hypersetup{unicode=true,pdfauthor={Chen Guo},
+  pdftitle={完整半局部 Weil 算子的基态宇称与无交叉：既有结果、比较机制及其障碍},
+  colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+
+
+
+\begin{document}
+\begin{abstract}
+本文系统整理完整半局部 Weil 算子的基态宇称与无交叉问题。建立完整有符号 Schur 与残差证书、首次接触前的真实响应恒等式，并确定偶型模收缩的精确参数边界。给出无宇称实零点机制、实际候选的域与阈值下降，分析有限截断、冻结原子、热机制及增长窗口中的障碍。已有去极点与重数转移结果作为输入；全参数无交叉和真实基态方向识别仍需额外估计。
+\end{abstract}
+\maketitle
+\pagestyle{nxbody}
+
+
+\section{引言}\label{sec:introduction}
+
+半局部 Weil 型把阿基米德项、窗口中有效的素数幂和平凡极点贡献放在同一个
+下有界闭型中。其谱底问题包含两个不同层次：一是完整算子的偶、奇扇区
+是否会相遇，二是某个可计算的 prolate 或求和候选是否代表真实最低方向。
+两者相互关联，却不能通过一个候选的近零性质相互替代。
+关于半局部谱实现、矩阵与实零点的背景，见\cite{CC21,CCM25,CvS25}。
+
+去极点族的全参数单偶基态已经由\cite[PF-GROUND]{GuoPF}确立。
+完整算子加回的秩二项却在偶扇区为正，在奇扇区为负。
+它既改变谱序，也破坏把原来正锥论证直接搬回完整型的可能性。
+另一方面，\cite[定理1.3、1.4]{GuoMT}已将全参数 NX、全参数最低特征值单重
+与全参数 simple-even 统一起来。本文以该等价为输入，而将实际比较的任务
+集中到完整真素数族的两个谱底 $\epsilon_+(a),\epsilon_-(a)$。
+
+本文是一篇围绕同一未决问题组织的长篇研究论文。它将谱比较、真实候选、
+有符号外尾和首次接触的论证写成自足的数学机制，给出其适用边界，
+并将尚未获得的真算术估计与已经完成的泛函分析归约分开。
+为便于陈述，下列定理预用第\ref{sec:objects}节的完整闭型记号。
+它给出本文三项主要机制；每项都有后文证明，而不将全参数 NX 列为已证结论。
+
+\Needspace{8\baselineskip}
+\begin{theorem}[完整比较、接触响应与模收缩边界]\label{intro:main}
+令 $a=\log\lambda>0$，$M_a^\pm$ 为完整真素数算子的宇称限制。
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item 取单位偶向量 $v\in\Qq_a$，$t=q_a[v]$。
+设有限维 $U\subset\Dom M_a^-$，$F=U^\perp$，完整奇型在 $F$ 上减去
+$t$ 后的表示算子满足 $D\ge gI>0$。置
+$H=\Pi_UM_a^-|_U$、$K=\Pi_FM_a^-|_U$。则
+\begin{equation}\label{intro:schur}
+ \epsilon_-(a)>t\quad\Longleftrightarrow\quad
+ S=H-tI-K^*D^{-1}K\succ0.
+\end{equation}
+对 $Y:U\to\Dom D$，令 $E=K-DY$，有精确恒等式
+\[
+ K^*D^{-1}K=Y^*K+K^*Y-Y^*DY+E^*D^{-1}E.
+\]
+因此，用 $g^{-1}E^*E$ 控制最后一项可得严格有限维充分证书。
+这项结论也有只要求 $U$ 在型域内的弱解版本。
+
+\item 若完整真素数族存在首次接触参数 $a_*$，则对 $a<a_*$，
+令 $\varphi_a$ 是实单位偶基态，以
+$m(a)=\ip\one{\varphi_a}>0$ 固定符号。用第\ref{sec:contact}节的
+原函数 $J_a$ 与真实奇缺陷向量 $r_a$，有
+\begin{equation}\label{intro:response}
+ (M_a^--\epsilon_+(a))^{-1}r_a
+ =-\frac{J_a\varphi_a}{m(a)},\qquad
+ \left\|\left((M_a^--\epsilon_+(a))^{-1}r_a\right)'\right\|
+ =\frac1{m(a)}.
+\end{equation}
+并且 $\|J_a\varphi_a\|$ 在充分靠近 $a_*$ 时有正下界。
+这把均值非塌缩转化为真实强迫响应的控制，而非声称已经取得这种控制。
+
+\item 令 $\rho>1$ 为 $\rho^3=\rho+1$ 的实根。
+完整偶型满足
+\begin{equation}\label{intro:modulus}
+ q_a[|f|]\le q_a[f]\quad\text{对所有实偶 }f\in\Qq_a
+\end{equation}
+当且仅当 $0<a\le\log\rho$。
+在此范围内偶底单重且可取非负；对每个 $a>\log\rho$，存在实偶、
+光滑紧支撑且均值为零的 $f$，使\eqref{intro:modulus}严格反向。
+\end{enumerate}
+\end{theorem}
+
+第一项由定理\ref{cmp:fullschur}、\ref{cmp:residual}证明。
+第二项由定理\ref{contact:response}及其接触紧性证明。
+第三项即定理\ref{contact:modulus}。
+模收缩的边界涉及整个偶型域，反例不是实际基态变号的例子。
+它与全空间解析锚点 $2a\le\log\rho$ 也不是同一个参数范围。
+
+辅助结果同样承担明确任务：第\ref{sec:realzeros}节证明无宇称的
+单重极端向量实根定理，并将它沿型 Galerkin 极限传到完整单底；
+第\ref{sp:section}节给出秩一判据的完整析取和有限单重性不能反向上传的反例；
+定理\ref{cmp:ritz}量化实际偶残差平面的严格下降；
+定理\ref{obs:finite-atoms}证明固定有限原子冻结后大尺度必然奇赢，
+从而要求全参数方案真正消费随窗口增长的素数信息。
+附录\ref{aux:section}处理反射角点的非紧核，避免把指数秩一和误作紧算子。
+这些结果解释了既有方法的有效部分，也定位了剩下的定量障碍。
+
+\subsection{章节路线}
+第\ref{sec:objects}节固定完整对象、型域与已证外部接口。
+第\ref{sp:section}节讨论半线折叠、负秩一与正秩一谱序判据、有限矩证书及截断极限。
+第\ref{sec:realzeros}节给出实零点机制及其定量局限。
+第\ref{sec:comparison}节核对实际 prolate 求和候选、域与完整外尾，
+建立有符号 Schur／残差层级，并分析实际偶阈值下降和改变保留核的预算。
+第\ref{sec:contact}节研究首次接触的全谱簇、真实响应与均值塌缩。
+第\ref{sec:obstructions}节给出冻结、热机制及有限秩控制对象，
+第\ref{sec:certificates}节说明有限窗口认证怎样覆盖完整算子。
+最后，第\ref{sec:interfaces}节区分近零簇、真实基态识别与零点出口，
+并用明确的未决命题收束全参数任务。附录补齐角核的谱论细节。
+
+
+\section{共同对象与已经确立的接口}\label{sec:objects}
+
+取 $a>0$，$I_a=(-a,a)$，$\Hh_a=\Hh=L^2(I_a,\dd x)$，内积对第二变量线性；
+$\widetilde v$ 表示零延拓，单位 Fourier 变换约定为
+\[
+ (\FF f)(t)=(2\pi)^{-1/2}\int_\R f(x)e^{-itx}\,\dd x.
+\]
+令 $\psi=\Gamma'/\Gamma$，$\Theta(t)=\operatorname{Re}\psi(1/4+it/2)-\log\pi$。
+对有限实原子表 $\mathfrak c=\{(\ell_j,c_j):0<\ell_j\le2a\}$，置
+\begin{align}
+ m_{a,\mathfrak c}(t)&=\Theta(t)-2\sum_jc_j\cos(t\ell_j),\label{eq:multiplier}\\
+ (\Pi_av)(x)&=\int_{-a}^a2\cosh\frac{x-y}{2}\,v(y)\,\dd y.
+\end{align}
+在共同型域
+\begin{equation}\label{eq:common-domain}
+ \Qq_a=\Qq=\left\{v\in\Hh:\int_\R\log(e+|t|)|\FF\widetilde v(t)|^2\,\dd t<\infty\right\}
+\end{equation}
+上定义完整 Hermitian 型
+\begin{equation}\label{eq:complete-form}
+ q_{a,\mathfrak c}(v,w)=\int_\R m_{a,\mathfrak c}(t)
+ \overline{\FF\widetilde v(t)}\FF\widetilde w(t)\,\dd t+\ip v{\Pi_aw}.
+\end{equation}
+写 $q[v]=q(v,v)$。完整真素数族是
+\begin{equation}\label{eq:true-primes}
+ a=\log\lambda,\quad \lambda>1,\qquad
+ (\ell_n,c_n)=\left(\log n,\frac{\Lambda(n)}{\sqrt n}\right),\quad 1<n\le e^{2a}.
+\end{equation}
+其中 $\Lambda$ 是 von Mangoldt 函数，零权项可以略去。将真素数族的型记为
+$q_a=q_\lambda$，其自伴实现记为 $A_a=A_\lambda$；两种下标在本文始终表示同一对象；比较章无宇称上标时也写 $M_\lambda=A_\lambda$。
+一般原子表只用于说明哪些论证依赖算术，以及构造比较方法的适用边界；
+除非明确说明，本文的全参数目标总是指\eqref{eq:true-primes}。
+
+由 digamma 的积分表示，
+\begin{equation}\label{eq:levy-density}
+ \begin{aligned}
+ \Theta(t)-\Theta(0)&=2\int_0^\infty(1-\cos(tu))\nu(u)\,\dd u,
+ &\nu(u)&=\frac{e^{u/2}}{2\sinh u},\\
+ \Theta(t)&=\log(e+|t|)+O(1).
+ \end{aligned}
+\end{equation}
+因此有限原子和极点都是对数闭型的有界扰动。
+本文使用以下已建立的实现事实：型\eqref{eq:complete-form}稠密、下有界、闭，
+型域紧嵌入 $\Hh$，$C_c^\infty(I_a)$ 及三角多项式都是型核心；
+对应的自伴算子具有紧预解。其证明见\cite[第2节]{GuoMT}及
+\cite[第3节]{CCM25}。型核心只说明型范数稠密，不能凭此把任意压缩写成
+$P_NA_aP_N$；后一个表达式还要求压缩空间在算子域内。
+
+反射 $Rv(x)=v(-x)$ 保持型，令 $\Hh^\pm=\ker(R\mp1)$，
+$M_a^\pm=A_a|_{\Hh^\pm}$。记
+\begin{equation}\label{eq:sector-bottoms}
+ \epsilon_\pm(a)=\min\Sp M_a^\pm,\qquad
+ \theta_0(a)=\min\{\epsilon_+(a),\epsilon_-(a)\}.
+\end{equation}
+去极点型和算子分别为
+$q_a^\circ=q_a-\ip{\cdot}{\Pi_a\cdot}$ 和 $A_a^\circ$。
+文献\cite[PF-GROUND]{GuoPF}证明：对全部 $\lambda>1$，
+$A_\lambda^\circ$ 的最低特征值单重，基态可取严格正且偶。
+这是本文的外部输入；下文不重复证明。完整算子的极点符号在两扇区中相反，
+故不能把这个结论直接转移到 $A_\lambda$。
+
+\begin{definition}[全参数无交叉与单偶基态]\label{def:nx}
+本文用 $\mathrm{NX}$ 表示
+$\epsilon_+(a)\ne\epsilon_-(a)$ 对每个实 $a>0$ 成立；
+用 $\mathrm{GAP1}$ 或 simple-even 表示完整真素数族的最低特征值对每个
+实 $a>0$ 都单重且基态为偶。这里的 ``simple'' 是特征空间维数为一，
+不是整函数零点的单性；``even'' 也不含物理空间中不变号的断言。
+\end{definition}
+
+本文直接使用\cite[定理1.3、1.4]{GuoMT}：对固定有限实原子算子，
+底特征值单重当且仅当两个扇区谱底不等，单偶当且仅当
+$\epsilon_+<\epsilon_-$；对完整真素数\emph{全族}，
+NX、全参数单重、GAP1 三者等价。这一全局结论使用参数连续性和小参数锚点，
+不是说单个参数的单重性自动选中偶扇区。
+本文引用该等价而不重证；实际未闭合的目标只有完整真素数族的严格谱序。
+
+还需区分三个对象：prolate 向量是有限 Fourier 算子的本征函数；
+其半局部求和像是完整 Weil 型的候选；$\varphi_a$ 则专指完整算子的真实本征函数。
+一个候选的 Rayleigh 商是上界，一个有限压缩的第二本征值仍然是上界。
+只有覆盖完整补空间的下界，才足以排除更低方向。
+
+
+\section{完整算子的谱序：精确判据与有限逼近的边界}\label{sp:section}
+
+本节固定 $a=\log\lambda>0$，在 $\mathcal H=L^2(-a,a)$ 上讨论
+完整算子 $A_\lambda$，并记删去两极点后的算子为 $A_\lambda^\circ$。
+其共同型域记为 $\mathcal Q_a$。这里的删极点操作是从整个闭型中
+减去一个有界秩二型，并非把完整型限制到两个极点泛函的共同零化子。
+去极点算子的基态单重、严格正且偶，以及本节使用的闭性、紧预解和
+对数权型域，均取自去极点论文\cite{GuoPF}；以下不重复其证明。
+本节的目的在于精确说明：加回极点后，哪一个标量量真正决定谱序，
+哪些条件只是充分条件，以及有限维结论在什么意义下能够
+传递到完整算子。
+
+\subsection{两极点的符号与半线折叠}\label{sp:folding}
+
+令 $R u(x)=u(-x)$，$\mathcal H^\pm=\ker(R\mp1)$，并设
+\begin{equation}\label{sp:pole-vectors}
+ e_\pm(x)=e^{\pm x/2},\qquad
+ P(x)=2\cosh(x/2),\qquad N(x)=2\sinh(x/2).
+\end{equation}
+采用内积对第二变量线性的约定。完整型与去极点型满足
+\begin{equation}\label{sp:pole-decomposition}
+ q_\lambda[u]=q_\lambda^\circ[u]
+       +\frac12\abs{\ip{P}{u}}^2-\frac12\abs{\ip{N}{u}}^2,
+       \qquad u\in\mathcal Q_a.
+\end{equation}
+因而，若 $A_\lambda^{\circ,\pm}$ 表示去极点算子的宇称限制，则
+\begin{equation}\label{sp:sector-operators}
+ M_\lambda^+=A_\lambda^{\circ,+}+\tfrac12\rankone{P}{P},\qquad
+ M_\lambda^-=A_\lambda^{\circ,-}-\tfrac12\rankone{N}{N},\qquad
+ \epsilon_\pm=\min\Sp M_\lambda^\pm .
+\end{equation}
+极点在偶块中抬高能量，在奇块中压低能量。它既不是非负扰动，
+也不是维持原函数正锥的保正扰动。尤其，去极点的 simple-even
+结论并不直接比较 $\epsilon_+$ 与 $\epsilon_-$。
+由直接积分，
+\begin{equation}\label{sp:pole-norms}
+ \norm P^2=4(\sinh a+a),\qquad
+ \norm N^2=4(\sinh a-a),\qquad
+ \ip{e_+}{e_-}=2a .
+\end{equation}
+
+下面把两个宇称块折叠到同一半区间。对支撑在 $[0,a]$ 的实函数
+$w$，仍用 $w$ 表示其零延拓，置
+\[
+ \widehat w(t)=\int_0^a w(x)e^{itx}\,\dd x,
+\]
+\[
+ \mathcal Q_{a,\mathrm h}=\left\{w\in L^2(0,a):
+  \int_\R\abs{\widehat w(t)}^2\log(2+\abs t)\,\dd t<\infty\right\}.
+\]
+实相关与卷积分别记为
+\[
+ (u\star v^*)(s)=\int_\R u(x)v(x+s)\,\dd x,
+ \qquad (u*v)(s)=\int_\R u(x)v(s-x)\,\dd x .
+\]
+若 $g$ 连续、紧支撑，且其 Fourier 变换满足相应的对数可积条件，定义
+\begin{align}\label{sp:weil-functional}
+ \mathcal W(g)={}&\widehat g(i/2)+\widehat g(-i/2)
+   -\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+       \{g(\log n)+g(-\log n)\}\notag\\
+ &+\frac1{2\pi}\int_\R\widehat g(t)\Theta(t)\,\dd t,
+ \qquad
+ \Theta(t)=\operatorname{Re}\psi(\tfrac14+\tfrac{it}2)-\log\pi .
+\end{align}
+这里的素数和实际为有限和，$\Theta$ 实且偶，且
+$\abs{\Theta(t)}\le C\log(2+\abs t)$。
+对实 $u,v\in\mathcal Q_a$，完整型的相关表示为
+$q_\lambda(u,v)=\mathcal W(u\star v^*)$；这是完整型的定义式按相关
+展开后的同一恒等式，并未使用 RH 或零点侧的正性。
+
+\begin{proposition}[半线 Toeplitz--Hankel 恒等式]\label{sp:halfline}
+ 对实 $w\in\mathcal Q_{a,\mathrm h}$，令
+ $E_+w(x)=w(\abs x)$、$E_-w(x)=\operatorname{sgn}(x)w(\abs x)$。
+ 则 $E_\pm w\in\mathcal Q_a$，并且
+ \begin{equation}\label{sp:fold-identity}
+  \norm{E_\pm w}^2=2\norm w^2,\qquad
+  q_\lambda[E_\pm w]=2\{\mathsf T[w]\pm\mathsf X[w]\},
+ \end{equation}
+ 其中 $\mathsf T[w]=\mathcal W(w\star w^*)$、
+ $\mathsf X[w]=\mathcal W(w*w)$。具体地，令
+ $c_n=\Lambda(n)/\sqrt n$、$p_\pm=\int_0^a w(x)e^{\pm x/2}\,\dd x$，则
+ \begin{align}\label{sp:halfline-T}
+ \mathsf T[w]={}&2p_+p_-
+    -2\sum_{\log n<a}c_n\int_0^{a-\log n}w(x)w(x+\log n)\,\dd x\notag\\
+    &+\frac1{2\pi}\int_\R\abs{\widehat w(t)}^2\Theta(t)\,\dd t,\\
+ \mathsf X[w]={}&p_+^2+p_-^2
+    -\sum_{\log n<2a}c_n(w*w)(\log n)
+    +\frac1{2\pi}\int_\R\widehat w(t)^2\Theta(t)\,\dd t .
+       \label{sp:halfline-X}
+ \end{align}
+ 两个扇区有同一半线变分描述
+ \begin{equation}\label{sp:halfline-variational}
+ \epsilon_\pm=
+ \inf_{\substack{0\ne w\in\mathcal Q_{a,\mathrm h}\\ w\ \mathrm{real}}}
+ \frac{\mathsf T[w]\pm\mathsf X[w]}{\norm w^2}
+ =\inf_{\substack{0\ne w\in BV[0,a]\\ w\ \mathrm{real}}}
+ \frac{\mathsf T[w]\pm\mathsf X[w]}{\norm w^2}.
+ \end{equation}
+\end{proposition}
+
+\begin{proof}
+ 由 $\widehat{E_\pm w}(t)=\widehat w(t)\pm\widehat w(-t)$ 及
+ 对数权的偶性，$E_\pm w$ 属于型域。写 $\check w(x)=w(-x)$，则
+ $E_\pm w=w\pm\check w$，相关的四项展开给出
+ \[
+ (E_\pm w)\star(E_\pm w)^*
+ =2(w\star w^*)\pm\{w*w+(w*w)^\vee\},\qquad g^\vee(s)=g(-s).
+ \]
+ $\mathcal W$ 的定义式表明 $\mathcal W(g^\vee)=\mathcal W(g)$，故得
+ \eqref{sp:fold-identity}。所有积分都由对数权 Cauchy--Schwarz
+ 绝对收敛；相关与卷积连续且紧支撑，因此可以对上述恒等式作用
+ $\mathcal W$。把它的三项分别代入，即得
+ \eqref{sp:halfline-T}--\eqref{sp:halfline-X}。
+ 位于支撑最外端的原子贡献为零，故严格不等号的写法没有遗漏端点项。
+
+ 最后，闭型是实的，故对实 $u,v$ 有
+ $q_\lambda[u+iv]=q_\lambda[u]+q_\lambda[v]$，范数平方亦相加。
+ 因此谱底的下确界可以只在实函数上取。反射保持型域和型范数，
+ 宇称投影把三角多项式型核心送到相应扇区的型核心；其半线限制是
+ $BV[0,a]$ 函数。另一方面，$BV$ 函数分部积分给出
+ $\abs{\widehat w(t)}\le C\min(1,\abs t^{-1})$，所以
+ $BV[0,a]\subset\mathcal Q_{a,\mathrm h}$。于是在型核心、
+ $E_\pm BV[0,a]$、$E_\pm\mathcal Q_{a,\mathrm h}$ 和整个扇区型域上
+ 依次取下确界，所得首尾相同，所有中间值也相同。
+\end{proof}
+
+\begin{corollary}[夹逼中的因子 $2$]\label{sp:hankel-sandwich}
+ 假设 $\mathsf T\pm\mathsf X$ 的两个极小值分别由单位半线函数
+ $w_\pm$ 取得，则
+ \begin{equation}\label{sp:hankel-sandwich-eq}
+  2\mathsf X[w_+]\le\epsilon_+-\epsilon_-
+                 \le2\mathsf X[w_-].
+ \end{equation}
+ 尤其，$\mathsf X[w_-]<0$ 是 $\epsilon_+<\epsilon_-$ 的充分条件。
+ 即使不假设半线极小值可达，若对全部半线型域有
+ $h_{\min}\norm w^2\le\mathsf X[w]\le h_{\max}\norm w^2$，则仍有
+ $2h_{\min}\le\epsilon_+-\epsilon_-\le2h_{\max}$。
+\end{corollary}
+\begin{proof}
+ 把 $w_+$ 代入奇扇区的变分问题，得
+ $\epsilon_-\le\mathsf T[w_+]-\mathsf X[w_+]
+ =\epsilon_+-2\mathsf X[w_+]$；把 $w_-$ 代入偶扇区给出另一边。
+ 一般型界则由
+ $\mathsf T+\mathsf X=(\mathsf T-\mathsf X)+2\mathsf X$
+ 和相反恒等式直接取下确界。
+\end{proof}
+
+这里 $\mathsf X$ 同时包含正极点项、阿基米德项和反射素数项，
+不能仅因 $\mathsf T$ 有 Toeplitz 结构就给它指定符号。
+此外，一个任意奇试验函数 $w$ 满足
+$\mathsf T[w]+\mathsf X[w]<\mathsf T[w]-\mathsf X[w]$，只说明
+偶谱底低于这个奇试验值；除非 $w$ 是奇极小元，仍不能据此比较
+两个谱底。式 \eqref{sp:hankel-sandwich-eq} 精确保留了这一量词。
+
+\subsection{负秩一的完整 Birman--Schwinger 判据}\label{sp:bs-subsection}
+
+负秩一结构可以不经反射正性或端点泛函，直接给出完整的谱序判据。
+先陈述一个一般事实，以便把严格性和型域问题一并说明。
+
+\begin{theorem}[负秩一谱底的三分法]\label{sp:bs-general}
+ 设 $B$ 是半有界自伴算子，具有紧预解；$v\in\mathcal H$、
+ $\gamma>0$，$M=B-\gamma\rankone{v}{v}$。
+ 令 $\alpha=\min\Sp B$、$\beta=\min\Sp M$。
+ 对 $E<\alpha$ 定义
+ \[
+ G(E)=\gamma\ip{v}{(B-E)^{-1}v}.
+ \]
+ 则
+ \begin{equation}\label{sp:bs-trichotomy}
+ \begin{array}{lll}
+ E<\beta&\Longleftrightarrow&G(E)<1,\\
+ E=\beta&\Longleftrightarrow&G(E)=1,\\
+ E>\beta&\Longleftrightarrow&G(E)>1.
+ \end{array}
+ \end{equation}
+ 第二行出现时，$\beta$ 是单重特征值，本征向量正比于
+ $(B-E)^{-1}v$。对任意实数 $E$，有不要求先验 $E<\alpha$ 的等价式
+ \begin{equation}\label{sp:bs-exact}
+ E<\beta\quad\Longleftrightarrow\quad
+       E<\alpha\ \text{且}\ G(E)<1 .
+ \end{equation}
+\end{theorem}
+
+\begin{proof}
+ 有界秩一扰动不改变型域和算子域；$M$ 也半有界且预解紧。
+ 固定 $E<\alpha$，令 $T=B-E\ge(\alpha-E)1$。
+ 对 $u\in\Dom T^{1/2}$，取 $z=T^{1/2}u$、$w=T^{-1/2}v$。
+ 此变换把型域双射到 $\mathcal H$，且
+ \begin{equation}\label{sp:bs-factor}
+  \ip{u}{(M-E)u}_{\mathrm{form}}
+       =\norm z^2-\gamma\abs{\ip{w}{z}}^2.
+ \end{equation}
+ 若 $G(E)=\gamma\norm w^2<1$，右边至少为
+ $(1-G(E))\norm z^2\ge(1-G(E))(\alpha-E)\norm u^2$，
+ 故 $\beta>E$。若 $G(E)>1$，取 $z=w$，右边严格为负，故
+ $\beta<E$。若 $G(E)=1$，右边非负，其零空间恰是一维的
+ $\C w$；对应 $u=T^{-1}v$，并且该向量属于 $\Dom B$，
+ 直接代入给出 $(M-E)u=0$。这同时证明 $\beta=E$ 及其单重性。
+ 反方向由这三个互斥且穷尽的情况得出。
+
+ 对一般 $E$，若 $E<\beta$，由型序 $M\le B$ 得
+ $\beta\le\alpha$，所以 $E<\alpha$，继而应用已证三分法。
+ 另一方向已经包含在其中。
+\end{proof}
+
+\begin{corollary}[完整扇区谱序的充要条件]\label{sp:bs-weil}
+ 记 $\alpha_- =\min\Sp A_\lambda^{\circ,-}$。
+ 则对每个固定 $\lambda>1$，
+ \begin{equation}\label{sp:bs-weil-exact}
+ \boxed{\quad
+ \epsilon_+<\epsilon_-\quad\Longleftrightarrow\quad
+ \epsilon_+<\alpha_-,\qquad
+ \frac12\ip{N}{(A_\lambda^{\circ,-}-\epsilon_+)^{-1}N}<1 .\quad}
+ \end{equation}
+ 若已有可实现的偶试验上界 $t\ge\epsilon_+$，那么
+ \begin{equation}\label{sp:bs-trial}
+ t<\alpha_-,\qquad
+ \frac12\ip{N}{(A_\lambda^{\circ,-}-t)^{-1}N}<1
+ \end{equation}
+ 是 $\epsilon_+<\epsilon_-$ 的充分条件，而且事实上给出
+ $\epsilon_- >t$。
+\end{corollary}
+
+这条等价式把 $\epsilon_+$ 看作外部给定的实数，不需要预先证明
+偶基态与 $P$ 的重叠非零，也不需要偶块内部的第二特征值条件。
+其严格性是统一的型正定性：验证 $G(t)<1$ 后，式
+\eqref{sp:bs-factor} 给出整个奇型域的严格下界。
+相反，$G(t)=1$ 只说明奇谱底等于 $t$；只有另知
+$t=\epsilon_+$，它才是偶奇谱底的交叉。
+
+\begin{corollary}[仅用谱底与总质量的一阶界]\label{sp:bs-mass}
+ 若 $\underline\alpha\le\alpha_-$、$t\ge\epsilon_+$，且
+ \begin{equation}\label{sp:mass-test}
+ \frac12\norm N^2<\underline\alpha-t,
+ \end{equation}
+ 则 $\epsilon_- >t\ge\epsilon_+$。
+\end{corollary}
+\begin{proof}
+ 谱定理给
+ $\frac12\ip{N}{(A_\lambda^{\circ,-}-t)^{-1}N}
+ \le\norm N^2/[2(\underline\alpha-t)]<1$，再用
+ 推论 \ref{sp:bs-weil}。
+\end{proof}
+
+这一充分条件只保留奇谱测度的总质量，丢弃了它在不同能级上的分布。
+条件失效不能推出谱序反向，更不能推出 NX 失效。
+同样，负秩一扰动的谱底也并非无条件单重：若 $N$ 与去极点奇基态
+空间正交，扰动可能保留原谱底。若该重叠非零，则取其投影方向作
+试验函数，即有 $\epsilon_-<\alpha_-$；此时定理
+\ref{sp:bs-general} 表明新谱底确为单重的久期根。
+
+\subsection{极点盲平面的前提与作用}\label{sp:blind-subsection}
+
+对于实函数，极点型还存在另一种精确消去方式：
+\begin{equation}\label{sp:blind-identity}
+ \Pi[u]=2\ip{e_+}{u}\ip{e_-}{u}.
+\end{equation}
+因此该实二次型的零锥是 $e_+^\perp\cup e_-^\perp$。
+应注意两项限制：第一，这不是算子核的描述，
+$\ker\Pi=\{e_+,e_-\}^\perp$；第二，对复函数二次型等于
+$2\operatorname{Re}(\overline{\ip{e_+}{u}}\ip{e_-}{u})$，
+其零锥比两个复超平面的并更大。下面的变分论证只用实子空间，
+而实性不改变谱底。
+
+记 $\mu_1$、$\mu_2$ 为 $A_\lambda^{\circ,+}$ 的前两个相异特征值。
+去极点定理\cite{GuoPF}保证 $\mu_1$ 单重，其基态与严格正函数
+$P$ 的重叠非零。定义
+\begin{equation}\label{sp:blind-number}
+ \nu=\inf_{\substack{0\ne u\in\mathcal Q_a\\ \ip{e_+}{u}=0}}
+                \frac{q_\lambda^\circ[u]}{\norm u^2}.
+\end{equation}
+约束子空间的型嵌入紧，故该下确界可达；且因极点型在此消失，
+用 $q_\lambda$ 替换 $q_\lambda^\circ$ 得到同一个数。
+
+\begin{proposition}[盲平面判据]\label{sp:blind}
+ 在附加假设 $\epsilon_+<\mu_2$ 下，
+ \begin{equation}\label{sp:blind-test}
+  \epsilon_+<\epsilon_-\quad\Longleftrightarrow\quad\epsilon_+<\nu .
+ \end{equation}
+\end{proposition}
+\begin{proof}
+ 首先 $\mu_1<\epsilon_+$：若正秩一扰动后底仍等于 $\mu_1$，
+ 达到底的单位向量既必须是去极点基态，又必须与 $P$ 正交，矛盾。
+ 因而，在 $\epsilon_+<\mu_2$ 下，偶基态 $\phi_+$ 必有
+ $p=\ip{P}{\phi_+}\ne0$；否则它也是去极点偶算子的
+ $\epsilon_+$ 本征向量，而 $(\mu_1,\mu_2)$ 内没有该算子的谱。
+
+ 若 $\epsilon_-\le\epsilon_+$，取实单位奇基态 $\phi_-$，置
+ $n=\ip{N}{\phi_-}$ 及 $u=n\phi_+-p\phi_-$。
+ 它非零且与 $e_+$ 正交。宇称正交及两个秩一项的相消给出
+ \[
+ q_\lambda^\circ[u]=n^2\epsilon_++p^2\epsilon_-,\qquad
+ \norm u^2=n^2+p^2,
+ \]
+ 因而 $\nu\le\epsilon_+$。
+
+ 反过来，若 $\nu\le\epsilon_+$，取相应单位实极小元
+ $u=u_e+u_o$。约束给
+ $\ip{P}{u_e}+\ip{N}{u_o}=0$，故
+ \[
+ q_\lambda^\circ[u]=q_\lambda[u_e]+q_\lambda[u_o]
+ \ge\epsilon_+\norm{u_e}^2+\epsilon_-\norm{u_o}^2.
+ \]
+ 若 $u_o\ne0$，即得 $\epsilon_-\le\epsilon_+$。
+ 若 $u_o=0$，则 $u_e\perp P$，上式取等表明它是完整偶基态，
+ 与第一段证明的非零重叠矛盾。于是两个逆否命题均成立。
+\end{proof}
+
+盲平面条件与 Birman--Schwinger 条件有不同的适用前提。
+前者的逆向必须排除一个与 $P$ 正交的偶基态；后者直接分析奇块，
+完全绕过这个排除义务。不能把前者的辅助假设移植为
+式 \eqref{sp:bs-weil-exact} 的必要输入。
+
+\begin{remark}[省去前提会失败]\label{sp:blind-counter}
+ 在 $\R^2_{\rm even}\oplus\R_{\rm odd}$ 上取
+ $A^\circ=\operatorname{diag}(0,1\mid10)$，$P=(4,0\mid0)$、
+ $N=(0,0\mid1/5)$。则
+ $M^+=\operatorname{diag}(8,1)$、$M^-=10-1/50$，
+ 因而 $\epsilon_+=1<\epsilon_-$。可是偶向量 $(0,1\mid0)$
+ 属于 $e_+^\perp$，其中 $e_+=(P+N)/2$，所以
+ $\nu\le1=\epsilon_+$，式 \eqref{sp:blind-test} 的右边不成立。
+ 此例只否定省去重叠前提的抽象盲平面判据，不是实际 Weil 算子的反例。
+\end{remark}
+
+\subsection{正秩一久期方程的完整析取}\label{sp:positive-secular}
+
+偶块中的正秩一扰动还说明了另一种逻辑边界：一个便利的严格
+层间隙条件失败，并不等于基态简并。下面把端点处的全部分支列清。
+
+\begin{theorem}[正秩一抬底的三种情形]\label{sp:positive-rankone}
+ 设 $B$ 半有界、自伴且预解紧，最低特征值 $\mu_1$ 单重，
+ 下一相异特征值为 $\mu_2$，其重数为 $d$。
+ 对 $v\in\mathcal H$、$\gamma>0$，设最低本征空间上的质量
+ $m_1=\norm{\mathbf1_{\{\mu_1\}}(B)v}^2>0$，并记
+ $M=B+\gamma\rankone{v}{v}$、$\epsilon=\min\Sp M$。
+ 以 $m_\eta=\norm{\mathbf1_{\{\eta\}}(B)v}^2$ 记其谱质量，置
+ \begin{equation}\label{sp:secular-function}
+ F(E)=1+\gamma\sum_{\eta\in\Sp B}\frac{m_\eta}{\eta-E},
+       \qquad \mu_1<E<\mu_2.
+ \end{equation}
+ 恒有 $\mu_1<\epsilon\le\mu_2$。若 $m_{\mu_2}>0$，
+ 则 $F$ 在 $(\mu_1,\mu_2)$ 有唯一零点，且该点是 $\epsilon$，单重。
+ 若 $m_{\mu_2}=0$，定义有限实数
+ \begin{equation}\label{sp:secular-endpoint}
+ L=1+\gamma\sum_{\eta\ne\mu_2}\frac{m_\eta}{\eta-\mu_2}.
+ \end{equation}
+ 则恰有以下析取：
+ \begin{enumerate}
+ \item $L>0$：$F$ 在开区间内有唯一零点，$\epsilon<\mu_2$，且单重；
+ \item $L=0$：$\epsilon=\mu_2$，其重数恰为 $d+1$；
+ \item $L<0$：$\epsilon=\mu_2$，其重数恰为 $d$。
+ \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+ 正扰动给 $\epsilon\ge\mu_1$。取前两个本征向量张成的二维空间中
+ 一个与 $v$ 正交的非零向量，min--max 给 $\epsilon\le\mu_2$。
+ 若 $\epsilon=\mu_1$，达到底的向量须同时达到 $B$ 的底并与 $v$
+ 正交，与 $m_1>0$ 矛盾，故左边严格。
+
+ $\sum_\eta m_\eta=\norm v^2<\infty$，所以级数在开区间的紧子集上
+ 一致绝对收敛，可以求导，且
+ $F'(E)=\gamma\sum_\eta m_\eta/(\eta-E)^2>0$。
+ 左端极限为 $-\infty$。若 $m_{\mu_2}>0$，右端极限为
+ $+\infty$；否则右端极限是式 \eqref{sp:secular-endpoint}。
+ 因此开区间内的根恰如定理所述。
+
+ 对不在 $\Sp B$ 的 $E$，本征方程等价于
+ \[
+ u=-\gamma\ip{v}{u}(B-E)^{-1}v .
+ \]
+ 非零解必有 $\ip{v}{u}\ne0$，于是存在解当且仅当 $F(E)=0$，
+ 且解空间一维。这证明所有内点结论；没有内点根时，
+ $\epsilon$ 只能等于 $\mu_2$。
+
+ 剩下计算端点重数。设 $K=\ker(B-\mu_2)$，且 $m_{\mu_2}=0$，
+ 从而 $v\perp K$。在 $K^\perp$ 上的约化逆
+ $S=(B-\mu_2)^{-1}_{K^\perp}$ 有界并把 $K^\perp$ 送到 $\Dom B$。
+ 写 $u=k+h$，$k\in K$、$h\in K^\perp$。端点本征方程化为
+ $h=-\gamma\ip{v}{h}Sv$。非零的 $h$ 存在当且仅当
+ $1+\gamma\ip{v}{Sv}=L=0$；这时它们构成一条直线，
+ 并与 $K$ 正交。若 $L\ne0$，只能有 $h=0$。
+ 因此端点重数分别是 $d+1$ 与 $d$，证明完毕。
+\end{proof}
+
+对实际偶块，$B=A_\lambda^{\circ,+}$、$v=P$、$\gamma=1/2$。
+去极点定理保证 $m_1>0$。常用的便利条件
+\begin{equation}\label{sp:gap-sec}
+ \epsilon_+<\mu_2
+\end{equation}
+当然保证偶底单重；但定理 \ref{sp:positive-rankone} 表明，
+若它失败，还必须区别 $L=0$ 与 $L<0$，并保留 $\mu_2$ 原有的重数。
+不能把未证 \eqref{sp:gap-sec} 当成已发现偶底简并。
+
+\begin{remark}[层间隙失败而基态仍单重的精确模型]\label{sp:gap-counter}
+ 取 $B=\operatorname{diag}(0,1)$、$\gamma=1/2$、$v=(2,0)$。
+ 则 $M=\operatorname{diag}(2,1)$，$\epsilon=\mu_2=1$，基态单重，
+ 而 $m_{\mu_2}=0$、$L=1-2=-1$。
+ 相比之下，$v=(\sqrt2,0)$ 给 $M=I_2$，此时 $L=0$，底二重；
+ $v=(1,0)$ 给 $M=\operatorname{diag}(1/2,1)$，此时 $L=1/2>0$，
+ 底在开区间内。三种情形均由有理或根式数据精确实现。
+\end{remark}
+
+这些模型区分的是抽象条件，不改变实际算术族中的未决问题。
+尤其，本文没有把偶块内部的辅助非退化性另列为 NX 的必需目标；
+实际 NX、simple-even 与 GAP1 之间的最终接口仍采用重数转移论文
+\cite{GuoMT}的结论。这里保留一般秩一析取，是为了说明旧判据的
+准确适用范围，而非增加一个已经由该接口处理的独立义务。
+
+\subsection{有限阶矩能够认证什么}\label{sp:moments}
+
+Birman--Schwinger 数保留了实际奇谱测度，因而可由少量经过认证的
+矩得到上界。这里只需有限阶充分性，不需要预先证明所有高阶矩存在，
+也不需要整个矩问题的确定性。
+
+令 $t\ge\epsilon_+$、$\underline\alpha\le\alpha_-$，并假设
+$c=\underline\alpha-t>0$。算子
+$B=A_\lambda^{\circ,-}-\underline\alpha\ge0$ 关于 $N$ 的谱测度记为
+$\rho$。于是
+\begin{equation}\label{sp:resolvent-measure}
+ G(t)=\frac12\int_{[0,\infty)}\frac{\dd\rho(s)}{s+c}.
+\end{equation}
+
+\begin{proposition}[有限阶 Gauss--Radau 充分证书]\label{sp:radau}
+ 设 $k\ge1$，$\rho$ 的矩 $m_j=\int s^j\,\dd\rho(s)$
+ 对 $0\le j\le2k-2$ 有限，并已严格求得。
+ 假设得到节点 $s_0=0<s_1<\cdots<s_{k-1}$ 及非负权 $w_i$，
+ 对次数不超过 $2k-2$ 的多项式满足
+ \begin{equation}\label{sp:radau-exactness}
+  \int p(s)\,\dd\rho(s)=\sum_{i=0}^{k-1}w_i p(s_i).
+ \end{equation}
+ 则
+ \begin{equation}\label{sp:radau-test}
+ G(t)\le R_k:=\frac12\sum_{i=0}^{k-1}\frac{w_i}{s_i+c}.
+ \end{equation}
+ 因此 $R_k<1$ 即严格推出 $\epsilon_- >t\ge\epsilon_+$。
+ 当相关矩阵非退化时，这样的 Radau 数据可由测度 $s\,\dd\rho(s)$
+ 的 $(k-1)$ 点 Gauss 求积构造；若其节点、权为 $(s_i,\widehat w_i)$，则
+ \begin{equation}\label{sp:radau-weights}
+ w_i=\widehat w_i/s_i\ (i\ge1),\qquad
+ w_0=m_0-\sum_{i=1}^{k-1}\widehat w_i/s_i .
+ \end{equation}
+\end{proposition}
+
+\begin{proof}
+ $k=1$ 时取常多项式 $p=1/c$ 即得结论。
+ 对 $k\ge2$，令 $p$ 是次数至多 $2k-2$ 的插值多项式，满足
+ $p(0)=1/c$，并在每个正节点与 $f(s)=1/(s+c)$ 有相同的值和一阶导数。
+ 由多项式 $1-(s+c)p(s)$ 的零点和在 $s=-c$ 的值，得到精确恒等式
+ \begin{equation}\label{sp:radau-remainder}
+ \frac1{s+c}-p(s)=
+ -\frac{s\prod_{i=1}^{k-1}(s-s_i)^2}
+ {(s+c)c\prod_{i=1}^{k-1}(c+s_i)^2}\le0,
+       \qquad s\ge0 .
+ \end{equation}
+ 因而 $\int f\,\dd\rho\le\int p\,\dd\rho$，再用
+ \eqref{sp:radau-exactness} 即得 \eqref{sp:radau-test}。
+
+ 关于构造，若 $(s_i,\widehat w_i)$ 对 $s\,\dd\rho$ 精确到
+ $2k-3$ 次，则将多项式写成 $p(s)=p(0)+s q(s)$，立即得到
+ \eqref{sp:radau-exactness} 和 \eqref{sp:radau-weights}。
+ 正节点的权为正。令
+ $\ell_0(s)=\prod_{i=1}^{k-1}(s-s_i)/(-s_i)$；
+ 它的平方次数为 $2k-2$，故
+ $w_0=\int\ell_0(s)^2\,\dd\rho(s)\ge0$。
+ 最后的谱序结论由推论 \ref{sp:bs-weil} 得出。
+\end{proof}
+
+有限支撑导致求积退化时，可直接使用相应的有限谱测度，或在实际
+非零节点上降低阶数。上述证明不依赖未给出的无穷阶极限。
+在算子语言中，所需最高偶数矩是
+$m_{2k-2}=\norm{B^{k-1}N}^2$，因此一个充分的域条件是
+$N\in\Dom B^{k-1}$。例如，一阶质量界只用 $N\in\mathcal H$；
+两节点 Radau 需要至多二阶谱矩，即 $N\in\Dom B$。
+不能仅凭前两个矩的闭式，便把所有 $k$ 的矩存在性、求积可计算性
+或全阶收敛一起视为已证。
+
+如果节点、权和 $c$ 只掌握区间包络，认证还须把它们的误差一起
+传入 $R_k$。固定格点上的 $R_k<1$ 不是参数区间上的定理；
+由有限网格矩计算得到的严格不等式，也不是连续算子谱测度的
+严格不等式。这里的有限阶命题恰好列出了补足这两类误差所需的输入。
+
+\subsection{严格底谱向有限截断的下传}\label{sp:galerkin}
+
+\begin{theorem}[孤立单底的 Galerkin 下传]\label{sp:galerkin-down}\label{sp:galerkin-simple}
+ 设 $q$ 是半有界闭型，相应自伴算子 $A$ 预解紧；
+ $V_n\subset\Dom q$ 是递增的有限维空间，其并是型核心。
+ 设 $R$ 是自伴对合，保持各 $V_n$，并与型交换。
+ 若 $A$ 的最低特征值 $\theta$ 单重，其单位基态 $\phi$ 满足
+ $R\phi=\phi$，则存在 $n_0$，使每个 $n\ge n_0$ 的型限制
+ $q|_{V_n}$ 都有单重、偶的基态。若 $\theta_2$ 是完整算子的第二
+ 特征值，计重数，$u_n$ 为有限限制的单位基态，则适当选择相位后
+ \begin{equation}\label{sp:galerkin-vector}
+ \norm{u_n-\phi}^2\le
+ 2\frac{\theta_1^{(n)}-\theta}{\theta_2-\theta}\longrightarrow0,
+ \end{equation}
+ 其中 $\theta_1^{(n)}$ 是有限限制的谱底。
+\end{theorem}
+
+\begin{proof}
+ 型核心和 min--max 给每个固定 $j$ 的 Ritz 收敛
+ $\theta_j^{(n)}\downarrow\theta_j$。为说明这里的输入，
+ 取 $A$ 前 $j$ 个本征向量张成的空间，并用型核心中的向量逐一逼近
+ 一组基；有限维上 Gram 矩阵及型矩阵同时收敛，故相应最大
+ Rayleigh 商收敛到 $\theta_j$。这给上极限，min--max 的
+ $\theta_j^{(n)}\ge\theta_j$ 给下极限。
+
+ 现在 $\theta<\theta_2$，所以充分大 $n$ 有
+ $\theta_1^{(n)}<\theta_2\le\theta_2^{(n)}$，证明有限底单重。
+ 对 $u_n$ 作完整谱分解，记 $P_0=\rankone\phi\phi$，则
+ \[
+ \theta_1^{(n)}=q[u_n]\ge
+ \theta\norm{P_0u_n}^2+\theta_2\norm{(1-P_0)u_n}^2,
+ \]
+ 因而 $\norm{(1-P_0)u_n}^2\le
+ (\theta_1^{(n)}-\theta)/(\theta_2-\theta)$。
+ 令 $\ip\phi{u_n}\ge0$，利用
+ $1-\sqrt{1-x}\le x$ 得 \eqref{sp:galerkin-vector}。
+ 有限底单重且 $R$ 保持其本征线，所以 $Ru_n=\pm u_n$。
+ 若为奇，则与偶向量 $\phi$ 正交；这会令上式左端的投影误差等于
+ $1$，与 $\theta_1^{(n)}<\theta_2$ 矛盾。故它必为偶。
+\end{proof}
+
+该定理用于完整 Weil 算子的三角多项式型核心时，给出逐个固定
+$\lambda$ 的 $n_0(\lambda)$，并不自动给出有效的截断阶数，
+也不自动给出增长参数区间上的统一 $n_0$。
+单底向下传递的结论与其逆命题尤其不同。即使每一个有限截断
+都有严格的 simple-even 基态，极限中的间隙仍可收缩到零。
+
+\begin{proposition}[全部有限截断严格而极限底简并]\label{sp:galerkin-counter}
+ 存在非负、自伴、预解紧且与宇称交换的算子 $A$，以及递增、
+ 宇称不变的有限维型核心 $V_n$，使每个 $q|_{V_n}$ 的基态都单重
+ 且偶，但完整算子的谱底二重，一偶一奇。
+\end{proposition}
+
+\begin{proof}
+ 取 $\mathcal H=\ell^2(\N_0)_{\rm even}\oplus
+ \ell^2(\N_0)_{\rm odd}$，标准正交基分别为 $e_j,f_j$。
+ 令 $Ae_0=Af_0=0$，且对 $j\ge1$ 令
+ $Ae_j=(j+1)e_j$、$Af_j=(j+1)f_j$。
+ 这是非负的紧预解算子，零特征空间为 $\spn\{e_0,f_0\}$。
+ 定义
+ \begin{align*}
+ V_n^+&=\spn\{e_0,\ldots,e_n\},\qquad V_n=V_n^+\oplus V_n^- ,\\
+ V_n^-&=\spn\{f_0+j^{-1}f_j:1\le j\le n\}.
+ \end{align*}
+ 这些空间递增且宇称不变。$V_n^-$ 不包含 $f_0$，所以型在
+ $V_n^-$ 上严格正；有限维紧性保证其谱底严格大于零。
+ 偶块的底由 $e_0$ 唯一取到，故每个有限截断的底为单重偶底。
+
+ 还须验证型核心，不能仅验证 $L^2$ 稠密性。令
+ $g_j=f_0+j^{-1}f_j$，则
+ $\norm{g_j-f_0}^2+q[g_j-f_0]=j^{-2}+(j+1)j^{-2}\to0$。
+ 因而 $f_0$ 属于 $\bigcup_nV_n^-$ 的型闭包；
+ $f_j=j(g_j-f_0)$ 也属于该闭包。有限支撑向量是对角型的型核心，
+ 所以 $\bigcup_nV_n$ 确为整个型的核心。
+ 最后奇块有限谱底趋于零，因为 $g_j$ 的 Rayleigh 商为
+ $(j+1)/(j^2+1)\to0$。因此严格有限间隙正是在极限中消失。
+\end{proof}
+
+这个模型没有声称实际 Fourier 截断一定发生同样的塌缩；它证明的
+是，仅有型核心、紧预解和逐层严格谱序，逻辑上不足以排除塌缩。
+可用的上行论证必须额外保留严格余量，例如完整奇型下界
+$q_\lambda[u]\ge(t+\delta)\norm u^2$，其中
+$t\ge\epsilon_+$、$\delta>0$，且下界覆盖所有遗漏方向和混合项。
+这也是式 \eqref{sp:bs-trial}、\eqref{sp:radau-test} 与后文补空间
+Schur 预算共同服务的下游目标。
+
+
+\section{不依赖宇称的实零点机制及其极限}\label{sec:realzeros}
+
+有限 Weil 矩阵的特殊位移结构，将单重极端本征向量的 Fourier 变换与实根多项式联系起来。
+这一机制与两个扇区的谱底比较不同。本节给出不假设本征向量宇称的完整证明，
+并明确说明向无限维及增长窗口传递时各需什么输入。
+
+\subsection{秩二位移与正定商空间}
+设 $d_1,\ldots,d_n$ 是互异实数，$a_j,b_j\in\R$，定义实对称矩阵
+\begin{equation}\label{rz:loewner}
+ \begin{gathered}
+ Q_{jj}=a_j,\qquad Q_{jk}=\frac{b_j-b_k}{d_j-d_k}\quad(j\ne k),\\
+ D=\operatorname{diag}(d_j),\quad\eta=(1,\ldots,1)^T,\quad\beta=(b_j)^T.
+ \end{gathered}
+\end{equation}
+对 $\xi\in\R^n$ 定义
+\begin{equation}\label{rz:polynomial}
+ P_\xi(s)=\sum_k\xi_k\prod_{j\ne k}(d_j-s),\qquad
+ P_{b\xi}(s)=\sum_kb_k\xi_k\prod_{j\ne k}(d_j-s).
+\end{equation}
+若 $\xi\ne0$，则 $P_\xi\not\equiv0$，因为在 $s=d_k$ 处的取值能逐个恢复 $\xi_k$。
+
+\begin{theorem}[单重极端向量的实根性]\label{rz:finite}
+若 $\theta$ 是\eqref{rz:loewner}的单重最小或最大特征值，
+$\xi$ 是相应的非零实本征向量，则 $P_\xi$ 的全部根都为实数。
+不需要节点对称、$a_j,b_j$ 的宇称或 $\xi$ 的宇称。
+\end{theorem}
+\begin{proof}
+用 $Q-\theta I$，或最大值情形的 $\theta I-Q$ 代替 $Q$，可归约到
+$Q\ge0$、$\ker Q=\R\xi$；这不改变矩阵类别，只会令 $b$ 变号。
+若 $b$ 为常向量，$Q$ 对角，单重极端向量是坐标向量，结论立即成立。
+以下允许 $b$ 非常数。逐项计算给出
+\begin{equation}\label{rz:displacement}
+ [D,Q]=\rankone\beta\eta-\rankone\eta\beta,
+ \qquad QD\xi=c_\beta\eta-c_\eta\beta,
+ \quad c_\eta=\ip\eta\xi,\quad c_\beta=\ip\beta\xi.
+\end{equation}
+两标量不能同时为零。否则 $D\xi\in\ker Q=\R\xi$，由于 $D$ 单谱，
+$\xi$ 是非零坐标向量，故 $c_\eta\ne0$，矛盾。
+
+取 $w=u\eta+v\beta$，满足 $uc_\eta+vc_\beta=1$，并令
+$D'_w=D-\rankone{D\xi}w$。用\eqref{rz:displacement}展开可得
+\[
+ QD'_w-(QD'_w)^T
+ =(1-\ip w\xi)(\rankone\eta\beta-\rankone\beta\eta)=0,
+ \qquad D'_w\xi=0.
+\]
+因而 $D'_w$ 下降为 $\R^n/\R\xi$ 上的算子；$Q$ 在这个商空间诱导正定内积，
+上述恒等式说明商算子自伴。于是 $D'_w$ 的谱由核方向上的 $0$ 与商空间的实谱组成，
+全部为实数。这里 $w\in\spn\{\eta,\beta\}$ 是计算的必要前提；
+不能把同一恒等式写给任意 $w$。
+
+对 $s\notin\{d_j\}$，秩一行列式公式及 $\ip w\xi=1$ 给出
+\begin{align*}
+ \det(D'_w-sI)
+ &=\prod_j(d_j-s)\left(1-\sum_j\frac{w_jd_j\xi_j}{d_j-s}\right)\\
+ &=-s\{uP_\xi(s)+vP_{b\xi}(s)\}.
+\end{align*}
+两边都是多项式，故恒等式对所有 $s$ 成立，且因子 $-s$ 不可省略。
+若 $c_\eta\ne0$，取 $w=\eta/c_\eta$，立即得到 $P_\xi$ 实根。
+若 $c_\eta=0$，则 $c_\beta\ne0$；对每个 $T\in\R$ 取
+$w_T=T\eta+\beta/c_\beta$，可知
+$TP_\xi+P_{b\xi}/c_\beta$ 全部实根。令 $T\to+\infty$ 并除以 $T$，
+所得多项式在复平面上局部一致趋于非零多项式 $P_\xi$。
+分别在上下半平面应用 Hurwitz 定理，即得极限在两半平面均无根。
+\end{proof}
+
+同一证明还给出：任意非零多项式 $uP_\xi+vP_{b\xi}$ 都全实根。
+当 $uc_\eta+vc_\beta\ne0$ 时先归一化；其余参数是这些参数的极限，
+再用 Hurwitz 定理即可。但在 $c_\eta=0$ 情形，$P_\xi$ 的次数至多 $n-2$，
+上述有限秩一实现的行列式除去 $-s$ 后仍为 $n-1$ 次。
+实根性作为极限保留，并不等于已经构造出原来相同维数的精确谱行列式。
+
+\subsection{Fourier 字典与闭型极限}
+在 $I_a$ 上取
+\[
+ V_k(x)=\frac{(-1)^k}{\sqrt{2a}}e^{i\pi kx/a},\qquad -N\le k\le N,
+ \qquad E_N=\spn\{V_{-N},\ldots,V_N\}.
+\]
+以下 Fourier 整函数用非单位约定
+$\widehat v(z)=\int_{-a}^av(x)e^{-izx}\,\dd x$；
+它与 $\FF\widetilde v$ 在实轴上相差非零常数，不影响零点。
+直接积分得，对于 $v_N=\sum_k\xi_kV_k$，
+\begin{equation}\label{rz:sampling}
+ \widehat v_N(z)=\frac{2\sin(az)}{\sqrt{2a}}
+     \sum_{k=-N}^N\frac{\xi_k}{z-\pi k/a}.
+\end{equation}
+右边各个表面极点均为可去奇点。令 $s=az/\pi$，其非实零点恰好是
+$P_\xi(s)$ 的非实根，因为分母的所有零点和 $\sin(az)$ 的零点都在实轴上。
+
+为使应用不依赖未写出的矩阵属性，下面核对完整型的非对角结构。
+记 $\mathcal W$ 为\eqref{sp:weil-functional}的偶实泛函。
+对 $j\ne k$，将 $\overline{V_j}$ 与 $V_k$ 的相关在正负半轴配对，得到
+\[
+ \begin{aligned}
+ C_{jk}(s)+C_{jk}(-s)
+ &=\frac{\sin(\pi js/a)-\sin(\pi ks/a)}{\pi(k-j)}\quad(0<s<2a),\\
+ C_{jk}(s)&=\int\overline{V_j(x)}V_k(x+s)\,\dd x.
+ \end{aligned}
+\]
+定义奇函数 $\sin(\pi js/a)$ 在 $(0,2a)$ 的偶延拓并在外部置零，记为 $h_j$。
+于是 $C_{jk}$ 的偶部分等于
+$(h_k-h_j)/(2\pi(j-k))$，故
+\begin{equation}\label{rz:actual-matrix}
+ q_a(V_j,V_k)=\frac{b_j-b_k}{j-k},\qquad
+ b_j=-\frac1{2\pi}\mathcal W(h_j)\quad(j\ne k).
+\end{equation}
+这里 $h_j$ 在 $0$ 及 $2a$ 处为零且分段光滑，Fourier 变换为 $O((1+|t|)^{-2})$，
+故 $\mathcal W(h_j)$ 的对数积分绝对收敛。完整型的相关公式遂使上述运算合法。
+对角元实，非对角元由\eqref{rz:actual-matrix}为实，
+所以完整型在 $E_N$ 上的矩阵确属\eqref{rz:loewner}，节点为整数 $k$。
+这一计算也说明，为何一般紧预解算子不能套用本节结论。
+有关有限 Weil 矩阵及相应零点理论的原始背景见\cite[第4--5节]{CCM25}、
+\cite[第5--6节]{CvS25}。
+
+\begin{theorem}[完整算子的无宇称实零点结论]\label{rz:infinite}
+固定 $a>0$。若完整算子 $A_a$ 的最低特征值 $\theta_0$ 单重，
+则任一非零最低本征函数的 Fourier 整函数全部零点为实数。
+证明只需要该底孤立、三角多项式是型核心及\eqref{rz:actual-matrix}的位移结构，
+不需要假设底向量为偶。
+\end{theorem}
+\begin{proof}
+将型限制到 $E_N$，记前两个 Ritz 值为 $\theta_{1,N},\theta_{2,N}$。
+型核心及 min--max 给 $\theta_{1,N}\downarrow\theta_0$，且
+$\theta_{2,N}\ge\theta_2>\theta_0$，其中 $\theta_2$ 为完整算子的第二本征值。
+故充分大 $N$ 时有限最低特征值单重。其矩阵实对称，取实系数单位本征向量 $\xi_N$。
+定理\ref{rz:finite}和\eqref{rz:sampling}说明相应 $v_N$ 的 Fourier 整函数全实零点。
+定理\ref{sp:galerkin-simple}中去掉最后的宇称结论，或直接按完整谱分解，给出
+\[
+ \|(1-P_0)v_N\|^2\le
+ \frac{\theta_{1,N}-\theta_0}{\theta_2-\theta_0}\longrightarrow0.
+\]
+适当选取实符号后，$v_N$ 在 $L^2$ 中趋于某个单位底向量 $v$。
+对每个 $z\in\C$，Cauchy--Schwarz 给
+\begin{equation}\label{rz:compact-Fourier}
+ |\widehat v_N(z)-\widehat v(z)|
+ \le\sqrt{2a}\,e^{a|\operatorname{Im}z|}\|v_N-v\|.
+\end{equation}
+因此在复平面上局部一致收敛，且极限不恒为零（Fourier 变换单射）。
+在上下半平面分别用 Hurwitz 定理完成证明。
+\end{proof}
+
+该定理给固定参数的真基态结论。若底退化，有限底向量的收敛子列可以选中某些方向；
+不能由此宣称退化底空间中的任意指定向量都继承实零点。
+底空间中方向的选择，与证明每个有限截断简单，是两项不同的工作。
+
+\subsection{增长窗口需要定量误差}
+固定 $a$ 的\eqref{rz:compact-Fourier}不能直接用于 $a\to\infty$。
+更精确地，对任意 $f,g\in L^2(-a,a)$ 和 $|\operatorname{Im}z|\le\sigma$，
+\begin{equation}\label{rz:growing-window}
+ |\widehat f(z)-\widehat g(z)|\le C(a,\sigma)\|f-g\|,
+ \quad C(a,\sigma)=
+ \begin{cases}\sqrt{2a},&\sigma=0,\\
+ \sqrt{\sinh(2\sigma a)/\sigma},&\sigma>0.
+ \end{cases}
+\end{equation}
+这来自 $\int_{-a}^a|e^{-izx}|^2\,\dd x$ 的直接积分。
+所以实轴上的一致误差要求 $o(a^{-1/2})$ 足够；在固定正宽度的复带中，
+一般 $L^2$ 估计需要更强的指数预算，除非另有空间衰减或消去结构。
+归一化标量也必须乘入这个预算。
+
+此外，$E_N$ 上的端点取值泛函之范数为
+$\sqrt{(2N+1)/(2a)}$，因所有 $V_k(a)=(2a)^{-1/2}$。
+故 $L^2$ 收敛不会自动控制端点值，更不能证明相应端点分母远离零。
+实零点、均值非零、物理空间不变号、真实基态方向识别，在逻辑上仍为不同结论。
+
+
+\section{真实候选、带符号外尾与完整型比较}\label{sec:comparison}
+
+本节把候选的构造、外尾的算术配对和整个奇扇区的比较连在一起。
+这三个层次所回答的问题不同：非零候选使归一化合法，完整残差使
+其 Rayleigh 值可计算，整个奇型的下界才使它能够与偶谱底比较。
+下面保留这种区分。去极点算子的 simple-even 结论使用
+\cite{GuoPF}，重数转移及宇称恢复使用\cite{GuoMT}；两项均不在本节重证。
+
+\subsection{双矩 prolate 种子与真实反演投影}
+
+固定 $\lambda>1$，写 $a=\log\lambda$、$I=(-a,a)$。物理变量上的
+Fourier 变换取
+\[
+ (\mathcal F_0f)(\xi)=\int_{\R}f(t)e^{-2\pi it\xi}\,dt.
+\]
+令 $P_\lambda$ 为区间 $[-\lambda,\lambda]$ 的乘法投影，
+$\widehat P_\lambda=\mathcal F_0^{-1}P_\lambda\mathcal F_0$，
+$D_\lambda=(1-\widehat P_\lambda)P_\lambda$。
+实归一化 prolate 模式 $\psi_{j,\lambda}$ 取全指标约定：
+其集中本征值满足
+\begin{equation}\label{cmp:finitefourier}
+ 1>\chi_0>\chi_1>\cdots>0,
+ \qquad P_\lambda\mathcal F_0\psi_j=(-i)^j\sqrt{\chi_j}\,\psi_j.
+\end{equation}
+这里及以下物理模式在区间外均作零延拓。模式在区间内具有整函数
+延拓，偶指标模式为偶函数，且 $\psi_{2j}(0)\ne0$；这些是
+\cite{GuoPL} 中全指标的 prolate 谱性质。
+式\eqref{cmp:finitefourier}是\emph{有限 Fourier 关系}。
+它没有说零延拓的 $\psi_j$ 是全线 Fourier 变换的本征函数。
+实际上非零紧支撑函数不可能与其 Fourier 变换成比例：后者的整函数
+延拓若在开半线上为零，便由恒等定理处处为零。
+
+定义乘性求和与对数变换
+\[
+ \begin{gathered}
+ (\mathcal E_\lambda f)(u)=u^{1/2}\sum_{n\ge1}f(nu),\qquad
+ (Ug)(x)=g(e^x),\\
+ \mathcal B_\sigma f=P_\sigma U\mathcal E_\lambda f,
+ \quad P_\sigma=(1+\sigma\Gamma)/2,
+ \end{gathered}
+\]
+其中 $u\in[\lambda^{-1},\lambda]$、$\sigma\in\{-1,1\}$，
+$\Gamma h(x)=h(-x)$。物理输入仍为偶函数；$\sigma$ 标记的是
+对数变量中的目标宇称，不是物理变量的偶奇。
+
+取 $J_- =\{2,6,10\}$、$J_+=\{0,4,8\}$。
+对任一 $J_\sigma=\{j_0,j_1,j_2\}$，写
+\[
+ \begin{gathered}
+ b_j=\psi_j(0),\qquad \kappa_j=(-i)^j\sqrt{\chi_j},\\
+ d_{j_0}=\frac{\kappa_{j_1}-\kappa_{j_2}}{b_{j_0}},\quad
+ d_{j_1}=\frac{\kappa_{j_2}-\kappa_{j_0}}{b_{j_1}},\quad
+ d_{j_2}=\frac{\kappa_{j_0}-\kappa_{j_1}}{b_{j_2}}.
+ \end{gathered}
+\]
+所有量均为实数。定义
+\begin{equation}\label{cmp:seed}
+ f^\sigma=\sum_{j\in J_\sigma}\frac{d_j}{(\sum_i d_i^2)^{1/2}}\psi_j.
+\end{equation}
+
+\begin{proposition}[精确双矩线]\label{cmp:twomoments}
+对每个实数 $\lambda>1$，式\eqref{cmp:seed}有定义、范数为一，且
+\[
+ \operatorname{span}\{\psi_j:j\in J_\sigma\}
+ \cap\{f:f(0)=\widehat f(0)=0\}=\C f^\sigma.
+\]
+\end{proposition}
+\begin{proof}
+双矩矩阵的第 $j$ 列是 $(b_j,\kappa_jb_j)^{\mathsf T}$。
+任意两列的行列式为 $b_ib_j(\kappa_j-\kappa_i)\ne0$，故秩为二。
+所列 $d_j$ 使两行都精确相消，且 $d\ne0$。正交归一性给出范数
+结论。改变任一实模式的符号时，$\psi_j/b_j$ 不变，因此上述方向
+不依赖这种符号选择。谱差很小可能影响数值条件数，但不影响这个
+逐参数的代数结论。
+\end{proof}
+
+求和映射本身非零，并不足以保证宇称投影后非零。以下解析论证
+正好补上这一步，而且没有排除 $\lambda^2$ 为整数的参数。
+
+\begin{lemma}[真实宇称像的单射性]\label{cmp:analyticinjective}
+设 $F$ 为偶整函数，$f=\one_{[-\lambda,\lambda]}F$。
+对任一 $\sigma\in\{-1,1\}$，若
+$P_\sigma U\mathcal E_\lambda f=0$，则 $F\equiv0$。
+\end{lemma}
+\begin{proof}
+求和在每个 $u\in(\lambda^{-1},\lambda)$ 只有有限项，且总项数
+有固定有限上界。避开此区间中有限多个点 $\lambda/n$ 和 $m/\lambda$，
+可取开区间 $V$，使 $N=\lfloor\lambda/u\rfloor\ge1$ 与
+$M=\lfloor\lambda u\rfloor\ge1$ 在 $V$ 上均为常数。
+投影为零意味着 $h(x)=-\sigma h(-x)$。先在正实变量中消去
+平方根，得到
+\[
+ u\sum_{n=1}^{N}F(nu)=-\sigma\sum_{m=1}^{M}F(m/u)
+ \quad\text{几乎处处于 }V.
+\]
+两边连续，故等式处处成立。令 $A(z)=\sum_{n\le N}F(nz)$、
+$B(z)=\sum_{m\le M}F(mz)$。它们为偶整函数；恒等定理在连通域
+$\C\setminus\{0\}$ 上给出 $zA(z)=-\sigma B(1/z)$。
+再代入 $-z$，左边变号而右边不变，故 $A\equiv0$。
+若 $F(z)=\sum_{k\ge0}\alpha_kz^{2k}$，则
+\[
+ 0=A(z)=\sum_{k\ge0}\alpha_k
+              \left(\sum_{n=1}^{N}n^{2k}\right)z^{2k}.
+\]
+括号内严格为正，故所有 $\alpha_k=0$。
+延拓的只是固定 $N,M$ 的有限表达式；没有把原截断求和当成复解析
+函数，也没有延拓 $u^{1/2}$。
+\end{proof}
+
+令 $W_J$ 的列为 $U\mathcal E_\lambda\psi_j$。引理给出整个有限
+偶指标块上的真实 Gram
+\begin{equation}\label{cmp:truegram}
+ G_J^\sigma=W_J^*P_\sigma W_J
+       =\tfrac12(W_J^*W_J+\sigma W_J^*\Gamma W_J)\succ0.
+\end{equation}
+这里还有显式的上界
+\begin{equation}\label{cmp:gram-upper}
+ 0\prec G_J^\sigma\preceq2\lambda^2 I.
+\end{equation}
+为核准归一化，对任意偶的物理输入 $f$，其支撑含于
+$[-\lambda,\lambda]$，逐项换元给
+\[
+ \|u^{1/2}f(nu)\|_{L^2([\lambda^{-1},\lambda],\dd u/u)}^2
+ =\frac1n\int_{n/\lambda}^{n\lambda}|f(t)|^2\,\dd t
+ \le\frac{\|f\|_{L^2(\R,\dd t)}^2}{2n}.
+\]
+仅 $n\le\lambda^2$ 可能贡献。Minkowski 不等式及
+$\sum_{n\le N}n^{-1/2}\le2\sqrt N$ 因而给
+$\|\mathcal E_\lambda f\|\le\sqrt2\lambda\|f\|$。
+$U$ 酉、$P_\sigma$ 为正交投影，而物理模式正交归一，
+故得到式\eqref{cmp:gram-upper}。这也就是
+\cite[求和映射的局部范数引理]{GuoPL}在整个原区间上的特例。
+
+这与把反射混合项丢掉后的 Gram 不同。特别地，
+\[
+ g^\sigma=\mathcal B_\sigma f^\sigma,\quad
+ \eta_\sigma=\|g^\sigma\|>0,\quad
+ k^\sigma=g^\sigma/\eta_\sigma
+\]
+对每个 $\lambda>1$ 都有定义。但式\eqref{cmp:truegram}本身不提供
+可消费的参数一致下界；把最小本征值重新命名为 $c(\lambda)>0$，
+并没有估计归一化费用。
+
+\subsection{型域、完整作用与二次漏量身份}
+
+以下沿用第\ref{sec:objects}节的完整型\eqref{eq:complete-form}。
+对数 Fourier 变换记为 $\mathscr F$，取酉核
+$(2\pi)^{-1/2}e^{-i\tau x}$。其阿基米德增量乘子记为 $m(\tau)$。
+由 digamma 级数，存在绝对常数 $C$ 使
+\begin{equation}\label{cmp:logsymbol}
+ 0\le m(\tau)\le C\{1+\log(2+|\tau|)\}.
+\end{equation}
+例如把级数分成 $n\le1+|\tau|$ 与其补集：前者被一个调和和控制，
+后者被 $C\tau^2\sum_{n>1+|\tau|}n^{-3}$ 控制，即得此界。
+紧支撑 BV 函数 $w$ 的分布导数是有限测度，因而
+\[
+ |\mathscr F\widetilde w(\tau)|
+       \le C_w/(1+|\tau|).
+\]
+式\eqref{cmp:logsymbol}同时保证 $m\mathscr F\widetilde w\in L^2$。
+把全线乘子作用限制到 $I$，再加上固定参数下有界的有限素数平移和
+双极点算子，得到 $L^2(I)$ 代表。Plancherel 和型表示定理于是给出
+\begin{equation}\label{cmp:bv-domain}
+ \widetilde w\in BV_c(\R),\quad\supp\widetilde w\subset[-a,a]
+ \quad\Longrightarrow\quad w\in\Dom M_\lambda.
+\end{equation}
+这里允许非零端点迹和有限采样接缝的跳跃。
+
+有限光滑物理模式的求和像是有限分段光滑函数，所以满足
+\eqref{cmp:bv-domain}。完整型反射不变，型表示定理又给出
+\begin{equation}\label{cmp:parity-domain}
+ \Gamma\Dom M_\lambda=\Dom M_\lambda,\qquad
+ M_\lambda\Gamma=\Gamma M_\lambda.
+\end{equation}
+故 $g^\sigma\in\Dom M_\lambda^\sigma$；这是实际算子域，
+无需为了宇称比较另选自伴实现。
+
+为说明完整残差中的各项，令
+\begin{equation}\label{cmp:endpointcorrection}
+ p_\lambda(t)=\one_{[-\lambda,\lambda]}(t)
+      \left\{\frac52(t/\lambda)^4-\frac32(t/\lambda)^2\right\},
+ \quad\beta=f(\lambda),\quad v=f-\beta p_\lambda.
+\end{equation}
+直接积分给 $p_\lambda(0)=\widehat p_\lambda(0)=0$、
+$p_\lambda(\pm\lambda)=1$。因此双矩输入 $f$ 对应的 $v$ 仍满足
+双矩，且端点迹为零。置
+\[
+ r(\xi)=\widehat v(\xi)\quad(|\xi|>\lambda),\qquad
+ \ell(y)=\one_{\{y<-a\}}e^{-y/2}\sum_{n\ge1}r(ne^{-y}).
+\]
+分部积分两次给 $r(\xi)=O_f(|\xi|^{-2})$，故这里的成组级数
+绝对收敛。没有把未修正的两条 Fourier 尾分别当成已绝对收敛的和。
+取 $\nu(s)=e^{-s/2}/(1-e^{-2s})$，对 $x\in I$ 定义
+\begin{align*}
+ X_\infty\ell(x)&=\int_{-\infty}^{-a}\nu(x-y)\ell(y)\,dy,\\
+ X_{\le}\ell(x)&=\sum_{2\le q\le\lambda^2}
+              \frac{\Lambda(q)}{\sqrt q}\ell(x-\log q),\\
+ X_{>}\ell(x)&=\sum_{q>\lambda^2}
+              \frac{\Lambda(q)}{\sqrt q}\ell(x-\log q),\\
+ X_\Pi\ell(x)&=-\int_{-\infty}^{-a}
+               2\cosh((x-y)/2)\ell(y)\,dy.
+\end{align*}
+\cite{GuoPL} 的完整像域和 Poisson 残差公式，应用于整个双矩输入
+空间而非仅正相位指标，给出
+\begin{equation}\label{cmp:exactaction}
+ M_\lambda^\sigma\mathcal B_\sigma f
+   =P_\sigma\{(X_\infty+X_{\le}+X_{>}+X_\Pi)\ell
+                        +\beta M_\lambda U\mathcal E_\lambda p_\lambda\}.
+\end{equation}
+这是 $L^2(I)$ 恒等式。右边的无穷素数和属于全局相消表示；它没有
+向原半局部压缩算子另加有效素数。特别是 $q=\lambda^2$ 时，内部
+压缩平移的交集虽为零测集，外尾项在 $x<a$ 仍可能非零。
+
+在式\eqref{cmp:exactaction}中取 $f=f^\sigma$，记其完整右端为
+$R_\lambda^\sigma$。由已经证明的 $\eta_\sigma>0$ 及实际算子域归属，
+\begin{equation}\label{cmp:normalized-action}
+ k^\sigma\in\Dom M_\lambda^\sigma,\qquad
+ \|k^\sigma\|=1,\qquad
+ M_\lambda^\sigma k^\sigma=\eta_\sigma^{-1}R_\lambda^\sigma.
+\end{equation}
+因此真实归一化配对恰为
+\begin{equation}\label{cmp:normalized-Rayleigh}
+ \langle k^\sigma,M_\lambda^\sigma k^\sigma\rangle
+ =\frac{\langle g^\sigma,R_\lambda^\sigma\rangle}{\eta_\sigma^2}.
+\end{equation}
+这些身份保留了全部外算子和端点修正；它们本身不给出此实数的符号，
+也不提供 $\eta_\sigma$ 的参数一致下界。
+
+以下记 $b_\infty=\Theta(0)=\psi(1/4)-\log\pi$。
+线性残差小于漏量的一次幂，还不足以给出 Rayleigh 值的二次尺度。
+后者来自一个不同的算术步骤：全局求和像位于完整 Weil 型的根空间。
+为精确表达它，记
+\begin{align*}
+ \mathfrak W[u,v]={}&b_\infty\langle u,v\rangle+
+ \int_0^\infty\nu(s)\langle\tau_su-u,\tau_sv-v\rangle\,ds\\
+ &-\sum_{q\ge2}\frac{\Lambda(q)}{\sqrt q}
+  \{\langle u,\tau_{\log q}v\rangle+
+                       \langle u,\tau_{-\log q}v\rangle\}\\
+ &+\overline{m_+(u)}m_-(v)+\overline{m_-(u)}m_+(v),
+ \qquad m_\pm(u)=\int e^{\pm x/2}u(x)\,dx.
+\end{align*}
+这个全线型只用作配对工具。令 $s(u)=\|e^{|x|}u\|$，
+$\mathfrak a[u]$ 为上式的差分能量，取
+\[
+ B>|b_\infty|+2\sum_{n\ge2}\frac{\log n}{n^{3/2}}+\frac83,
+ \qquad \|u\|_*^2=\mathfrak a[u]+B s(u)^2.
+\]
+由于 $|x|+|x\pm L|\ge L$，有
+$|\langle u,\tau_{\pm L}v\rangle|\le e^{-L}s(u)s(v)$；
+又 $|m_\pm(u)|\le\sqrt{4/3}\,s(u)$。两次 Cauchy--Schwarz 得
+\begin{equation}\label{cmp:globalcontinuity}
+ |\mathfrak W[u,v]|\le\|u\|_*\|v\|_*.
+\end{equation}
+光滑紧支撑函数在此范数下稠密：先用光滑截断，差分的交换项由
+可积函数 $\min(4,Cs^2)\nu(s)$ 控制；再用平移强连续性作卷积逼近。
+以上控制函数在零点和无穷远均可积。
+
+对于式\eqref{cmp:endpointcorrection}中的 $v$，全局求和像
+\[
+ \Phi(x)=e^{x/2}\sum_{n\ge1}v(ne^x)
+\]
+在 $x\ge a$ 为零，在 $x<-a$ 等于 $\ell$。后一结论是双矩
+Poisson 求和。$r=O_f(|\xi|^{-2})$ 给出
+$\ell=O_f(e^{3x/2})$，所以 $s(\ell)<\infty$。
+差分能量需要单独验证，不能把整个采样级数未经控制地逐项求导。
+令 $W=\|\xi r\|_{(\lambda,\infty)}$、
+$W_1=\|\xi r'\|_{(\lambda,\infty)}$；由于 $v$ 与 $tv$ 均在端点
+为零，两次分部积分保证这两个量有限。对第 $n$ 个半线项
+$F_n(x)=e^{-x/2}r(ne^{-x})$，换元给出
+\[
+ A_n=\|F_n\|\le(W/\lambda)n^{-3/2},\qquad
+ D_n=\|F_n'\|\le\{W_1+W/(2\lambda)\}n^{-1/2}.
+\]
+半线 $H^1$ 代表满足 $\sup|F|^2\le2\|F\|\|F'\|$，故其零延拓
+有差分界 $\|\tau_s\widetilde F-\widetilde F\|^2
+\le\min(4\|F\|^2,4s\|F\|\|F'\|)$。
+分别在 $s<1$ 与 $s\ge1$ 积分真实核，得到
+$\mathfrak a[\widetilde F]^{1/2}
+\le C\{\|F\|^{3/4}\|F'\|^{1/4}+\|F\|\}$。
+因此第 $n$ 项的型半范数由 $C_f(n^{-5/4}+n^{-3/2})$ 控制，
+级数在型范数中绝对收敛。其余有限分段部分亦属型域。
+\cite{GuoPL} 的全局相消身份为 $\mathcal W\Phi=0$。它由真实
+zeta 显式公式与求和像的 Mellin 变换共同产生，不是从权和可求和性
+推出来的。先与 $C_c^\infty$ 配对，再用
+\eqref{cmp:globalcontinuity}和上述稠密性，即得
+\[
+ \mathfrak W[u,\Phi]=0\quad(\|u\|_*<\infty).
+\]
+反射保持全局型，故 $\Psi_\sigma=P_\sigma\Phi$ 也是根空间向量。
+
+\begin{proposition}[完整二次外尾身份]\label{cmp:quadratic}
+令 $p_\sigma=P_\sigma\widetilde{U\mathcal E_\lambda p_\lambda}$，
+$z_\sigma=P_\sigma\ell-\beta p_\sigma$。对任一有限光滑 prolate
+双矩输入，
+\begin{equation}\label{cmp:quadraticidentity}
+ q_\lambda[\mathcal B_\sigma f]=\mathfrak W[z_\sigma,z_\sigma].
+\end{equation}
+\end{proposition}
+\begin{proof}
+全线有 $\widetilde{\mathcal B_\sigma f}=\Psi_\sigma-z_\sigma$。
+展开两次型，所有含 $\Psi_\sigma$ 的项均由根空间身份为零。
+剩下的就是右边。特别地，它仍包含
+\[
+ \mathfrak W[P_\sigma\ell,P_\sigma\ell]
+ -2\operatorname{Re}\{\beta\mathfrak W[P_\sigma\ell,p_\sigma]\}
+ +|\beta|^2\mathfrak W[p_\sigma,p_\sigma].
+\]
+两个极点和固定修正的混合项均未丢弃。
+\end{proof}
+
+式\eqref{cmp:quadraticidentity}说明：若在同一个型范数中证明
+$\|z_\sigma\|_*\le C_\lambda\|D_\lambda f\|$，则
+\[
+ |q_\lambda[\mathcal B_\sigma f]|
+       \le C_\lambda^2\|D_\lambda f\|^2.
+\]
+这是真正的二次漏量机制。它不判定符号，因为 $\mathfrak W$ 未被
+假定正定；更没有把某个候选识别为实际基态。
+
+\subsection{完整外尾中的两种算术身份}
+
+\begin{proposition}[反射尾与连续素数补偿]\label{cmp:reflectiontail}
+设 $\ell$ 支于 $(-\infty,-a)$，令 $F(u)=\ell(-u)$，并假设
+$S=\|e^uF(u)\|_{L^2(a,\infty)}<\infty$ 且 $\|\ell\|_*<\infty$。
+定义连续卷积
+\[
+ C_F(s)=\int\overline{F(u)}F(s-u)\,du,
+ \qquad L_j=\int_a^\infty e^{-(2j+1/2)u}F(u)\,du.
+\]
+则所有下式绝对收敛，且
+\begin{equation}\label{cmp:reflectionidentity}
+ \mathfrak W[\ell,\Gamma\ell]
+ =-\sum_{j\ge1}|L_j|^2
+ -\int_{(\lambda^2,\infty)}x^{-1/2}C_F(\log x)
+                         \,d\{\psi_0(x)-x\}.
+\end{equation}
+其中 $\psi_0(x)=\sum_{q\le x}\Lambda(q)$。
+\end{proposition}
+\begin{proof}
+两支撑不交，质量配对为零。差分型的交叉项为
+$-\int_{2a}^\infty\nu(s)C_F(s)\,ds$；素数项只有跨越两支撑的一个
+平移有贡献，故系数是 $-\Lambda(q)/\sqrt q$，没有额外因子二。
+极点项为 $|L_0|^2+|B_F|^2$，其中
+$B_F=\int_a^\infty e^{u/2}F(u)\,du$。
+展开 $\nu(s)=\sum_{j\ge0}e^{-(2j+1/2)s}$，双积分为
+$\sum_{j\ge0}|L_j|^2$。首项与 $|L_0|^2$ 精确抵消。
+另一方面
+\[
+ \int_{\lambda^2}^\infty x^{-1/2}C_F(\log x)\,dx
+       =\int_{2a}^\infty e^{s/2}C_F(s)\,ds=|B_F|^2.
+\]
+这给出\eqref{cmp:reflectionidentity}。
+为验证换序，Cauchy--Schwarz 给
+$|C_F(s)|\le e^{-s}S^2$，以及
+$|L_j|^2\le S^2/\{(4j+3)\lambda^{4j+3}\}$。
+素数和被 $S^2\sum_{n>\lambda^2}(\log n)n^{-3/2}$ 控制，连续积分
+亦收敛。卷积的连续性来自 $L^2$ 平移强连续性；其在 $s\le2a$
+为零，因此素数阈值端点无歧义。
+\end{proof}
+
+这里的离散减连续量保留了真正的 $\Lambda(q)$ 和 $\log q$。
+它不具有从支撑或光滑性即可推出的固定符号。特别是
+\eqref{cmp:reflectionidentity}中的负 Mellin 平方和，不能单独当成
+完整反射配对的符号。
+
+同侧配对有更强的整数消去，但它依赖\emph{完整除数支持}。
+以下给出其准确范围。令 $r$ 为实函数，
+$R^2=\int_\lambda^\infty\xi^2|r(\xi)|^2d\xi<\infty$，
+\[
+ \begin{gathered}
+ H(\xi)=\sum_{n\ge1}r(n\xi),\qquad
+ (\mathcal Lr)(\xi)=\sum_{n\ge1}(\log n)r(n\xi),\\
+ J_{nm}=\int_\lambda^\infty r(n\xi)r(m\xi)\,d\xi.
+ \end{gathered}
+\]
+\begin{proposition}[同侧的完整除数消去]\label{cmp:divisor}
+对由 $H$ 形成的左尾，两个同侧素数平移的总配对满足
+\begin{equation}\label{cmp:divisoridentity}
+ 2\sum_{q\ge2}\Lambda(q)\int_\lambda^\infty H(\xi)H(q\xi)\,d\xi
+ =2\int_\lambda^\infty H\mathcal Lr\,d\xi
+ =\sum_{n,m\ge1}\log(nm)J_{nm}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+在 $X=L^2((\lambda,\infty),\xi^2d\xi)$ 中，
+$T_nr(\xi)=r(n\xi)$ 满足 $\|T_n\|\le n^{-3/2}$。
+所以 $\sum T_n$ 与 $\sum(\log n)T_n$ 都在算子范数中绝对收敛。
+因此可在 $X$ 中重排
+\[
+ \sum_{q\ge2}\Lambda(q)H(q\xi)
+ =\sum_{m\ge1}\left(\sum_{q\mid m}\Lambda(q)\right)r(m\xi)
+ =\sum_{m\ge1}(\log m)r(m\xi).
+\]
+最后一步是 $\sum_{q\mid m}\Lambda(q)=\log m$，其中
+$\Lambda(p^k)=\log p$。另外
+$|J_{nm}|\le\lambda^{-2}n^{-3/2}m^{-3/2}R^2$，故二重配对绝对收敛。
+把 $2\log m$ 与其交换指标后的 $2\log n$ 平均，即得最后一式。
+\end{proof}
+
+对照式\eqref{cmp:exactaction}中的素数外作用，实际支持条件给出的
+却是
+\begin{equation}\label{cmp:restricteddivisor}
+ (X_{\le}+X_{>})\ell(x)=e^{-x/2}\sum_{m\ge2}
+ \left(\sum_{\substack{q\mid m\,,\ q\ge2\\q>\lambda e^x}}
+                    \Lambda(q)\right)r(me^{-x}).
+\end{equation}
+括号内是\emph{受限除数和}，不能改为 $\log m$。
+反射、端点修正和固定混合分支也会产生这种受限支持。
+因此，同侧整数恒等式完成后，真实算术比较并未消失。
+
+全带外的振荡分析还区分第一采样与高采样。若
+$c=2\pi\lambda^2$，把物理模式缩放到 $[-1,1]$ 后的方程写为
+$-((1-z^2)\phi_j')'+c^2z^2\phi_j=\theta_j\phi_j$，
+$\tau_j=\theta_j/(2c)$，则中远区的典型相位为
+\[
+ \phi_j(t)=c\sqrt{t^2-1}
+       +\tau_j\arctan\bigl((t^2-1)^{-1/2}\bigr),\qquad t>1.
+\]
+固定修正的 Fourier 变换则有精确五项式
+\begin{align}\label{cmp:fixedfourier}
+ \widehat p_\lambda(\lambda t)=\frac1{\pi\lambda}
+ \bigg\{&\frac{\sin(ct)}t+\frac7c\frac{\cos(ct)}{t^2}
+ -\frac{27}{c^2}\frac{\sin(ct)}{t^3}
+ -\frac{60}{c^3}\frac{\cos(ct)}{t^4}
+ +\frac{60}{c^4}\frac{\sin(ct)}{t^5}\bigg\}.
+\end{align}
+这是对四次多项式逐次积分所得的等式，不能只保留首项后仍声称
+固定修正已完整支付。相位差 $\phi_i(t)-\phi_j(mt)$ 在
+$\sqrt{t^2-1}\asymp m^{-1}$ 附近出现驻点；第一采样近带因此不能
+由远区的非驻相估计一并删去。对数乘子的半线相位化还有一个独立
+费用：真实截口迹产生非局部边界响应。人为壳层的边界响应可以在
+算子层面拼合抵消，真实接缝响应则必须保留。
+
+这些分析能够把整个外尾配对写成带符号的有限相位矩阵与已付误差。
+逐侧慢相位矩阵的正定性，仍不是两条规范线之差的正性。
+若 $h=q[k^-]$、$t=q[k^+]$，变分原理只给
+\begin{equation}\label{cmp:rayleighwarning}
+ \epsilon_-\le h,\qquad\epsilon_+\le t.
+\end{equation}
+所以即使证明 $h>t$，也没有得到 $\epsilon_->t$。
+向量近似在型范数中的相对误差很小，同样不能保证两个相消型值之差
+具有相对小误差。后续必须转向整个奇型的比较。
+
+\subsection{保留低空间、遗漏方向与真正的补空间}
+
+取负相位六模式 $J_6=\{2,6,10,14,18,22\}$，定义
+\[
+ V_6=\operatorname{span}\{\psi_j:j\in J_6\}
+                       \cap\{f(0)=\widehat f(0)=0\},\qquad
+ P=\mathcal B_-V_6.
+\]
+双矩秩为二以及引理\ref{cmp:analyticinjective}给出 $\dim P=4$。
+同理前四模式的双矩像 $L$ 为二维，并且 $L\subset P$。
+因此 $P\cap L^\perp$ 恰有二维。这是原低空间的\emph{实际补空间}
+中已经存在的物理遗漏方向，不是用近似正交替代真实正交所得的模型。
+
+\begin{proposition}[遗漏方向的准确变分用途]\label{cmp:omitted}
+设 $Q=1-\Pi_L$，$T$ 为完整奇型在 $Q\mathcal H^-$ 上的自伴
+压缩，$\mathcal W=P\cap L^\perp$。记
+\[
+ r_{\mathcal W}=\sup_{\substack{w\in\mathcal W\\\|w\|=1}}
+                         \|M^-_\lambda w\|,\qquad
+ e_{\mathcal W}=\sup_{\substack{w\in\mathcal W\\\|w\|=1}}
+                              |q^-_\lambda[w]|.
+\]
+这些量有限，且 $\dim\mathcal W=2$。对任意 $R>0$，
+\[
+ \|(1-\one_{[-R,R]}(T))w\|\le
+                    R^{-1}r_{\mathcal W}\|w\|\quad(w\in\mathcal W).
+\]
+另外 $\min\Sp T\le e_{\mathcal W}$。若整个真补型满足
+$T-t\succeq\gamma I$、$\gamma>0$，则
+$\gamma\le e_{\mathcal W}-t$。
+\end{proposition}
+\begin{proof}
+所有列都在真实算子域中。对 $w\in\mathcal W$，
+$Tw=QM^-w$，故 $\|Tw\|\le r_{\mathcal W}\|w\|$。
+谱定理给出第一式；任取其单位向量，再用 Rayleigh 变分原理即得
+其余两式。有限维性保证定义中的上确界有限。
+\end{proof}
+
+由此可见，若这些遗漏方向具有很小的实际作用，则任何正补隙都
+必须在相应小尺度上支付，不能无依据地给补空间逆一个多项式范数。
+反过来，这个上界没有证明补空间正性失败，也没有证明固定维数
+保留空间必然不足。
+
+全四维物理像 $P$ 的正性与完整补空间的正性仍然不同。
+例如在真实正交坐标下，设物理主块为 $h$、物理到远端的耦合为 $K_P$，
+并已取得真远端下界 $D\ge gI>0$。若证明
+\[
+ h-g^{-1}K_P^*K_P\succ0,
+\]
+则整个 $P\oplus F$ 联合块为正。但对包含额外非物理空间 $Z$ 的
+完整奇扇区，还须控制 $Z$ 的主块、它到 $P\oplus F$ 的全部耦合及相应反馈。
+物理块的正裕度即使有效，也不能被用作整个奇扇区的正裕度。
+下一小节给出这项区分的精确闭型表述。
+
+\subsection{完整奇型的 Schur 等价与联合残差证书}
+
+现给出整个比较机制的自足版本。它允许型耦合，故不必先把真远端
+逆的作用强行当成处处定义的有界算子乘积。
+
+\begin{theorem}[完整型的 Schur 等价]\label{cmp:fullschur}
+设 $q$ 为 Hilbert 空间 $\mathcal H=U\oplus F$ 上的闭、半有界
+Hermitian 型，$U$ 有限维且 $U\subset\Dom q$。固定实数 $t$。
+令 $\mathcal V=\Dom q\cap F$，并设其远端型
+$d=q|_{\mathcal V}-t\langle\cdot,\cdot\rangle$ 满足
+$d[f]\ge g\|f\|^2$，其中 $g>0$。
+若对每个 $u\in U$，交叉型 $k_u(f)=q[f,u]$ 在 $d$ 范数下连续，
+则存在唯一线性映射 $Y_*:U\to\mathcal V$，满足
+\[
+ d[f,Y_*u]=q[f,u]\quad(f\in\mathcal V).
+\]
+记 $A[u]=q[u]-t\|u\|^2$、
+$S[u]=A[u]-d[Y_*u]$。则
+\begin{equation}\label{cmp:completed-square}
+ q[u+f]-t\|u+f\|^2=S[u]+d[f+Y_*u].
+\end{equation}
+因此完整型非负当且仅当 $S\succeq0$；完整型严格具有正谱隙
+当且仅当 $S\succ0$。
+若 $U\subset\Dom M$，$K=\Pi_FM|_U$，$D$ 为 $d$ 的正自伴
+算子，则 $Y_*=D^{-1}K$，$S=A-K^*D^{-1}K$。
+\end{theorem}
+\begin{proof}
+因为 $U\subset\Dom q$，任意 $v\in\Dom q$ 的正交分量
+$u=\Pi_Uv$ 与 $f=v-u$ 仍在型域，故型域确为 $U\oplus\mathcal V$。
+正闭型 $d$ 使 $\mathcal V$ 成为 Hilbert 空间，且其范数控制原
+Hilbert 范数。Riesz 表示定理给出 $Y_*$，有限维性保证它有界。
+交叉项展开即得\eqref{cmp:completed-square}。取 $f=-Y_*u$ 证明
+非负性的必要性，充分性由等式直接得到。
+
+若 $S\succeq sI$，$s>0$，则
+\[
+ q[u+f]-t\|u+f\|^2\ge
+     \min(s,g)\{\|u\|^2+\|f+Y_*u\|^2\}.
+\]
+右边控制 $\|u+f\|^2$，因为
+$\|f\|^2\le2\|f+Y_*u\|^2+2\|Y_*\|^2\|u\|^2$。
+故有正谱隙。反之，完整型若有正隙，取 $f=-Y_*u$ 给出
+$S[u]\ge c(\|u\|^2+\|Y_*u\|^2)\ge c\|u\|^2$。
+最后的算子公式是上述弱解的型表示，不另作可逆性假设。
+\end{proof}
+
+该定理中远端正性必须先建立；在未证明正性的整个原补空间上
+直接写 $D^{-1}$，是循环论证。实际比较可扩大保留核 $U$ 使其
+真远端 $F=U^\perp$ 正，然后对\emph{整个} $U$ 检查 Schur 型。
+扩大核所加的方向及其混合项都在后一个检查之内。
+
+\begin{theorem}[全域残差层级]\label{cmp:residual}
+在定理\ref{cmp:fullschur}的假设下，令 $Y:U\to\mathcal V$ 为
+任意试验求解，定义型对偶残差
+\[
+ e_u(f)=q[f,u]-d[f,Yu],\qquad
+ L(Y)[u]=2\operatorname{Re}q[Yu,u]-d[Yu].
+\]
+以 $\|e_u\|_{d,*}=\sup_{d[f]\le1}|e_u(f)|$ 记完整型对偶范数。
+则有精确恒等式
+\begin{equation}\label{cmp:residualidentity}
+ d[Y_*u]=L(Y)[u]+\|e_u\|_{d,*}^2.
+\end{equation}
+特别地，若矩阵 $R_Y$ 满足
+$\|e_u\|_{d,*}^2\le\langle u,R_Yu\rangle$，则
+\begin{equation}\label{cmp:schurbracket}
+ A-L(Y)-R_Y\preceq S\preceq A-L(Y).
+\end{equation}
+若残差由 Hilbert 空间向量 $Eu=Ku-DYu$ 表示，且
+$Yu\in\Dom D$，则可取 $R_Y=g^{-1}E^*E$。
+
+设 $\mathcal V_n\subset\mathcal V_{n+1}$ 为 $d$ 范数下稠密的
+有限维空间，$Y_nu$ 为对应弱方程的 Galerkin 解。则
+$d[Y_nu]\uparrow d[Y_*u]$，并且取 $R_{Y_n}$ 为精确型对偶残差矩阵时，上述矩阵夹逼在固定 $U$ 上按
+算子范数收敛。若实际 $S\succ0$，任何趋零的完整残差上证书最终
+能认证它；这个结论不判定实际 $S$ 是否为正。
+\end{theorem}
+\begin{proof}
+令 $z_u=Y_*u-Yu$。弱方程给 $e_u(f)=d[f,z_u]$，所以
+$\|e_u\|_{d,*}^2=d[z_u]$。将
+$d[Y_*u]=d[Yu+z_u]$ 展开，并以
+$q[Yu,u]=d[Yu,Y_*u]$ 代入，就得到
+\eqref{cmp:residualidentity}。向量残差时，
+$d[z_u]=\langle Eu,D^{-1}Eu\rangle\le g^{-1}\|Eu\|^2$。
+这些逐向量恒等式通过复极化同时给出所有混合矩阵元。
+
+Galerkin 正交性使 $Y_nu$ 为 $Y_*u$ 的 $d$ 正交投影，故
+$d[Y_nu]$ 单调增并收敛，误差为
+$d[Y_*u-Y_nu]$。在有限维单位球上，逐基向量的误差收敛即给
+矩阵范数收敛。最后若 $S\succeq sI$，当整个残差误差小于 $s$
+时下夹逼即正；这只是有正余量时的可认证性。
+\end{proof}
+
+有限测试空间上的残差为零，只是 Galerkin 正交性；它不使
+$e_u$ 在整个 $\mathcal V$ 上为零。故不能把有限线性方程的精确
+解误当成完整反馈已无费用。定理保留的是完整投影源的 Gram，
+不是一个粗全局残差范数。
+
+还可把四维物理像先消去。令 $U=P\oplus Z$，在实际正交坐标下写
+\begin{equation}\label{cmp:threeblocks}
+ M^-_\lambda-tI=
+ \begin{pmatrix}h&b^*&K_P^*\\ b&C&K_Z^*\\K_P&K_Z&D\end{pmatrix}
+ \quad\text{于 }P\oplus Z\oplus F.
+\end{equation}
+这个矩阵按闭型解释。若 $h\succ0$，交叉源满足上述连续性，且
+\begin{equation}\label{cmp:jointpositive}
+ \overline D=D-K_Ph^{-1}K_P^*\succeq\bar g I>0,
+\end{equation}
+则逐次完成平方给出精确剩余型
+\begin{equation}\label{cmp:nonphysicalschur}
+ S_Z(t)=C-bh^{-1}b^*
+ -(K_Z-K_Ph^{-1}b^*)^*\overline D^{-1}
+                                      (K_Z-K_Ph^{-1}b^*).
+\end{equation}
+这些是合法消元所需的最弱正性前件；不必另假设 $C\succ0$。
+设 $W=K_Z-K_Ph^{-1}b^*$，则
+\begin{equation}\label{cmp:jointcost}
+ \begin{aligned}
+ S_Z(t)[z]&=(q^-_\lambda-t)[z]-\mathcal J_{PF,t}(z),\\
+ \mathcal J_{PF,t}(z)&=\langle b^*z,h^{-1}b^*z\rangle
+                         +\langle Wz,\overline D^{-1}Wz\rangle\ge0.
+ \end{aligned}
+\end{equation}
+因此真正的消费者是整个 $Z$ 上的带符号净余量。只检验一个
+物理方向、几个对角元或者部分反射项，都不能代替它。
+
+\subsection{连续素数、双极点与非物理负参考}
+
+对奇函数 $w$ 写
+$C_w(s)=\operatorname{Re}\langle\widetilde w,\tau_s\widetilde w\rangle$。
+它连续、偶，且 $C_w(s)=0$ 于 $|s|\ge2a$。
+定义真实算术差异
+\begin{equation}\label{cmp:arithmetic}
+ \mathcal A_\lambda[w]=-2\int_{(1,\lambda^2]}
+ v^{-1/2}C_w(\log v)\,d\{\psi_0(v)-v\}.
+\end{equation}
+这是有界型，因为 $|C_w|\le\|w\|^2$、有效素数幂只有有限个。
+其定义包含所有阈值；$v=\lambda^2$ 上的相关值恰为零。
+
+\begin{proposition}[完整连续素数--极点身份]\label{cmp:reference}
+在整个原奇型域上，
+\begin{equation}\label{cmp:referenceidentity}
+ q^-_\lambda[w]-t\|w\|^2
+   =\mathcal R_t[w]+\mathcal A_\lambda[w],\qquad
+ \mathcal R_t[w]=\int_\R r_t(\tau)|\mathscr F\widetilde w(\tau)|^2d\tau,
+\end{equation}
+其中
+\[
+ \begin{aligned}
+ r_t(\tau)&=\operatorname{Re}\psi(5/4+i\tau/2)-\log\pi-t\\
+     &=b_\infty+4-t+m_1(\tau),\\
+ m_1(\tau)&=\sum_{n\ge1}\frac{2\tau^2}{\alpha_n(\alpha_n^2+\tau^2)},
+ \qquad\alpha_n=2n+\tfrac12.
+ \end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+在完整奇型中把离散素数测度写成连续部分加式\eqref{cmp:arithmetic}。
+连续部分为 $-2\int_0^{2a}e^{s/2}C_w(s)\,ds$。
+双极点在奇空间上等于
+$-2|\int e^{x/2}w(x)\,dx|^2$。由于
+$2\cosh(s/2)-e^{|s|/2}=e^{-|s|/2}$，两者之和精确为
+\[
+ \iint_{I^2}e^{-|x-y|/2}\overline{w(x)}w(y)\,dx\,dy.
+\]
+卷积乘子为 $(\tau^2+1/4)^{-1}$。阿基米德增量 $m$ 的 $n=0$
+项是 $4-(\tau^2+1/4)^{-1}$，恰与之抵消。剩余 $m_1$ 即给出
+所列级数；digamma 递推给出另一表达。所有连续核在固定有限方块上
+有界，因此这一步先在所有 $L^2$ 上合法，再与阿基米德型相加。
+没有删除两个极点中的任何一个。
+\end{proof}
+
+\begin{proposition}[整个四维物理像之外的负参考]\label{cmp:negative-reference}
+设 $a\ge128$、$t\ge-1/32$，并且保留空间 $U$ 包含
+\[
+ \mathcal P_a^{(5)}=\operatorname{span}\{
+       (x/a)^{2j+1}(1-x^2/a^2):0\le j\le4\}.
+\]
+若 $\dim P\le4$、$Z=U\cap P^\perp$，则存在非零
+$w\in\mathcal P_a^{(5)}\cap Z$，满足
+\begin{equation}\label{cmp:negativeconstant}
+ \mathcal R_t[w]\le-\frac{5755}{16384}\|w\|^2.
+\end{equation}
+若\eqref{cmp:jointpositive}成立且完整比较成功，则该向量必须满足
+\begin{equation}\label{cmp:necessary-arithmetic}
+ \mathcal A_\lambda[w]>
+       \frac{5755}{16384}\|w\|^2+\mathcal J_{PF,t}(w).
+\end{equation}
+\end{proposition}
+\begin{proof}
+由级数的递减积分比较，$0\le m_1(\tau)\le2\tau^2$。
+又 $b_\infty+4=-\gamma-\pi/2-3\log2-\log\pi+4<-1/2$。
+故对 $H^1_0(I)$ 向量
+\[
+ \mathcal R_t[w]<(-1/2-t)\|w\|^2+2\|w'\|^2.
+\]
+以下精确计算同时控制整个五维系数球，因而允许 $w$ 依赖实际
+物理正交条件。令 $p_j(y)=y^{2j+1}(1-y^2)$，$0\le j\le4$。
+其质量 Gram 与导数 Gram 分别为
+\begin{align*}
+ G_{ij}&=2\left\{\frac1{2i+2j+3}-\frac2{2i+2j+5}
+                                    +\frac1{2i+2j+7}\right\},\\
+ H_{ij}&=\frac{2(2i+1)(2j+1)}{2i+2j+1}
+ +\frac{2(2i+3)(2j+3)}{2i+2j+5}\\
+ &\hspace{1em}-\frac{2\{(2i+1)(2j+3)+(2i+3)(2j+1)\}}{2i+2j+3}.
+\end{align*}
+$G\succ0$、$H\succeq0$，直接有理消元给出
+\[
+ \begin{gathered}
+ \operatorname{diag}(G^{-1}H)=
+ \left(\frac{2229}{256},-\frac{4403}{32},\frac{188309}{128},
+                -\frac{33915}{8},\frac{988057}{256}\right),\\
+ \operatorname{tr}(G^{-1}H)=\frac{1925}{2}.
+ \end{gathered}
+\]
+对正 Hermitian 矩阵 $G^{-1/2}HG^{-1/2}$ 用最大本征值不超过迹，
+缩放 $x=ay$ 后得 $\|w'\|^2\le1925\|w\|^2/(2a^2)$。
+于是系数至多
+\[
+ -\frac12+\frac1{32}+\frac{1925}{128^2}
+                  =-\frac{5755}{16384}.
+\]
+五维空间上的四个物理正交条件有非零解；该解仍是原五维多项式
+组合，所以导数和参考界都保持。最后把
+\eqref{cmp:referenceidentity}代入\eqref{cmp:jointcost}即得必要预算。
+\end{proof}
+
+这是一条关于\emph{所选参考}的负方向，绝非完整 Weil 型的负方向。
+它精确说明：以零为中心的对称小误差无法修复这个参考亏损；
+实际算术差异必须贡献足够大的正号，并支付联合消元费用。
+另一方面，算术差异也不能被假定在某个有限核的整个补域上非负。
+这个限制有一个不依赖候选的直接证明。取
+$0<\varepsilon<\min(a,\tfrac12\log2)$，令 $w$ 为支于
+$(-\varepsilon,\varepsilon)$ 的任意非零光滑奇函数。
+其所有有效素数平移相关为零；故式\eqref{cmp:arithmetic}等于
+核 $e^{|x-y|/2}$ 的配对。利用
+$e^{|s|/2}=2\cosh(s/2)-e^{-|s|/2}$，得到
+\[
+ \mathcal A_\lambda[w]
+ =-2\left|\int e^{x/2}w(x)dx\right|^2
+ -\int\frac{|\mathscr Fw(\tau)|^2}{\tau^2+1/4}\,d\tau<0.
+\]
+这个局部光滑奇空间无限维，施加任意有限个正交条件后仍无限维。
+所以任意有限保留核的补空间中都有无限多个这样的负差异向量。
+该结论涉及差异项，不能据此判定加入参考能量后的完整型。
+
+\subsection{BV 导数测度与可任意精化的带符号矩阵}
+
+定义连续算术原函数
+\[
+ P(s)=\sum_{q\le e^s}\frac{\Lambda(q)}{\sqrt q}(s-\log q)
+                      -4(e^{s/2}-1-s/2),\qquad s\ge0.
+\]
+它满足 $P(0)=P'(0+)=0$，分布意义下
+\[
+ P''=\sum_{q\ge2}\frac{\Lambda(q)}{\sqrt q}\delta_{\log q}
+                                               -e^{s/2}ds.
+\]
+若 $w\in H^1_0(I)$，相关函数满足 $C_w''=-C_{w'}$，且在 $2a$
+处的值与一阶导数均为零。两次分部积分给出
+$\mathcal A_\lambda[w]=2\int_0^{2a}P(s)C_{w'}(s)\,ds$。
+把参考级数一并合入，得到连续核
+\begin{equation}\label{cmp:continuouskernel}
+ g_t(s)=\sum_{q\le e^s}\frac{\Lambda(q)}{\sqrt q}(s-\log q)
+ -4(e^{s/2}-1)-\frac{b_\infty-t}{2}s
+       +\sum_{n\ge1}\frac{e^{-\alpha_ns}-1}{\alpha_n^2}.
+\end{equation}
+该核在 $[0,2a]$ 连续，包括所有素数幂折点和 $s=0$。
+
+\begin{proposition}[含端点、接缝的完整测度核]\label{cmp:measurekernel}
+对奇 $w$，若零延拓 $\widetilde w\in BV_c(\R)$，令
+$\nu_w=D\widetilde w$。则 $\nu_w(\R)=0$，并有
+\begin{equation}\label{cmp:measureidentity}
+ q^-_\lambda[w]-t\|w\|^2
+ =\iint_{[-a,a]^2}g_t(|x-y|)\,d\overline{\nu_w}(x)d\nu_w(y).
+\end{equation}
+将\eqref{cmp:continuouskernel}中的级数截到 $n\le N$ 所得型记为
+$G_{N,t}$，则在整个奇型域上
+\begin{equation}\label{cmp:positivetail}
+ q^-_\lambda[w]-t\|w\|^2=G_{N,t}[w]+T_N[w],\quad T_N[w]\ge0,
+\end{equation}
+并且对上述 BV 列
+\begin{equation}\label{cmp:tailbound}
+ T_N[w]\le\frac{\|\nu_w\|_{\rm TV}^2}{4N+1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+先取 $w\in C_c^\infty(I)$。
+卷积核 $e^{-\alpha|x|}$ 的乘子为 $2\alpha/(\alpha^2+\tau^2)$，
+所以其导数配对产生
+$2\tau^2/\{\alpha(\alpha^2+\tau^2)\}$。
+又
+\[
+ 2\int_0^{2a}C_{w'}(s)ds=0,\qquad
+ \int_0^{2a}sC_{w'}(s)ds=-\|w\|^2.
+\]
+与 $P$ 的身份相加，就得到\eqref{cmp:measureidentity}，其中
+线性 $s$ 项正好是\eqref{cmp:continuouskernel}所列的系数。
+特别是给核加常数无效，给核加 $c|x-y|$ 却改变型值
+$-2c\|w\|^2$；阈值归一化不能任意修改。
+
+一般 BV 列先把支撑向内略缩，再磨光，得到导数测度弱收敛且总变差
+一致有界的光滑列。其 Fourier 变换一致被 $C/(1+|\tau|)$ 控制，
+式\eqref{cmp:logsymbol}与控制收敛给出型范数收敛。
+连续核上的测度配对也收敛：先对 $f(x)h(y)$ 验证，再用有限和
+一致逼近连续方块核。故\eqref{cmp:measureidentity}延伸成立。
+分段光滑列的测度明确包含
+\[
+ w(-a+)\delta_{-a}-w(a-)\delta_a
+              +\sum_{s\in I}(w(s+)-w(s-))\delta_s
+\]
+及普通导数部分，不能只用后者。
+
+精确尾的 Fourier 表达为
+\[
+ T_N[w]=\int\sum_{n>N}
+ \frac{2\tau^2}{\alpha_n(\alpha_n^2+\tau^2)}
+                        |\mathscr F\widetilde w(\tau)|^2\,d\tau\ge0.
+\]
+它在整个型域合法。对 BV 列也等于
+$\sum_{n>N}\alpha_n^{-2}\iint e^{-\alpha_n|x-y|}
+ d\overline\nu_w(x)d\nu_w(y)$。指数核正定且绝对值至多一，
+又 $\sum_{n>N}\alpha_n^{-2}\le(4N+1)^{-1}$，即得尾界。
+\end{proof}
+
+在实际 $Z$ 的固定有限坐标中，式\eqref{cmp:tailbound}给出趋零
+误差矩阵 $E_N\succeq0$。将它与定理\ref{cmp:residual}应用于
+\eqref{cmp:nonphysicalschur}中的完整联合源 $W$，得到
+\begin{equation}\label{cmp:wholebudget}
+ G_{N,t}^Z-bh^{-1}b^*-L(Y)-R_Y\preceq S_Z(t)
+ \preceq G_{N,t}^Z+E_N-bh^{-1}b^*-L(Y).
+\end{equation}
+固定参数、固定实际空间时，核尾和完整求解残差可以同时趋零。
+所以没有由这种截断本身造成的永久误差底。
+然而误差能趋零既不说明 $S_Z(t)$ 为正，也不提供参数一致的
+可计算停止指标。若进一步把真实算术中心换成一个近似值，其
+允许误差必须与同一个质量度量、联合源、物理反馈和型对偶残差
+一起支付；把近似值取成精确未知算术量只还原恒等式，不产生正号。
+
+\subsection{实际偶下降与阈值传输}
+
+\begin{proposition}[有限分段解析向量不是完整本征向量]\label{cmp:noneigen}
+设非零 $u$ 在有限分割的每个开片上都具有延拓到该闭片邻域的
+实解析表达，片间允许有限跳跃。则对任何 $z\in\C$，
+$M_\lambda u\ne zu$。在任一真实宇称扇区也成立。
+\end{proposition}
+\begin{proof}
+由\eqref{cmp:bv-domain}，$u$ 在实际算子域中。
+取最右非零解析片的右端点 $x_0\le a$；在其左邻域 $u=f$，
+在右邻域零延拓为零，其中解析 $f$ 不恒为零。设
+$f(x)=c_k(x-x_0)^k+O((x-x_0)^{k+1})$，$c_k\ne0$。
+阿基米德作用的差分表达为
+\[
+ \mathfrak Au(x)=\int_0^\infty\nu(s)
+       \{2u(x)-\widetilde u(x+s)-\widetilde u(x-s)\}\,ds,
+ \qquad \nu(s)=\frac1{2s}+k_0(s),
+\]
+其中 $k_0$ 在零点实解析。固定小窗口 $(x_0-b,x_0+b)$。
+在右半窗口，因 $u(y)=0$，积分恰产生
+\[
+ f(x)\int_{x_0}^{x_0+b}\nu(y-x)\,dy
+       =-\tfrac12 f(x)\log(x_0-x)+A_1(x),
+\]
+且 $A_1$ 解析延拓过 $x_0$。左半窗口的奇核部分含解析的除差
+$(f(x)-f(y))/(x-y)$；在 $y=x$ 两侧分开积分后，其原函数和移动
+端点都解析。$k_0$ 部分同理。窗口外与 $x_0$ 保持正距离，核的
+解析导数有一致局部界，故该部分也解析。因此
+\[
+ \mathfrak Au(x)=-\tfrac12 f(x)\log(x_0-x)+A_0(x),\qquad x<x_0,
+\]
+其中 $A_0$ 延拓过端点。固定参数的素数平移只有有限个；进一步
+细分其平移接缝后，每项在 $x_0$ 的左邻域都有跨越端点的解析
+表达，即使某个接缝恰与 $x_0$ 重合也是如此。双极点输出是
+$e^{x/2}$、$e^{-x/2}$ 的线性组合，亦解析。故
+$(M_\lambda-z)u$ 仍含上述非零对数项；其第 $k$ 阶导数含
+$-c_kk!\log(x_0-x)/2$，解析项不能抵消。于是残差不是零
+$L^2$ 向量。反射约化给宇称结论。
+\end{proof}
+
+\begin{theorem}[真实残差平面的 Ritz 下降]\label{cmp:ritz}
+设 $M^+$ 半有界自伴，$v\in\Dom M^+$ 为单位偶向量，
+$t=\langle v,M^+v\rangle$。设
+$r=(M^+-t)v\ne0$ 且 $r$ 属于型域。写
+$\kappa=\|r\|$、$\mu=q^+[r]/\kappa^2$。则实际二维平面
+$\operatorname{span}\{v,r\}$ 含有单位向量，Rayleigh 值为
+\begin{equation}\label{cmp:ritzformula}
+ t_*=t-\Delta,\qquad
+ \Delta=\frac{\sqrt{(\mu-t)^2+4\kappa^2}-(\mu-t)}2>0.
+\end{equation}
+特别地 $\epsilon_+\le t_*<t$。
+若在 $P\oplus F$ 上的原联合块 $Q=M^-|_{P\oplus F}-t$ 满足
+$Q\ge q_0I>0$，非物理相互作用为 $V:Z\to P\oplus F$，则
+\begin{equation}\label{cmp:thresholdtransport}
+ S_Z(t-\Delta)-S_Z(t)
+ =\Delta I_Z+\Delta V^*Q^{-1}(Q+\Delta I)^{-1}V
+ \succeq\Delta I_Z.
+\end{equation}
+\end{theorem}
+\begin{proof}
+$r\perp v$，且型对偶关系给
+$q[v,r]=\langle Mv,r\rangle=\kappa^2$。
+所以在正交基 $v,r/\kappa$ 下的实际型矩阵是
+$\bigl(\begin{smallmatrix}t&\kappa\\\kappa&\mu\end{smallmatrix}\bigr)$。
+其较小本征值给出\eqref{cmp:ritzformula}；这是已达到的变分值，
+不是仅关于谱底存在性的估计。
+联合正块在降低阈值后为 $Q+\Delta I$，非物理主块增加
+$\Delta I_Z$，相互作用 $V$ 不变。用预解恒等式
+$Q^{-1}-(Q+\Delta I)^{-1}
+=\Delta Q^{-1}(Q+\Delta I)^{-1}$，即得
+\eqref{cmp:thresholdtransport}。两个预解可交换且为正，故最后
+一项非负。
+\end{proof}
+
+对于本节有限分段光滑的实际候选，残差的型域要求也可检查。
+其零延拓属于 $H^s(\R)$，任取 $0<s<1/2$；这由
+$|\widehat{\widetilde v}(\tau)|\le C/(1+|\tau|)$ 直接得到。
+对数增长乘子把 $H^s$ 映到任意 $H^{s'}$，$0<s'<s$。
+有限区间截断在 $|s'|<1/2$ 的 Sobolev 空间上有界，平移保持该
+正则性，而双极点输出在区间内光滑。故
+$\widetilde{M^+v}\in H^{s'}$，再次使用对数乘子便得
+$M^+v\in\Dom M^+$。因此这些列实际属于 $\Dom(M^+)^2$。
+这里使用的是低于 $1/2$ 的分数阶正则性；没有把采样跳跃误认为
+全线 $H^1$。
+
+本节的实际偶候选是非零的有限分段解析向量，因而命题
+\ref{cmp:noneigen}验证了 $r\ne0$，上述域论证验证残差型域。
+所以定理确实给出实际偶阈值的严格下降，而非仅条件可用的平面。
+然而严格下降尚不能说明下降足够大。
+对任意目标 $L<t$，二维矩阵直接给出精确判据
+\begin{equation}\label{cmp:crossingcriterion}
+ t_*<L\quad\Longleftrightarrow\quad
+ \mu<L+\frac{\kappa^2}{t-L}.
+\end{equation}
+一个保守、可显式核验的下降下证书 $0<\gamma\le\Delta$ 很小，
+不意味着真实 $\Delta$ 很小；残差范数小也不能在缺少 $\mu$ 控制时
+给出这种结论。更大的实际下降仍取决于带符号的归一化残差能量。
+
+\subsection{改变保留核的预算与量词边界}
+
+改变保留核同时改变真远端、投影源、参考预解和所有混合 Gram。
+旧核的正逆与小反馈常数不能不经检查地移到新核。
+设 $R$ 是扩大保留核的参数，并在相应真远端选取正参考算子
+$\mathcal R_{F,R}\ge\rho_R I$，$\rho_R>0$。
+假设真实远端为 $D_{F,R}=\mathcal R_{F,R}+B_{F,R}$，
+其中 $B_{F,R}$ 为有界自伴扰动，且 $\|B_{F,R}\|\le L_\lambda$。
+那么型序给出
+\[
+ D_{F,R}\succeq\left(1-\frac{L_\lambda}{\rho_R}\right)\mathcal R_{F,R}.
+\]
+若固定 $\lambda$ 时 $\rho_R\to\infty$，则充分大 $R$ 下真实远端严格为正。
+若同时在物理空间的真实正交坐标中取得
+\[
+ K_P^*\mathcal R_{F,R}^{-1}K_P\preceq\eta_R I_P,\qquad\eta_R\to0,
+\]
+则真实物理反馈也趋零，因为逆序给出上界
+$(1-L_\lambda/\rho_R)^{-1}\eta_R I_P$。
+这些都是带明示前件的固定参数结论；它们不提供某个具体核族的
+$\rho_R,\eta_R$，也不自动给出随 $\lambda$ 增长的共同范围。
+
+直接用 Sobolev 源范数估计剩余反馈时，还会发生一个不同的过度
+收费机制。设某个充分证书对源 $W_Rz$ 收费
+\[
+ \alpha_R\|\widetilde{W_Rz}\|_{H^r}^2,\qquad
+ \alpha_R\ge c_\lambda R^{-2r}/\log R,\quad r>0.
+\]
+若实际保留空间含有单位向量 $z_R$，满足
+\[
+ \|\widetilde{W_Rz_R}\|_{H^r}^2
+     \ge c'_{\lambda}R^{4r}(\log R)^2,\qquad
+ (q^-_\lambda-t_*)[z_R]\le C_\lambda\log R+C'_{\lambda},
+\]
+那么该收费至少是 $cc'R^{2r}\log R$，终于超过主能量；指定充分
+证书因此失败。这是一个立即可证的比较结论，不能反推实际反馈
+有同样大的下界。特别取 $r=1/32$ 时，这些前件所强制的收费尺度为
+$R^{1/16}\log R$。
+在这些前件得到实际验证的核族上，它排除的是“固定满足前述正性
+条件的 $\lambda$、固定已达阈值后，任意
+扩大 $R$ 能使这一原始 Sobolev 收费最终闭合”的陈述。
+它既没有否定 $R=\lambda^{112}$ 这样的随参数族，也没有构造负的
+精确 $S_{Z_R}(t_*)$，更没有否定完整残差求解。
+
+于是，外尾比较路线最后保留的数学问题可用同一个式子表达：
+在实际可达偶阈值 $t_*$ 上，为整个非物理空间证明
+\[
+ A_Z-bh^{-1}b^*-L(Y)-R_Y\succeq\sigma I_Z\succ0.
+\]
+这里 $A_Z=(q^-_\lambda-t_*)|_Z$，先消去 $P$ 后，以式\eqref{cmp:jointcost}
+中的正远端 $\overline D$ 与源 $W$ 定义 $L(Y),R_Y$；
+$Z$ 使用真实正交坐标。核的算术中心和误差、物理消元、完整投影源
+与全域求解残差须在同一个参数范围中成立。
+已完成的域、归一化、二次漏量、块结构和可精化层级缩小了这个问题的输入；
+它们没有消除其中尚缺的带符号算术净余量。
+
+
+
+\section{首次接触、真实响应与均值塌缩}\label{sec:contact}
+
+极点修正后的谱底比较可以从严格不等式出发，也可以在假设首次相等的参数处研究必要结构。后一种观点的价值，在于把全参数问题集中到两个明确的谱投影；它并不自动提供这些投影的非零性。以下始终采用第\ref{sec:objects}节的完整真素数族及其闭型\eqref{eq:complete-form}，参数为 $a=\log\lambda$。
+
+\subsection{接触点的全谱簇量词}
+
+假设集合 $\{a>0:\epsilon_+(a)=\epsilon_-(a)\}$ 非空。由重数转移与首次接触定理\cite[定理1.1--1.4、6.1]{GuoMT}，其最小元 $a_*$ 存在；记
+\[
+ \theta_*=\epsilon_+(a_*)=\epsilon_-(a_*),\qquad
+ \mathcal E_*^\pm=\ker(M_{a_*}^\pm-\theta_*),
+ \qquad P_*^\pm=\one_{\{\theta_*\}}(M_{a_*}^\pm).
+\]
+这里 $P_*^\pm$ 投影到各自\emph{整个}最低本征空间。原函数算子及其奇缺陷向量为
+\begin{align}
+ (J_af)(x)&=\int_{-a}^x f(y)\,\dd y-\frac12\int_{-a}^a f(y)\,\dd y,
+       \label{contact:J}\\
+ r_a(x)&=4\cosh\frac a2\sinh\frac x2
+ -\frac12\int_{a-x}^{a+x}\nu(u)\,\dd u\notag\\
+ &\quad-\frac12\sum_{1<n\le e^{2a}}c_n\one_{\{|a-\ell_n|<x\}},
+ \quad 0<x<a,\label{contact:r}
+\end{align}
+并将 $r_a$ 奇延拓；$\nu(u)=e^{u/2}/(2\sinh u)$、$c_n=\Lambda(n)/\sqrt n$、$\ell_n=\log n$。文献\cite{GuoMT}给出 $r_a\in L^2(I_a)$、$H^1(I_a)\subset\Dom A_a$ 及
+\begin{equation}\label{contact:commutator}
+ A_aJ_af-J_aA_af=-r_a\ip{\one}{f}-\one\ip{r_a}{f},
+ \qquad f\in\Dom A_a.
+\end{equation}
+本节使用这个已证接口，不重复重数转移的证明。
+
+定义
+\begin{equation}\label{contact:alphabeta}
+ \alpha_*:=\norm{P_*^+\one},\qquad
+ \beta_*:=\norm{P_*^-r_{a_*}}.
+\end{equation}
+首次接触定理的精确结论是
+\begin{equation}\label{contact:dichotomy}
+ \alpha_*\beta_*=0<\alpha_*+\beta_*.
+\end{equation}
+因而要通过这一路径排除接触，可以分别证明：真实首次接触若存在，则 $\alpha_*>0$；真实首次接触若存在，则 $\beta_*>0$。这两项合取与全参数无交叉等价，逆向蕴含只是接触不存在时条件的真空成立。任何一个条件单独成立，都不与\eqref{contact:dichotomy}矛盾。
+
+特别需要区分，$\alpha_*>0$ 要求\emph{至少一个}偶底向量均值不为零，$\alpha_*=0$ 则要求\emph{所有}偶底向量均值为零。不能只沿一条本征分支取极限，便用其均值替换整个谱簇的投影范数。
+
+\subsection{区间极限与谱簇收敛}
+
+为处理变区间，以下 $E_a:L^2(I_a)\to L^2(I_{a_*})$ 表示零延拓，$R_a=E_a^*$ 表示限制。凡 $a<a_*$，文献\cite{GuoMT}保证偶谱底严格低于奇谱底、偶基态单重且均值非零。取实单位偶基态 $\varphi_a$，以
+\begin{equation}\label{contact:m}
+ m(a):=\int_{-a}^a\varphi_a(x)\,\dd x>0
+\end{equation}
+固定符号。
+
+\begin{lemma}[接触前分支的紧性]\label{contact:compactness}
+任意 $a_n\uparrow a_*$ 都存在子列，使 $E_{a_n}\varphi_{a_n}$ 在 $L^2(I_{a_*})$ 及固定闭型的型范数中强收敛到某个实单位向量 $\varphi_*\in\mathcal E_*^+$，并有
+\[
+ m(a_n)\longrightarrow\ip{\one}{\varphi_*}\ge0.
+\]
+特别地，$\alpha_*=0$ 蕴含 $m(a)\to0$；当 $\dim\mathcal E_*^+>1$ 时不主张反向蕴含。
+\end{lemma}
+\begin{proof}
+零延拓保持完整型值：
+\begin{equation}\label{contact:compatible}
+ q_{a_*}[E_a\varphi_a]=q_a[\varphi_a]=\epsilon_+(a).
+\end{equation}
+事实上，新出现而满足 $\ell_n\ge2a$ 的原子，其相关积分
+$\int\varphi_a(x)\varphi_a(x+\ell_n)\,\dd x$ 为零；等号时支撑至多在端点相交。故此一致性也包括素数幂阈值，并非冻结原子后的近似。
+
+取 $c$ 使 $b_*:=q_{a_*}+c\norm{\cdot}^2\ge\norm{\cdot}^2$。扇区谱底连续，所以\eqref{contact:compatible}右端趋于 $\theta_*$，上述向量在 $b_*$ 型范数中有界。型域紧嵌入 $L^2(I_{a_*})$，给出弱型、强 $L^2$ 收敛子列，极限实、偶且单位。闭型下半连续性给 $q_{a_*}[\varphi_*]\le\theta_*$，偶谱底的变分原理给反向不等式；故 $\varphi_*\in\mathcal E_*^+$。又因 $b_*[E_a\varphi_a]\to b_*[\varphi_*]$，弱型收敛提升为强型收敛。均值是固定 $L^2$ 空间的连续泛函，得到其极限。若 $\alpha_*=0$ 但 $m(a)$ 不趋零，选均值有统一正下界的参数列并取上述子列，即产生均值非零的接触向量，矛盾。
+\end{proof}
+
+\begin{lemma}[零延拓预解及完整谱簇的范数收敛]\label{contact:resolvent}
+固定任一宇称，取充分大的 $c>0$。则
+\begin{equation}\label{contact:norm-resolvent}
+ \left\|E_a(M_a^\pm+c)^{-1}R_a-(M_{a_*}^\pm+c)^{-1}\right\|
+ \longrightarrow0\qquad(a\uparrow a_*).
+\end{equation}
+因此，围住接触本征值的整个孤立谱簇之零延拓投影按算子范数收敛；簇的秩在充分靠近接触时保持不变。
+\end{lemma}
+\begin{proof}
+在固定宇称型空间 $\Qq_{a_*}^\pm$ 内，令
+\[
+ V_a=\{v\in\Qq_{a_*}^\pm:\supp v\subset[-a,a]\}.
+\]
+这些是 $b_*$ 内积下递增的闭子空间，其并型稠密：先用内部光滑型核心，再取其宇称投影即可。记 $T_a=E_a(M_a^\pm+c)^{-1}R_a$、$T_*=(M_{a_*}^\pm+c)^{-1}$。变分方程说明，$T_af$ 是 $T_*f$ 在 $V_a$ 上的 $b_*$ 正交投影，所以 $T_af\to T_*f$ 强型收敛。变分上确界公式同时给 $0\le T_a\le T_*$。
+
+令 $S_a=T_*-T_a$，则 $S_a\to0$ 强收敛、$0\le S_a\le T_*$，且 $T_*$ 紧。给定 $\varepsilon>0$，取 $T_*$ 的有限秩谱投影 $P$，使 $\|(1-P)T_*(1-P)\|<\varepsilon$。有 $\|PS_aP\|\to0$、$\|(1-P)S_a(1-P)\|\le\varepsilon$，正型 Cauchy--Schwarz 又控制混合块为 $\|PS_aP\|^{1/2}\varepsilon^{1/2}$。先令 $a\uparrow a_*$ 再令 $\varepsilon\downarrow0$，得到\eqref{contact:norm-resolvent}。在紧预解的谱平面内，围住非零孤立本征值 $(\theta_*+c)^{-1}$ 取轮廓，即得投影范数收敛及秩稳定。零延拓额外产生的零空间在轮廓外。
+\end{proof}
+
+这个论证不需要接触单重；也说明为什么只跟踪一枚数值本征值不够。下面还需强迫项本身的连续性。设
+\begin{equation}\label{contact:W}
+ W(s):=\int_s^\infty\nu(u)\,\dd u
+ =\operatorname{artanh}(e^{-s/2})+\arctan(e^{-s/2}),\qquad s>0.
+\end{equation}
+因为 $W(s)=-\tfrac12\log s+O(1)$ 于 $s\downarrow0$，局部 $L^2$ 中对数的平移连续，且宽 $\delta$ 的端点层满足平方积分估计 $O(\delta(1+|\log\delta|)^2)$。式\eqref{contact:r}的积分项为 $W(a-x)-W(a+x)$。其余连续项直接收敛，原子项则在固定有限集合 $n\le e^{2a_*}$ 内化为移动端点的指示函数。因此
+\begin{equation}\label{contact:r-continuity}
+ \norm{E_ar_a-r_{a_*}}\longrightarrow0.
+\end{equation}
+这里将原子写在固定有限集合内只是同一公式的重写；未起作用的指示函数自动为零。
+
+\subsection{真实奇响应与均值的倒数}
+
+\begin{theorem}[接触前的真实响应恒等式]\label{contact:response}
+对每个 $0<a<a_*$，定义
+\[
+ \Delta(a)=\epsilon_-(a)-\epsilon_+(a)>0,\qquad
+ u_a=(M_a^--\epsilon_+(a))^{-1}r_a,
+ \qquad j(a)=\norm{J_a\varphi_a}.
+\]
+则 $u_a\in H^1(I_a)\cap\Hh_a^-$，并且
+\begin{align}
+ u_a&=-\frac{J_a\varphi_a}{m(a)},
+ &\norm{u_a}&=\frac{j(a)}{m(a)},\label{contact:response-eq}\\
+ u_a(-a)&=\frac12,\qquad u_a(a)=-\frac12,
+ &u_a'&=-\frac{\varphi_a}{m(a)},\qquad
+ \norm{u_a'}=\frac1{m(a)}.\label{contact:boundary-response}
+\end{align}
+存在 $j_0>0$ 及 $\eta>0$，使
+\begin{equation}\label{contact:j-bounds}
+ j_0\le j(a)\le a_*\qquad(a_*-\eta<a<a_*).
+\end{equation}
+从而以下三个条件等价：沿某列 $a_n\uparrow a_*$，均值 $m(a_n)$ 有正下界；沿某列这样的参数，$\norm{u_{a_n}}$ 有界；沿某列这样的参数，$\norm{u_{a_n}'}$ 有界。这些条件中任何一项成立都推出 $\alpha_*>0$。
+\end{theorem}
+\begin{proof}
+对真偶基态使用\eqref{contact:commutator}，奇配对 $\ip{r_a}{\varphi_a}$ 为零，因此
+\[
+ (M_a^--\epsilon_+(a))J_a\varphi_a=-m(a)r_a.
+\]
+该算子在奇空间严格正，可取其真正逆，得到\eqref{contact:response-eq}。原函数的导数和端点值给\eqref{contact:boundary-response}。这里不要求本征函数预先有端点迹；端点值只属于已证为 $H^1$ 的响应。
+
+由 $\|J_a\|\le a$ 得上界。若不存在下界，则可取 $a_n\uparrow a_*$ 使 $j(a_n)\to0$。引理\ref{contact:compactness}给出单位极限 $\varphi_*\in\mathcal E_*^+$，而
+\[
+ \norm{J_{a_*}E_a\varphi_a-E_aJ_a\varphi_a}^2
+ =\frac{a_*-a}{2}m(a)^2\longrightarrow0.
+\]
+所以 $J_{a_*}\varphi_*=0$。但 $J_{a_*}f=0$ 蕴含其弱导数 $f=0$，矛盾。于是\eqref{contact:j-bounds}成立，所述等价直接来自\eqref{contact:response-eq}--\eqref{contact:boundary-response}。均值有正下界时，再用引理\ref{contact:compactness}即可得到 $\alpha_*>0$。
+\end{proof}
+
+普通逆范数估计仅给
+\begin{equation}\label{contact:rough-bound}
+ \norm{u_a}\le\frac{\norm{r_a}}{\Delta(a)},\qquad
+ m(a)\ge\frac{j(a)\Delta(a)}{\norm{r_a}}.
+\end{equation}
+接触时 $\Delta(a)\to0$，故这个下界没有留下正余量。响应恒等式的作用是确定必须控制的\emph{强迫方向}，而不是把一个未知的正均值换成另一个已经有界的量。
+
+\begin{problem}[真实强迫响应的非爆破]\label{contact:nonblowup}
+若真实首次接触 $a_*$ 存在，能否证明存在 $a_n\uparrow a_*$ 及 $C_*<\infty$，使
+\[
+ \norm{(M_{a_n}^--\epsilon_+(a_n))^{-1}r_{a_n}}\le C_*?
+\]
+常数及参数列允许依赖假设的 $a_*$，但不能用待证均值下界或未知的正投影来定义该常数。
+\end{problem}
+
+这个问题是 $\alpha_*>0$ 的一个充分机制。在多重偶接触时，响应发散并不能反过来证明 $\alpha_*=0$，因为接触前的唯一分支未必穷尽接触点的整个偶底空间。
+
+\subsection{多重塌缩的可容许尺度}
+
+\begin{proposition}[失败分支的双侧尺度]\label{contact:collapse-scale}
+若 $\alpha_*=0$，则 $\beta_*>0$。令 $k=\dim\mathcal E_*^-$，按重数排列奇本征值 $\lambda_j^-(a)$，并设
+\[
+ d(a)=\lambda_k^-(a)-\epsilon_+(a).
+\]
+则 $d(a)>0$、$d(a)\to0$，并存在 $c_1,c_2>0$ 使接触左邻域内
+\begin{equation}\label{contact:scale-eq}
+ c_1\Delta(a)\le m(a)\le c_2d(a).
+\end{equation}
+若奇接触单重，则进一步有
+\begin{equation}\label{contact:simple-scale}
+ \frac{m(a)}{\Delta(a)}-\frac{j(a)}{\beta_*}\longrightarrow0.
+\end{equation}
+若偶接触也单重，则任取单位 $\varphi_*\in\mathcal E_*^+$，都有
+\[
+ \lim_{a\uparrow a_*}\frac{m(a)}{\Delta(a)}
+ =\frac{\norm{J_{a_*}\varphi_*}}{\beta_*}>0.
+\]
+\end{proposition}
+\begin{proof}
+由\eqref{contact:dichotomy}，$\beta_*>0$。令 $P_a^{\mathrm{cl}}$ 投影到趋向 $\theta_*$ 的整个 $k$ 维奇簇。引理\ref{contact:resolvent}与\eqref{contact:r-continuity}给
+\[
+ \norm{P_a^{\mathrm{cl}}r_a}\longrightarrow\beta_*.
+\]
+该簇上 $M_a^--\epsilon_+(a)$ 的谱位于 $[\Delta(a),d(a)]$，故
+\[
+ \norm{u_a}\ge\frac{\norm{P_a^{\mathrm{cl}}r_a}}{d(a)}
+ \ge\frac{\beta_*}{2d(a)}.
+\]
+与 $m(a)=j(a)/\norm{u_a}$、$j(a)\le a_*$ 结合，得上界；\eqref{contact:rough-bound}、\eqref{contact:r-continuity}和\eqref{contact:j-bounds}给下界。例如可取 $c_1=j_0/R_0$、$c_2=2a_*/\beta_*$，其中 $R_0$ 是左邻域内 $\norm{r_a}$ 的上界。
+
+若 $k=1$，簇外谱与 $\theta_*$ 有统一正距离，谱分解给
+\[
+ \norm{u_a}^2=\frac{\norm{P_a^{\mathrm{cl}}r_a}^2}{\Delta(a)^2}+O(1).
+\]
+因此 $\Delta(a)\norm{u_a}\to\beta_*$，得到\eqref{contact:simple-scale}。偶接触单重时所有单位极限只差符号，引理\ref{contact:compactness}保证 $j(a)\to\norm{J_{a_*}\varphi_*}$，得到最后一式。
+\end{proof}
+
+多重情形不能未经证明用 $\Delta(a)$ 替换\eqref{contact:scale-eq}中的 $d(a)$。同样，接触前各参数的 $m(a)>0$ 不排除 $m(a)$ 与宇称隙同步趋零；必须在相对尺度上支付非塌缩，而非逐点检查均值非零。
+
+\subsection{偶扇区取绝对值的精确边界}
+
+去极点算子的 simple-even 结论直接引用\cite{GuoPF}。它不能原封不动地应用于正偶、负奇的极点修正。下面判定完整\emph{偶扇区}的一种具体机制，而非重新证明去极点定理。设 $\rho>1$ 是 $\rho^3=\rho+1$ 的实根。
+
+\begin{theorem}[完整偶型的模收缩边界]\label{contact:modulus}
+对真实完整素数族，以下两个断言成立。
+\begin{enumerate}
+\item 若 $0<a\le\log\rho$，则每个实偶 $f\in\Qq_a$ 满足
+\begin{equation}\label{contact:modulus-positive}
+ q_a[|f|]\le q_a[f].
+\end{equation}
+偶扇区谱底单重，其实基态可取非负，且均值非零。
+\item 对每个 $a>\log\rho$，存在实偶 $f\in C_c^\infty(I_a)$，使 $\int f=0$ 且
+\begin{equation}\label{contact:modulus-counter}
+ q_a[|f|]>q_a[f].
+\end{equation}
+相应偶热半群 $e^{-tM_a^+}$ 在所有充分小的正时间均不保持逐点非负锥。
+\end{enumerate}
+故\eqref{contact:modulus-positive}对所有实偶型域向量成立的参数范围恰为 $0<a\le\log\rho$。
+\end{theorem}
+\begin{proof}
+分离支撑上，完整型的连续离对角核为
+\begin{equation}\label{contact:kappa}
+ \kappa(s)=2\cosh\frac s2-\nu(s)
+ =e^{s/2}-\sum_{j\ge1}e^{-(2j+1/2)s},\quad s>0,
+\end{equation}
+原子核另为 $-c_n(\delta_{\ell_n}+\delta_{-\ell_n})$。置 $z=e^s$，则
+\[
+ \kappa(s)=\frac{z^3-z-1}{\sqrt z\,(z^2-1)},
+\]
+所以 $\kappa(s)<0$ 当且仅当 $s<\log\rho$。
+
+若 $a\le\log\rho$，由 $\rho<\sqrt2$ 知此时没有有效素数原子。将偶扇区酉搬到 $L^2(0,a)$，离对角核为
+\[
+ K_+(x,y)=\kappa(|x-y|)+\kappa(x+y).
+\]
+在 $0<s\le2\log\rho$ 上，
+\[
+ \kappa''(s)=\tfrac14e^{s/2}
+ -\sum_{j\ge1}(2j+\tfrac12)^2e^{-(2j+1/2)s}<0.
+\]
+仅取 $j=1$ 已足够，因为 $e^{3s}\le\rho^6<25$；后一个界从 $\rho<3/2$ 即得。对 $0<x<y<a$，严格凹性及 Jensen 不等式给
+\begin{equation}\label{contact:even-kernel}
+ K_+(x,y)\le2\kappa(y)<0.
+\end{equation}
+型域对取绝对值封闭：阿基米德 Lévy 型的绝对值压缩保证这一点，原子项和极点项只是有界扰动。在型差中对角项抵消，\eqref{contact:even-kernel}给\eqref{contact:modulus-positive}；差积分由 Lévy 能量控制，可先对光滑向量证明，再以型核心逼近。若 $f$ 的正负部均非零，则在其乘积集上核严格为负，故不等式严格。
+
+取实的偶极小元；它若变号便与上述严格性矛盾。若偶底空间至少二维，可取均值为零的非零实线性组合；该组合同样是极小元，却必变号，仍矛盾。因此偶底单重且均值非零。
+
+若 $a>\log\rho$，从
+\[
+ (\log\rho,a)\setminus
+ \{\ell_n:1<n\le e^{2a},\ \Lambda(n)\ne0\}
+\]
+选择 $y_0$。所排除集合有限。取足够小的 $\delta>0$，令中心区间 $(-\delta,\delta)$ 与两侧区间 $(\pm y_0-\delta,\pm y_0+\delta)$ 互不相交且紧含于 $I_a$；同时使中心到两侧的全部距离均大于 $\log\rho$，并避开所有原子距离。取非零实偶非负光滑函数 $p,g$，分别支撑于中心及两侧，并使 $\int p=\int g$。原子混合项为零，而连续核在所有混合距离严格为正，故
+\[
+ q_a[p,g]=\iint p(x)\kappa(|x-y|)g(y)\,\dd x\,\dd y>0.
+\]
+置 $f=p-g$，则 $|f|=p+g$、$\int f=0$，且
+\[
+ q_a[|f|]-q_a[f]=4q_a[p,g]>0.
+\]
+这些光滑函数属于实际算子域。由半群在零点的强导数，
+\[
+ \ip{p}{e^{-tM_a^+}g}=-tq_a[p,g]+o(t)<0
+\]
+对充分小的 $t>0$ 成立，故偶半群此时不保正。
+\end{proof}
+
+本定理的反例是型域测试向量，不能改称真偶基态变号。它精确排除的是全型域的模收缩和充分短时的保正机制；既不排除某个较大时间的保正，也不排除基态本身具有比任意型域向量更强的形状约束。真实原子不能改变该局部反例，因为有限条平移线可同时避开。
+
+\subsection{失败分支中的投影正比例}
+
+\begin{proposition}[全部奇接触空间上的约束]\label{contact:projection}
+假设 $\alpha_*=0$，置
+\[
+ B^+=M_{a_*}^+-\theta_*,\qquad
+ w=(B^+|_{(\mathcal E_*^+)^\perp})^{-1}\one,
+ \qquad c_*=\ip{\one}{w}.
+\]
+则 $w\in\Dom B^+$、$c_*>0$，且
+\begin{equation}\label{contact:proportional}
+ P_*^-x=c_*P_*^-r_{a_*},\qquad
+ \ip{P_*^-x}{P_*^-r_{a_*}}=c_*\beta_*^2>0.
+\end{equation}
+若 $\gamma_*>0$ 是偶接触簇外间隙，$d_*=(2a_*)^{-1}q_{a_*}[\one]$，则
+\begin{equation}\label{contact:c-bounds}
+ d_*>\theta_*,\qquad
+ \frac{2a_*}{d_*-\theta_*}\le c_*\le\frac{2a_*}{\gamma_*}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\alpha_*=0$ 保证 $\one\perp\mathcal E_*^+$，故逆合法存在。补空间上 $B^+$ 严格正，给 $c_*=\ip{w}{B^+w}>0$。任取实 $g\in\mathcal E_*^-$，对易式给
+\[
+ B^+J_{a_*}g=-\one\ip{r_{a_*}}{g}.
+\]
+于是 $J_{a_*}g+\ip{r_{a_*}}{g}w\in\mathcal E_*^+$，这个向量的均值为零。又 $J_{a_*}^*=-J_{a_*}$、$J_{a_*}\one=x$，所以
+\[
+ 0=-\ip{x}{g}+c_*\ip{r_{a_*}}{g}.
+\]
+它对整个奇接触空间成立，得到投影恒等式；严格正性再由 $\beta_*>0$ 得到。
+
+上界来自补空间逆的范数。常数属于实际算子域，谱 Cauchy--Schwarz 给
+\[
+ \ip{\one}{B^+\one}\ip{\one}{(B^+)^{-1}\one}
+ \ge\norm{\one}^4,
+\]
+其中逆只在补空间上取，第一因子等于 $2a_*(d_*-\theta_*)>0$，得到下界。
+\end{proof}
+
+因此，若能从真算术数据证明
+\begin{equation}\label{contact:missing-sign}
+ \ip{P_*^-x}{P_*^-r_{a_*}}\le0,
+\end{equation}
+便能排除 $\alpha_*=0$。目前所得只是失败分支的必要正比例关系，没有证明\eqref{contact:missing-sign}。$r_a$ 没有已证的、足以决定该配对的全参数符号约束，奇基态也没有可用的全参数定号定理，因而不能由核的图形直接决定这个谱投影配对的符号。
+
+\subsection{常数候选的完整残差}
+
+一个有固定均值方向的候选是 $e_a=(2a)^{-1/2}\one$。它属于实际算子域，由零延拓作用公式可得几乎处处
+\begin{align}
+ F_a(x):=(A_a\one)(x)
+ ={}&b_\infty+W(a-x)+W(a+x)\notag\\
+ &-\sum_{1<n\le e^{2a}}c_n
+ \bigl(\one_{\{x-\ell_n\in I_a\}}+\one_{\{x+\ell_n\in I_a\}}\bigr)
+ +8\sinh\frac a2\cosh\frac x2,
+ \label{contact:A-one}
+\end{align}
+其中 $b_\infty=\psi(1/4)-\log\pi$。阿基米德项来自离开区间的跳跃，极点项直接对核积分得到；端点的对数奇性属于 $L^2$。因此 Rayleigh 值和完整残差恰为
+\begin{align}
+ d_a&=\frac1{2a}\int_{-a}^a F_a(x)\,\dd x\notag\\
+ &=b_\infty+\frac1a\int_0^{2a}W(s)\,\dd s
+ +\frac{16}{a}\sinh^2\frac a2
+ -\sum_{1<n\le e^{2a}}c_n\left(2-\frac{\ell_n}{a}\right),
+ \label{contact:constant-Rayleigh}\\
+ R_{0,a}^2&=\norm{(A_a-d_a)e_a}^2
+ =\frac1{2a}\int_{-a}^a|F_a(x)-d_a|^2\,\dd x.
+ \label{contact:constant-residual}
+\end{align}
+在 $\ell_n=2a$ 的阈值，原子平均系数为零。公式中的两个极点与全部有效原子均被保留。
+
+\begin{proposition}[均值投影的条件证书]\label{contact:constant-certificate}
+令 $P_a^+$ 投影到 $M_a^+$ 的整个最低本征空间。若在其正交补上独立取得 $M_a^+\ge b_a$，且 $b_a>d_a$，则
+\begin{equation}\label{contact:mean-certificate}
+ \norm{P_a^+\one}
+ \ge\sqrt{2a}\left[1-\left(\frac{R_{0,a}}{b_a-d_a}\right)^2\right]_{+}^{1/2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+在真实谱投影的补空间上，谱定理给
+\[
+ (b_a-d_a)\norm{(1-P_a^+)e_a}
+ \le\norm{(M_a^+-d_a)(1-P_a^+)e_a}\le R_{0,a}.
+\]
+再用 $\norm{P_a^+e_a}^2=1-\norm{(1-P_a^+)e_a}^2$ 即得。
+\end{proof}
+
+该证书允许最低本征值多重，但其下界 $b_a$ 必须控制无限维真实补空间。有限 Galerkin 矩阵的第二特征值给出 Ritz 上界，不能充当这个下界。本文没有取得覆盖假设接触左邻域、并使 $R_{0,a}<b_a-d_a$ 留下统一余量的实际预算，故\eqref{contact:mean-certificate}不构成非塌缩证明。
+
+以上三种机制有不同的未付输入：形状路线缺少真实基态的特殊约束；方向逼近路线缺少真实补空间分离及相对残差；值域路线缺少强迫响应的非爆破或投影配对的算术符号。它们都保留了 $\Lambda(n),\log n$，但保留真数据本身不等于已经使用其算术关系排除了失败分支。
+
+
+\section{控制对象、热机制与方向识别的边界}\label{sec:obstructions}
+
+前几节的判据在相当宽的自伴算子类上成立。要把它们用于真实素数族，必须识别哪一步使用了真实算术，并检验该步是否错误地也适用于目标已失败的控制对象。本节保留这种检验的数学内容：先给出无需计算证书的解析结论，再单独说明既有计算见证的证据范围。控制对象的反例只约束其实际覆盖的蕴含，不是 NX 的反例。
+
+\subsection{冻结有限原子为何必有接触}
+
+取固定有限表 $\mathfrak c=\{(\ell_j,c_j)\}_{j=1}^J$，其中 $\ell_j>0$、$c_j\ge0$。对每个 $a>0$，用相同阿基米德项、相同两个极点，并只让 $\ell_j<2a$ 的原子生效，所得完整算子记为 $A_a^{\mathfrak c}$，两个扇区谱底记为 $\epsilon_\pm^{\mathfrak c}(a)$。令
+\begin{align}
+ \Omega_a&=\sum_{\ell_j<2a}c_j,\qquad
+ \nu_2=\int_0^\infty u^2\nu(u)\,\dd u
+ =2\sum_{j\ge0}(2j+\tfrac12)^{-3}<\infty,\notag\\
+ h(a)&=\frac{8\sinh^2(a/2)}{a(1/4+\pi^2/a^2)^2},
+ \qquad D(a)=\frac{\pi^2}{a^2}(h(a)-\nu_2).
+ \label{obs:D}
+\end{align}
+
+\begin{theorem}[有限总权的奇侧支配]\label{obs:finite-atoms}
+对上述完整族，有
+\begin{equation}\label{obs:odd-bound}
+ \epsilon_-^{\mathfrak c}(a)-\epsilon_+^{\mathfrak c}(a)
+ \le4\Omega_a-D(a),\qquad
+ D(a)\sim\frac{32\pi^2e^a}{a^3}\quad(a\to\infty).
+\end{equation}
+因此每个固定有限原子族在充分大参数严格奇赢，而在充分小参数严格偶赢；其间至少有一次宇称接触。特别地，将真实素数幂冻结在任意固定截止 $M$ 后，所得族不能在全部 $a>0$ 上满足 NX。
+\end{theorem}
+\begin{proof}
+由 $\operatorname{Re}\psi(1/4+it/2)-\log\pi\ge b_\infty$，以及每个原子平移项的范数不超过 $2c_j$，去极点算子下界为 $b_\infty-2\Omega_a$。偶极点修正非负，故
+\begin{equation}\label{obs:even-lower}
+ \epsilon_+^{\mathfrak c}(a)\ge b_\infty-2\Omega_a.
+\end{equation}
+在奇扇区取单位试探向量 $g_a(x)=a^{-1/2}\sin(\pi x/a)$。它的零延拓属于 $H^1(\R)$，且
+\[
+ \int_\R t^2|\FF E_ag_a(t)|^2\,\dd t
+ =\norm{g_a'}^2=\frac{\pi^2}{a^2}.
+\]
+Lévy 表示与 $1-\cos(tu)\le t^2u^2/2$ 给
+\[
+ 0\le\operatorname{Re}\psi(1/4+it/2)-\psi(1/4)\le\nu_2t^2.
+\]
+奇极点为 $-\tfrac12\rankone{N_a}{N_a}$，其中 $N_a(x)=2\sinh(x/2)$。置 $\omega=\pi/a$，直接积分得
+\[
+ \ip{N_a}{g_a}
+ =\frac{4\omega\sinh(a/2)}{\sqrt a(1/4+\omega^2)},\qquad
+ \frac12|\ip{N_a}{g_a}|^2=\frac{\pi^2}{a^2}h(a).
+\]
+所以
+\[
+ \epsilon_-^{\mathfrak c}(a)
+ \le b_\infty+2\Omega_a+\frac{\pi^2\nu_2}{a^2}
+ -\frac{\pi^2h(a)}{a^2}.
+\]
+与\eqref{obs:even-lower}相减得到第一式。又 $8\sinh^2(a/2)\sim2e^a$、$(1/4+\pi^2/a^2)^2\to1/16$，故 $h(a)\sim32e^a/a$，得到所列渐近。有限总权使右端最终严格为负。
+
+取 $2a$ 同时小于最小原子距离与 $\log\rho$；空原子表的最小距离约定为 $+\infty$。此时没有原子生效，解析小参数锚点\cite{GuoMT}给严格偶赢。两个扇区谱底关于 $a$ 连续：区间伸缩酉识别后，阿基米德乘子差由 $\sup_t|t\Theta'(t)|<\infty$ 控制；有限原子平移在型有界集上等度连续。后者可直接由
+\[
+ \norm{\widetilde v(\,\cdot+h)-\widetilde v}^2
+ =\int_\R|e^{ith}-1|^2|\FF\widetilde v(t)|^2\,\dd t
+\]
+看出：先截去高频尾部，其质量由对数型范数一致控制，再在有界频段令 $h\to0$。极点核在紧参数集上一致连续，局部极小元的型范数由统一的上下界控制。双向应用变分原理即得连续性，阈值原子在其生效端点型贡献为零。因此介值定理给接触。
+\end{proof}
+
+同一估计也适用于在每个有界距离区间仅有有限原子、且总权有统一界的族。对真实素数族，$\Omega_a$ 随 $a$ 增长，不能把有限总权的结论直接套用过去。式\eqref{obs:odd-bound}的有效信息是：若某个尺度严格偶赢，必有 $4\Omega_a>D(a)$。真实算术必须在比较中提供足够的原子贡献，而不是只在一个固定有限窗口内保持原样。
+
+这也精确解释冻结法的限制。若一个论证的所有假设、所有估计在冻结有限原子族上仍成立，而其结论是全参数严格偶赢，那么定理\ref{obs:finite-atoms}已否定该蕴含。它并不否定逐段使用有限原子、并在每个新阈值加入新信息的证明；后者必须同时控制段间衔接与随参数变化的误差。
+
+\subsection{正定型、保正热算子与正基态}
+
+算子的二次型非负，热算子保持逐点非负锥，以及基态函数非负，是三种不同性质。这里给出完整算子的不可约结构及一个条件性热机制，以说明符号输入实际位于何处。
+
+\begin{proposition}[没有非平凡约化乘法投影]\label{obs:irreducibility}
+对任意 $a>0$ 及任意有限实原子表，完整算子 $A_a$ 没有非平凡约化乘法投影：若 $Q_Bf=\one_Bf$ 约化 $A_a$，则 $|B|=0$ 或 $|I_a\setminus B|=0$。
+\end{proposition}
+\begin{proof}
+设开区间 $U,V$ 的闭包乘积不碰对角线，也不碰任何原子平移线 $|x-y|=\ell_j$。取实 $g\in C_c^\infty(U)$、$f\in C_c^\infty(V)$；它们属于实际算子域，约化性和自伴性给
+\[
+ 0=\ip{A_ag}{Q_Bf}-\ip{Q_Bg}{A_af}.
+\]
+核公式只用于光滑的 $f,g$，而不用于可能粗糙的 $Q_Bf$。分离支撑使原子混合项消失，于是
+\[
+ \iint_{U\times V}g(x)f(y)\kappa(|x-y|)
+ (\one_B(y)-\one_B(x))\,\dd x\,\dd y=0.
+\]
+张量积测试函数的稠密性给被积核几乎处处为零。由\eqref{contact:kappa}，$\kappa$ 只在 $|x-y|=\log\rho$ 上为零。用可数个上述矩形覆盖除去对角、原子平移线及这条零线后的区域，得到 $\one_B(x)=\one_B(y)$ 对几乎所有 $(x,y)\in I_a^2$ 成立。所以 $|B|\,|I_a\setminus B|=0$。
+\end{proof}
+
+\begin{proposition}[单时刻热保正的条件收束]\label{obs:heat}
+设 $A$ 是有下界、紧预解的实自伴算子，与区间反射交换，且没有非平凡约化乘法投影。若某个 $\tau>0$ 使 $e^{-\tau A}$ 保正，则 $A$ 的谱底单重，其实基态可取几乎处处严格正且偶。因此，若奇谱底不高于偶谱底，则所有正时刻的热算子均不保正。
+\end{proposition}
+\begin{proof}
+令 $T=e^{-\tau A}$，它是紧自伴算子，最大特征值为 $r=e^{-\tau\min\Sp A}$。实顶端本征向量 $v$ 满足 $r|v|=|Tv|\le T|v|$。Rayleigh 原理迫使等号成立，所以 $|v|$ 也在顶端本征空间。
+
+若 $u\ge0$ 是非零顶端本征向量，置 $B=\{u=0\}$。对支撑在 $B$ 上的 $f\ge0$，有 $\ip{u}{Tf}=\ip{Tu}{f}=0$。由保正性知 $Tf$ 仍支撑在 $B$ 上；自伴性使其补空间也不变，故 $Q_B$ 与 $T$ 交换。指数在实谱上单射，$T$ 与 $A$ 的谱投影相同，所以 $Q_B$ 约化 $A$。假设遂给 $u>0$ 几乎处处。
+
+若顶端空间至少二维，取非零实 $w\perp u$，则 $w$ 必变号。上面的论证使 $|w|$ 也为顶端向量，故 $w^+$、$w^-$ 都是非零非负顶端向量。它们支撑不交，却又都应几乎处处严格正，矛盾。故谱底单重。反射保持严格正基态，单重性给其偶性；于是偶底严格低于奇底。最后一项是其逆否。
+\end{proof}
+
+应用这个命题时，真正未知的是完整热算子的保正时刻，而不是不可约性。定理\ref{contact:modulus}证明充分短时的偶保正机制在其精确窗口以外失效，却没有排除较大时间；反之，单重谱底本身也不能仅凭算子范数收敛到秩一投影，就推出逐点保正。非负锥在无限维中没有与这一推断相容的内点。
+
+一个可检验的附加条件是内在核控制。若谱底 $\theta$ 单重、单位基态 $\varphi\ge0$、谱隙为 $\gamma>0$，且某个 $s>0$、$C\ge1$ 满足
+\begin{equation}\label{obs:KD}
+ |e^{-s(A-\theta)}f|
+ \le C\ip{\varphi}{|f|}\varphi\qquad(f\in L^2),
+\end{equation}
+则所有 $t\ge2s+2\gamma^{-1}\log C$ 的热算子保正。为见此点，置 $P=\rankone{\varphi}{\varphi}$、$Q=1-P$，对 $f,g\ge0$ 分解
+\[
+ \ip{f}{e^{-t(A-\theta)}g}
+ =\ip{f}{\varphi}\ip{\varphi}{g}
+ +\ip{e^{-s(A-\theta)}f}{e^{-(t-2s)(A-\theta)}Qe^{-s(A-\theta)}g}.
+\]
+第二项绝对值由\eqref{obs:KD}及谱隙估计不超过
+$C^2e^{-(t-2s)\gamma}\ip{f}{\varphi}\ip{\varphi}{g}$，故结论成立。真实完整族上的\eqref{obs:KD}尚无全参数证明；这是一条附加核控制下的工具，不能作为已完成的 NX 证明。
+
+有限 Euler 恒等式也须有同样的辨识要求。在 $(0,L)$ 上令 $S_\ell$ 为截断右移，$X$ 为坐标乘法，固定正原子表并置
+\[
+ Y=\sum_j\frac{c_j}{\ell_j}S_{\ell_j},\qquad
+ C_{\mathfrak c}=\sum_jc_jS_{\ell_j},\qquad Z_{\mathfrak c}=e^Y.
+\]
+因每次平移至少为 $\min\ell_j>0$，$Y$ 幂零，$Z_{\mathfrak c}$ 是有限多项式；又 $[X,Y]=C_{\mathfrak c}$ 与 $Y$ 交换，所以
+\[
+ [X,Z_{\mathfrak c}]=C_{\mathfrak c}Z_{\mathfrak c}.
+\]
+这类 Euler 型变换的存在对任意有限正原子表都成立。其恒等式正确，但单凭存在性不能区分真素数与定理\ref{obs:finite-atoms}的失败对象，更不能提供完整热核的符号。
+
+\subsection{正接触与秩一非碰撞的条件机制}
+
+控制对象还可区分“型的正定性”与“宇称无交叉”，以及“正秩一不碰撞”与“偶底单重”。
+下面只给这两项逻辑结构的自足条件收束，不依赖数值端点记录。
+
+\begin{proposition}[严格正窗口内的接触]\label{obs:positive-contact-certificate}
+对空原子完整族，写 $s=e^{2a}$。设 $1<s_0<s_1$，且有严格常数
+$0<b<l<u<v$，使
+\[
+ \epsilon_+(s_0)<u<v\le\epsilon_-(s_0),\qquad
+ b\le\epsilon_-(s_1)<l\le\epsilon_+(s_1).
+\]
+则 $(s_0,s_1)$ 内存在宇称接触；整个 $1<s\le s_1$ 上完整算子满足
+$A_a\ge bI$。因此，上述条件一旦认证，便给出一个严格正定窗口内的接触。
+\end{proposition}
+\begin{proof}
+固定空原子型只随可用支撑区间改变，所以两个扇区谱底连续且非增。
+两端的奇偶差异号，介值定理给接触；右端两个下界及单调性给整个窗口的正下界。
+本命题不声称所列条件已经在本文认证，也不判定接触的首次性或唯一性。
+\end{proof}
+
+再固定任意窗口，取一个随实参数 $c$ 连续的有限原子族。
+记 $P_a(x)=2\cosh(x/2)$，去极点偶算子为 $B(c)$，其第二个相异本征值为 $\mu_2(c)$，谱投影为 $\Pi_2(c)$。
+假设 $\mu_2(c)$ 在 $[c_0,c_1]$ 上单重且隔离，存在固定实偶向量 $v$，使
+$F(c)=\ip{P_a}{\Pi_2(c)v}$ 连续、端点严格异号，且 $\Pi_2(c)v\ne0$；
+还假设整个区间内 $\mu_2(c)$ 严格低于完整偶算子的第二个按重数本征值。
+则存在 $c_*\in(c_0,c_1)$ 满足
+\begin{equation}\label{obs:beurling-certificate}
+ \Pi_2(c_*)P_a=0,\qquad \epsilon_+(c_*)=\mu_2(c_*),
+\end{equation}
+且完整偶底单重。事实上，$F(c_*)=0$ 与投影秩一使极点向量与该线正交，
+正秩一项不移动该本征值；它又低于第二个完整偶本征值，故为单重底。
+上述条件一旦在某族上认证，便会区分正秩一端点不碰撞与偶底单性；
+这项条件机制本身没有认证任何实际参数，也没有认证相应奇偶差符号。
+用数值实现上述机制时，仍须给出完整尾界和孤立簇的连续投影，
+并用有符号配对 $F$ 而非非负平方 $\|\Pi_2P_a\|^2$ 作介值。
+
+\subsection{函数域的有限秩控制}
+
+函数域提供的是另一种真正算术对象，但其模群离散且没有本问题的阿基米德连续实现。以下可用一个自足的有限原子矩阵模型看清其逻辑范围。
+
+取单位圆上对复共轭稳定的相异点 $z_1,\ldots,z_\delta$，附正权 $m_1,\ldots,m_\delta$；共轭点权相同。令
+\[
+ S_r=\sum_{j=1}^\delta m_jz_j^r,\qquad
+ W_n[k,l]=S_{l-k},\quad -n\le k,l\le n.
+\]
+则 $W_n$ 实对称，并与反射 $k\mapsto-k$ 交换。在函数域曲线的 Weil 定理之后，$z_j$ 是归一化相异逆根，$m_j$ 为其重数；显式公式把 $S_r$ 写成极点贡献减闭点贡献。这里正权单位圆表示的成立已使用函数域的 RH，不是数域 RH 的证明。
+
+\begin{proposition}[秩律与宇称核维数]\label{obs:finite-field}
+对上述模型，
+\begin{equation}\label{obs:rank}
+ W_n\ge0,\quad\operatorname{rank}W_n=\min(\delta,2n+1),\quad
+ \dim\ker W_n=\max(0,2n+1-\delta).
+\end{equation}
+若 $\delta$ 为偶数，置 $n_*=\delta/2$、$\varepsilon=\prod_{j=1}^\delta z_j\in\{\pm1\}$。当 $n\ge n_*$ 时，
+\begin{align}
+ \dim\ker W_n|_{\mathrm{even}}
+ &=n-n_*+\frac{1+\varepsilon}{2},\notag\\
+ \dim\ker W_n|_{\mathrm{odd}}
+ &=n-n_*+\frac{1-\varepsilon}{2}.
+ \label{obs:FF-parity}
+\end{align}
+故 $n>n_*$ 时两扇区最低值同时为零；$n=n_*$ 时全谱底单重，其宇称为 $\varepsilon$，simple-even 当且仅当 $\varepsilon=+1$。
+\end{proposition}
+\begin{proof}
+设 $V_{j,k}=z_j^k$、$M=\operatorname{diag}(m_j)$，则 $W_n=V^*MV$。Vandermonde 秩律给\eqref{obs:rank}。核对应在所有 $z_j$ 消失的 Laurent 多项式。令 $Q(z)=\prod_j(z-z_j)$；当 $n\ge n_*$ 时，核恰为
+\[
+ z^{-n_*}Q(z)h(z),\qquad
+ h\in\spn\{z^k:|k|\le n-n_*\}.
+\]
+点集在 $z\mapsto z^{-1}$ 下稳定，且 $\delta$ 偶，所以
+$z^\delta Q(z^{-1})=\varepsilon Q(z)$。故因子 $z^{-n_*}Q(z)$ 的反射宇称为 $\varepsilon$。乘以它后，$h$ 的偶、奇空间维数 $n-n_*+1$、$n-n_*$ 依 $\varepsilon$ 保持或交换，得到\eqref{obs:FF-parity}。结论随即成立。
+\end{proof}
+
+不能省略 $\delta$ 偶数这一前件。对非平方常数域，$\pm\sqrt q$ 的有理共轭性保证相异归一化逆根中的 $\pm1$ 同时出现或同时不出现；平方常数域可能不满足这一条件。也不能把单个 $W_n\ge0$ 写成函数域 RH 的等价命题：相应 Weil 正性判据要求所有窗口。
+
+一个完全精确的三维例子是
+\begin{equation}\label{obs:FF-example}
+ W_1=\begin{pmatrix}4&0&4\\0&4&0\\4&0&4\end{pmatrix},
+ \qquad\Sp W_1=\{0,4,8\},\qquad
+ \ker W_1=\spn\{(-1,0,1)^{\mathsf T}\}.
+\end{equation}
+这些归一化点确可来自真正曲线。取 $\mathbb F_5$ 上
+$C:y^2=x^5-x$ 的光滑射影模型；右端导数为 $-1$，故其亏格为 $2$。
+有 $N_1=\#C(\mathbb F_5)=6$。在 $\mathbb F_{25}$ 上，
+$x\mapsto x^5-x$ 的核有 $5$ 个元素，像是 $5$ 元迹零子空间。
+非零像 $u$ 满足 $u^5=-u$，因而 $u^{12}=-1$，皆为非平方。
+故仍只有核中的 $5$ 个仿射点与一个无穷远点，即 $N_2=6$。
+曲线 zeta 函数的有理性与函数方程\cite{Weil48}使亏格 $2$ 的分子由前两个点数确定：
+\[
+ P_C(T)=1-10T^2+25T^4=(1-5T^2)^2.
+\]
+于是归一化逆根为 $1,-1$，各重数 $2$，确实给出\eqref{obs:FF-example}。
+该分子全部逆根模为 $\sqrt5$，直接验证此曲线的函数域 RH。
+其离散基态单重但奇，且对所有 $t>0$ 有
+\[
+ [e^{-tW_1}]_{1,3}=\frac{e^{-8t}-1}{2}<0.
+\]
+在 $n>1$ 的同一族上，两宇称均有零底。此例说明，函数方程、Euler 乘积及函数域 RH 并不单独强迫对应离散模型全参数 simple-even；它没有阿基米德紧预解实现，因而不是文献\cite{GuoMT}所研究连续算子类的反例，更不能否定所有几何方法。
+
+
+
+\section{有限窗口认证与参数覆盖}\label{sec:certificates}
+
+有限矩阵的严格正性只有在遗漏空间已被控制时才能证明完整谱序。
+本节把有限窗口方法写成一个可复核的普遍机制，说明一份完整证书应包含的量，
+而不将未在本文重算的数值输出当作定理输入。
+
+\begin{proposition}[有限头与严格正尾的惯性公式]\label{cert:inertia}
+设 $T$ 为下有界自伴算子，$L\subset\Dom T$ 为有限维空间，$F=L^\perp$。
+假设 $T$ 的型在 $L\oplus(\Dom|T|^{1/2}\cap F)$ 上分解为
+\[
+ t[x+y]=\ip x{Hx}+2\operatorname{Re}\ip{Kx}y+d[y],
+ \quad H=H^*,\quad K:L\to F,
+\]
+其中 $d$ 在 $F$ 上闭，表示算子 $D\ge gI$，$g>0$。
+则 $T$ 的负指数和核维数分别等于
+$S=H-K^*D^{-1}K$ 的负指数和核维数。
+特别地，完整谱在比较阈值以下的计数完全由 $S$ 决定。
+\end{proposition}
+\begin{proof}
+由于 $D^{-1}Kx\in\Dom D$，平移
+$(x,y)\mapsto(x,y+D^{-1}Kx)$ 在型域上双射，且配方给出
+\[
+ t[x+y]=\ip x{Sx}+\|D^{1/2}(y+D^{-1}Kx)\|^2.
+\]
+后项在新的尾变量非零时严格正，故最大严格负子空间的维数恰为 $S$ 的负指数。
+为核的结论，可将对应的极化型分别对 $x$ 与 $y$ 测试：核向量必须满足
+$y=-D^{-1}Kx$、$Sx=0$，反向也成立。
+\end{proof}
+
+在应用中取 $T=M_a^--t$，其中 $t$ 是合法偶候选的完整 Rayleigh 商。
+定理\ref{cmp:fullschur}及\ref{cmp:residual}将上述精确配方进一步转为有符号有限证书。
+若只以 $\|K\|^2/g$ 代替整个 Schur 修正，得到的是单向充分条件；
+它失败并不意味着精确 Schur 矩阵非正，更不意味着存在宇称交叉。
+有限头还必须包含所有低能方向；删去某一奇模会令惯性计数失效。
+
+\begin{proposition}[矩阵包围的误差预算]\label{cert:matrix-error}
+设 $\widehat S=\widehat S^*$ 为计算矩阵，$S=S^*$ 为真实目标，且
+$|S_{jk}-\widehat S_{jk}|\le e_{jk}$。令
+$E=(e_{jk})$，其中 $e_{jk}=e_{kj}\ge0$。则
+\[
+ \|S-\widehat S\|\le\max_j\sum_ke_{jk}=:\eta.
+\]
+若另有 $\widehat S\ge\widehat\delta I$ 且
+$\widehat\delta>\eta$，则 $S\ge(\widehat\delta-\eta)I>0$。
+\end{proposition}
+\begin{proof}
+Hermitian 误差矩阵的算子范数不超过其最大绝对行和，因其 $1$-范数与
+$\infty$-范数相同，且 $\|B\|_2^2\le\|B\|_1\|B\|_\infty$。
+Rayleigh 商再给出第二个结论。
+\end{proof}
+
+如果 $S(a)$ 在紧参数区间 $J$ 上满足
+$\|S(a)-S(a_0)\|\le\omega_J(|a-a_0|)$，则每个中心点证书
+$S(a_0)\ge\delta_0I$ 都覆盖
+$\omega_J(|a-a_0|)<\delta_0$ 的邻域。
+有限子覆盖才把离散输出提升为整个区间的证明。
+若正尾常数 $g(a)$ 也随参数变化，必须同时给其全区间下界；
+不能只插值有限头的数值本征值。
+真素数幂阈值处须使用零延拓相关的连续性，或将区间在阈值处分段，
+不可把两边不同的原子表默认为同一个固定矩阵。
+
+一份有效有限窗口证书因此需要：完整矩阵元的严格包围、所有混合块的控制、
+全遗漏尾的正下界、矩阵正裕度、舍入及求积误差预算、参数子区间的覆盖。
+已有的去极点论文\cite{GuoPF}及重数转移论文\cite{GuoMT}中可直接引用的
+解析结论不依赖本文重做数值认证。超出其解析小参数锚点的计算窗口，
+本文既不重新发布数值范围，也不把它用于任何全参数定理。
+这样，有限窗口工具与全参数未决输入之间的边界由证明本身决定。
+
+
+\section{基态识别、零点接口与可用路线的边界}\label{sec:interfaces}
+
+\subsection{近零簇与真实最低方向}
+近零谱簇、显式候选和真实基态是三层不同的结论。
+文献\cite{GuoPL}研究 prolate 泄漏与完整算子的近零谱簇，
+文献\cite{GuoEG}研究半局部 Euler--Gamma 测度的正交多项式及型重构。
+这些结果分别提供候选族、可估计的残差以及固定参数矩阵元的重建工具。
+它们本身没有把近零簇中的某个指定方向识别为完整谱底。
+即使一个候选投影到某个孤立簇的误差趋零，若簇的秩大于一或随窗口增长，
+它仍可能选中簇内其他本征线。第二个 Ritz 值也不能充当真实补块的隔离下界。
+
+下面给出方向识别中真正出现的分母。
+\begin{proposition}[一维候选的方向误差]\label{int:direction}
+设 $A$ 下有界自伴，具有紧预解；$v\in\Dom A$，$\|v\|=1$。
+令 $Q=1-\rankone vv$，$\rho=\ip v{Av}$、$r=QAv$，并以闭型定义
+$B=QAQ$ 于 $v^\perp$。若 $B\ge\beta I$ 且 $\beta>\rho$，
+则完整最低特征值 $\theta$ 单重，且其单位本征向量 $\varphi$ 可选相位满足
+\[
+ \|\varphi-v\|\le\frac{\sqrt2\|r\|}{\beta-\rho}.
+\]
+若 $A$ 保持宇称而 $v$ 偶，则 $\varphi$ 为偶。
+\end{proposition}
+\begin{proof}
+Rayleigh 原理给 $\theta\le\rho<\beta$。
+写 $\varphi=cv+w$，$w\perp v$。若 $c=0$，则
+$\theta=\ip w{Bw}\ge\beta$，矛盾，故 $c\ne0$。
+补空间方程为 $(B-\theta)w=-cr$，所以
+$\|w\|\le|c|\|r\|/(\beta-\rho)$。
+同一方程说明每个底向量由 $c$ 唯一确定，故底单重。
+选 $c\ge0$ 后，$c=\sqrt{1-\|w\|^2}$，从而
+$\|\varphi-v\|^2=2(1-c)\le2\|w\|^2$。
+若 $v$ 偶，反射固定候选且保持算子；唯一底线若奇会与 $v$ 正交，
+与 $c\ne0$ 矛盾。
+\end{proof}
+
+这项充分条件可以在某个无界参数序列上同时给单偶性与方向识别，
+无需预先证明所有参数的 NX。但它要求覆盖\emph{全部}补空间的真实下界
+$\beta>\rho$，并要求残差与隔离分母的比值足够小。
+近零簇的存在不能提供这个分母；粗范数预算失败也不能反推实际分母不存在。
+
+若比较目标带端点权 $P_a(x)=2\cosh(x/2)$，还须注意不同范数的预算。
+直接由 Cauchy--Schwarz 及式\eqref{sp:pole-norms}，
+\[
+ \int_{-a}^a |f_a(x)|P_a(x)\,\dd x
+ \le\sqrt{4(a+\sinh a)}\|f_a\|.
+\]
+所以 $o(e^{-a/2})$ 是该加权误差趋零的一个充分速率，
+而不是具体误差的必要速率；实轴 Fourier 误差由上述 $L^2$ 估计趋零时，$o(a^{-1/2})$ 也只是充分速率。
+
+\subsection{Fourier 极限的条件后果}
+用 $\Xi(z)=\xi(1/2+iz)$ 记 Riemann 整函数在临界线坐标中的写法，
+其中
+$\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$。
+下面是本文使用的一个充分接口，不将它称为 NX 的已证后果。
+
+\begin{proposition}[真实基态识别的一个充分版本]\label{int:hurwitz}
+设 $a_j\to\infty$，完整算子 $A_{a_j}$ 的底单重，$\varphi_j$ 为非零底向量。
+若有非零标量 $c_j$ 使
+$c_j\widehat\varphi_j\to\Xi$ 在整个复平面局部一致成立，
+则 RH 成立。
+\end{proposition}
+\begin{proof}
+定理\ref{rz:infinite}说明每个 $c_j\widehat\varphi_j$ 在上下半平面均无零点。
+极限 $\Xi$ 不恒为零，Hurwitz 定理给其在两半平面也无零点。
+$\xi(s)$ 的零点恰是 $\zeta$ 的非平凡零点，故这些零点都满足
+$\operatorname{Re}s=1/2$。
+\end{proof}
+
+命题只提供一个较强而透明的充分版本；本文不声称它穷尽了由基态识别通向 RH 的机制。
+若只在 $|\operatorname{Im}z|<1/2$ 的带状区域给出局部一致极限，
+同一 Hurwitz 论证只排除该开带中的非实零点；涉及边界或其他区域的后果
+还需相应的零点位置定理，不能把收敛区域无声扩大。
+尤其，已证 NX 与 GAP1 等价，加上定理\ref{rz:infinite}，仍未提供任何
+$\Xi$ 极限。候选整函数的极限也不能替换为真实本征线的极限。
+式\eqref{rz:growing-window}和命题\ref{int:direction}恰好显示了两种必须同时支付的量：
+本征线误差中的真实隔离分母，以及把向量误差送到复平面的增长因子。
+
+\subsection{其余旧路线在本文中的数学位置}
+有限 Fourier 截断的位移关系与矩阵元重建已经进入第\ref{sec:realzeros}、
+\ref{sec:certificates}节；极点型、反射正性、盲平面及边界泛函的方案
+进入第\ref{sp:section}节和附录\ref{aux:section}；
+prolate／Sonin 候选、局部交换算子及正交多项式机制，作为候选或矩阵重建工具
+由\cite{GuoPL,GuoEG}及第\ref{sec:comparison}节承担。
+一个与局部候选相交换的 Heun 或 Jacobi 算子，不因此与完整真素数 Weil 算子相交换，
+也不提供后者的最低方向。
+
+零点侧的有限指数 Hankel 模型则以另一种方式尝试连接 RH 与 NX：
+先假设存在离线零点，提取指数增长的有限最高层，再比较两个真实扇区的谱底。
+若采用此法，至少须证明两侧谱底的渐近、相位在\emph{真实轨道闭包}中的可达性、
+严格裕度的回返，以及从有限离线配置到实际无限零族的统一尾控。
+任意选择环境环面上的相位，或比较两个独立试验上界，都不具备所需量词。
+本文不以这些尚未在此展开的接口为定理输入，也不把有限配置的成功
+提升为一般 NX$\Rightarrow$RH 的证明。
+
+半局部谱三元组、UV 极限和有限窗正交系统各有自身的算子、尺度和验收条件。
+若要让它们承担本论文的比较任务，仍须回到\eqref{eq:complete-form}，
+证明真实候选的域、完整残差、遗漏尾及最低方向。这些对象的相似性
+不能代替一个明确的算子恒等式或定量误差界。
+
+\subsection{全参数目标与剩余输入}
+\begin{problem}[完整真素数族的严格谱序]\label{open:nx}
+证明 $\epsilon_+(a)<\epsilon_-(a)$ 对所有实 $a>0$ 成立。
+\end{problem}
+本文保留三种可独立检验的推进方式。
+其一，以负秩一标量判据或完整有符号 Schur 矩阵为目标，给出真实全参数正裕度。
+其二，若沿首次接触研究，则同时排除第\ref{sec:contact}节两种全底簇退化投影。
+其三，若只服务于增长窗口的基态识别，则可在所用序列上证明完整补块分离及
+方向误差预算，而不把全参数 NX 当成先决条件。
+这些方式都已有严格接口；它们所缺的是实际族上的定量输入，
+不是再重复去极点基态定理或重数转移等价。
+
+
+\appendix
+\section{反射角核的有界性、非紧性与正方向}\label{aux:section}
+
+某些半线比较将阿基米德反射角核写成指数秩一和。
+角点 $(0,0)$ 的奇性不能忽略；若错误地将该算子视为紧算子，
+由此得到的谱论证明便缺少前提。本附录给出一个不依赖紧性的完整处理。
+
+\begin{proposition}[Carleman 角核]\label{aux:carleman}
+在 $L^2(0,a)$ 上令
+\[
+ \begin{gathered}
+ e_k(x)=e^{-(2k+1/2)x}\ (k\ge1),\qquad
+ \sigma(s)=\frac{e^{-5s/2}}{1-e^{-2s}},\\
+ (\Sigma f)(x)=\int_0^a\sigma(x+y)f(y)\,\dd y.
+ \end{gathered}
+\]
+则 $\Sigma$ 是有界、非负、\emph{非紧}的自伴算子，且
+\[
+ \Sigma=C_a+K_a,\qquad
+ (C_af)(x)=\int_0^a\frac{f(y)}{2(x+y)}\,\dd y,
+\]
+其中 $K_a$ 为 Hilbert--Schmidt 算子。有限秩正算子
+$\sum_{k=1}^N\rankone{e_k}{e_k}$ 强收敛到 $\Sigma$，不按范数收敛。
+\end{proposition}
+\begin{proof}
+在 $s\downarrow0$ 时，$\sigma(s)=1/(2s)-3/4+O(s)$。
+所以 $\sigma(x+y)-1/(2(x+y))$ 有界，给出 Hilbert--Schmidt 核。
+用权 $w(x)=x^{-1/2}$ 作 Schur 检验，
+\[
+ \int_0^a\frac{w(y)}{2(x+y)}\,\dd y
+ \le\frac12\int_0^\infty\frac{y^{-1/2}}{x+y}\,\dd y
+ =\frac\pi2w(x),
+\]
+故 $\|C_a\|\le\pi/2$。每个部分和核不大于 $\sigma(x+y)$，
+并且由正项级数及积分交换，其二次型随 $N$ 递增。
+对任意复 $f$，以 $|f|$ 控制积分，得到部分和一致有界。
+有界递增正算子强收敛，极限的核由单调收敛及极化识别为 $\sigma(x+y)$，
+从而 $\Sigma\ge0$。
+
+取非零非负单位函数 $f$，支撑在 $(1,2)$，并取 $r_n\downarrow0$、$2r_n<a$。
+令 $f_n(x)=r_n^{-1/2}f(x/r_n)$。则 $f_n\rightharpoonup0$，而
+\[
+ \ip{f_n}{C_af_n}=
+ \int_1^2\int_1^2\frac{f(u)f(v)}{2(u+v)}\,\dd u\,\dd v>0
+\]
+不依赖 $n$。所以 $C_a$ 非紧；因 $K_a$ 紧，$\Sigma$ 也非紧。
+若部分和按范数收敛，其极限必紧，亦与此矛盾。
+\end{proof}
+
+\begin{proposition}[指数秩一压缩恰有一个正方向]\label{aux:rank-one-positive}
+置 $p(x)=e^{x/2}$，$H_0=\rankone pp-\Sigma$。
+则 $H_0$ 的正谱子空间恰为一维，因而有且仅有一个正特征值（计重数）。
+\end{proposition}
+\begin{proof}
+先定义 $T:\ell^2(\{1,2,\ldots\})\to L^2(0,a)$，
+$Tz=\sum_{k\ge1}z_ke_k$。
+由前一命题对有限部分和的一致界，$T$ 有界，且 $TT^*=\Sigma$。
+
+证明 $p\notin\Ran T$。若 $p=Tz$，则在 $x>0$ 的每个紧子区间，
+级数由 Cauchy--Schwarz 局部一致收敛，故 $L^2$ 等式升级为逐点等式。
+$g(w)=\sum_{k\ge1}z_kw^k$ 在单位圆盘内解析，$g(0)=0$。
+令 $w=e^{-2x}\in(e^{-2a},1)$，则
+$e^{-x/2}g(w)=e^{x/2}$，所以 $wg(w)^2=1$。
+解析恒等定理使后一等式在整个圆盘成立，代入 $w=0$ 矛盾。
+
+若 $H_0\le0$，则 $|\ip pf|^2\le\|T^*f\|^2$ 对所有 $f$ 成立。
+这使 $T^*f\mapsto\ip pf$ 在 $\Ran T^*$ 上成为有界线性泛函，
+延拓至闭包并用 Riesz 表示，便得到 $p=Tz$，与上段矛盾。
+所以 $H_0$ 至少有一个正二次型方向。
+另一方面，任意二维子空间均有非零向量与 $p$ 正交，其上
+$\ip f{H_0f}=-\ip f{\Sigma f}\le0$。
+因此正谱子空间维数至多一；由存在正方向，它恰为一维，
+其上的自伴作用即为一个正特征值。
+\end{proof}
+
+本附录修复的是一个反射角核的谱论前提：非紧负核加上一个正秩一项仍可精确计数正方向。
+该正方向并不自动具有最低半线向量的形状，也不提供真素数族的宇称交叉。
+加入反射原子后的整体正负谱指数，还需单独控制这些原子的支持和混合，
+不能从某一单独原子或本附录的秩一结论直接相加。
+
+
+\clearpage
+\begin{thebibliography}{10}
+\bibitem{Weil48}
+A. Weil, \emph{Sur les courbes algébriques et les variétés qui s'en déduisent},
+Actualités scientifiques et industrielles 1041, Hermann, Paris (1948).
+\bibitem{CC21}
+A. Connes and C. Consani,
+\emph{Spectral triples and zeta-cycles}, preprint (2021),
+\href{https://arxiv.org/abs/2106.01715}{arXiv:2106.01715}.
+
+\bibitem{CCM25}
+A. Connes, C. Consani and H. Moscovici,
+\emph{Zeta spectral triples}, preprint (2025),
+\href{https://arxiv.org/abs/2511.22755v1}{arXiv:2511.22755v1}.
+
+\bibitem{CvS25}
+A. Connes and W. D. van Suijlekom,
+\emph{Quadratic forms, real zeros and echoes of the spectral action},
+preprint (2025),
+\href{https://arxiv.org/abs/2511.23257v1}{arXiv:2511.23257v1}.
+
+\bibitem{GuoPF}
+C. Guo,
+\emph{去极点 Weil 二次型：三块分解、Perron--Frobenius 基态、分布实现与非 Dirichlet 性},
+研究手稿，特别参见 PF-GROUND、PF-REALIZE 与 PF-DIST，
+\href{https://github.com/Lorie-nyan/RH/blob/a683487fa00e0caa62cb3a188d9febf5afccc7f3/route-a/papers/polefree-weil-form.md}{固定版本} (2026).
+
+\bibitem{GuoMT}
+C. Guo,
+\emph{Multiplicity Transfer and Regularity Defects for Semilocal Weil Operators},
+研究手稿，
+\href{https://github.com/Lorie-nyan/RH/blob/a683487fa00e0caa62cb3a188d9febf5afccc7f3/route-c/papers/Multiplicity%20Transfer%20and%20Regularity%20Defects%20for%20Semilocal%20Weil%20Operators.tex}{固定版本} (2026).
+
+\bibitem{GuoPL}
+C. Guo,
+\emph{Prolate Leakage and Near-Zero Spectral Clusters of the Semilocal Weil Operator},
+研究手稿，
+\href{https://github.com/Lorie-nyan/RH/blob/a683487fa00e0caa62cb3a188d9febf5afccc7f3/route-c/papers/Prolate%20Leakage%20and%20Near-Zero%20Spectral%20Clusters%20of%20the%20Semilocal%20Weil%20Operator.tex}{固定版本} (2026).
+
+\bibitem{GuoEG}
+C. Guo,
+\emph{Orthogonal Polynomials of the Semilocal Euler--Gamma Measure:
+Effective Reconstruction of the Weil Form and an Arcsine Limit Theorem at the Prime Two},
+研究手稿，
+\href{https://github.com/Lorie-nyan/RH/blob/a683487fa00e0caa62cb3a188d9febf5afccc7f3/route-c/papers/Orthogonal%20Polynomials%20of%20the%20Semilocal%20Euler-Gamma%20Measure-Effective%20Reconstruction%20of%20the%20Weil%20Form%20and%20an%20Arcsine%20Limit%20Theorem%20at%20the%20Prime%20Two.tex}{固定版本} (2026).
+\end{thebibliography}
+\end{document}

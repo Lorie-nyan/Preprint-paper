@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "source_commit": "a1f3c4d8bb4d15481194596a4d30c47eeaf1b6cb",
+  "object": "原 du 半轴、素数 2 的 C_lambda 与 K_lambda=C_lambda^2；不等同完整 Weil A_lambda。",
+  "records": [
+    {
+      "id": "T1",
+      "source": "proofs/sb-b1-euler-channels.md",
+      "status": "proved_pending_review",
+      "scope": "精确表示、范数尾和有限 HS 能量",
+      "depends_on": [],
+      "used_by": [
+        "T2",
+        "C3",
+        "T4",
+        "T5",
+        "T7",
+        "T9",
+        "T12",
+        "T13",
+        "T17"
+      ],
+      "caution": "依赖仅表示稿件实际复用关系；并不把尚待独立复核的证明升级。"
+    },
+    {
+      "id": "T2",
+      "source": "proofs/sb-b1-euler-channels.md",
+      "status": "proved_pending_review",
+      "scope": "真实核非 HS / 非迹类",
+      "depends_on": [
+        "T1"
+      ],
+      "used_by": [
+        "C3",
+        "T4",
+        "T9",
+        "T15",
+        "T16"
+      ],
+      "caution": "依赖仅表示稿件实际复用关系；并不把尚待独立复核的证明升级。"
+    },
+    {
+      "id": "C3",
+      "source": "proofs/sb-b1-euler-channels.md",
+      "status": "proved_pending_review",
+      "scope": "强 Schatten 阈值",
+      "depends_on": [
+        "T1",
+        "T2"
+      ],
+      "used_by": [
+        "T4"
+      ],
+      "caution": "依赖仅表示稿件实际复用关系；并不把尚待独立复核的证明升级。"
+    },
+    {
+      "id": "T4",
+      "source": "proofs/sb-b2-critical-ideal.md",
+      "status": "proved_pending_review",
+      "scope": "弱端点及同一近似的秩/HS/范数预算",
+      "depends_on": [
+        "T1",
+        "T2",
+        "C3"
+      ],
+      "used_by": [
+        "T5",
+        "T6",
+        "T7",
+        "T9",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "caution": "依赖仅表示稿件实际复用关系；并不把尚待独立复核的证明升级。"
+    },
+    {
+      "id": "T5",
+      "source": "proofs/sb-b3-canonical-mean.md",
+      "status": "proved_pending_review",
+      "scope": "谱均值与有界余项",
+      "depends_on": [
+        "T1",
+        "T4"
+      ],
+      "used_by": [
+        "T6",
+        "T8"
+      ],
+      "caution": "依赖仅表示稿件实际复用关系；并不把尚待独立复核的证明升级。"
+    },
+    {
+      "id": "T6",
+      "source": "proofs/sb-b3-canonical-mean.md",
+      "status": "proved_pending_review",
+      "scope": "双侧计数尺度及阈值归一化",
+      "depends_on": [
+        "T5",
+        "T4"
+      ],
+      "used_by": [
+        "T8",
+        "T12"
+      ],
+      "caution": "依赖仅表示稿件实际复用关系；并不把尚待独立复核的证明升级。"
+    },
+    {
+      "id": "T7",
+      "source": "proofs/sb-b3-dyadic-fine-law.md",
+      "status": "proved_pending_review",
+      "scope": "实际带符号环带标准形与相对迹",
+      "depends_on": [
+        "T1",
+        "T4"
+      ],
+      "used_by": [
+        "T8",
+        "T10",
+        "T14",
+        "T15",
+        "T17"
+      ],
+      "caution": "依赖仅表示稿件实际复用关系；并不把尚待独立复核的证明升级。"
+    },
+    {
+      "id": "T8",
+      "source": "proofs/sb-b3-dyadic-fine-law.md",
+      "status": "proved_pending_review",
+      "scope": "连续相位/模糊计数及周期补偿",
+      "depends_on": [
+        "T7",
+        "T5",
+        "T6"
+      ],
+      "used_by": [
+        "T10",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "caution": "依赖仅表示稿件实际复用关系；并不把尚待独立复核的证明升级。"
+    },
+    {
+      "id": "T9",
+      "source": "proofs/sb-b3-jump-obstruction.md",
+      "status": "proved_pending_review",
+      "scope": "截断严格单调性与共振集",
+      "depends_on": [
+        "T1",
+        "T2",
+        "T4"
+      ],
+      "used_by": [
+        "T10",
+        "T12",
+        "T13",
+        "T16",
+        "T17"
+      ],
+      "caution": "依赖仅表示稿件实际复用关系；并不把尚待独立复核的证明升级。"
+    },
+    {
+      "id": "T10",
+      "source": "proofs/sb-b3-jump-obstruction.md",
+      "status": "proved_pending_review",
+      "scope": "强 H3 判据、一般性障碍和实际分裂余项",
+      "depends_on": [
+        "T7",
+        "T8",
+        "T9"
+      ],
+      "used_by": [
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17"
+      ],
+      "caution": "依赖仅表示稿件实际复用关系；并不把尚待独立复核的证明升级。"
+    },
+    {
+      "id": "T12",
+      "source": "proofs/sb-b3-center-inertia.md",
+      "status": "proved_pending_review",
+      "scope": "真实中心双符号 Schur 有限认证及一般对象类无符号障碍；不含实际 U_n 渐近",
+      "depends_on": [
+        "T1",
+        "T4",
+        "T6",
+        "T8",
+        "T9",
+        "T10"
+      ],
+      "used_by": [
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "caution": "条件应用的实际归一化惯性极限未证；模型反例不替代真实算子。T11 保留给另交付未合入的 B0。"
+    },
+    {
+      "id": "T13",
+      "source": "proofs/sb-b3-ab-continuation.md",
+      "status": "proved_pending_review",
+      "scope": "统一参数认证、精确零窗判据、有限余维滤波及真实伸缩比较；不含实际 U_n 渐近",
+      "depends_on": [
+        "T1",
+        "T4",
+        "T8",
+        "T9",
+        "T10",
+        "T12"
+      ],
+      "used_by": [
+        "T14",
+        "T15",
+        "T16",
+        "T17"
+      ],
+      "caution": "窄窗消失未证；跨参数递推即使成立仍不蕴含固定参数收敛；构造参数集不是已取得中心极限的参数类。"
+    },
+    {
+      "id": "T14",
+      "source": "proofs/sb-b3-signed-inner.md",
+      "status": "proved_pending_review",
+      "scope": "B3-O5；构造类上的零窗；三组更强真实平方误差；明确内尺度上的退化 B3-O7/O8",
+      "depends_on": [
+        "T4",
+        "T7",
+        "T8",
+        "T10",
+        "T12",
+        "T13"
+      ],
+      "used_by": [
+        "T15",
+        "T16"
+      ],
+      "caution": "B3-O6 正惯性极限未证；alpha delta_0 不决定上/等/下分配，不完成 B3-O1 或完整 B3-O2。"
+    },
+    {
+      "id": "T15",
+      "source": "proofs/sb-b3-route-a-center-channel.md",
+      "status": "proved_pending_review",
+      "scope": "实际单通道三惯性归约、带符号二阶消元及两种直接模型障碍",
+      "depends_on": [
+        "T2",
+        "T7",
+        "T10",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "used_by": [
+        "T16",
+        "T17"
+      ],
+      "caution": "T13 AB31 / RA27 未证；没有结构性 u_lambda，没有真实振荡反例；新矩阵是解析构造而非已运行有限认证。"
+    },
+    {
+      "id": "T16",
+      "source": "proofs/sb-b3-route-b-renormalization.md",
+      "status": "proved_pending_review",
+      "scope": "一次秩损失的真实伸缩迭代、固定重标定核心、临界窄窗充要判据及直接 Cauchy 模型障碍",
+      "depends_on": [
+        "T2",
+        "T9",
+        "T10",
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "used_by": [
+        "T17"
+      ],
+      "caution": "真实反集中 B-W、一般精确重数消失及固定核心 B-C 仍开放；无结构性 u_lambda 或真实振荡反例。"
+    },
+    {
+      "id": "T17",
+      "source": "proofs/sb-b3-ra27-bw-core-pencil.md",
+      "status": "proved_pending_review",
+      "scope": "真实核心/中心 B-W 等价、显式 Gamma 核心、有限阈值铅笔与尾逆预算",
+      "depends_on": [
+        "T1",
+        "T7",
+        "T9",
+        "T10",
+        "T13",
+        "T15",
+        "T16"
+      ],
+      "used_by": [],
+      "caution": "RA27、B-W 及结构性 u_lambda 均未证；CP34 是未验证的真实充分输入，CP35 条件于 B-W；无数值证书或实际反例。"
+    }
+  ],
+  "quantitative_appendix": "proofs/sb-b3-dyadic-appendix.md",
+  "open_interfaces": [
+    {
+      "id": "B0",
+      "status": "in_progress",
+      "consumer": "完整 Weil/求和的测度、型域及极点对齐"
+    },
+    {
+      "id": "B3-remaining",
+      "status": "open",
+      "consumer": "RA27：实际中心正惯性密度与结构性 u_lambda；B-W：真实全部 epsilon 临界反集中。T17 CP34 截尾负对数预算未证，B-C 仍开放，无真实振荡反例。"
+    },
+    {
+      "id": "B4",
+      "status": "not_started",
+      "consumer": "GAP2 候选归一化、双度量和低通道比较"
+    },
+    {
+      "id": "B5",
+      "status": "not_started",
+      "consumer": "GAP2 完整带符号 Weil 响应"
+    },
+    {
+      "id": "B6",
+      "status": "not_started",
+      "consumer": "增长素数族的实参数阈值预算"
+    },
+    {
+      "id": "B7",
+      "status": "not_started",
+      "consumer": "GAP2 完整低谱比较及真基态识别"
+    }
+  ],
+  "conditional_dependency_note": "B5 仅在实际使用谱重整化时依赖 B3 的细律；不把完成全部 SB 作为 GAP2 研究门槛。"
+}

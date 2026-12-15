@@ -1,0 +1,322 @@
+{
+  "stage": "adversarial-review-and-scope-adjudication",
+  "user_authorized_independent_subagents": true,
+  "authorizing_user_reply": "授权独立子代理复核（推荐）",
+  "independence_kind": "fresh-context-subagents-separated-from-original-drafting",
+  "fresh_context_subagent_count": 3,
+  "fork_turns": "none",
+  "independent_reviewers": {
+    "/root/audit_jacobi_domains": {
+      "assigned_anchor_count": 26,
+      "fresh_context": true,
+      "original_drafter": false,
+      "external_human_reviewer": false
+    },
+    "/root/audit_local_comparison": {
+      "assigned_anchor_count": 43,
+      "fresh_context": true,
+      "original_drafter": false,
+      "external_human_reviewer": false
+    },
+    "/root/audit_compression": {
+      "assigned_anchor_count": 27,
+      "fresh_context": true,
+      "original_drafter": false,
+      "external_human_reviewer": false
+    }
+  },
+  "root_role": "baseline-source-status-duplicate-preservation-and-adjudication-coordinator",
+  "audit_feedback_and_explicit_corrections_shared_with_reviewers": true,
+  "blind_or_external_human_peer_audit_claimed": false,
+  "external_human_peer_audit_claimed": false,
+  "topic_reviews": [
+    {
+      "file": "jacobi-moment-enclosures.md",
+      "audit_file": "reviews/jacobi-moment-enclosures.md",
+      "reviewer": "/root/audit_jacobi_domains",
+      "anchors": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 2,
+        "accepted-conditional": 2
+      },
+      "original_sha256": "03b0bce642d94189ac03dc24b477df9b8f9a6f7275922bbf8eba295b2b7afd5f",
+      "audit_sha256": "7fe3d6a68581dcff2e87a0f1cba6399a9f207a9f72cc53b4ac1aac1d9b379944"
+    },
+    {
+      "file": "jacobi-asymptotic-gates.md",
+      "audit_file": "reviews/jacobi-asymptotic-gates.md",
+      "reviewer": "/root/audit_jacobi_domains",
+      "anchors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 6,
+        "accepted-conditional": 3
+      },
+      "original_sha256": "0b88c2be07a5d2eea93007a9cdf3a4f5b180adeeca6a402190036a59a750d4b9",
+      "audit_sha256": "a437b5f0b354143b193206e182648cd9a215ae1255fe168e6987e44f441a7fbd"
+    },
+    {
+      "file": "zero-parameter-domain-and-limit.md",
+      "audit_file": "reviews/zero-parameter-domain-and-limit.md",
+      "reviewer": "/root/audit_jacobi_domains",
+      "anchors": [
+        "Z1",
+        "Z2",
+        "Z3",
+        "Z4",
+        "Z5",
+        "Z6",
+        "Z7"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 5,
+        "accepted-conditional": 2
+      },
+      "original_sha256": "9d30fc5cd953036d6ab24eb7fdaebe1c0c0a5e49b66d79de39c2cef068464317",
+      "audit_sha256": "b385e98697a6c5a78f52bb746fa1805e6e1739b3d816382e8890a93e87ddeda2"
+    },
+    {
+      "file": "sonin-boundary-and-metric.md",
+      "audit_file": "reviews/sonin-boundary-and-metric.md",
+      "reviewer": "/root/audit_jacobi_domains",
+      "anchors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 4,
+        "accepted-conditional": 2
+      },
+      "original_sha256": "fc9640d2cc3345b6352002618db626c0ffd8ce7734026ea7e3cd679ed7369e1c",
+      "audit_sha256": "696021f3edc7a850deddca15c2aadb76721fab5b60bcb9b508ef8e1a64ae32f8"
+    },
+    {
+      "file": "finite-type-trace-anomaly.md",
+      "audit_file": "reviews/finite-type-trace-anomaly.md",
+      "reviewer": "/root/audit_local_comparison",
+      "anchors": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 6,
+        "accepted-conditional": 1
+      },
+      "original_sha256": "95616c020aec33aa2ce967f5fd5b5b486c83260fedd176a22939da7ceb7c0962",
+      "audit_sha256": "9d26ca00a430a9617b88baa8c8909a3e814b0eca90d9f93bfe0c261b60779335"
+    },
+    {
+      "file": "local-overlap-and-precision.md",
+      "audit_file": "reviews/local-overlap-and-precision.md",
+      "reviewer": "/root/audit_local_comparison",
+      "anchors": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 8
+      },
+      "original_sha256": "71a4d74ec5c5a4c2908564808de8a7cc6264cb07efc2cb713e5747b9c0b6a914",
+      "audit_sha256": "4868b225e30febdc5f22276f84a0a5dd41ccd41c915b3b6401308a5fa49ef2c0"
+    },
+    {
+      "file": "local-hecke-candidate-gates.md",
+      "audit_file": "reviews/local-hecke-candidate-gates.md",
+      "reviewer": "/root/audit_local_comparison",
+      "anchors": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "H7",
+        "H8",
+        "H9",
+        "H10",
+        "H11",
+        "H12"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 7,
+        "accepted-conditional": 4,
+        "retained-plan": 1
+      },
+      "original_sha256": "11a2efdb37d983aba72241b8e98ff785d4f7384fc3d61220a2129ed1d9c250e1",
+      "audit_sha256": "8b63cd6882da662a7485cb0848438352ed7800b2939b3744fda998c039c3bad4"
+    },
+    {
+      "file": "lattice-gallery-and-stratum-descent.md",
+      "audit_file": "reviews/lattice-gallery-and-stratum-descent.md",
+      "reviewer": "/root/audit_local_comparison",
+      "anchors": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 6,
+        "accepted-conditional": 3,
+        "retained-plan": 1
+      },
+      "original_sha256": "4c8e89847f2ba813f7bdb6a70aec1c1f7254445dcc7b4c1f22ab5ce14dd468ac",
+      "audit_sha256": "5d1bf63cba82f538ddeefafa5f7a66692ec85e060df94da1f16b9d504f9baa56"
+    },
+    {
+      "file": "relative-comparison-boundaries.md",
+      "audit_file": "reviews/relative-comparison-boundaries.md",
+      "reviewer": "/root/audit_local_comparison",
+      "anchors": [
+        "audit_one",
+        "audit_two",
+        "audit_three",
+        "audit_four",
+        "audit_five",
+        "audit_six"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 3,
+        "accepted-conditional": 1,
+        "retained-plan": 2
+      },
+      "original_sha256": "259fa67b4e9835de50e61cd635cf8934e05a772be3546b5f9164cac753c41f42",
+      "audit_sha256": "3e2091d6045e0c55fe3d1381ba57cd7ad3c2285affa786a74c3c898439b927d4"
+    },
+    {
+      "file": "smooth-weil-compression.md",
+      "audit_file": "reviews/smooth-weil-compression.md",
+      "reviewer": "/root/audit_compression",
+      "anchors": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7",
+        "W8",
+        "W9"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 8,
+        "retained-plan": 1
+      },
+      "original_sha256": "316d14ade76666976ab647e0405da9b7905fe9ec4f48f9a2baebf84c6c66cda6",
+      "audit_sha256": "66be4086ac51c60423ffcebc6beec9293932e6f2b756385e4a950104e729ef0a"
+    },
+    {
+      "file": "compression-certificates.md",
+      "audit_file": "reviews/compression-certificates.md",
+      "reviewer": "/root/audit_compression",
+      "anchors": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 7,
+        "accepted-conditional": 4,
+        "retained-plan": 2
+      },
+      "original_sha256": "c88fcc316c7eb5da23e0730b5bada72f01e084a08753eb53ba186272245fe11d",
+      "audit_sha256": "4bc0ad1d49afd3d8019340f3a9444f474314a386c69757e910b175932ec25045"
+    },
+    {
+      "file": "signed-inertia-density.md",
+      "audit_file": "reviews/signed-inertia-density.md",
+      "reviewer": "/root/audit_compression",
+      "anchors": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "disposition_counts": {
+        "accepted-proof": 3,
+        "accepted-conditional": 1,
+        "retained-plan": 1
+      },
+      "original_sha256": "882c9c2d76a438132ac0b00579e5b809d9a7088a6a090b835529b053c388cd20",
+      "audit_sha256": "e8b7018966a3c11233731e16d5450b10d7733835215e07f9569f383ecd1875b0"
+    }
+  ],
+  "new_finite_algebra_checks": [
+    {
+      "script": "checks/local-review-algebra.py",
+      "script_sha256": "df3007bf612ea73ecbad76b72154ffe80af13ba5cfc17125591544b0e3b57855",
+      "record": "baseline/local-review-algebra-checks.json",
+      "record_sha256": "42fc462f4df975a64f44344b0cbf0bde77e52a8617ce40f3cca1a72fd36dd1bf",
+      "check_count": 54,
+      "is_certificate_replay": false
+    },
+    {
+      "script": "checks/compression-review-algebra.py",
+      "script_sha256": "23192a974fad13ac8dab4b4500c90c6355baa77256e93c175d45a20285848069",
+      "record": "baseline/compression-review-algebra-checks.json",
+      "record_sha256": "44beecd8da16961c6db078a1b30df5a76c700ab942e94824dce00937323b26bf",
+      "check_count": 34,
+      "is_certificate_replay": false
+    },
+    {
+      "script": "checks/jacobi-review-algebra.py",
+      "script_sha256": "f9121b1fbb55dcdda57e39bf7c252a99eb1cb6e3d7980d219524b347806d4b6c",
+      "record": "baseline/jacobi-review-algebra-checks.json",
+      "record_sha256": "c0757bec64ec08f8e2f5e4171692fc909d82441d2e0d5554541a0ebb4f1ffdc4",
+      "check_count": 44,
+      "is_certificate_replay": false
+    }
+  ],
+  "finite_numerical_cases_accepted": 0,
+  "certificate_replay_performed": false,
+  "formal_corpus_updated": false,
+  "github_writes_performed": false,
+  "audit_twenty_eight_generated": false,
+  "additional_external_identity_registry": "baseline/review-external-inputs.json"
+}

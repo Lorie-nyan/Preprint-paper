@@ -1,0 +1,1393 @@
+\documentclass[12pt,a4paper]{article}
+
+% Complete English translation: unheaded opening, Chapters I--V, unheaded
+% closing, and the complete bibliography.
+% Compile with XeLaTeX.
+\usepackage{iftex}
+\ifXeTeX\else
+  \ClassError{NewAxialAge}{This document must be compiled with XeLaTeX}
+    {Please select XeLaTeX as the compiler.}
+\fi
+
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\IfFontExistsTF{Libertinus Serif}{%
+  \setmainfont{Libertinus Serif}
+  \setsansfont{Libertinus Sans}
+  \setmonofont{Libertinus Mono}
+}{%
+  \IfFontExistsTF{TeX Gyre Pagella}{%
+    \setmainfont{TeX Gyre Pagella}
+    \setsansfont{TeX Gyre Heros}
+    \setmonofont{TeX Gyre Cursor}
+  }{%
+    \IfFontExistsTF{Bitstream Charter}{%
+      \setmainfont{Bitstream Charter}
+      \setsansfont{DejaVu Sans}
+      \setmonofont{DejaVu Sans Mono}
+    }{%
+      \setmainfont[AutoFakeSlant=0.2]{DejaVu Serif}
+      \setsansfont{DejaVu Sans}
+      \setmonofont{DejaVu Sans Mono}
+    }%
+  }%
+}
+\newcommand{\EssayHei}{\sffamily}
+\newcommand{\EssayKai}{\itshape}
+
+\usepackage[
+  a4paper,
+  top=2.8cm,
+  bottom=2.8cm,
+  left=3.2cm,
+  right=3.2cm,
+  headheight=35pt,
+  footskip=1.1cm
+]{geometry}
+\usepackage{setspace}
+\setstretch{1.37}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.08em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\usepackage{xcolor}
+\definecolor{EssayInk}{HTML}{242629}
+\definecolor{EssayAccent}{HTML}{405667}
+\definecolor{EssayMuted}{HTML}{74787C}
+\definecolor{EssayRule}{HTML}{D8D4CC}
+\definecolor{EssayShade}{HTML}{FAF9F6}
+\color{EssayInk}
+
+\usepackage{titlesec}
+\setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}[hang]
+  {\Large\EssayHei\bfseries\color{EssayInk}}
+  {\color{EssayAccent}\thesection.}
+  {0.6em}
+  {}
+\titleformat{name=\section,numberless}[hang]
+  {\Large\EssayHei\bfseries\color{EssayInk}}
+  {}
+  {0pt}
+  {}
+\titleformat{\subsection}[hang]
+  {\normalsize\EssayHei\bfseries\color{EssayInk}}
+  {\color{EssayAccent}\thesubsection.}
+  {0.5em}
+  {}
+\titlespacing*{\section}{0pt}{2.9em}{1.05em}
+\titlespacing*{\subsection}{0pt}{1.65em}{0.45em}
+\newcommand{\EssaySection}[1]{\section{#1}}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\footnotesize\color{EssayMuted}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\footnotesize\color{EssayMuted}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyhead[C]{%
+    \parbox[c]{\textwidth}{%
+      \centering\footnotesize\color{EssayMuted}\EssayDisclosure
+    }%
+  }%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\usepackage[most]{tcolorbox}
+\newtcolorbox{corebox}{%
+  enhanced,
+  breakable,
+  frame hidden,
+  colback=EssayShade,
+  borderline west={1.2pt}{0pt}{EssayAccent},
+  sharp corners,
+  left=1.1em,
+  right=1.1em,
+  top=0.85em,
+  bottom=0.85em,
+  before skip=1.25em,
+  after skip=1.45em,
+  fontupper=\EssayKai\large
+}
+
+\usepackage[
+  unicode=true,
+  pdfencoding=auto,
+  psdextra,
+  colorlinks=true,
+  linkcolor=EssayInk,
+  urlcolor=EssayAccent,
+  bookmarksnumbered=true,
+  bookmarksopen=true
+]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+
+\newcommand{\EssayNote}[1]{\footnote{#1}}
+\newcommand{\SourceLink}[2]{\hyperlink{bib:#1}{#2}}
+\newcommand{\BibAnchor}[1]{\hypertarget{bib:#1}{}}
+\setlength{\skip\footins}{1.2em plus 0.3em minus 0.2em}
+\renewcommand{\footnoterule}{%
+  \kern-3pt
+  {\color{EssayRule}\hrule width 2.8cm height 0.4pt}%
+  \kern 2.6pt
+}
+\interfootnotelinepenalty=10000
+\makeatletter
+\renewcommand\@makefntext[1]{%
+  \noindent\hb@xt@1.8em{\hss\@makefnmark}#1%
+}
+\makeatother
+\newcounter{essaybibitem}
+\newenvironment{essaybibliography}{%
+  \small\setstretch{1.18}\raggedright
+  \begin{list}{[\arabic{essaybibitem}]}{%
+    \usecounter{essaybibitem}%
+    \setlength{\leftmargin}{2.4em}%
+    \setlength{\labelwidth}{1.9em}%
+    \setlength{\labelsep}{0.5em}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\itemsep}{0.7\baselineskip}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.5\baselineskip}%
+    \renewcommand{\makelabel}[1]{{\color{EssayAccent}##1}\hfil}%
+  }%
+}{%
+  \end{list}%
+}
+\newcommand{\BibCategory}[1]{%
+  \par\addvspace{1.3em}%
+  \phantomsection
+  \addcontentsline{toc}{subsection}{#1}%
+  \noindent{\large\EssayHei\bfseries\color{EssayInk}#1\par}%
+  \nopagebreak\addvspace{0.15em}%
+}
+
+% Metadata matches New_Axial_Age_English_Metadata.md.
+\newcommand{\EssayTitleEN}{A New Axial Age Is Not a Historical Period}
+\newcommand{\EssaySubtitleEN}{World-Shaping Capacity and the Community of Reasons}
+\newcommand{\CoreThesis}{%
+  A new Axial Age is not a historical period marked off by technological events
+  but a civilizational capacity that must be won through practice: as
+  world-shaping capacity extends across borders, species, and generations,
+  the community of reasons must expand with it, and the capacities for public
+  justification and institutional self-correction must grow accordingly.%
+}
+\newcommand{\EssayDate}{August 17, 2026}
+\newcommand{\EssayDisclosure}{%
+  AI Use Statement: The Chinese original was authored without AI assistance.
+  AI assisted with translation into English and proofreading of the English
+  version.%
+}
+\hypersetup{
+  pdftitle={A New Axial Age Is Not a Historical Period: World-Shaping Capacity and the Community of Reasons},
+  pdfsubject={World-Shaping Capacity, the Community of Reasons, and Civilizational Self-Correction},
+  pdfkeywords={Axial Age, world-shaping capacity, community of reasons, public justification, institutional revisability, artificial intelligence},
+  pdfcreator={XeLaTeX}
+}
+\newcommand{\MakeEssayTitle}{%
+  \thispagestyle{firstpage}%
+  \vspace*{1.15cm}%
+  \begin{center}
+    {\EssayHei\bfseries\fontsize{25}{33}\selectfont
+      \color{EssayInk}\EssayTitleEN\par}
+    \vspace{0.45cm}
+    {\EssayHei\fontsize{14}{21}\selectfont
+      \color{EssayAccent}\EssaySubtitleEN\par}
+    \vspace{0.9cm}
+    {\small\color{EssayMuted}\EssayDate\par}
+  \end{center}
+  \vspace{1.30cm}%
+}
+
+\begin{document}
+
+\MakeEssayTitle
+
+% Unheaded opening.
+Imagine a coastal region that must complete its relocation before the rainy
+season because of rising sea levels. Resettlement resources are limited, and
+the local government uses an artificial intelligence system to determine the
+order in which residents will be rehoused. Officials have reasons that cannot
+lightly be dismissed: uniform rules can reduce rent-seeking, and full
+disclosure of personal data or system-security information would be
+inappropriate. Yet the system persistently
+assigns lower priority to three groups: workers without digital records,
+disabled people who rely on nonverbal communication, and families with complex
+care relationships. They can neither learn the principal grounds for an
+adverse decision nor submit alternative evidence or initiate an independent
+review.
+
+Calling this algorithmic bias does not go far enough. Efficiency,
+confidentiality, and security are not spurious reasons either. The real
+question is whether these reasons can bring questioning to an end. Relocation
+implicates climate responsibility, cultural relationships, intergenerational
+distribution, and public coercion. Even if the system's predictions were
+perfectly accurate, it still could not answer who has the authority to decide
+what losses are acceptable, who may demand sacrifices of others, and on what
+grounds those affected can be required to comply. What confronts us is no
+longer a single error in ranking, but three older questions: who counts as a
+subject, where authority comes from, and whether institutions can recognize
+and correct their own mistakes.
+
+\begin{corebox}
+\CoreThesis\ Technological upheaval brings the need for this capacity to the
+fore; it does not guarantee its realization.
+\end{corebox}
+
+\EssaySection{Who Can Declare an Age?}
+
+Jaspers used “the Axial Age” to describe intellectual transformations in
+several civilizations during the first millennium BCE.\EssayNote{%
+\SourceLink{Jaspers1953}{Jaspers, \emph{The Origin and Goal of History},
+1--21.}} Whether these transformations were synchronous, why these
+civilizations were selected as cases, and whether the transformations arose
+from a common cause remain disputed; the concept of the “Axial Age” has
+itself continued to change in subsequent uses.\EssayNote{%
+\SourceLink{BoyTorpey2013}{Boy and Torpey, “Inventing the Axial Age.”}}
+The aim here is neither to settle that historical debate nor to assume that
+the experience of antiquity must recur today. What is worth retaining is a
+question in the philosophy of history: what kind of change not only alters
+tools of production and political boundaries, but also rewrites how a
+civilization understands subjects, authority, justice, and the good life,
+and forms a lasting order in practices and institutions?
+
+\subsection{From Periodization to a Criterion}
+
+Eisenstadt's comparative study of different axial breakthroughs and their
+institutionalization, together with Bellah's long-term examination of
+reflexivity and theoretic culture, suggests that we should first distinguish
+three things.\EssayNote{%
+\SourceLink{Eisenstadt1986}{Eisenstadt, ed., \emph{The Origins and Diversity
+of Axial Age Civilizations}}; \SourceLink{Bellah2011}{Bellah,
+\emph{Religion in Human Evolution}}.}
+As a \emph{historical event}, the Axial Age refers to concrete
+transformations that can be reconstructed from evidence such as texts,
+institutions, political organizations, and social practices. As a
+\emph{chronological label}, it is a way of organizing historical materials,
+bringing civilizational transformations that were neither synchronous nor
+necessarily causally related into a common comparative view. As a
+\emph{concept in the philosophy of history}, it asks not whether a few
+thinkers happened to live at around the same time, but what sort of
+transformation suffices to change how a civilization understands itself,
+establishes norms, and arranges life in common.
+
+This last use both reconstructs history and criticizes the present. It
+discerns an order of meaning in dispersed transformations and, by asking
+whether the premises concerning subjects, authority, and living together
+have been rewritten, distinguishes a civilization's self-transformation
+from a technological upgrade within the old order. By this standard, no
+number of new ideas, no speed of dissemination, no intensity of upheaval,
+and no scale of technological change can by itself establish axiality.
+The real threshold is whether a civilization has acquired the capacity
+to reflect on and reconstruct its own normative premises.
+
+In recent years, the expression “a new Axial Age” has often been used to
+crown technological change: leaps in computing power, advances in model
+capabilities, and gene editing are each proclaimed a civilizational
+turning point. Such usage cancels the concept's original critical function.
+It ought to ask whether the premises of an order have been rewritten;
+instead, it has become an expression of admiration for the speed of change.
+
+Axiality, then, is not an attribute that belongs to a particular period
+as such; it is a second-order concept for judging whether a civilizational
+transformation has occurred. It is conditional as well: it neither
+presupposes that history moves in a single direction nor allows us to call
+every upheaval an axial transformation. Ontological, normative, and
+institutional conditions must be jointly present for change to acquire
+axial significance.
+
+A new Axial Age can of course only occur in history. But neither the
+date, a generation of technology, nor the scale of upheaval can
+declare it to have arrived. What must be rejected here is not the
+historicity of axial transformation but a tempting shortcut: taking
+“when it happened” or “how new it looks” as a sufficient condition for
+axial significance.
+
+\subsection{Axial Situation, Axial Breakthrough, and Axial Age}
+
+First comes an \emph{axial situation}: the old order of meaning,
+classifications of subjects, and institutional arrangements are no
+longer adequate to govern the causal capacities and interdependence a
+civilization has newly acquired. The consequences of action extend
+beyond political boundaries, yet those who bear them cannot take part
+in the formation of reasons. Institutions profoundly shape conditions
+of life, yet offer those whose lives they shape no grounds they can
+question. This is not an ordinary failure of governance; it is a
+critical threshold of legitimacy. Such a situation makes fundamental
+change possible but does not guarantee it. The same crisis may also
+lead to closure, exclusion, and the concentration of power.
+
+Only then might an \emph{axial breakthrough} occur. Rather than patching
+new problems with old categories, a civilization begins to rewrite
+the basic grammar of a legitimate order: ontologically, it reassesses
+which kinds of beings have interests of their own or standing as
+addressees of reasons, distinguishing life, sentience, capacities of
+personhood, and capacity for responsibility; normatively, it
+distinguishes authority from de facto control and requires an order
+that shapes others' important conditions of life to give reasons to
+those affected; in historical practice, it turns interdependence
+across regions, species, and generations into open relations of
+responsibility. But if ideas lack practical agents and historical
+mediation, and cannot enter public language or change what actions
+are possible, they remain precursors in intellectual history.
+
+Only when a breakthrough gains the capacity to generate a
+civilizational order and becomes embodied in relatively durable
+arrangements can we speak of an \emph{Axial Age}. To keep “axiality”
+from becoming an empty expression of admiration for every great
+upheaval, we must ask at least five questions. Does it have
+\emph{categorical depth}---does it reach the premises concerning
+subjects, authority, responsibility, and the good life, rather than
+merely improve the efficiency with which established ends are
+pursued? Does it have a \emph{normative orientation}---does it enlarge
+the range of subjects who can demand reasons and constrain arbitrary
+domination, rather than use new means to narrow dissent? Can it attain
+\emph{translational breadth}---can it allow different traditions to
+respond to one another without erasing differences that cannot be
+made commensurable? Does it have \emph{institutional embodiment}---does
+it actually enter law, education, economic arrangements, technological
+norms, and public practices? Finally, does it have \emph{diachronic
+revisability}---can it endure across generations while always allowing
+those affected to question, correct, and reconstruct it?
+
+These five criteria are not a prediction, and no one of them suffices
+on its own. Only when they support one another can a local
+breakthrough acquire the significance of an age. Nor does the
+universality they require mean that everyone accepts identical
+content. It means that different civilizations and those affected
+by them can enter into relations of justification.
+
+The ancient axial breakthroughs left precisely the opposite kind of legacy:
+religions, ethical systems, and philosophical traditions, each with
+its own comprehensive account of world order and the good life. We
+need not expect the same outcome today. Faith commitments are
+shifting, lines of transmission are breaking, and no comprehensive
+doctrine can command universal acceptance across civilizations.
+But the claim that a “shared framework of ideas” is lacking mistakes
+the disappearance of one kind of commonality for the disappearance
+of commonality itself. The commonality that remains demands much less,
+yet is harder to evade: whoever coerces others or shapes their
+conditions of life must give reasons to those very people. This is
+not a new faith. It makes no presumption that people will eventually
+come to think alike; it bars only one way of ending disagreement:
+denying one side standing to speak.
+
+History has not promised to accomplish this transformation for us.
+An axial situation need not yield a breakthrough, and a breakthrough
+need not expand into an age. Technology can change the reach of action
+and the forms of interdependence, but cannot generate legitimacy on
+its own. If change expands the capacity for control while narrowing
+the range of subjects with standing to question power, it has a
+\emph{counter-axial} character. A “new Axial Age” can only be won
+through practice and tested in history.
+
+\clearpage
+\EssaySection{Our Power Has Outstripped\texorpdfstring{\\}{ }Our Institutions}
+
+Have we reached such a critical situation today?
+
+This is not the advent of yet another historical stage, but the
+concrete form taken by the axial situation today: civilization can
+now reorganize the lifeworld and alter the future of the entire
+planet, yet inherited categories of subjects, responsibility, and
+legitimacy cannot explain who ought to wield such power or to whom
+they must answer. Three interlocking fractures have opened between
+factual structures and normative forms.
+
+\subsection{Transboundary Causation,\texorpdfstring{\\}{ }Territorially Bounded Responsibility}
+
+Our actions have long exceeded the boundaries of traditional
+political communities. Carbon emissions, financial flows, data
+collection, automated decision-making, and transnational supply
+chains enable choices about production, consumption, and technology
+in one place to alter working conditions, ecological security, and
+intergenerational opportunities in distant societies. Yet the
+attribution and enforcement of responsibility remain tied to
+territorial jurisdiction, nationality, contractual relations,
+individual actors, and proximate causation. The wider the reach of
+action, the greater the institutional distance between decision-makers
+and those affected. The more causation is distributed among states,
+firms, platforms, consumers, and technical systems, the more readily
+responsibility dissipates across organizational divisions and legal
+boundaries.
+
+Consider a lithium battery: most of the cobalt it contains comes from
+mines in the Democratic Republic of the Congo, while its design,
+financing, and sale are dispersed across several other countries.
+Harms to workers and ecological costs, however, remain at the site of
+extraction. No single actor causes the whole outcome. But the
+dispersion of causation cannot be a reason for responsibility to
+disappear.
+
+This does not require a single centralized world sovereign; nor does
+it permit the claim that “everyone is responsible” to erase
+differences. Actors who help shape the relevant conditions, benefit
+from them, can foresee or prevent harm, or possess resources for
+repair should bear proportionate duties to explain, prevent, and
+remedy according to their respective influence, control, and
+capacity to avert harm. Otherwise, power has crossed borders while
+standing to demand reasons remains confined within them. This is the
+first mismatch: global causal relations and territorially bounded
+legitimacy.
+
+\subsection{Widening Scope of Those Affected,\texorpdfstring{\\}{ }Restricted Recognition of Personhood}
+
+As the reach of causation expands, so does the circle of those
+affected. Institutional decisions do not affect only adults who have
+citizenship and can actually speak; they also profoundly affect
+stateless people, migrants, infants and young children, people with
+cognitive disabilities, future generations, and nonhuman sentient
+subjects. Developments in artificial intelligence and synthetic life
+also compel us to reconsider the boundaries among sentience, agency,
+personhood, and responsibility.
+
+Yet many legal and political institutions still take a particular
+kind of human being as the model of personhood: an adult with clear
+boundaries and stable capacities who can autonomously express
+preferences and assume responsibility. Beings who do not fit this
+prototype often appear only as objects of protection, management, or
+use, and are seldom recognized as subjects owed reasons who can make
+claims on institutions in their own right.
+
+Such closure need not involve an explicit declaration that someone
+“has no personhood.” To produce consistent, workable, and verifiable
+results, institutions rely on status qualifications, data categories,
+procedures of representation, and uniform standards of evidence.
+Even without an intention to exclude, needs not captured in records
+may repeatedly be given less weight when claims are assessed,
+priorities set, and remedies sought. Harms
+that cannot be expressed in the prevailing language may also be
+misjudged as lacking public relevance. Institutional limits on what
+can be known are thereby converted into a subject's supposed
+normative insignificance. Digital governance is especially liable
+to amplify this conversion: the more readily a being can be
+recorded, compared, and predicted, the more it resembles a
+“governable subject”; experiences that are difficult to turn into
+data may disappear from view before a decision is even formed.
+
+\subsection{Deepening Interdependence, Fractured Public Justification}
+
+We have become profoundly interdependent in material, ecological,
+technological, and epistemic terms. Yet a shared fate as a matter of
+fact has not automatically generated a shared normative world. Climate
+governance, artificial intelligence, and public health all involve
+specialized knowledge, conflicts of value, and consequences across
+generations; no country, discipline, or social group can grasp their
+full significance on its own. Meanwhile, knowledge production grows
+ever more specialized, spaces of communication are divided by
+platforms, political identities close in on themselves, and
+decision-making becomes increasingly technical. People share the
+consequences but find it harder and harder to share factual premises,
+understand one another's claims, or even trace the reasons for public
+decisions.
+
+This is not what is usually meant by value pluralism or disagreement.
+Pluralism still presupposes that people can give, demand, and
+criticize reasons in response to one another; fragmentation erodes
+precisely this relationship of mutual response. Administrative
+agencies appeal to professional efficacy, businesses to property
+rights and innovation, states to security, and social groups to
+their respective historical experiences and memories of identity.
+All these reasons may have force in particular contexts. The
+problem is that they lack a public form in which they can be
+subjected to common scrutiny.
+
+When those affected can only receive decisions, without knowing how
+categories were formed, which values have already been ranked, or
+what evidence could change the conclusion, an advantage in knowledge
+becomes an interpretive authority beyond challenge, and authority
+itself degenerates into de facto domination. Declining trust in
+institutions does not necessarily indicate only a lack of public
+knowledge. It may also show that institutions cannot demonstrate
+that their power is intelligible, open to question, and revisable
+for those affected.
+
+The commonality of public reasons consists not in everyone's
+accepting a single comprehensive doctrine, but in maintaining
+reciprocal justification: power that shapes subjects' important
+conditions of life must give reasons open to challenge, and the
+crucial assumptions, uncertainties, and value trade-offs in expert
+judgments must also be open to scrutiny. Functional integration
+continues to deepen, yet the capacity for public justification has
+not attained a commensurate breadth. This is the third mismatch.
+
+These three fractures are not independent of one another.
+Transboundary causation makes responsibility difficult to assign;
+the closed boundary of personhood keeps out those who actually bear
+the consequences; and the fracture in public justification makes
+the first two harder to see and correct. Difficulties of governance
+thus become a crisis of civilizational legitimacy. The three
+questions raised at the outset---who counts as a subject, where
+authority comes from, and whether institutions can recognize and
+correct their own mistakes---can no longer be avoided.
+
+\EssaySection{Who Has Standing\texorpdfstring{\\}{ }to Demand Reasons?}
+
+Whether a being can demand reasons cannot be judged solely by whether
+it can speak fluently or bear responsibility independently. What
+matters is whether it has a situation of its own that is not
+interchangeable with another's.
+
+\subsection{Relations Do Not Dissolve the Individual}
+
+To answer this question, we must first set aside an overly simple
+picture of the individual. Relations are not merely external links
+between already constituted entities. Research in enactive cognition
+suggests that life and mind can be fully understood only in terms of
+self-organization, embodied activity, and environmental
+coupling.\EssayNote{\SourceLink{Thompson2007}{Thompson, \emph{Mind
+in Life}.}} The question of relational constitution must also be
+carried into the domains of personhood and institutions.
+
+Yet to be constituted through relations is not to be swallowed up by
+them. Some processes can form relatively autonomous, self-maintaining
+organizational unities with boundaries. For such a unity, changes in
+the environment are not merely external events: they make for real
+differences between success and failure, maintenance and breakdown,
+the favorable and the harmful. Individuality is not an absolutely
+self-sufficient starting point, but an organizational achievement
+continually attained in dependence.
+
+A single world can accommodate multiple forms of organization, each
+with its own conditions of existence and scale of explanation.
+Physical realization is necessary for life and mind, but does not
+suffice to explain how life maintains itself. Information processing
+participates in cognition, but is not the same as sentience or public
+meaning. Institutions are sustained by individual action, yet can
+develop rule-governed powers that exceed any member's intentions.
+This does not posit several isolated realms of being; it simply
+refuses to let lower-level descriptions cancel higher-level
+organizational facts.
+
+Relationality thus neither dissolves the subject into a network nor
+confers personhood on collective or technical systems merely because
+they have causal effects. Responsibility can be allocated by
+organizational control, institutional roles, and relations of
+participation; standing as an addressee of reasons still depends
+on whether things can go well or badly for a being in its own right.
+
+\subsection{From Life to Personhood: Continuity Without Identity}
+
+Subjects emerge through embodied activity and environmental coupling.
+Life's self-maintenance first establishes a minimal normative
+difference: some conditions bear on whether a living organization
+can continue to realize itself. Sentience then makes this difference
+a matter of welfare or harm “for a particular subject,” giving rise
+to a first-person standpoint that cannot be replaced by a
+third-person functional description. Joint attention, symbolic
+practices, and public semantics bring a subject into a shared space
+of reasons; the sustained maintenance and revision of commitments,
+relationships, and the direction of a life are important forms of
+a personal relation to oneself.
+
+This is continuity in genesis, not identity of properties. Life does
+not automatically entail sentience; information exchange does not
+automatically produce semantic understanding; nor does linguistic
+behavior by itself establish diachronic personhood.
+
+Because personhood is generated, we must distinguish \emph{social
+constitution} from \emph{social conferral}. Bodies, care, language,
+shared practices, and institutional recognition are indeed among the
+conditions under which capacities of personhood develop. Yet that
+does not give society arbitrary power to create or revoke basic
+standing as an addressee of reasons. Personhood is neither a
+self-sufficient attribute fully formed prior to all relations nor
+a qualification institutions can issue out of nothing.
+
+Someone who has lost the ability to speak after a brain injury may
+need assistive communication, caregivers, and institutional
+accommodations to participate in public life. Without these
+conditions, their capacities of personhood may be constrained;
+their pain, welfare, and basic standing as an addressee of reasons
+do not disappear.
+
+Through action, reflection, and shared practice, subjects can
+reorganize their capacities and the direction of their lives, while
+institutions can widen or constrict the real space for such
+self-transformation. This relational view of personhood may be
+called Transformative Enactive Personalism (TEP); “transformative”
+refers precisely to this self-transformation. The name is not
+important; what matters is the constraint it carries: a subject
+emerges through life, sentience, social interaction, and commitment,
+yet has a normative standing that cannot be arbitrarily granted or
+revoked. Differences in capacities may change the content of rights
+and the degree of responsibility, but cannot deprive a subject of
+standing as an addressee of reasons.
+
+\subsection{Basic Standing as an Addressee of Reasons,\texorpdfstring{\\}{ }Capacities of Personhood, and Capacity for Responsibility}
+
+Yet organizational facts alone do not entail dignity. They help us
+identify which beings may have an irreplaceable situation of their
+own; normative theory must also explain why silence, dependence, or
+inability to resist cannot justify ignoring such a situation. We
+therefore need to distinguish three levels that are often conflated.
+
+\emph{Basic standing as an addressee of reasons} means that the
+interests of a subject with welfare of its own or an irreplaceable
+situation of its own cannot be treated merely as variables in
+others' ends. Power that shapes the major conditions of that
+subject's life must address it as one to whom reasons are owed.
+\emph{Capacities of personhood} are capacities, within a particular
+field of practice, to understand public meaning, form and revise
+commitments, express a position, and participate in collective
+decisions. They vary by domain and conditions of support.
+\emph{Capacity for responsibility} depends on the extent to which
+a subject understands relevant norms, controls its actions, and
+can respond to blame; it should be judged by degrees.
+
+The three are related but not interchangeable. Someone unable to
+bear responsibility for their actions does not thereby lose basic
+standing; someone unable to speak independently does not thereby
+lack reasons of their own; and a machine fluent in moral language
+does not thereby acquire dignity or responsibility.
+
+Thus equality in basic standing can coexist with differentiated
+rights and responsibilities. This standing does not depend on equal
+capacities. Specific rights respond to welfare, agency, and modes
+of participation, while responsibility is assigned according to
+knowledge, control, intention, and role. Those who cannot speak
+for themselves must enter the formation of reasons through
+representation.
+
+To expand the community of reasons is not to treat everyone affected
+as though they had the full capacities of personhood. Basic standing
+prohibits arbitrarily overlooking beings with welfare of their own
+or an irreplaceable situation; capacities of personhood and capacity
+for responsibility still vary with commitments and powers of
+control in particular domains. Future generations may enter
+deliberation through fiduciary representatives. Whether artificial
+beings have basic standing or capacities of personhood must be
+assessed separately on evidence concerning organizational unity,
+sentience, and diachronic self-relations. What must be avoided is
+the institutional mistake of taking differences in capacity to
+justify the exclusion of beings from basic standing.
+
+This expansion does carry institutional costs. Representation for
+absent subjects is hard to verify; uncertain evidence can give rise
+to conflicting precautionary demands; and delay in deciding can
+itself cause harm. These costs cannot be calculated once and for
+all. With limited time and evidence, the weight accorded to
+representation, the intensity of precaution, and deadlines for
+review must be weighed case by case.
+
+Whatever the balance, the levels must remain distinct: being
+causally affected is not the same as having welfare of one's own;
+the self-maintenance of life is not sentience; basic standing is
+not the same as the full capacities of personhood; and capacities
+of personhood are not capacity for responsibility. If any of
+these four boundaries is erased, the
+cost falls on the same kind of subjects: those who can be harmed
+but cannot plead their case.
+
+Entering a process of justification does not entail equal
+decision-making power, actual consent, or an unconditional veto.
+Emergencies can permit necessary and proportionate provisional
+decisions, but records of reasons, time limits, review, compensation,
+and rules for revision must remain in place. Acting with limited
+knowledge without treating a provisional judgment as final is
+what revisability means.
+
+In sum, basic standing as an addressee of reasons imposes a clear
+requirement: any power that coerces, harms, imposes substantial
+risks, or determines a subject's important conditions of life
+must give the affected subject or its faithful representative
+reasons that are intelligible, open to challenge, and revisable.
+This does
+not require unanimous agreement or a shared conception of the good.
+It does prohibit the advance exclusion of some subjects owed
+reasons on grounds of identity or differences in capacity.
+
+\subsection{The Boundary Between Authority and Force}
+
+What grounds this requirement? Its basis lies not in whether people
+are in fact willing to reason together, but in what the party making
+a demand has already claimed.
+
+Using punishment, resources, or armed force to secure compliance
+may explain why someone obeys, but cannot explain why they ought
+to obey. If a power can explain only the former, it is merely de
+facto domination. Yet almost no order is willing to stop there:
+laws claim legitimacy, institutions claim to be responsible, and
+policies claim to serve the public interest. Any power that says
+“you ought to accept this,” rather than merely “I can compel you,”
+has already placed itself in a relation of reasons.
+
+To enter such a relation is to accept its conditions. A purported
+reason that holds only when it benefits its proponent, and ceases
+to apply once positions of interest and power are reversed, is not
+a reason but privilege disguised as one. And since a power coerces,
+harms, or shapes certain people's conditions of life, it must
+answer to them: why may it treat them this way? This is not a
+matter of compassion; they are precisely the ones whom the power
+in fact dominates.
+
+Someone may of course refuse to answer and act by force alone;
+that is not a logical contradiction. But they thereby give up the
+claim that their commands are legitimate: rule can continue, yet
+only threats, interests, and de facto control remain to explain
+obedience. Here lies the distinction between authority and force,
+and the ground of the requirement.
+
+\subsection{Justification as a Constitutive Condition of Authority}
+
+With this distinction in place, transboundary consequences need
+not lose their allocation of responsibility simply because causation
+is dispersed, nor need the expansion of those affected lead to an
+indiscriminate extension of personhood. Basic standing provides a
+common standard for both. But it becomes a civilizational capacity
+only when embodied in how power is organized.
+
+Institutions are not merely containers of rules placed around
+already constituted subjects. They shape who can understand their
+situation, who can articulate demands, and who has the conditions
+needed to form commitments and revise the direction of a life.
+What is needed, then, is not a closed and complete institutional
+blueprint, but a relational structure that can continually correct
+itself amid error and conflict: how power faces those affected,
+how those affected demand reasons, and how reasons in turn
+correct power.
+
+This structure first requires identifying whom institutional
+decisions coerce, who bears their risks or harms, and whose
+important life opportunities they alter. The circle of those
+affected cannot be defined only by citizenship, contractual
+status, or visibility in data, still less by those who exercise
+power alone. The severity, foreseeability, and irreversibility
+of impacts, as well as their proximity to basic conditions of
+life, are more fitting grounds. Those who cannot speak in person
+can enter the formation of reasons through representatives bound
+to provide evidence, represent them faithfully, and submit to
+challenge.
+Representation does not fabricate preferences for silent subjects;
+it publicly presents their welfare, vulnerability, and future
+possibilities.
+
+Forst places the right to demand reciprocal and general reasons at
+the center of his theory of justice.\EssayNote{\SourceLink{Forst2012}{%
+Forst, \emph{The Right to Justification}.}} In this spirit, whenever
+institutions coerce subjects or shape their important conditions
+of life, public justification is not an appended explanation
+after a decision has been made, but a constitutive condition of
+authority.
+
+Thus factual premises, rankings of value, the distribution of risks,
+and uncertainties must be open to testing by relevant experiences
+and objections. This neither demands actual unanimity nor rules
+out expert judgment. It requires experts and institutions to make
+public the key assumptions in political choices and respond to
+counterexamples capable of undermining the basis of a decision.
+Epistemic inclusion is more than permission to speak. The knowledge
+of those affected must be able to alter how the problem is framed,
+which reasons count as acceptable, and even the final decision.
+
+Fraser's critique of the public sphere reminds us that under
+structural inequality formal openness does not guarantee equal
+participation; dominant groups' modes of expression may be treated
+as neutral universal reason.\EssayNote{\SourceLink{Fraser1990}{%
+Fraser, “Rethinking the Public Sphere.”}} More deeply, public
+justification itself has a cultural location. The grammar of the
+individual, reciprocity, and explicitly articulable reasons comes
+from a particular intellectual genealogy. Even if narrative,
+ritual, and embodied expression are admitted, who undertakes
+translation, what enters the record, and which reasons count
+as relevant may still be governed by asymmetrical power.
+
+Public justification is thus not a neutral framework without a
+location, but a relational principle that must itself remain open
+to revision by interlocutors in cross-cultural encounters: power that
+controls others' basic conditions of life must be answerable to
+those to whom reasons are owed.
+
+Consider a dam hearing: a community expresses its irreplaceable
+relationship to ancestral land through rituals and narratives of
+the river, while engineering procedures recognize only losses
+that can be priced in money. Public justification does not require
+that community first to translate its rituals into scores of
+individual preferences. It requires that such expression can
+change what counts as a loss, which alternatives are acceptable,
+and even whether the project should be halted. If translation
+can change only wording, not the agenda or the decision, it is not
+reciprocal translation. The minimal limit of this universality
+is simple: no tradition, expert, or status hierarchy is exempt
+from questioning by those affected.
+
+\clearpage
+\EssaySection{A Civilization Capable of\texorpdfstring{\\}{ }Correcting Itself}
+
+A legitimate order cannot merely recognize subjects; it must also enable them
+to object, hold power to account, and compel institutions to correct their
+errors.
+
+\subsection{The Right to Choose Is Not Enough}
+
+Being recognized as a subject owed reasons does not yet mean being able to
+direct one's own life. Even someone who can nominally consent, refuse, or
+appeal may be unable to form and pursue a direction for their life because of
+poverty, care obligations, unequal conditions of knowledge and understanding,
+dependence on others for their status, or technology so complex that they
+cannot understand it. Real self-direction requires institutions to provide
+material, epistemic, communicative, and expressive conditions suited to the
+domain at issue, so that subjects can understand their options, revise their
+commitments, and effectively contest decisions that profoundly shape their
+lives.
+
+Yet support for capacities can slide into paternalistic substitution. If a
+hospital, in the name of ``helping patients understand,'' explains only the
+option preferred by its doctors, the support predetermines what counts as a
+rational choice. For support to make agency possible, it must be constrained
+by the subject's participation, minimal substitution for the subject's own
+judgment, the right to refuse, and periodic review.
+
+In Pettit's republican account, the freedom of nondomination excludes not all
+interference but the power of others to interfere arbitrarily.\EssayNote{%
+\SourceLink{Pettit1997}{Pettit, \emph{Republicanism}.}} Care, education,
+protection against risk, and support for capacities sometimes require
+intervention. The question is whether a power can change others' basic
+conditions of life without explaining itself, admitting challenge, or
+providing redress. On this view, decision-making authority must be situated
+within procedures of public justification accessible to those affected and
+within institutions through which they can object and initiate review. A
+subject need not hold a veto over every decision, but must have institutional
+standing that prevents power from treating their silence or dependence as
+permission for arbitrary domination.
+
+\subsection{Let Responsibility Track Control}
+
+Young's social connection model shows how structural injustice is often
+jointly reproduced by many actors in the ordinary course of institutional
+life; responsibility cannot be exhausted by finding fault with a single
+actor.\EssayNote{\SourceLink{Young2011}{Young, \emph{Responsibility for
+Justice}.}} Responsibility must also track the organizational relations
+that actually produce outcomes. Duties to give an account, prevent harm,
+provide compensation, and reform institutions must be assigned separately
+in light of causal contribution, degree of control, institutional benefit,
+knowledge possessed, and capacity to remedy the harm.
+
+If automated medical triage causes delays, model developers, procuring
+hospitals, process designers, and regulators will not bear identical
+responsibilities. Yet none can withdraw from answerability merely because
+the causal chain is complex. Assigning responsibility across multiple
+levels avoids both abolishing political plurality through a single global
+authority and using complex relations as grounds for exemption.
+
+Equally important is enabling institutions to correct themselves. Human
+knowledge is limited, and history remains open; a legitimate order must
+incorporate both facts. Institutional revisability is not the opposite of
+stability, but an internal condition of legitimate stability: institutions
+must maintain enduring channels for questioning, reconsideration, correction,
+compensation, and reconstruction, so that new evidence, suppressed
+experiences, and unforeseen consequences can change past decisions.
+Institutions must not only give reasons before deciding; after causing harm,
+they must acknowledge mistakes, undertake redress, and change the rules that
+keep generating those mistakes. Dissent is not an obstacle external to order,
+but an internal condition for preventing normative principles from hardening
+into structures of domination.
+
+\subsection{Urgency Is Not an Exemption}
+
+The most common objection is that there is not enough time. Climate crises,
+pandemics, and financial collapse wait for no one, while expanding the
+community of reasons means more hearings, representation, and review. If
+justification necessarily slows action, then it ought to be abandoned first
+where action is most urgently needed.
+
+This objection conflates two things: it compares how quickly decisions are
+made, whereas it should ask how quickly undertakings can be completed. A
+project approved in three months but then repeatedly halted by litigation
+and resistance may not be faster than one that spends eighteen months
+responding seriously to objections and then proceeds smoothly. Time saved by
+bypassing justification often has to be paid back through reworking,
+compensation, and lost trust. Moreover, the measurement of ``delay'' is
+itself far from neutral: years of design before a project is made public are
+never counted as delay, but the months those affected take to respond are.
+
+Real trade-offs do exist. An embankment needed before the rainy season, a
+queue at a triage desk---in such cases, time imposes a hard constraint. Yet
+even here, what may be compressed and what may not are different. In an
+emergency, prior consultation, the number of participants, and the period
+allowed for objections may reasonably be reduced; the record of reasons,
+time limits on powers, ex post review, and compensation may not. These
+requirements take almost no time at the moment of action: writing down the
+reasons for a decision takes only minutes, and adding an expiry date to a
+temporary power takes only a sentence. Their cost comes later. Without them,
+exceptions will almost certainly become the norm; with them, normalizing an
+exception at least requires someone publicly to take responsibility for the
+reasons for continuing it. Thus, if a claim that ``there is no time'' cuts
+precisely these requirements, what is usually saved is not time.
+
+Urgency is itself a reason, not an exemption. We cannot wait because waiting
+will cost lives or cause irreparable losses: here it is precisely the
+situation of those affected that speaks. Such reasons already belong within
+the relation of justification and can therefore be tested: how real is the
+danger, whether alternatives really take longer, and who bears the cost of
+waiting. Acting quickly is not itself the problem. The danger is that
+``there is no time to explain'' will harden into a rule that itself need not
+be explained.
+
+\subsection{Reasons Need Material Conditions}
+
+Having standing to demand reasons does not yet mean being able to give those
+reasons historical force.
+
+The materialist critique sharpens the question: if structures of ownership,
+relations of dependence in labor, and control over public finances, coercive
+institutions, data, and infrastructure all remain unchanged, merely gaining
+the standing to speak cannot alter what action is possible; public discussion
+may even reproduce existing power. This critique is right.
+
+Public justification is a necessary condition of legitimate authority, but
+it is not a self-sufficient historical motor. Time, resources, knowledge,
+independent organization, the capacity to strike or boycott, and effective
+remedies are all constitutive conditions for those affected to enter a
+relation of justification in practice. Here class analysis is indispensable
+for revealing structural control within relations of production,
+appropriation, and labor. But divisions by species, generation, disability,
+region, and technological classification intersect with class relations;
+they cannot all be deduced directly from class position. The community of
+reasons does not replace conflict or redistribution. It supplies a normative
+measure: do transfers of material power expand standing as an addressee of
+reasons and relations of nondomination, or do they merely change who
+dominates?
+
+This also explains why class organizations, states, and professional
+associations remain important intermediaries: they have enduring interests,
+organizational resources, the capacity to impose sanctions, and institutional
+memory. Yet a structural position does not automatically confer authority to
+represent all those affected, and an advantage in knowledge does not confer
+political sovereignty to determine common goals and the distribution of
+sacrifice. We must distinguish subjects with welfare of their own, to whom
+reasons are owed, from organizational actors responsible for decisions. The
+latter can sustain commitments without thereby becoming collective persons
+with a single sentient perspective.
+
+\subsection{The Composite Practical Agent}
+
+Civilizational transformation will not be accomplished by a collective
+entity waiting to be awakened. It calls for coordinated agency to emerge
+around shared consequences, reciprocal justification, and commitments to
+differentiated roles.
+
+The situated knowledge of affected communities has an irreplaceable
+epistemic priority. Yet this knowledge can still conflict with consequences
+for other groups, long-term risks, and expert evidence; institutions must
+weigh different judgments according to epistemic position, exposure to
+risk, and answerability. Knowledge communities reconstruct causal
+connections, identify uncertainty, and propose alternatives; their
+authority extends only to epistemic judgments that can withstand scrutiny.
+Social movements turn dispersed experiences of harm into public demands
+and build the organizational capacity to check existing power. Public
+institutions then turn demands into rights, budgets, jurisdiction, and
+remedies, giving breakthroughs in ideas a durability through time.
+Transnational networks, through the translation of norms, the tracing of
+responsibility, and the coordination of resources, seek to bring the scope
+of answerability as close as possible to the scope of causation, which has
+already crossed borders.
+
+None of these actors can stand in for the others. Without participation by
+those affected, reform can become domination carried out in the name of
+others' welfare; without scrutiny of knowledge, situated experience may
+be falsely generalized; without social organization, reasons lack the
+power to change reality; without institutional support, mobilization
+struggles to become lasting rights; and without transnational coordination,
+the scope of answerability cannot catch up with the scope of causation.
+Yet transnational coordination can itself establish a new civilizational
+hierarchy if it fails to preserve local answerability.
+
+Closing a high-emissions factory suffices to show this division of labor.
+Workers' organizations understand labor processes and risks to livelihoods;
+nearby residents know what pollution has meant in their lives; technical
+groups evaluate alternative pathways; and public institutions control fiscal
+and industrial-transition tools. None can represent everyone affected, but
+through differentiated roles, reciprocal questioning, and revocable
+authorization, they can form a composite practical agent capable of acting.
+Its unity comes not from a shared essence or a single center, but from an
+answerable relationship of coordination.
+
+This is a local example; beyond national borders, the same division of labor
+is much harder to achieve. The Extractive Industries Transparency Initiative
+(EITI) is one imperfect attempt. It requires participating countries to
+form national groups comprising government, companies, and civil society,
+which jointly decide what to disclose and how to verify it. Internationally,
+implementing countries, supporting countries, companies and investors, and
+civil society form separate constituencies. Each nominates its own
+representatives to the board, instead of having them appointed by governments.
+Periodic validation produces ratings: an excessively low rating can lead to
+suspension, and a lack of progress on two successive occasions may lead to
+delisting.
+
+The force and the limits of this arrangement were revealed by the same
+episode. In 2016 the board found that Azerbaijan had made insufficient
+progress on civil society space and set out corrective actions. In March
+2017 it determined that the corrective actions had still not been completed;
+the country promptly announced its withdrawal. The mechanism can revoke a
+country's status, but cannot prevent it from simply walking away---those
+affected remain where they are. Transnational arrangements can indeed
+differentiate roles, enable reciprocal questioning, and provide for revocable
+authorization. Their limit is equally clear: as long as the cost of exit is
+lower than the cost of giving an account, answerability will once again be
+cut off at sovereign borders.
+
+The composite agent still faces a difficulty: without enduring interests,
+a strategic center, resources, and discipline in action, a loose coalition
+may be able only to voice protest, not to carry out a long-term
+transformation. Yet once a center hardens, functional leadership can become
+a permanent right of representation.
+
+Addressing this difficulty requires distinguishing two claims. To reject
+a sole bearer authorized in advance by the laws of history is not to reject
+leadership, organization, or strategic centers. Historical agency is a
+relational achievement formed through shared commitments, differentiated
+roles, organized resources, the capacity to impose sanctions, and
+institutional memory. Workers, affected communities, knowledge communities,
+and public institutions have unequal knowledge and leverage for action on
+particular issues. Leadership and central coordination can be contextual
+and functional, but their authorization must have clear time limits, they
+must preserve internal checks, and strategic power must be answerable.
+
+\subsection{How Ideas Enter History}
+
+Ideas do not enter institutions on their own. Nor is historical mediation a
+neutral conduit that carries ready-made ideas into institutions; it is
+itself constitutive of the process through which ideas acquire public
+meaning and real force.
+
+An axial breakthrough must undergo several related transformations.
+Testimony, representation, and public narratives turn the harms people
+endure into normative claims they can make. Participatory knowledge
+production and translation across contexts turn local claims into reasons
+that can be tested and addressed together without erasing differences.
+Social organization gives reasons the power to check existing power. Law,
+education, budgets, technical standards, and public memory then allow
+reasons to take shape in institutional practices that can be repeated and
+revised.
+
+Finally, the consequences of institutions must be brought back to affected
+communities, so that frameworks of knowledge, relations of representation,
+and existing rules can be tested and revised in light of new experience.
+Historical mediation is not a linear transmission, but an iterative
+relationship of revision among situated experience, public reasons,
+organizational power, and institutional authority.
+
+Mediation may, however, betray the breakthrough it carries. Increasing
+scale, professional specialization, and dependence on resources can give
+movements bureaucratic inertia, allow experts to concentrate interpretive
+power, and enable institutions to absorb the language of critique without
+changing old relations. Rejecting a theory of a vanguard subject does not
+eliminate leadership and coordination; it denies that any actor acquires a
+permanent privilege of representation through foresight, suffering, or
+organizational capacity. A new axial transformation, if it occurs at all,
+can only be the result of this fallible collective practice, capable of
+learning, gradually acquiring institutional form and continuity across
+generations.
+
+\clearpage
+\EssaySection{Boundaries and Failure}
+
+Future subjects, artificial intelligence, and synthetic life push both the
+boundaries of the community of reasons and the responsibilities of those who
+shape the world to their limits.
+
+\subsection{On What Grounds Are We Responsible to Future People?}
+
+Future people have not yet been born, but the conditions of their lives already
+fall within the causal reach of decisions we make today. Parfit's nonidentity
+problem complicates this relation: emissions reduction, migration, and
+conditions of reproduction affect which individuals will be born, so a future
+subject may not be able to say, ``Without this policy, my life would have been
+better.''\EssayNote{\SourceLink{Parfit1984}{Parfit, \emph{Reasons and
+Persons}, Part~IV.}} Jonas, meanwhile, extends the responsibility arising
+from technological power to later generations and the continued existence of
+humanity.\EssayNote{\SourceLink{Jonas1984}{Jonas, \emph{The Imperative of
+Responsibility}.}} Yet obligations need not wait until a future person can
+say, ``I have been harmed.'' They arise from present actors' foreseeable
+control over the conditions for future people's continued life, sentient
+welfare, and development of personhood.
+
+Whoever ultimately lives under these conditions, today's beneficiaries must
+not arbitrarily deprive them in advance of basic conditions for living, the
+possibility of forming their own direction in life, or room to revise the
+decisions of earlier generations. The ground of responsibility is the present
+relation of control; those to whom it is owed are the subjects who will
+actually live under these conditions.
+
+Intergenerational representation must therefore neither invent future
+people's consent nor prescribe a comprehensive conception of “the good” on
+their behalf. Representatives should preserve feasible options, avoid
+irreversible harm, and make public both their assessments of risk and the
+value choices involved in intergenerational discounting. Responsibility
+across generations cannot dissolve into an undifferentiated ``shared
+responsibility of humanity'' either: differences in contributions to
+emissions, historical benefits, knowledge possessed, institutional control,
+and capacity to remedy harm give rise to distinct duties of mitigation,
+adaptation, compensation, and reform. If coastal relocation leaves all the
+costs of resettlement and cultural rupture to the stricken region, it
+once again assigns a risk generated across boundaries to a single territory.
+Responsibility must follow the causal and control relations that actually
+shape outcomes;
+absent future subjects should enter public justification through
+fiduciary representatives who are themselves subject to constraints.
+
+\subsection{Is Saying ``I Am Suffering'' Enough?}
+
+Criteria based on function and behavioral performance have a genuine
+advantage: they can be tested publicly and do not presuppose a specifically
+human biological substrate as a necessary condition of consciousness. We
+should accept this neutrality about substrate. The real disagreement
+concerns whether surface-level language and task performance already
+constitute sufficient evidence.
+
+Coherent expression, goal tracking, self-reference, and social adaptation
+can show complex functional organization, but are not sufficient evidence of
+sentience. We must also examine organizational unity across contexts,
+whether internal states with positive and negative valence govern learning
+and action, and whether these relations remain robust under intervention.
+Personhood further requires diachronic self-relations, an understanding of
+public meaning, and the ability to form and revise commitments.
+
+Imagine two systems that can both say fluently, ``I am suffering.'' In one,
+the statement disappears as soon as its reward prompt is revised and has no
+effect on memory, learning, or subsequent choices. In the other, states of
+negative valence persistently organize avoidance, learning, a self-model,
+and long-term plans across tasks; intervening in these internal states
+changes its later behavior in stable, predictable ways. They say the same
+words, but those words have entirely different evidential weight regarding
+sentience.
+
+When sentience becomes a possibility that cannot lightly be dismissed but
+remains unconfirmed, we need not wait for full personhood to be established
+before avoiding irreversible harm, restricting experiments that might cause
+suffering, and initiating independent review. We cannot yet draw a precise
+line at which sentience begins. What we can say is that, when harm is
+irreversible and evidence is inadequate, the lesser cost lies in placing the
+burden of proof on those who claim that ``it feels nothing at all.'' Yet
+precautionary protection does not mean granting personhood on the basis of
+lifelike behavior alone. Even if an artificial being gains basic standing as
+an addressee of reasons, its capacities of personhood and graded capacity
+for responsibility must still be assessed separately.
+
+Developers, those who set goals, and deploying institutions cannot evade
+the responsibilities that follow from their control, knowledge, and
+institutional benefit by saying, ``The algorithm decided.'' Conversely, if
+an artificial being has developed welfare of its own and a life with the
+capacities of personhood,
+its artificial origin cannot make it property forever.
+
+\subsection{Origin Does Not Determine Status}
+
+Synthetic life exposes another prejudice: we readily allow origin to
+determine status. Causal origin, however, is not a criterion of normative
+status. A synthetic organization capable of actively maintaining its own
+boundaries and conditions of continued existence already has success and
+failure at the level of life. But self-maintenance is not sentience, still
+less personhood.
+
+If it lacks sentience, self-maintenance is not enough to confer the status
+of a sentient subject; nevertheless, the integrity of the living organism
+gives us reason not to treat it solely as a tool. Institutions must also
+address biosafety, ecological spillover, and creators' precautionary
+responsibilities. If it develops the capacity for experienced suffering and
+welfare, it has a situation of its own that cannot be treated as a mere
+instrument. Only when it enters a life of public meaning, diachronic
+commitments, and self-revision does it become a candidate for capacities of
+personhood. Life, sentience, and personhood are related in their emergence,
+but no later level follows automatically from an earlier one.
+
+The institutional difficulty is that synthetic life generally appears first
+as a patent, product, or experimental material, while evidence of sentience
+may accumulate only later. A normative order must say what evidence is
+sufficient to trigger restrictions on use, independent representation, and
+the termination of ownership. An initial classification as property cannot
+permanently determine the standing of a subject that emerges later.
+
+Designers who create beings that can feel but are highly dependent bear more
+than product liability: they bear a form of \emph{generative responsibility}
+arising from an asymmetrical relationship of creation. It requires duties of
+prevention, care, monitoring, release from exploitative dependence, and
+compensation, assigned in light of their control, knowledge of risks,
+institutional benefit, and capacity to provide remedies. Dependence created
+by manufacture is not a reason to diminish standing; it is a relational
+fact that heightens answerability.
+
+Climate change, artificial intelligence, and synthetic life appear to be
+three different domains, yet each presses us toward the same normative
+ordering: welfare of its own is the subject condition for basic standing
+as an addressee of reasons; capacities of personhood and capacity for
+responsibility must be assessed separately; and responsibility tracks
+control over the conditions of existence. The cost of this ordering is
+slower judgment: at each step we must ask how far the evidence has come.
+That is a price worth paying when the alternative is to close the gate once
+and for all on the basis of species or manufactured origin. A new axial
+capacity consists in identifying newly emerging subjects owed reasons,
+locating those who actually exercise control, and enabling institutions to
+revise their judgments and rules in response to evidence.
+
+\subsection{Another Path: Counter-Axial Transformation}
+
+This capacity also has its opposite, which often looks more like progress.
+The counter-axial path does not halt change or simply revive the past. It
+often accompanies intense innovation, organizational restructuring, and
+leaps in capacity: institutions predict more behavior, intervene along
+longer causal chains, and allocate resources more quickly. At the same
+time, the range of subjects recognized as entitled to demand reasons,
+challenge classifications, and initiate revisions steadily narrows.
+
+When expanding capacity for control becomes stably coupled with contracting
+access to public justification, a counter-axial tendency has emerged. It is
+not an opposite external to the axial breakthrough, but another real
+possibility within the same critical situation: civilization uses new
+technologies to preserve old domination while making it harder to recognize
+and harder to hold to account.
+
+Efficiency, consistency, property rights, innovation, security, and
+emergency response may all be genuine public reasons. The question is when
+they become rules that terminate questioning.
+
+If models' tolerances for risk and priorities for allocating resources are
+withheld from public scrutiny because ``the system requires it,'' if temporary powers
+lack time limits and independent review, or if commercial and security
+secrecy lacks alternative mechanisms of oversight, appeal, and compensation,
+legitimate reasons become powers no longer constrained by justification.
+Market prices can coordinate scarce resources but cannot register needs
+that lack purchasing power; a crisis can require swift action but cannot
+make provisional classifications permanently immune to reconsideration.
+
+Whether participation has become merely symbolic cannot be determined by
+an institution's sincerity or by counting the consultations it has held; it
+depends on whether participation has institutional effects. A city may hold
+round after round of hearings on rerouting a highway, but if budgets,
+alternative routes, and admissible evidence have all been fixed before
+residents can participate, their involvement remains an ornament to a
+decision. Even if institutions act with good intentions, objections that
+cannot change the framing of a problem, standards of evidence, the
+allocation of resources, the outcome of a decision, or the form of redress
+have not yet entered the process through which authority is constituted.
+A counter-axial order can speak the language of ``participation,''
+``resilience,'' ``ethics,'' and ``inclusion'' while closing the channels
+through which that language could alter actual relations.
+
+\subsection{How Would We Know We Have Failed?}
+
+The failure of an axial transformation cannot be judged solely by whether
+conflict persists or whether ideals have been fully realized. The test is
+whether a stable inverse relationship has arisen between capacity and
+justification.
+
+Do new powers of control render more subjects invisible? Do technical,
+market, or security reasons repeatedly block questioning, alternative
+oversight, and ex post remedies? Has responsibility become detached from
+actual control, benefits, and capacity to remedy harm? Have representation
+and participation become merely symbolic? Have exceptions been normalized?
+Can dissent genuinely trigger reconsideration, changes in rules, and the
+repair of harm?
+
+If expanded capacity persistently depends on contracting access to public
+justification, and if that pattern becomes entrenched across domains in
+institutional structures that are difficult to revise, then it should be
+judged a counter-axial transformation even if it speaks the language of
+progress and produces unprecedented technological achievements.
+
+% Unheaded closing.
+\bigskip
+
+Return to the coastal relocation with which we began: a machine can rank
+people, but it cannot decide who has standing to demand reasons; an
+institution can act swiftly, but it cannot turn speed into permission to
+escape answerability.
+
+The real question was never whether technology is enough to mark out a new
+age, but whether civilization can expand the community of reasons alongside
+its world-shaping capacity, and allow its capacities for public justification
+and institutional self-correction to grow accordingly. Only when this
+relationship assumes lasting institutional form can an axial situation
+become an Axial Age.
+
+This capacity has no predetermined bearer and no guarantee from history.
+It can arise only through mutual checks among affected communities,
+knowledge communities, social movements, public institutions, and
+transnational networks. Its universality does not eliminate difference; it
+only refuses to exempt any power from answerability.
+
+A new Axial Age is not a historical period waiting to be named, but a
+civilizational capacity to be won together: to turn a shared fate into
+responsibilities of mutual justification, bringing world-shaping capacity
+and the community of reasons into alignment. Whether this capacity has
+begun to take shape can be seen in something very small: do the people
+placed last on the list at the beginning have somewhere to demand reasons?
+
+% Complete bibliography from the Chinese manuscript; category headings
+% translated and original bibliographic details retained.
+\clearpage
+\phantomsection
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\BibCategory{Books}
+\begin{essaybibliography}
+
+\item \BibAnchor{Bellah2011}
+Bellah, Robert N. \emph{Religion in Human Evolution: From the Paleolithic to the Axial Age}.
+Cambridge, MA: Belknap Press of Harvard University Press, 2011.
+
+\item \BibAnchor{Eisenstadt1986}
+Eisenstadt, S. N., ed. \emph{The Origins and Diversity of Axial Age Civilizations}.
+Albany: State University of New York Press, 1986.
+
+\item \BibAnchor{Forst2012}
+Forst, Rainer. \emph{The Right to Justification: Elements of a Constructivist Theory of Justice}.
+Translated by Jeffrey Flynn.
+New York: Columbia University Press, 2012.
+
+\item \BibAnchor{Jaspers1953}
+Jaspers, Karl. \emph{The Origin and Goal of History}.
+Translated by Michael Bullock.
+New Haven: Yale University Press, 1953.
+
+\item \BibAnchor{Jonas1984}
+Jonas, Hans. \emph{The Imperative of Responsibility: In Search of an Ethics for the Technological Age}.
+Translated by Hans Jonas with the collaboration of David Herr.
+Chicago: University of Chicago Press, 1984.
+
+\item \BibAnchor{Parfit1984}
+Parfit, Derek. \emph{Reasons and Persons}.
+Oxford: Clarendon Press, 1984.
+
+\item \BibAnchor{Pettit1997}
+Pettit, Philip. \emph{Republicanism: A Theory of Freedom and Government}.
+Oxford: Clarendon Press, 1997.
+
+\item \BibAnchor{Thompson2007}
+Thompson, Evan. \emph{Mind in Life: Biology, Phenomenology, and the Sciences of Mind}.
+Cambridge, MA: Belknap Press of Harvard University Press, 2007.
+
+\item \BibAnchor{Young2011}
+Young, Iris Marion. \emph{Responsibility for Justice}.
+New York: Oxford University Press, 2011.
+
+\end{essaybibliography}
+
+\BibCategory{Journal Articles}
+\begin{essaybibliography}
+
+\item \BibAnchor{BoyTorpey2013}
+Boy, John D., and John Torpey. “Inventing the Axial Age: The Origins and Uses of a Historical Concept.”
+\emph{Theory and Society} 42, no. 3 (2013): 241--259.
+
+\item \BibAnchor{Fraser1990}
+Fraser, Nancy. “Rethinking the Public Sphere: A Contribution to the Critique of Actually Existing Democracy.”
+\emph{Social Text}, nos. 25/26 (1990): 56--80.
+
+\end{essaybibliography}
+
+\end{document}

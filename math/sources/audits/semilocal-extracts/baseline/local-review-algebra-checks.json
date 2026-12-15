@@ -1,0 +1,281 @@
+{
+  "kind": "independent-finite-exact-algebra-cross-checks",
+  "reviewer": "independent-context-subagent",
+  "standard_library_only": true,
+  "checks_count": 54,
+  "all_passed": true,
+  "is_numerical_certificate_replay": false,
+  "infinite_claims_require_analytic_review": true,
+  "checks": [
+    {
+      "name": "K3 inverse N=0",
+      "passed": true,
+      "scope": "exact rational finite product"
+    },
+    {
+      "name": "K3 determinant N=0",
+      "passed": true,
+      "scope": "exact rational elimination"
+    },
+    {
+      "name": "K4 endpoint difference N=0",
+      "passed": true,
+      "scope": "N=0 overlapping endpoints included"
+    },
+    {
+      "name": "K5 p=2 HS square N=0",
+      "passed": true,
+      "scope": "exact finite geometric sum only"
+    },
+    {
+      "name": "K3 inverse N=1",
+      "passed": true,
+      "scope": "exact rational finite product"
+    },
+    {
+      "name": "K3 determinant N=1",
+      "passed": true,
+      "scope": "exact rational elimination"
+    },
+    {
+      "name": "K4 endpoint difference N=1",
+      "passed": true,
+      "scope": "N=0 overlapping endpoints included"
+    },
+    {
+      "name": "K5 p=2 HS square N=1",
+      "passed": true,
+      "scope": "exact finite geometric sum only"
+    },
+    {
+      "name": "K3 inverse N=2",
+      "passed": true,
+      "scope": "exact rational finite product"
+    },
+    {
+      "name": "K3 determinant N=2",
+      "passed": true,
+      "scope": "exact rational elimination"
+    },
+    {
+      "name": "K4 endpoint difference N=2",
+      "passed": true,
+      "scope": "N=0 overlapping endpoints included"
+    },
+    {
+      "name": "K5 p=2 HS square N=2",
+      "passed": true,
+      "scope": "exact finite geometric sum only"
+    },
+    {
+      "name": "K3 inverse N=3",
+      "passed": true,
+      "scope": "exact rational finite product"
+    },
+    {
+      "name": "K3 determinant N=3",
+      "passed": true,
+      "scope": "exact rational elimination"
+    },
+    {
+      "name": "K4 endpoint difference N=3",
+      "passed": true,
+      "scope": "N=0 overlapping endpoints included"
+    },
+    {
+      "name": "K5 p=2 HS square N=3",
+      "passed": true,
+      "scope": "exact finite geometric sum only"
+    },
+    {
+      "name": "K3 inverse N=4",
+      "passed": true,
+      "scope": "exact rational finite product"
+    },
+    {
+      "name": "K3 determinant N=4",
+      "passed": true,
+      "scope": "exact rational elimination"
+    },
+    {
+      "name": "K4 endpoint difference N=4",
+      "passed": true,
+      "scope": "N=0 overlapping endpoints included"
+    },
+    {
+      "name": "K5 p=2 HS square N=4",
+      "passed": true,
+      "scope": "exact finite geometric sum only"
+    },
+    {
+      "name": "K3 inverse N=5",
+      "passed": true,
+      "scope": "exact rational finite product"
+    },
+    {
+      "name": "K3 determinant N=5",
+      "passed": true,
+      "scope": "exact rational elimination"
+    },
+    {
+      "name": "K4 endpoint difference N=5",
+      "passed": true,
+      "scope": "N=0 overlapping endpoints included"
+    },
+    {
+      "name": "K5 p=2 HS square N=5",
+      "passed": true,
+      "scope": "exact finite geometric sum only"
+    },
+    {
+      "name": "K3 inverse N=6",
+      "passed": true,
+      "scope": "exact rational finite product"
+    },
+    {
+      "name": "K3 determinant N=6",
+      "passed": true,
+      "scope": "exact rational elimination"
+    },
+    {
+      "name": "K4 endpoint difference N=6",
+      "passed": true,
+      "scope": "N=0 overlapping endpoints included"
+    },
+    {
+      "name": "K5 p=2 HS square N=6",
+      "passed": true,
+      "scope": "exact finite geometric sum only"
+    },
+    {
+      "name": "K3 inverse N=7",
+      "passed": true,
+      "scope": "exact rational finite product"
+    },
+    {
+      "name": "K3 determinant N=7",
+      "passed": true,
+      "scope": "exact rational elimination"
+    },
+    {
+      "name": "K4 endpoint difference N=7",
+      "passed": true,
+      "scope": "N=0 overlapping endpoints included"
+    },
+    {
+      "name": "K5 p=2 HS square N=7",
+      "passed": true,
+      "scope": "exact finite geometric sum only"
+    },
+    {
+      "name": "K3 inverse N=8",
+      "passed": true,
+      "scope": "exact rational finite product"
+    },
+    {
+      "name": "K3 determinant N=8",
+      "passed": true,
+      "scope": "exact rational elimination"
+    },
+    {
+      "name": "K4 endpoint difference N=8",
+      "passed": true,
+      "scope": "N=0 overlapping endpoints included"
+    },
+    {
+      "name": "K5 p=2 HS square N=8",
+      "passed": true,
+      "scope": "exact finite geometric sum only"
+    },
+    {
+      "name": "H9 explicit y numerator",
+      "passed": true,
+      "scope": "unnormalized vector; normalization is sqrt(1+r^2)"
+    },
+    {
+      "name": "H9 orthogonality",
+      "passed": true,
+      "scope": "exact inner product of unnormalized vectors"
+    },
+    {
+      "name": "H9 block t=-1",
+      "passed": true,
+      "scope": "padded finite block algebra"
+    },
+    {
+      "name": "H9 rank correction t=-1",
+      "passed": true,
+      "scope": "finite correction rank; infinite-domain proof remains analytic"
+    },
+    {
+      "name": "H9 band t=-1",
+      "passed": true,
+      "scope": "exact support check"
+    },
+    {
+      "name": "H9 block t=0",
+      "passed": true,
+      "scope": "padded finite block algebra"
+    },
+    {
+      "name": "H9 rank correction t=0",
+      "passed": true,
+      "scope": "finite correction rank; infinite-domain proof remains analytic"
+    },
+    {
+      "name": "H9 band t=0",
+      "passed": true,
+      "scope": "exact support check"
+    },
+    {
+      "name": "H9 block t=5",
+      "passed": true,
+      "scope": "padded finite block algebra"
+    },
+    {
+      "name": "H9 rank correction t=5",
+      "passed": true,
+      "scope": "finite correction rank; infinite-domain proof remains analytic"
+    },
+    {
+      "name": "H9 band t=5",
+      "passed": true,
+      "scope": "exact support check"
+    },
+    {
+      "name": "H9 p=2 a=13/6",
+      "passed": true,
+      "scope": "substitution of r^2=1/2"
+    },
+    {
+      "name": "H11 double commutator",
+      "passed": true,
+      "scope": "finite exact sign check, terminal a_n explicitly zero"
+    },
+    {
+      "name": "H11 expansion J2T-2JTJ+TJ2",
+      "passed": true,
+      "scope": "arbitrary symmetric rational matrix cross-check"
+    },
+    {
+      "name": "G3 incidence two components",
+      "passed": true,
+      "scope": "finite-field incidence cross-check only, actual residue field remains geometric"
+    },
+    {
+      "name": "G3 unique intersection",
+      "passed": true,
+      "scope": "projective coordinates enumerated over F5"
+    },
+    {
+      "name": "G9 exact jump square",
+      "passed": true,
+      "scope": "actual matrix gap has eigenvalues +/-1/2; test-chart existence not checked"
+    },
+    {
+      "name": "G9 actual ranks",
+      "passed": true,
+      "scope": "exact two-label matrix elimination"
+    }
+  ]
+}

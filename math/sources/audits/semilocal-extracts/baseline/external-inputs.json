@@ -1,0 +1,161 @@
+{
+  "stage": "analytical-and-domain-extraction",
+  "formal_records_updated": false,
+  "primary_inputs": [
+    {
+      "id": "CCMq24-v1",
+      "url": "https://arxiv.org/html/2403.01247v1",
+      "locked_archive_path": "work/audit_twenty_seven-intake/NCG-RH/98-SOURCES/literature/core/ccmq24-arxiv-2403.01247v1.tar.gz",
+      "archive_sha256": "32c6e3a3f144d4be82b8b12db8e36bc6d5591f95d0ef5739a794b16b843c73c3",
+      "member": "pqfile1.tex",
+      "source_sha256": "0251e3a465077747046f76f661a29567b8d9807b2ae2d0e5e5c2a93ca63300f0",
+      "source_bytes": 109102,
+      "source_lines": 1954,
+      "read_ranges": [
+        [
+          1508,
+          1542
+        ],
+        [
+          1674,
+          1731
+        ]
+      ],
+      "labels": [
+        {
+          "label": "qexpandn1bis",
+          "lines": [
+            1509
+          ]
+        },
+        {
+          "label": "shiftan",
+          "lines": [
+            1532
+          ]
+        },
+        {
+          "label": "hyperg4",
+          "lines": [
+            1728
+          ]
+        }
+      ],
+      "used_by_local_claims": [
+        "A4",
+        "A5"
+      ],
+      "verification": "read primary source; cached payload exactly equals frozen core archive member",
+      "scope": "formal q=p^-1 Hankel coefficient input only; not fixed-frequency or fixed-q asymptotic"
+    },
+    {
+      "id": "CCM24-v2",
+      "url": "https://arxiv.org/html/2310.18423v2",
+      "locked_archive_path": "work/audit_twenty_seven-intake/NCG-RH/98-SOURCES/literature/core/ccm24-arxiv-2310.18423v2.tar.gz",
+      "archive_sha256": "1f86198d3d4b70a8e09137b4285a50b9f8d5f46c04a12fd1170612887a7b0a29",
+      "member": "mainc2m24fine.tex",
+      "source_sha256": "e0f4b59aef7b4b79366d51fbb81ce18b93bff49aa9e2b63c55b968c470426fcb",
+      "source_bytes": 99875,
+      "source_lines": 1475,
+      "read_ranges": [
+        [
+          983,
+          1029
+        ],
+        [
+          1033,
+          1033
+        ]
+      ],
+      "labels": [
+        {
+          "label": "isosonin",
+          "lines": [
+            1022
+          ]
+        },
+        {
+          "label": "groundstatedual",
+          "lines": [
+            983
+          ]
+        }
+      ],
+      "used_by_local_claims": [
+        "S1",
+        "S6"
+      ],
+      "verification": "read primary source; cached payload exactly equals frozen core archive member",
+      "scope": "Hilbertian bounded isomorphism and measure/duality context; no unitary or maximal-domain promotion"
+    },
+    {
+      "id": "Connes98-v1",
+      "url": "https://arxiv.org/abs/math/9811068v1",
+      "locked_archive_path": "work/audit_twenty_seven-intake/NCG-RH/98-SOURCES/literature/core/con98-arxiv-math9811068v1.gz",
+      "archive_sha256": "0e1a9d4acac8fd9eff70f24aed3a895c5d3af4352d0b54ca2a0629d82dd2e931",
+      "member": "(single gzip payload)",
+      "source_sha256": "f89f55df9faa2b8a49ccc2fee6a0dd4cbfb8d5279edae86e70979413b055eff6",
+      "source_bytes": 185313,
+      "source_lines": 5468,
+      "read_ranges": [
+        [
+          1885,
+          1909
+        ],
+        [
+          1990,
+          2049
+        ],
+        [
+          2086,
+          2211
+        ]
+      ],
+      "labels": [],
+      "used_by_local_claims": [
+        "T2",
+        "T3",
+        "T7"
+      ],
+      "verification": "read primary source; cached payload exactly equals frozen core archive member",
+      "scope": "scalar finite-S cutoff kernel and seminorm tail; ordinary operator trace-class gate not discharged"
+    },
+    {
+      "id": "CM-prolate-v1",
+      "url": "https://arxiv.org/pdf/2112.05500v1",
+      "version": "arXiv:2112.05500v1",
+      "read_locators": [
+        "PDF p.2 definition of Wmax",
+        "PDF pp.4-6 beta vectors, Lemma 2.5 and distinguished domain",
+        "PDF p.7 Theorem 2.6(iv)"
+      ],
+      "used_by_local_claims": [
+        "Z4",
+        "Z5"
+      ],
+      "verification": "primary PDF text read via web tool; no local payload hash asserted",
+      "scope": "beta_a belongs to its own distinguished domain and positive-parameter spectrum is unbounded on both sides; no parameter-path regularity inferred"
+    },
+    {
+      "id": "Naboko-Solomyak-BA",
+      "url": "https://arxiv.org/abs/math/0504190",
+      "intended_locator": "Proposition 3.2(b), (3.16)-(3.18), PDF pp.8-9",
+      "verification": "not verified; PDF open returned an error",
+      "used_by_local_claims": [],
+      "proof_bearing": false,
+      "disposition": "excluded from dependencies; A9 instead displays the summable-tail argument from A8",
+      "scope": "do not claim this external theorem was verified"
+    }
+  ],
+  "standard_space_inputs": [
+    {
+      "name": "strict LF test-function regularity and Tate-Bruhat continuous convolution structure",
+      "used_by": [
+        "T1",
+        "T5"
+      ],
+      "disposition": "explicit adopted standard space input; stagewise estimates alone are not claimed to prove full LF joint continuity",
+      "completion_change_requires_revalidation": true
+    }
+  ]
+}

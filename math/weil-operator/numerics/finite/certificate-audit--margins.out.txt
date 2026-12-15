@@ -1,0 +1,13 @@
+audit_eight gluing (5.3): 23 inequalities, all hold after outward adjustment: True; min relative margin 0.6863 at [1.3,1.35] (vs 1 ulp ~ 2.2e-16); min ratio 3.188
+audit_eight lower-bound inertia counts: 118 certificates, component structure robust: 118; not decidable from stored comps: []
+audit_eight finite-N separation: 24 inequalities, all hold after outward adjustment: True; min relative margin 0.727 at 1.3 N=80 (vs 1 ulp ~ 2.2e-16); min ratio 3.663
+audit_nine gluing (5.3), Fourier aug: 8 inequalities, all hold after outward adjustment: True; min relative margin 0.9724 at [3.0,3.2] (vs 1 ulp ~ 2.2e-16); min ratio 36.2
+audit_nine gluing (5.3), poly J=30: 8 inequalities, all hold after outward adjustment: True; min relative margin 0.9723 at [3.0,3.2] (vs 1 ulp ~ 2.2e-16); min ratio 36.08
+audit_nine counts/upper components: 77 checks, robust: 77; undecided: []
+audit_nine finite-N separation: 11 inequalities, all hold after outward adjustment: True; min relative margin 0.9821 at 2.0 (vs 1 ulp ~ 2.2e-16); min ratio 55.85
+gap grid (18 points): [1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.4, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4]
+GAP gluing (G1): 17 inequalities, all hold after outward adjustment: True; min relative margin 0.3718 at [1.05,1.1] (vs 1 ulp ~ 2.2e-16); min ratio 1.592
+GAP pointwise: 18 inequalities, all hold after outward adjustment: True; min relative margin 0.5017 at 1.05 (vs 1 ulp ~ 2.2e-16); min ratio 2.007
+ND pointwise (17 points): 17 inequalities, all hold after outward adjustment: True; min relative margin 0.0006083 at 1.05 (vs 1 ulp ~ 2.2e-16); min ratio 1.001
+audit_two < 1 (moment, 7 points): 7 inequalities, all hold after outward adjustment: True; min relative margin 3.755e-05 at 2.448 (vs 1 ulp ~ 2.2e-16); min ratio 1
+  (inflation 2^-40 = 9.095e-13 of eps1_upper exceeds the arf->float rounding 2^-53 by a factor 8192)

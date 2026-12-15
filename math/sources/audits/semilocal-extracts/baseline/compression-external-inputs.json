@@ -1,0 +1,135 @@
+{
+  "stage": "full-compression-and-certificate-intake",
+  "formal_records_updated": false,
+  "primary_inputs": [
+    {
+      "id": "CC20-v1",
+      "title": "Weil positivity and Trace formula, the archimedean place",
+      "url": "https://arxiv.org/pdf/2006.13771v1",
+      "version": "arXiv:2006.13771v1",
+      "read_locators": [
+        "Appendix A (145)-(146), printed p.49",
+        "Appendix B (147)-(154), printed pp.49-50"
+      ],
+      "use": "half-density/Mellin and prime-power/Gamma sign conventions only; not trace-class discharge",
+      "primary_source": true,
+      "verification": "direct web read of stated primary locators",
+      "pdf_or_html_bytes_cached": false,
+      "container_sha256": null,
+      "local_byte_identity_claimed": false,
+      "used_by_local_claims": [
+        "W1",
+        "W3",
+        "W4",
+        "W5"
+      ]
+    },
+    {
+      "id": "DLMF-gamma",
+      "title": "NIST DLMF Chapter 5 Gamma Function",
+      "url": "https://dlmf.nist.gov/5.9.E16",
+      "version": "served Version 1.2.8, release 2026-09-15",
+      "additional_urls": [
+        "https://dlmf.nist.gov/5.15.E1",
+        "https://dlmf.nist.gov/5.15.E5"
+      ],
+      "read_locators": [
+        "5.9.16 digamma integral for Re z > 0",
+        "5.15.1 derivative series",
+        "5.15.5 recurrence"
+      ],
+      "use": "integral/series/recurrence identities; higher derivative bounds obtained by termwise differentiation",
+      "primary_source": true,
+      "verification": "direct web read of stated primary locators",
+      "pdf_or_html_bytes_cached": false,
+      "container_sha256": null,
+      "local_byte_identity_claimed": false,
+      "used_by_local_claims": [
+        "W7",
+        "W8",
+        "B2"
+      ]
+    },
+    {
+      "id": "Gray-Toeplitz",
+      "title": "Toeplitz and Circulant Matrices: A Review",
+      "url": "https://ee.stanford.edu/~gray/toeplitz.pdf",
+      "version": "author-hosted served PDF, 98 pages; author landing page states revised 24 December 2009",
+      "additional_urls": [
+        "https://ee.stanford.edu/~gray/toeplitz.html"
+      ],
+      "read_locators": [
+        "Section 4.4, Theorem 4.2 (4.47), printed p.55, PDF p.63",
+        "Corollary 4.1 and continuous approximation, printed pp.55-58, PDF pp.63-66"
+      ],
+      "use": "real Wiener-symbol continuous-test eigenvalue distribution; zero-mass discontinuity condition",
+      "primary_source": true,
+      "verification": "direct web read of stated primary locators",
+      "pdf_or_html_bytes_cached": false,
+      "container_sha256": null,
+      "local_byte_identity_claimed": false,
+      "used_by_local_claims": [
+        "D3"
+      ]
+    },
+    {
+      "id": "Arb-v1",
+      "title": "Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic",
+      "url": "https://arxiv.org/pdf/1611.02831v1",
+      "version": "arXiv:1611.02831v1",
+      "read_locators": [
+        "Section 3.1 midpoint dyadic representation",
+        "Section 5 interval arithmetic and upward-rounded propagated radius"
+      ],
+      "use": "ball arithmetic background and trusted-computing contract only; no claim original verifier implements it",
+      "primary_source": true,
+      "verification": "direct web read of stated primary locators",
+      "pdf_or_html_bytes_cached": false,
+      "container_sha256": null,
+      "local_byte_identity_claimed": false,
+      "used_by_local_claims": [
+        "B7",
+        "B9",
+        "F4"
+      ]
+    },
+    {
+      "id": "Integration-v1",
+      "title": "Numerical integration in arbitrary-precision ball arithmetic",
+      "url": "https://arxiv.org/pdf/1802.07942v1",
+      "version": "arXiv:1802.07942v1",
+      "read_locators": [
+        "Section 2 Algorithm, printed pp.2-3, analytic flag, complex-neighborhood validity and quadrature enclosures"
+      ],
+      "use": "analytic integration validity requirements only; no actual numerical payload inspected",
+      "primary_source": true,
+      "verification": "direct web read of stated primary locators",
+      "pdf_or_html_bytes_cached": false,
+      "container_sha256": null,
+      "local_byte_identity_claimed": false,
+      "used_by_local_claims": [
+        "B9",
+        "F4"
+      ]
+    }
+  ],
+  "held_or_excluded": [
+    {
+      "id": "Grenander-Szego-1958",
+      "source_reference": "FTA bibliography and Section 7.4",
+      "scope": "original book edition cited but not directly reread; sufficient theorem directly checked in author-hosted Gray version",
+      "used_as_unconditional_dependency": false
+    },
+    {
+      "id": "Rump-2010",
+      "source_reference": "FTA bibliography and Section 7.1",
+      "scope": "general verification background not directly reread; this manuscript supplies min-max and norm argument",
+      "used_as_unconditional_dependency": false
+    },
+    {
+      "id": "FTA-companion",
+      "scope": "original source/verifier/payload missing; no numerical acceptance or replay",
+      "used_as_unconditional_dependency": false
+    }
+  ]
+}

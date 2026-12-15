@@ -1,0 +1,235 @@
+{
+  "schema_version": "NX-H67-X1-sources-2026-10-17.1",
+  "repository": "Lorie-nyan/RH",
+  "research_source_commit": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+  "publication_base_commit": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+  "publication_base_tree": "e911780b46517199144c41936b340ef0e9ea675e",
+  "rules_version": "WR-1",
+  "source_reconciliation": "发布前核定 main 与研究来源提交相同；12 份本地来源逐字节的 Git blob 与当前树一致。没有声称全仓数学核验。",
+  "sources": [
+    {
+      "path": "route-a/legacy/attempts/limit/primitive-commutator.md",
+      "sha": "59569f1a65a0bc3c509f007f356aadb03d210b20",
+      "size": 33060,
+      "local_git_blob_sha": "59569f1a65a0bc3c509f007f356aadb03d210b20",
+      "exact_git_blob_match": true,
+      "sha256": "ec72ff7b367421500509e6fb6459eefd941885fb7dcb2c5f64046a90637e1f9f",
+      "size_bytes": 47000
+    },
+    {
+      "path": "route-a/legacy/attempts/limit/primitive-commutator--review.md",
+      "sha": "824c7c17a103506a214c16ef0bd315d620a99a51",
+      "size": 20715,
+      "local_git_blob_sha": "824c7c17a103506a214c16ef0bd315d620a99a51",
+      "exact_git_blob_match": true,
+      "sha256": "46c4c808ea4ac3550bbe2027b0b7d5ef50bd9a65d3e8d22a7f9f997fe5bf4fcd",
+      "size_bytes": 34671
+    },
+    {
+      "path": "route-a/legacy/attempts/limit/primitive-commutator--review-incremental.md",
+      "sha": "a7461deb3dd4db01cd46050f4a26a0f9367a5f7e",
+      "size": 9369,
+      "local_git_blob_sha": "a7461deb3dd4db01cd46050f4a26a0f9367a5f7e",
+      "exact_git_blob_match": true,
+      "sha256": "c12a634f3fe4ab2cb744d2cb0471944f97ba931a7c0550ebf86e419fa2755833",
+      "size_bytes": 15993
+    },
+    {
+      "path": "route-a/legacy/attempts/finite/sector-monotonicity.md",
+      "sha": "a8b81fed8238ee2d84278ef1550c96f2cfc97b39",
+      "size": 20483,
+      "local_git_blob_sha": "a8b81fed8238ee2d84278ef1550c96f2cfc97b39",
+      "exact_git_blob_match": true,
+      "sha256": "ae68c79c0b39af2017977cdc4f7c6b2c22f76fee972466e503eea18819539f6d",
+      "size_bytes": 30648
+    },
+    {
+      "path": "route-a/nx/NX-Research plan.md",
+      "sha": "a7c0a2adb16721296bf5010c6bee1e0a01d49a88",
+      "size": 71373,
+      "local_git_blob_sha": "a7c0a2adb16721296bf5010c6bee1e0a01d49a88",
+      "exact_git_blob_match": true,
+      "sha256": "dc13cebbe993b44c11b232b60af953115dab81d272c2e68bf6299123d695ffa8",
+      "size_bytes": 118503
+    },
+    {
+      "path": "route-a/nx/route-a-progress.json",
+      "sha": "52ab89fe1f01219fa6a3f514225b288288e7ddd1",
+      "size": 575168,
+      "local_git_blob_sha": "52ab89fe1f01219fa6a3f514225b288288e7ddd1",
+      "exact_git_blob_match": true,
+      "sha256": "108d9f51cb3903ec53152a4e41ef4f387bef711f21718a1db75e0ef6da4cb567",
+      "size_bytes": 653309
+    },
+    {
+      "path": "records/audit_thirty/corrections.jsonl",
+      "sha": "528828283fbf28153c7dedcf18f1d68bd80c493d",
+      "size": 186797,
+      "local_git_blob_sha": "528828283fbf28153c7dedcf18f1d68bd80c493d",
+      "exact_git_blob_match": true,
+      "sha256": "9e45eae810c186745639c680c7abcc642b0be869c61c8e6305a3746061cbc23a",
+      "size_bytes": 277266
+    },
+    {
+      "path": "route-a/legacy/attempts/object/levy-dirichlet-form.md",
+      "sha": "c6bf1a6a685c68c2cad51803e53d0a92e8f2e1ec",
+      "size": 30329,
+      "local_git_blob_sha": "c6bf1a6a685c68c2cad51803e53d0a92e8f2e1ec",
+      "exact_git_blob_match": true,
+      "sha256": "0987756307563d0f283127936526c05f6c88ad2559cae0d0bef7e20912e64c0b",
+      "size_bytes": 43306
+    },
+    {
+      "path": "route-a/legacy/attempts/limit/heat-positivity-framework.md",
+      "sha": "c999bb35ad1105e68cac028d841fc807d2a81933",
+      "size": 37646,
+      "local_git_blob_sha": "c999bb35ad1105e68cac028d841fc807d2a81933",
+      "exact_git_blob_match": true,
+      "sha256": "fa6e66e87b8043f831b8b14f428ffb71e4221de00150868921468d88820bc7fe",
+      "size_bytes": 55562
+    },
+    {
+      "path": "route-a/legacy/attempts/finite/blind-hyperplane-and-moments.md",
+      "sha": "3733e2ddd919eba39661fa604d34d5a127ca696a",
+      "size": 28525,
+      "local_git_blob_sha": "3733e2ddd919eba39661fa604d34d5a127ca696a",
+      "exact_git_blob_match": true,
+      "sha256": "f055d4d4609feea8d4614779b42edcf6223ef480e3753a7d3a4ece368578f296",
+      "size_bytes": 40664
+    },
+    {
+      "path": "route-a/legacy/attempts/object/type52-sign-formula.md",
+      "sha": "8935732472d1d1a2843090c17cb80d0e582d5a34",
+      "size": 35259,
+      "local_git_blob_sha": "8935732472d1d1a2843090c17cb80d0e582d5a34",
+      "exact_git_blob_match": true,
+      "sha256": "d55303025786819e21f2a86cac40f7c9eaf8d84d98dd6262157bf4c6b8745f55",
+      "size_bytes": 48334
+    },
+    {
+      "path": "records/audit_thirty/records.jsonl",
+      "sha": "4f3fe8ee91a5f35b430e618ece8b3a4d835986be",
+      "size": 1930261,
+      "local_git_blob_sha": "4f3fe8ee91a5f35b430e618ece8b3a4d835986be",
+      "exact_git_blob_match": true,
+      "sha256": "497ca94a62d1a5f24724e122ee287c15f5ad109a202f486a1dddc78eb0dae4ca",
+      "size_bytes": 2345527
+    }
+  ],
+  "additional_sources_read_without_local_byte_copy": [
+    {
+      "path": "WRITE-RULES.md",
+      "git_blob_sha": "b2e92de674840871084b9949de3c3d94afc68dfa"
+    },
+    {
+      "path": "AGENTS.md",
+      "git_blob_sha": "b05af0111bef0a94ddb7aebd8b3f58d58ea164bc"
+    },
+    {
+      "path": "route-a/nx/README.md",
+      "git_blob_sha": "9a0c1501afb38fb6fd651386ebf84e8c01a658ec"
+    },
+    {
+      "path": "route-a/nx/READING.md",
+      "git_blob_sha": "db23e3d98a7394b28836bfde3771915abe51d0bd"
+    }
+  ],
+  "branches_at_research_start": [
+    {
+      "name": "codex-route-a-nx-unconditional",
+      "sha": "2b6f5041024295b7d5db0641b9e40f27a928cf5e",
+      "ahead_of_pinned_main": 0,
+      "behind_pinned_main": 76
+    },
+    {
+      "name": "research/nx-j9-gain-and-coupling-budget-20261016",
+      "sha": "97038087616cf11a1c57d55011b69e15609f395d",
+      "ahead_of_pinned_main": 0,
+      "behind_pinned_main": 20
+    }
+  ],
+  "branch_search_at_research_start": "未发现名称明确对应 H6/H7 的新分支；名称偶含 h6 的历史分支不作为本任务成果。",
+  "literature": [
+    {
+      "url": "https://arxiv.org/html/2511.22755v1",
+      "locations": [
+        "Proposition 3.5",
+        "Theorem 3.6",
+        "Section 8"
+      ],
+      "usage": "紧预解与型紧嵌入的原文核对；无 H6 输入"
+    },
+    {
+      "url": "https://arxiv.org/html/2606.09096v1",
+      "locations": [
+        "Theorems 1.3–1.5 and adjacent discussion"
+      ],
+      "usage": "核对小参数与谱底以下构造的适用边界，不用其猜想极限"
+    }
+  ],
+  "attachments_used_for_scope_only": [
+    {
+      "name": "NX-H6-H7-next-prompt(1).md",
+      "sha256": "8b691febaea4df90a02ecdc48089c163b74e7bbae8cfc3001c4a9aa061c75442",
+      "content_committed": false
+    },
+    {
+      "name": "NX-H6-H7-research-units(1).md",
+      "sha256": "dfa65c4f6f915b893079ee51886a95f2f41ea47a2df9e1a0beb827689bdd9f45",
+      "content_committed": false
+    }
+  ],
+  "original_deliverables": [
+    {
+      "filename": "NX-H6-H7-X1-research.md",
+      "bytes": 26641,
+      "sha256": "3ad1ddb7e2da3f6897726a907fb4196d792513cf090483d730def7b9c4bba7a3",
+      "git_blob_sha": "78df3e06b508e760c00caf656bd12fcf174b837f"
+    },
+    {
+      "filename": "NX-H6-H7-X1-status-and-sources.json",
+      "bytes": 13403,
+      "sha256": "056bafb473acee53d57c8942162b19d3b4ba38843d8f2b981fd988e965d4554e",
+      "git_blob_sha": "1f86a5792dd1ba65a59978d0eba41bd0675a0ad9"
+    }
+  ],
+  "repository_derivation": {
+    "original_manuscript": "NX-H6-H7-X1-research.md",
+    "repository_manuscript": "route-a/nx/h6-h7/main.md",
+    "byte_identical_to_original": false,
+    "changes": "仅更新 §1 的来源／起始进度措辞和 §9 第8项的发布索引；§§2–8 完全相同。",
+    "manuscript_fingerprint": {
+      "bytes": 27102,
+      "sha256": "4010bdbf8ac27926f2aabf62d4abc775d85289e1f04ea006f064ee996c5584f7",
+      "git_blob_sha": "48d6a64a268764c869c7d711f0386d9d935b9b63"
+    },
+    "original_status_record_split_into": [
+      "status.json",
+      "sources.json",
+      "publication.json"
+    ],
+    "original_fingerprints_keep_original_meaning": true,
+    "record_scope": "historical_repository_derivation",
+    "source_commit": "0a10cbe9c708d90a58aa1d9e3be5e66819dd8258",
+    "current_manuscript": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex"
+  },
+  "formal_corpus_changed": false,
+  "source_verification_is_mathematical_review": false,
+  "current_manuscript": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+  "current_manuscript_path_base": "repository_root",
+  "current_source": {
+    "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+    "section": "6",
+    "archive_map": "route-a/papers/ground-parity-noncrossing/archive-map.json",
+    "audit_record": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+    "historical_manuscript": {
+      "path": "route-a/nx/h6-h7/main.md",
+      "commit": "0a10cbe9c708d90a58aa1d9e3be5e66819dd8258",
+      "url": "https://github.com/Lorie-nyan/RH/blob/0a10cbe9c708d90a58aa1d9e3be5e66819dd8258/route-a/nx/h6-h7/main.md",
+      "meaning": "原研究或发布产物；此路径不再作为当前分支的活动证明入口。"
+    },
+    "scope": "原稿数学正文已完整吸收；原发布清单、字节/哈希、源提交及原复核事实仍描述原发布，不重写为新论文身份。",
+    "formal_status_changed": false
+  },
+  "historical_record_scope": "除current_manuscript/current_source补充外，本文件既有字段均保留原研究与发布时点的含义；payload_manifest及原manuscript_fingerprint不指新论文。"
+}

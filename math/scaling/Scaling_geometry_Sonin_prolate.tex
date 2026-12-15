@@ -1,0 +1,3825 @@
+% !TeX program = xelatex
+% UTF-8 source. Compile with XeLaTeX until references and the table of contents stabilize.
+\documentclass{aomart}
+
+% 中文字体：延迟加载 Fandol，仅配置一次；为小型大写标题保留宋体回退。
+% 数学字体由 aomart/AMS 管理，避免 fontspec 重设数学字族。
+\usepackage[no-math]{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=none]{ctex}
+\defaultfontfeatures+[FandolSong-Regular]{SmallCapsFont=FandolSong-Regular}
+\ctexset{fontset=fandol}
+\usepackage{amssymb,mathtools,mathrsfs}
+\usepackage{booktabs,longtable,array}
+
+% 文稿元数据集中维护；XeLaTeX 下显式同步 PDF 属性。
+\newcommand{\PaperTitle}{缩放谱几何中的算术求和、Sonin 空间与 Prolate 算子}
+\newcommand{\PaperShortTitle}{缩放谱几何、Sonin 空间与 Prolate 算子}
+\newcommand{\PaperAuthor}{Lorie}
+\title[\PaperShortTitle]{\PaperTitle}
+\author{\PaperAuthor}
+\hypersetup{pdfauthor={\PaperAuthor},pdftitle={\PaperTitle}}
+\pdfstringdefDisableCommands{\def\unskip{}\def\Xi{Xi}}
+
+% 本文版式设置；这些值是字体和目录的样式参数，不是页码或数学编号。
+\emergencystretch=1em
+\raggedbottom
+\copyrightnote{}
+\setlength{\headheight}{18pt}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyhead[C]{\scriptsize\shorttitle}%
+  \fancyhead[R]{\footnotesize\thepage}}
+\fancyhead[CO]{\scriptsize\shorttitle}
+\fancyhead[CE]{\scriptsize\MakeUppercase\shortauthors}
+\fancyhead[RO,LE]{\footnotesize\thepage}
+\fancyfoot{}
+\newcommand{\PaperTOCFont}{\fontsize{9pt}{10.5pt}\selectfont}
+\newlength{\PaperTOCIndent}
+\setlength{\PaperTOCIndent}{1pc}
+\newlength{\PaperTOCSubsectionWidth}
+\setlength{\PaperTOCSubsectionWidth}{5pc}
+\makeatletter
+\newcommand{\PaperTableOfContents}{%
+  \begingroup
+  \renewcommand*{\l@section}{%
+    \@tocline{1}{0pt}{\PaperTOCIndent}{}{\PaperTOCFont}}%
+  \renewcommand*{\l@subsection}{%
+    \@tocline{2}{0pt}{\PaperTOCIndent}{\PaperTOCSubsectionWidth}{\PaperTOCFont}}%
+  \tableofcontents
+  \endgroup}
+\makeatother
+
+% 结论与公式按节自动编号；内部章节位置统一通过标签引用。
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{problem}[theorem]{问题}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\numberwithin{equation}{section}
+\renewcommand{\proofname}{证明}
+\newcommand{\SectionRef}[1]{第~\ref{#1}~节}
+
+% 数域、函数空间与反复出现的算子统一采用下列宏。
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Schwartz}{\mathcal S}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\arsinh}{arsinh}
+\newcommand{\Fsrc}{\mathscr F_{\mathrm{src}}}
+\newcommand{\Flog}{\mathscr F}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\xiR}{\xi_{\mathrm R}}
+
+\email{loc-re@outlook.com}
+\keyword{scaling spectral geometry}
+\keyword{arithmetic summation}
+\keyword{Sonin space}
+\keyword{prolate operator}
+\keyword{cyclic pair}
+\keyword{semilocal trace formula}
+\keyword{metaplectic representation}
+\subject{primary}{msc2020}{11M06}
+\subject{secondary}{msc2020}{47A10}
+\subject{secondary}{msc2020}{47B25}
+\thanks{The author is an independent researcher and declares no conflict of interest.}
+\begin{document}
+\begin{abstract}
+本文研究缩放表示、算术求和与双时频截断之间的算子关系。
+由 Mellin 因子化和显式公式，刻画紧乘法圆上算术求和像的正交补，
+识别其中对应临界线零点的字符方向；在整函数拓扑商中，
+进一步描述全部非平凡零点及其局部 jet 信息。
+双截断给出 Sonin 压缩迹、区间 prolate 的集中模态，
+以及指定整线自伴实现的负谱计数，并证明该计数公式具有有界余项。
+Gaussian 循环对将缩放生成元、Hermite 函数、谱侧正交多项式与 Jacobi 表示联系起来。
+有限 Euler 乘子给出径向 Sonin 空间的有界可逆同构，
+并给出同一整函数向量空间上不同 Hilbert 范数之间的比较关系。
+最后，在固定 Lie 代数规范下分类 Jacobi Ansatz 的参数族，
+明确选择 metaplectic 偶分支所需的尺度与最低权条件。
+这些结果为完整 Weil 型的最低本征空间及其算术源逼近问题提供统一的分析框架。
+\end{abstract}
+\maketitle
+\clearpage
+\PaperTableOfContents
+\clearpage
+\section*{导言}
+Riemann 显式公式把素数幂的贡献与 $\zeta$ 函数的非平凡零点联系起来。
+谱几何方法所提出的问题，是能否为这个等式两边同时指定空间、作用和配对，
+使算术恒等式成为具有明确空间与作用的谱关系。
+缩放的自伴生成元在 Fourier--Mellin 坐标中成为谱变量的乘法算子，
+在紧乘法圆上成为周期微分算子。
+时频截断得到的有限 Fourier 算子及集中算子，则与区间 prolate 的自然自伴实现对易。
+
+本文以这些共同机制组织六篇前期工作的内容\cite{Con98,CCM07,CC20,CC21,CM22,CCM24}。
+算术求和 $\Ecal$ 的 Mellin 乘子带有 $\zeta$ 因子，
+因而其像的消失条件及相应商空间能够记录零点；时限和带限投影给出集中算子，
+两个投影的零空间之交定义 Sonin 空间。
+这两个方向在 prolate 算子处相遇：有限区间实现控制集中模态，
+指定的整线实现给出负特征值在平方根尺度上的 $E\log E$ 计数。
+循环对的 Jacobi 表示进一步将这些算子与具有 Gamma 函数密度的缩放谱测度联系起来。
+有限位 Euler 乘子最终说明这些空间怎样进入半局部几何，
+以及为什么空间的同构仍需连同度量和作用一起研究。
+
+全文按上述依赖关系组织各部分的证明。
+\SectionRef{p1a:scaling}和\SectionRef{p1a:summation}介绍缩放作用，推导显式公式，构造算术求和，并说明阿代尔相对谱解释的范畴。
+\SectionRef{p1a:Sonin}由两个投影建立正迹参照及其修正。
+\SectionRef{p1b:sec:ir}、\SectionRef{p1b:sec:cycles}和\SectionRef{p1b:uv-section}分别处理 prolate 的区间实现、紧圆上的 $\zeta$-cycle 和整线高能模型。
+\SectionRef{p1c:cyclic}以循环向量重建 Jacobi 数据及其与整函数理想的关系，
+\SectionRef{p1c:semilocal}给出有限位之间的径向 Sonin 空间同构及整函数模型，
+\SectionRef{p1c:metaplectic}核对 metaplectic 关系及其适用的唯一性陈述。
+
+本文的 Hilbert 空间与测试函数空间均取复数域，实值子空间另行说明。
+内积对第一变量共轭线性、第二变量线性；
+乘法 Haar 测度为 $d^*u=du/u$，对数坐标为 $x=\log u$。
+对光滑紧支撑函数，对数 Fourier 变换及其整延拓记为
+\[
+ \widehat f(z)=\int_\R f(x)e^{-izx}\dd x,
+ \qquad \Flog f(t)=(2\pi)^{-1/2}\widehat f(t),
+\]
+其中 $z\in\C$、$t\in\R$。源空间的 Fourier 变换先在 Schwartz 类上定义为
+\[
+ \Fsrc f(\nu)
+ =\int_\R f(y)e^{-2\pi iy\nu}\dd y.
+\]
+两个酉 Fourier 变换均按 Plancherel 定理延拓到相应的 $L^2$ 空间；
+一般 $L^2$ 向量的变换按等价类理解。
+复变量取值只在具有相应指数可积性或已经指定解析延拓时使用。
+乘法 Fourier 变换 $\mathcal M$ 不带归一化系数，
+到 $L^2(\R,dt)$ 的酉归一化为 $(2\pi)^{-1/2}\mathcal M$。
+乘法窗口参数为 $\lambda>1$，$a=\log\lambda$，$L=2a$；
+物理双截断的一般阈值记为 $R>0$。亚纯完成函数与完成整函数分别记为
+\[
+ \Lambda_\zeta(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad
+ \xiR(s)=\tfrac12s(s-1)\Lambda_\zeta(s),
+\]
+并令 $\Xi(z)=\xiR(1/2+iz)$。
+$\Lambda_\zeta$ 在 $0,1$ 有简单极点，而 $\xiR$ 与 $\Xi$ 均为整函数。
+$\Lambda(n)$ 始终表示 von Mangoldt 函数，与 $\Lambda_\zeta(s)$ 区分。
+
+本文建立的谱实现与算子关系涉及三种层次：指定测试函数拓扑或相对商中的零点信息，
+紧圆正交补中的实谱信息，以及整线 prolate 的计数渐近。
+它们各自保留的信息由相应定理决定。
+特别地，临界线零点的精确识别与全部零点的谱定位之间，
+仍需要研究完整 Weil 型的最低本征空间，以及它与所构造算术源之间的逼近关系。
+本文给出这些比较所涉及的空间、算子和已证恒等式。
+
+\subsection*{主要记号与算子约定}
+
+约定 $\N=\{1,2,\ldots\}$、$\N_0=\{0,1,2,\ldots\}$。
+除明确说明外，谱计数均按本征空间维数计重。
+\emph{算子核心}指在图范数下稠密于算子定义域的子空间；
+\emph{型核心}指在相应闭型范数下稠密于型域的子空间。
+共同不变稠密定义域只用于定义算子复合及交换子，不预设其为某个闭实现的核心。
+对自伴算子 $A$ 与有界算子 $B$，本文说二者交换，是指
+$B\Dom A\subset\Dom A$ 且 $ABf=BAf$ 对所有 $f\in\Dom A$ 成立；
+这也给出与 $A$ 的预解式及谱投影的交换。
+算子等式均连同定义域理解；只在测试域成立的公式明确标为微分表达式或域上恒等式。
+
+下表固定贯穿全文的结构记号，其余局部对象在首次出现时定义。
+\begin{longtable}{@{}p{0.28\textwidth}p{0.68\textwidth}@{}}
+\toprule
+记号 & 含义 \\
+\midrule
+\endfirsthead
+\toprule
+记号 & 含义 \\
+\midrule
+\endhead
+$y;\ u>0;\ x=\log u$ & 源变量、乘法变量及对数变量。 \\
+$\lambda,a,L;\ R$ & 乘法窗口、对数半宽与圆长；物理时频截断半宽。 \\
+$c_R;\ k_R^{\mathrm{wave}}$ & $2\pi R^2$ 与 $2\pi R$；$k_R(t)$ 另用于 sinc 核。 \\
+$\Fsrc,\Flog,\mathcal M$ & 源 Fourier、单位对数 Fourier、未归一化乘法 Fourier 变换。 \\
+$\mathcal U,W,U_\infty,U_S$ & 对数坐标、半密度坐标、实位与半局部酉 Mellin 变换。 \\
+$\mathsf T_r^{\mathrm{log}};\ \mathsf T_b$ & 对数坐标平移；乘法坐标中的缩放平移。 \\
+$\vartheta,\mathbb S,\mathbb S_S$ & 缩放表示及实位、半局部的自伴生成元。 \\
+$\mathsf R_x,\mathsf R_y,\mathsf R_L$ & 对数反射、源变量反射、圆反射；$\Gamma(z)$ 表示 Gamma 函数。 \\
+$\theta_\Gamma,\upsilon,U_{\mathrm{ph}}$ & Gamma 相位角、相位因子及其 Fourier 乘子共轭。 \\
+$\Ecal,\mathbf E,\Ecal_{\A}$ & 算术求和、其对数表达及阿代尔求和。 \\
+$\Schwartz_0^{\mathrm{ev}};\ \mathscr S_R$ & 偶 Schwartz 双消失源空间；偶 Sonin 空间。 \\
+$P_R,Q_R,T_R,C_R$ & 时限、带限投影，有限 Fourier 算子及集中算子。 \\
+$T_1^{\mathrm{ev}},\mathcal R_{\mathrm{out}}$ & 阈值为一的偶有限 Fourier 压缩及双外窗压缩。 \\
+$A_a,\mathcal Q_a;\ \mathsf P_a^{\mathrm{pole}}$ & 完整紧窗 Weil 算子、型域及其秩二极点算子。 \\
+$\epsilon_{\mathrm{tr}},\delta_{\mathrm{tr}}$ & Sonin 迹比较中的两个修正函数。 \\
+$\mathcal P_R,\mathcal P_R^{\mathrm{int}},\mathcal P_R^{\mathrm{glob}}$ & prolate 微分表达式、区间自伴实现及指定整线自伴实现。 \\
+$\mathfrak b_R,\mathfrak E_R^{\mathrm{bd}}$ & Green 边界形式及最大域模最小域的边界商。 \\
+$U_{\mathrm{Liouv},R},\mathcal D_{R,\omega}$ & Liouville 变换及按谱域定义的正规平方根模型。 \\
+$\mathsf N_\mu,\mathsf N_{T,g}$ & 谱模型中的正交次数算子及其在循环对源空间中的酉共轭。 \\
+$\mathsf N_\infty,\mathsf N_S;\ N_\rho^{\mathrm{jet}}$ & Gaussian 与半局部次数算子；局部 jet 商上的幂零乘法算子。 \\
+$\mathcal F_n(T,g)$ & 多项式循环对的次数过滤。 \\
+$\rho_{\mathrm{ad}};\ \rho_{\mathrm{mp}},\sigma$ & 阿代尔轨道表示；metaplectic 微分表示及 Jacobi Ansatz 的 Lie 代数表示。 \\
+$\mathcal M_{\mathrm{comp},R},\mathfrak B_R,\ell_S$ & 完成 Mellin 变换、其整函数像及半局部实轴完成乘子。 \\
+$\Omega_{\mathfrak g},c_{\mathrm{lw}}$ & Casimir 元与 Jacobi 参数族的最低权参数。 \\
+\bottomrule
+\end{longtable}
+
+未另行命名的 $C$ 表示局部估计常数；其依赖参数必要时写为
+$C_{\mathrm{est},R,\ldots}$，不与集中算子 $C_R$ 混用。
+
+
+\section{缩放作用与零点成为谱的问题}\label{p1a:scaling}
+
+把零点解释为谱，首先需要确定表示、标量积和谱参数。这里有两条相互联系的实线：源函数的加法变量记为 \(y\)，乘法变量 \(u>0\) 的对数记为 \(x=\log u\)。半密度归一化使酉 Mellin 参数写成 \(s=1/2+it\)，从而使实谱参数 \(t\) 对应于临界线 \(\Re s=1/2\)。
+
+\subsection{Haar 测度、半密度与生成元}
+
+在 \(L^2(\R_+^*,d^*u)\) 上定义如下作用（其中 \(d^*u=du/u\)）：
+\[
+ (\vartheta_{\mathrm m}(v)g)(u)=g(u/v),\qquad v>0.
+\]
+在 \(\mathcal H^{\mathrm{ev}}=L^2(\R,dy)^{\mathrm{ev}}\) 上定义
+\[
+ (\vartheta(v)f)(y)=v^{-1/2}f(y/v).
+\]
+所有内积均在第一变量共轭线性。本文的 \(L^2\) 支撑与消失条件均按几乎处处理解。下列三个变换分别固定不同坐标的规范：
+\begin{align}
+ (\mathcal Ug)(x)&=g(e^x),\label{p1a:log-unitary}\\
+ (Wf)(x)&=\sqrt2\,e^{x/2}f(e^x),\qquad f\in\mathcal H^{\mathrm{ev}},\label{p1a:half-density}\\
+ \widehat h(z)&=\int_{\R}h(x)e^{-izx}\,dx,\qquad
+ \Flog h(t)=(2\pi)^{-1/2}\widehat h(t).\label{p1a:Fourier}
+\end{align}
+源空间的 Fourier 变换记为
+\[
+ \Fsrc f(\nu)=\int_{\R}f(y)e^{-2\pi iy\nu}\,dy.
+\]
+这些 Fourier 积分首先在实频率和 $L^1\cap L^2$ 测试类上定义；
+$\Fsrc$ 与 $\Flog$ 按 Plancherel 定理延拓为相应 $L^2$ 空间上的酉算子。
+复频率 $z$ 仅在具有相应指数可积性或已经指定解析延拓时使用，一般 $L^2$ 变换按等价类理解。
+两种酉变换作用的空间和指数中的尺度不同。未归一化的乘法 Fourier 变换为
+\[
+ \mathcal Mg(t)=\int_0^\infty g(u)u^{-it}\,d^*u
+ =\widehat{\mathcal Ug}(t).
+\]
+因此 $(2\pi)^{-1/2}\mathcal M$ 是从 $L^2(\R_+^*,d^*u)$ 到 $L^2(\R,dt)$ 的酉变换。
+
+\begin{proposition}\label{p1a:unitary-generator}
+\(\mathcal U\) 和 \(W\) 均为酉映射，并将相应缩放作用化为
+\[
+ (\mathsf T_r^{\mathrm{log}}h)(x)=h(x-r),\qquad r=\log v.
+\]
+此群的自伴生成元为
+\[
+ D=-i\partial_x,\qquad \Dom(D)=H^1(\R),
+ \qquad \mathsf T_r^{\mathrm{log}}=e^{-irD}.
+\]
+在源空间，相应生成元的微分表达式为
+\[
+ \mathbb S=-i(y\partial_y+\tfrac12),
+ \qquad \Dom(\mathbb S)=W^{-1}H^1(\R).
+\]
+\end{proposition}
+
+\begin{proof}
+代换 \(u=e^x\) 给出
+\[
+ \int_{\R}|g(e^x)|^2dx
+ =\int_0^\infty|g(u)|^2\,\frac{du}{u},
+ \qquad
+ \int_{\R}|Wf(x)|^2dx
+ =2\int_0^\infty|f(y)|^2dy.
+\]
+由于 \(f\) 为偶函数，最后一项等于其完整 \(L^2(\R)\) 范数的平方。逆映射分别为
+\(h\mapsto h(\log u)\) 和
+\(h\mapsto (2|y|)^{-1/2}h(\log|y|)\)，所以两映射满射。
+直接代入得 \(\mathcal U\vartheta_{\mathrm{m}}(e^r)\mathcal U^{-1}=\mathsf T_r^{\mathrm{log}}\) 和
+\(W\vartheta(e^r)W^{-1}=\mathsf T_r^{\mathrm{log}}\)。在 Fourier 侧，
+\(\Flog\mathsf T_r^{\mathrm{log}}h(t)=e^{-irt}\Flog h(t)\)。乘法算子 \(t\) 取其最大自伴定义域。通过 \(\Flog^{-1}\) 拉回原坐标后，所得定义域为
+\(\{h:t\Flog h\in L^2\}=H^1(\R)\)，故给出所述生成元。
+对支撑远离原点的光滑偶函数求导，有
+\[
+ -i\partial_x(Wf)(x)
+ =\sqrt2 e^{x/2}\bigl[-i(e^xf'(e^x)+\tfrac12f(e^x))\bigr].
+\]
+由酉共轭，微分表达式及其完整定义域随之确定。
+\end{proof}
+
+对数反射 \((\mathsf R_xh)(x)=h(-x)\) 酉且满足
+\(\mathsf R_xD\mathsf R_x=-D\)。源空间中对应的是加权反演
+\[
+ (\mathcal If)(y)=|y|^{-1}f(1/y)\quad(y\ne0).
+\]
+它与普通变量反射 \(y\mapsto-y\) 不同。源 Fourier 变换满足
+\begin{equation}\label{p1a:Fourier-scaling}
+ \Fsrc\vartheta(v)
+ =\vartheta(v^{-1})\Fsrc.
+\end{equation}
+确实，令 \(y=vz\) 即得
+\[
+ \Fsrc(v^{-1/2}f(\,\cdot/v))(\nu)
+ =v^{1/2}(\Fsrc f)(v\nu).
+\]
+这个反转缩放参数的恒等式，是随后双截断几何的基本关系。
+
+\subsection{Fourier--Mellin 相位和阿基米德乘子}
+
+在偶源空间上，\(\Fsrc^2=I\)。令
+\[
+ \theta_\Gamma(t)=\Im\log\Gamma\!\left(\tfrac14+\tfrac{it}{2}\right)
+ -\tfrac t2\log\pi,\qquad \theta_\Gamma(0)=0,
+ \qquad \upsilon(t)=e^{2i\theta_\Gamma(t)}.
+\]
+这里的对数取右半平面中在正实轴上为实数的解析支。
+
+\begin{lemma}\label{p1a:cosine-Mellin}
+对 $h\in L^2(\R,dx)$，在对数 Fourier 坐标及 $L^2$ 意义下有
+\begin{equation}\label{p1a:scattering}
+ \Flog\bigl(W\Fsrc W^{-1}h\bigr)(t)
+ =\upsilon(t)^{-1}(\Flog h)(-t).
+\end{equation}
+因此，若 \(U_{\mathrm{ph}}=\Flog^{-1}M_\upsilon\Flog\)，则
+\[
+ W\Fsrc W^{-1}=\mathsf R_xU_{\mathrm{ph}}.
+\]
+此外
+\begin{equation}\label{p1a:arch-multiplier}
+ m_\infty(t):=2\theta_\Gamma'(t)
+ =\Re\frac{\Gamma'}{\Gamma}\!\left(\tfrac14+\tfrac{it}{2}\right)-\log\pi.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+先在 \(0<\Re s<1\) 内计算余弦积分。把
+\(e^{-\epsilon y}\cos(2\pi y)\) 写成两个指数之和，使用 Gamma 积分后令
+\(\epsilon\downarrow0\)，得
+\[
+ 2\int_0^\infty\cos(2\pi y)y^{s-1}dy
+ =2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)
+ =\pi^{1/2-s}\frac{\Gamma(s/2)}{\Gamma((1-s)/2)}.
+\]
+最后一步由 Gamma 倍角公式和反射公式得到。对光滑紧支函数先插入指数阻尼，换序并作代换 \(v=uy\)，得到
+\[
+ \int_0^\infty(\Fsrc f)(u)u^{s-1}du
+ =\pi^{1/2-s}\frac{\Gamma(s/2)}{\Gamma((1-s)/2)}
+ \int_0^\infty f(y)y^{-s}dy.
+\]
+令 \(s=1/2-it\)，右端的 Gamma 比为
+\[
+ \pi^{it}
+ \frac{\Gamma(1/4-it/2)}{\Gamma(1/4+it/2)}
+ =\upsilon(t)^{-1}.
+\]
+结合 \(W\) 的定义，\(\sqrt2\) 在两边抵消，得
+\eqref{p1a:scattering}。在 \(L^2\) 意义下，由稠密性和酉性去掉阻尼及光滑紧支假设。
+又因 \(\upsilon(-t)=\upsilon(t)^{-1}\)，
+\(\Flog\mathsf R_xU_{\mathrm{ph}}h(t)=\upsilon(-t)\Flog h(-t)\)，得到算子等式。
+对 \(\theta_\Gamma\) 求导即得 \eqref{p1a:arch-multiplier}。
+\end{proof}
+
+Gamma 函数的 Stirling 展开同时给出
+\begin{equation}\label{p1a:symbol-growth}
+ m_\infty(t)=\log|t|-\log(2\pi)+O(|t|^{-2})
+ \quad(|t|\to\infty).
+\end{equation}
+特别地，\(m_\infty\) 为实偶函数、下有界，且
+\(m_\infty(t)-\log(2+|t|)\) 有界。相位因子 $\upsilon$ 由 Fourier 变换与反演的组合确定；
+阿基米德 Weil 乘子是相位角 $2\theta_\Gamma$ 的导数，等价地，
+\[
+ m_\infty(t)=\frac1i\frac{\upsilon'(t)}{\upsilon(t)}.
+\]
+
+\subsection{显式公式：素数、极点和零点使用同一个测试函数}
+
+记亚纯完成 $\zeta$ 函数及 Riemann $\xi$ 整函数为
+\[
+ \begin{aligned}
+ \Lambda_\zeta(s)&=\pi^{-s/2}\Gamma(s/2)\zeta(s),\\
+ \xiR(s)&=\tfrac12s(s-1)\Lambda_\zeta(s),\qquad
+ \Xi(z)=\xiR(1/2+iz).
+ \end{aligned}
+\]
+$\Lambda_\zeta$ 在 $s=0,1$ 有简单极点，$\xiR$ 则为整函数。
+本文的极点项来自前者的两个极点；$\Lambda(n)$ 仍表示 von Mangoldt 函数。
+本节使用 \(\zeta\) 的亚纯延拓、函数方程和标准竖向增长性质。
+零点 \(\rho\) 总按 \(\xiR\) 的零点计重数；不假设其位于临界线。
+对 \(\phi\in C_c^\infty(\R)\)，令
+\[
+ \Phi(s)=\int_{\R}\phi(x)e^{(1/2-s)x}dx.
+\]
+于是 \(\Phi(1/2+iz)=\widehat\phi(z)\)。
+
+\begin{theorem}[对称规范的显式公式]\label{p1a:explicit}
+对上述测试函数，
+\begin{align}
+ \sum_\rho\Phi(\rho)
+ ={}&\Phi(0)+\Phi(1)
+ -\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+       \bigl(\phi(\log n)+\phi(-\log n)\bigr)\notag\\
+ &+\frac1{2\pi}\int_{\R}\widehat\phi(t)m_\infty(t)\,dt.
+ \label{p1a:explicit-formula}
+\end{align}
+素数幂和为有限和，零点和绝对收敛。
+\end{theorem}
+
+\begin{proof}
+为计算方便，置 \(H(s)=\Phi(1-s)\)，则
+\(H(s)=\int\phi(x)e^{(s-1/2)x}dx\)。
+函数方程 \(\xiR(s)=\xiR(1-s)\) 表明，
+用 \(H\) 代替 \(\Phi\) 不改变零点和。
+令 \(c>1\)，在两竖边 \(\Re s=c,1-c\) 之间对
+\((\xiR'/\xiR)(s)H(s)\) 使用留数定理。
+可取趋于无穷、避开零点的高度 \(T_j\)，使水平边上的对数导数为
+\(O(\log^2T_j)\)。这里所需的经典估计可如下取得：Stirling 展开和
+\(\zeta\) 在固定竖条中的多项式增长，结合以 \(2+iT\) 为中心的 Jensen 公式，
+给出单位高度带内 \(O(\log T)\) 个零点；在长度一的区间中避开这些纵坐标的
+\(c_0/\log T\) 邻域，再使用完成函数的对数导数部分分式展开，得到该界。
+反复分部积分表明，\(H\) 在固定竖条中具有任意阶竖向衰减，因此水平边上的积分趋于零。
+将两条竖边上的积分相减，并在左边作 \(s\mapsto1-s\)，得到
+\begin{equation}\label{p1a:contour}
+ \sum_\rho H(\rho)
+ =\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}
+ \frac{\xiR'(s)}{\xiR(s)}
+       \bigl(H(s)+H(1-s)\bigr)\,ds.
+\end{equation}
+在这条直线上，
+\[
+ \frac{\xiR'}{\xiR}(s)
+ =\frac1s+\frac1{s-1}-\tfrac12\log\pi
+  +\tfrac12\frac{\Gamma'}{\Gamma}(s/2)
+  -\sum_{n\ge2}\Lambda(n)n^{-s}.
+\]
+Dirichlet 级数绝对收敛。其积分用 Fourier 反演逐项计算，等于
+\[
+ -\sum_{n\ge2}\Lambda(n)n^{-1/2}
+       \bigl(\phi(\log n)+\phi(-\log n)\bigr).
+\]
+例如
+\((2\pi i)^{-1}\int_{\Re s=c}n^{-s}H(s)\,ds
+=n^{-1/2}\phi(\log n)\)，而 \(H(1-s)\) 给另一项。
+紧支集保证只有有限多个 \(n\) 出现。
+
+两项 \(1/s\) 和 \(1/(s-1)\) 可用逆 Laplace 公式计算。
+将 \(H(s)+H(1-s)\) 写成
+\(\int(\phi(x)+\phi(-x))e^{(s-1/2)x}dx\)，便得到
+\[
+ \int_0^\infty(\phi(x)+\phi(-x))
+                 (e^{-x/2}+e^{x/2})dx=H(0)+H(1).
+\]
+最后将 Gamma 项的积分移至 \(\Re s=1/2\)。两线之间无 Gamma 极点，
+水平边上的积分仍因快速衰减而趋于零。令 \(s=1/2+it\)，并在含
+\(\widehat\phi(-t)\) 的项中作 \(t\mapsto-t\)，所得乘子为
+\[
+ \tfrac12\frac{\Gamma'}{\Gamma}(1/4+it/2)
+ +\tfrac12\frac{\Gamma'}{\Gamma}(1/4-it/2)-\log\pi
+ =m_\infty(t).
+\]
+这证明 \eqref{p1a:explicit-formula}。
+记 $N_\zeta(T)$ 为 $0<\Im\rho\le T$ 中非平凡零点的计数，按解析重数计入。
+估计 \(N_\zeta(T)=O(T\log(2+T))\) 与 \(\Phi\) 在
+\(0\le\Re s\le1\) 中的任意次竖向衰减，给出零点和的绝对收敛。
+\end{proof}
+
+对数卷积和对合取为
+\[
+ (g\ast h)(x)=\int_{\R}g(y)h(x-y)dy,\qquad
+ g^*(x)=\overline{g(-x)}.
+\]
+对 $g,h\in C_c^\infty(\R)$，令 $\phi=g^*\ast h$。则
+\begin{align*}
+ \widehat\phi(z)&=\overline{\widehat g(\bar z)}\,\widehat h(z),&&z\in\C,\\
+ \widehat\phi(t)&=\overline{\widehat g(t)}\,\widehat h(t),&&t\in\R.
+\end{align*}
+对每个测试函数 $h$，以 $\Phi_h$ 表示上述 Fourier--Laplace 变换。于是
+\[
+ \Phi_{g^*\ast h}(s)
+ =\overline{\Phi_g(1-\bar s)}\,\Phi_h(s).
+\]
+当 $h=g$ 且 $\Re\rho=1/2$ 时，相应项为 $|\Phi_g(\rho)|^2$。
+对一般零点位置，不能把该配对对所有测试函数统一解释为绝对值平方；Hermitian 性本身不等于正性。
+
+\subsection{完整紧窗型及两个极点方向}
+
+固定 \(a>0\)，令 \(I_a=(-a,a)\)，
+\(\mathcal H_a=L^2(I_a,dx)\)，\(\widetilde g\) 为零延拓。对半双线性型 $q$，记 $q[g]=q(g,g)$。
+先对 $g,h\in C_c^\infty(I_a)$ 定义
+\begin{align}
+ q_{\infty,a}(g,h)
+ &=\int_{\R}m_\infty(t)
+     \overline{\Flog\widetilde g(t)}
+          \Flog\widetilde h(t)\,dt,\label{p1a:arch-form}\\
+ \mathsf W_a(g,h)
+ &=\sum_{2\le n\le e^{2a}}\frac{\Lambda(n)}{\sqrt n}
+       \int_{\R}
+       \bigl(\overline{\widetilde g(x)}\widetilde h(x+\log n)
+       +\overline{\widetilde g(x+\log n)}\widetilde h(x)\bigr)dx,\label{p1a:prime-form}\\
+ (\mathsf P_a^{\mathrm{pole}}h)(x)
+ &=\int_{I_a}2\cosh((x-y)/2)h(y)dy,\qquad
+ \pi_a(g,h)=\langle g,\mathsf P_a^{\mathrm{pole}}h\rangle,\label{p1a:pole-form}\\
+ q_a&=q_{\infty,a}-\mathsf W_a+\pi_a.\label{p1a:full-form}
+\end{align}
+这是 \cite{CC21} 所研究的完整紧窗 Weil 型。
+当 \(g,h\in C_c^\infty(I_a)\) 时，显式公式说明这就是零点配对在窗口相关函数上的实现；
+在完整型域上则使用以下闭型延拓定义，不预先断言逐点零点级数仍绝对收敛。
+极点算子为秩二算子，其像是 $\Span\{\cosh(x/2),\sinh(x/2)\}$，且
+\begin{equation}\label{p1a:pole-sign}
+ \pi_a[g]
+ =2\left|\int_{I_a}\cosh(x/2)g(x)dx\right|^2
+ -2\left|\int_{I_a}\sinh(x/2)g(x)dx\right|^2.
+\end{equation}
+式 \eqref{p1a:pole-sign} 由
+\(\cosh((x-y)/2)=\cosh(x/2)\cosh(y/2)-\sinh(x/2)\sinh(y/2)\)
+展开得到。当 $\log n=2a$ 时，两个开窗口 $I_a$ 与 $I_a-\log n$ 不相交；
+按闭支撑处理时，它们至多在端点相交。因此相应内部相关积分为零。
+这一支撑结论只用于上述平移相关积分。
+
+\begin{proposition}\label{p1a:closed-Weil}
+式 \eqref{p1a:full-form} 在
+\[
+ \mathcal Q_a=\left\{g\in\mathcal H_a:
+ \int_{\R}\log(2+|t|)
+          |\Flog\widetilde g(t)|^2dt<\infty\right\}
+\]
+上定义稠密、下有界的闭型。其关联自伴算子记为 \(A_a\)，具有紧预解式。
+实共轭与对数反射 $\mathsf R_x$ 均保持型域，并与 $A_a$ 对易。
+\end{proposition}
+
+\begin{proof}
+由 \eqref{p1a:symbol-growth}，取充分大的 $\alpha_a>0$，使
+\[
+ \|g\|_{\mathcal Q_a}^2:=q_{\infty,a}[g]+\alpha_a\|g\|_2^2
+ \asymp
+ \|g\|_2^2+\int_{\R}\log(2+|t|)
+                   |\Flog\widetilde g(t)|^2dt.
+\]
+固定 $a$ 后，这里的等价常数可取为与 $g$ 无关。加权 $L^2$ 空间完备，
+零延拓后的共同支撑约束在 $L^2$ 中闭，故该型闭；
+\(C_c^\infty(I_a)\) 包含在其域内，保证稠密。
+每个双向平移压缩的算子范数至多为二，关于素数幂的求和只含有限项；
+\(\mathsf P_a^{\mathrm{pole}}\) 为有界有限秩算子。因此它们是有界 Hermitian 型扰动，
+不改变型域和闭性。
+
+型范数有界的零延拓族在 Fourier 侧满足统一尾界
+\[
+ \int_{|t|>T}|\Flog\widetilde g(t)|^2dt
+ \le \frac{C}{\log(2+T)}.
+\]
+对平移量 \(r\)，先将
+\(\int|e^{itr}-1|^2|\Flog\widetilde g(t)|^2dt\)
+分为 \(|t|\le T\) 和其余部分：前者至多 \(CT^2r^2\)，后者由上述尾界控制。
+先取大 \(T\)，再令 \(r\to0\)，得到统一平移连续性。
+所有零延拓支撑在同一有限区间，故 Kolmogorov--Riesz 紧性判据给出
+\(\mathcal Q_a\hookrightarrow\mathcal H_a\) 紧。闭型表示定理遂给紧预解式。
+各项的实核、对称平移和实偶乘子保证两种对称性；表示定理将它们传给算子。
+\end{proof}
+
+该构造给出下有界自伴算子及其离散谱。记
+\[
+ \lambda_0(a)=\min\spec(A_a),\qquad
+ E_0(a)=\ker(A_a-\lambda_0(a)I).
+\]
+本命题尚未确定谱底本征空间 $E_0(a)$ 的维数与宇称，也未确定其与算术构造的渐近联系。
+缩放迹解释二次型的来源，而谱底本征空间的结构需要进一步研究。
+接下来先追问：显式公式中出现的 \(\zeta\) 因子，能否在不预先给定零点的情况下
+由一个具体求和映射产生？
+
+\section{算术求和、Poisson 对偶与相对谱空间}\label{p1a:summation}
+
+\subsection{两个消失条件及算术求和}
+
+定义源空间
+\[
+ \Schwartz_0^{\mathrm{ev}}
+ =\left\{f\in\Schwartz(\R):f(-y)=f(y),\
+                    f(0)=0,\ \int_{\R}f(y)dy=0\right\},
+\]
+以及
+\[
+ (\Ecal f)(u)=u^{1/2}\sum_{n\ge1}f(nu),\qquad
+ (\mathbf Ef)(x)=(\Ecal f)(e^x).
+\]
+这里 \(\Ecal\) 是算术求和，不是半密度酉变换。
+
+\begin{theorem}\label{p1a:E-Poisson}
+对 \(f\in\Schwartz_0^{\mathrm{ev}}\)，级数在 \(u>0\) 的紧集上连同任意阶导数
+绝对一致收敛，且
+\begin{equation}\label{p1a:E-duality}
+ \Ecal(\Fsrc f)(u)
+ =(\Ecal f)(u^{-1}).
+\end{equation}
+\(\mathbf Ef\) 及其各阶导数在 \(x\to\pm\infty\) 时均具有任意指数阶的衰减。
+\end{theorem}
+
+\begin{proof}
+若 \(u\) 限制在 \([\alpha,\beta]\subset(0,\infty)\)，则
+\(\partial_u^kf(nu)=n^kf^{(k)}(nu)\)。
+Schwartz 半范数给出
+\(|n^kf^{(k)}(nu)|\le C_{k,M,\alpha}n^{k-M}\)，取 \(M>k+1\)
+即可逐项求导。Poisson 公式与偶性给出
+\[
+ f(0)+2\sum_{n\ge1}f(nu)
+ =u^{-1}\left((\Fsrc f)(0)
+           +2\sum_{n\ge1}(\Fsrc f)(n/u)\right).
+\]
+零格点项与零频项分别由 \(f(0)=0\) 和
+\((\Fsrc f)(0)=\int f=0\) 消去。
+乘 \(u^{1/2}/2\) 得
+\(\Ecal f(u)=\Ecal(\Fsrc f)(u^{-1})\)，再替换 \(u\)
+即得 \eqref{p1a:E-duality}。
+\(\Fsrc f\) 仍在 \(\Schwartz_0^{\mathrm{ev}}\)，因为其积分为 \(f(0)\)。
+
+当 \(u\ge1\) 时，对任意 \(M>1\)，
+\[
+ |\Ecal f(u)|
+ \le C_M u^{1/2-M}\sum_{n\ge1}n^{-M}.
+\]
+对数导数 \((u\partial_u)^j\Ecal f\) 是有限多个
+\(u^{1/2}\sum(nu)^kf^{(k)}(nu)\) 的线性组合，使用更高的 Schwartz 半范数
+便得到同样的任意次幂衰减。令 \(u=e^x\)，得到正端的任意指数衰减。
+负端由 \eqref{p1a:E-duality} 应用于 \(\Fsrc f\) 得到。
+\end{proof}
+
+将同一求和公式用于一般偶 Schwartz 函数时，Poisson 公式给出
+\[
+ \Ecal f(u)
+ =\tfrac12u^{-1/2}\int_{\R}f
+  -\tfrac12u^{1/2}f(0)
+  +\Ecal(\Fsrc f)(u^{-1}).
+\]
+前两项同时出现在 $u\downarrow0$ 的展开中：第一项可能增长，第二项仅按 $u^{1/2}$ 衰减。
+它们均妨碍 $\mathbf Ef(x)$ 在 $x\to-\infty$ 时具有任意指数阶的衰减。
+两个消失条件分别消去这两项；$u\to\infty$ 的快速衰减则直接来自源函数的 Schwartz 性。
+
+令普通 Mellin 变换为
+\[
+ M_0f(s)=\int_0^\infty f(y)y^{s-1}dy.
+\]
+当 \(f\in\Schwartz_0^{\mathrm{ev}}\) 时，\(f(y)=O(y^2)\) 于原点，
+故该积分在 \(\Re s>-2\) 解析。
+
+\begin{proposition}[算术因子化]\label{p1a:Mellin-factor}
+对 $f\in\Schwartz_0^{\mathrm{ev}}$，在 \(\Re s>1\) 中有
+\begin{equation}\label{p1a:Mellin-E}
+ \int_0^\infty(\Ecal f)(u)u^{s-1/2}\,d^*u
+ =\zeta(s)M_0f(s).
+\end{equation}
+左端延拓为整个 \(s\)-平面的整函数，等式相应按解析延拓理解。
+特别地，
+\[
+ \widehat{\mathbf Ef}(z)
+ =\zeta(1/2-iz)M_0f(1/2-iz).
+\]
+\end{proposition}
+
+\begin{proof}
+对 \(\sigma=\Re s>1\)，绝对积分之和为
+\[
+ \sum_{n\ge1}\int_0^\infty|f(nu)|u^{\sigma-1}du
+ =\sum_{n\ge1}n^{-\sigma}\int_0^\infty|f(y)|y^{\sigma-1}dy<\infty.
+\]
+因此可交换求和与积分的次序，并作变量代换 \(y=nu\)，得到 \eqref{p1a:Mellin-E}。
+定理 \ref{p1a:E-Poisson} 表明 \(\mathbf Ef\) 两端任意指数衰减。
+对任意复紧集，积分及其关于 \(s\) 的各阶导数由同一个可积函数控制，故左端整。
+在与 \(\Re s>-2\) 的交集中这也说明 \(\zeta\) 的极点与
+\(M_0f(1)=\int_0^\infty f=0\) 相消；向更左侧的延拓由整的左端确定。
+最后取 \(s=1/2-iz\)，并令 \(u=e^x\)，得 Fourier 公式。
+\end{proof}
+
+式 \eqref{p1a:Mellin-E} 将算术求和与零点消失约束联系起来：
+所有满足双消失条件的源，其求和像在每个非平凡零点对应的谱参数处具有共同的消失阶约束。
+下面选择使这些评价与导数评价连续的目标空间拓扑。
+
+\subsection{整函数拓扑与局部 jet 商}
+
+令 \(\mathscr T\) 为使下列全部半范数均有限的
+\(C^\infty(\R)\) 函数组成的 Fréchet 空间：
+\[
+ p_{A,N,j}(h)=\sup_{x\in\R}
+          e^{A|x|}(1+|x|)^N|h^{(j)}(x)|,
+ \qquad A\in\Z_{\ge1},\quad N,j\in\N_0,
+\]
+其中 $\N_0=\{0,1,2,\ldots\}$。赋予 $\mathscr T$ 由这些半范数生成的拓扑。
+令 \(\mathscr H\) 为满足下列条件的全体整函数 \(F\) 所组成的空间：
+\[
+ q_{A,N,j}(F)=
+ \sup_{\substack{z\in\C\\|\Im z|\le A}}
+       (1+|\Re z|)^N|F^{(j)}(z)|<\infty,
+ \qquad A\in\Z_{\ge1},\quad N,j\in\N_0.
+\]
+$\mathscr H$ 同样赋以这些半范数生成的 Fr\'echet 拓扑。
+
+\begin{lemma}\label{p1a:entire-topology}
+不带系数的 Fourier 变换是 \(\mathscr T\) 到 \(\mathscr H\) 的线性拓扑同构。
+任意复点的有限阶评价在 \(\mathscr H\) 上连续。
+\end{lemma}
+
+\begin{proof}
+若 \(h\in\mathscr T\)，则对复紧集可在积分下求导，得到整性。
+在 \(|\Im z|\le A\) 上，\(F^{(j)}(z)\) 是
+\((-ix)^jh(x)e^{x\Im z}\) 的实 Fourier 积分。
+对 \(x\) 分部积分 \(N\) 次，利用指数加权的各阶导数可积，得到全部
+\(q_{A,N,j}\) 的界，而且这些界只使用有限多个 \(p\) 半范数。
+
+反之，令
+\[
+ h(x)=\frac1{2\pi}\int_{\R}F(t)e^{itx}dt.
+\]
+实轴上的快速衰减允许任意次求导。将积分线移到 \(\Im z=v\)，
+矩形两条竖边上的积分因条带内的快速衰减而趋于零，得到
+\[
+ h^{(j)}(x)=\frac1{2\pi}
+   \int_{\R}(i(t+iv))^jF(t+iv)e^{i(t+iv)x}dt.
+\]
+取 \(v=(A+1)\operatorname{sign}x\)，便得
+\(|h^{(j)}(x)|\le C e^{-(A+1)|x|}\)。
+额外的 \((1+|x|)^N\) 可由保留的 \(e^{-|x|}\) 吸收。
+因此 \(h\in\mathscr T\)，并且逆映射连续。Fourier 反演证明两映射互逆。
+复点 jet 评价显然由某个 \(q_{A,0,j}\) 控制。
+\end{proof}
+
+置
+\[
+ \mathscr J=\{\widehat{\mathbf Ef}:f\in\Schwartz_0^{\mathrm{ev}}\}
+ \subset\mathscr H,\qquad
+ \mathscr Q=\mathscr H/\overline{\mathscr J},
+\]
+闭包始终取 \(\mathscr H\) 的拓扑。设 \(\rho\) 是非平凡零点，重数为 \(m_\rho\)，
+并记
+\[
+ z_\rho=-i(\rho-\tfrac12).
+\]
+于是 \(\rho=1/2+iz_\rho\)。在此点，
+\(\zeta(1/2-iz)\) 的零点来自 \(1-\rho\)，其重数仍为 \(m_\rho\)。
+
+\begin{theorem}[局部消失和谱参数]\label{p1a:jets}
+对每个非平凡零点，
+\[
+ F^{(j)}(z_\rho)=0,\qquad
+ F\in\overline{\mathscr J},\quad 0\le j<m_\rho.
+\]
+因此 jet 映射诱导一个连续满射
+\begin{equation}\label{p1a:jet-quotient}
+ \mathscr Q\longrightarrow
+ \C[w]/(w^{m_\rho}),\qquad
+ [F]\longmapsto\left[\sum_{j=0}^{m_\rho-1}
+           \frac{F^{(j)}(z_\rho)}{j!}w^j\right].
+\end{equation}
+乘法算子 \(F(z)\mapsto zF(z)\) 保持 \(\overline{\mathscr J}\)；
+在目标局部 jet 代数中，它为 $z_\rho I+N_\rho^{\mathrm{jet}}$，其中
+\[
+ N_\rho^{\mathrm{jet}}[p(w)]=[wp(w)]
+\]
+的幂零指数为 $m_\rho$；当 $m_\rho=1$ 时，该算子为零。
+\end{theorem}
+
+\begin{proof}
+命题 \ref{p1a:Mellin-factor} 中的 \(M_0f\) 在
+\(0<\Re s<1\) 解析，故其乘积在 \(z_\rho\) 消失至少 \(m_\rho\) 阶。
+评价连续，将此性质传给闭包。映射的满射性可直接验证：
+给定有限 Taylor 多项式 \(P(w)\)，选择多项式 \(p(z)\)，使
+\(e^{-z^2}p(z)\) 在 \(z_\rho\) 处的前 \(m_\rho\) 个 Taylor 系数与 \(P(w)\) 的相应系数一致。
+这是有限 Hermite 插值，因 \(e^{-z^2}\) 在该点非零而可解。
+函数 \(e^{-z^2}p(z)\) 属于 \(\mathscr H\)，于是得到满射。
+
+为证不变性，直接求导有
+\[
+ -i\partial_x\mathbf Ef
+ =\mathbf E\bigl(-i(yf'(y)+\tfrac12f(y))\bigr).
+\]
+括号内的函数仍为偶 Schwartz 函数，在原点消失。
+通过分部积分算得，其积分为
+\(-i(-1+1/2)\int f=0\)，故该函数仍在 \(\Schwartz_0^{\mathrm{ev}}\)。
+Fourier 变换后得到 \(z\mathscr J\subset\mathscr J\)。
+乘以 \(z\) 在 \(\mathscr H\) 上连续，故闭包也不变。
+对 Taylor 多项式乘 \(z=z_\rho+w\)，得到最后的 Jordan 表达式。
+\end{proof}
+
+这一结论描述了全部非平凡零点的局部信息，适用范围不限于 \(z_\rho\in\R\) 的情形。
+若 $\rho$ 不在临界线，则 $z_\rho$ 不实，局部 jet 商仍有定义，但其中的乘法作用不能在正定内积下成为自伴算子。
+即使 $z_\rho\in\R$，当 $m_\rho>1$ 时，非零 Jordan 部分也排除自伴性。
+因此这个局部谱构造本身不排除离线零点。
+
+局部理想的消失阶也恰好是 \(m_\rho\)，而非一个未经识别的更高阶：
+任取 $0<\alpha<\beta$，令 $J=(\alpha,\beta)$。在 $C_c^\infty(J)$ 上，泛函
+\[
+ f\longmapsto\int_Jf(y)dy,\qquad
+ f\longmapsto\int_Jf(y)y^{-\rho}dy
+\]
+线性无关，因为 \(y^{-\rho}\) 不是常数。
+所以可取 \(f\in C_c^\infty(J)\)，使第一泛函为零而第二不为零，
+再作偶延拓。相应 \(M_0f(1-\rho)\ne0\)。
+故在 \(z_\rho\) 的全纯芽环中，\(\mathscr J\) 所生成的理想恰为
+\((z-z_\rho)^{m_\rho}\)。
+这是局部理想的陈述，不等同于在未证明的全局除法定理下将
+\(\mathscr Q\) 分解为所有局部余核的直和。
+
+\subsection{为什么不能用普通 \texorpdfstring{$L^2$}{L²} 闭包代替上述拓扑}
+
+\begin{proposition}\label{p1a:L2-density}
+\(\{\mathbf Ef:f\in\Schwartz_0^{\mathrm{ev}}\}\)
+在普通 \(L^2(\R,dx)\) 中稠密。
+\end{proposition}
+
+\begin{proof}
+取
+\[
+ f_0(y)=y^2(y^2-\tfrac32)e^{-y^2}.
+\]
+它偶、在原点消失，而且
+\(\int_0^\infty y^4e^{-y^2}dy
+ =\tfrac32\int_0^\infty y^2e^{-y^2}dy\)，故积分为零。
+直接计算
+\[
+ M_0f_0(s)=\frac{s-1}{4}\Gamma((s+2)/2).
+\]
+设 \(h_0=\mathbf Ef_0\)。则
+\[
+ \widehat h_0(t)
+ =\zeta(\tfrac12-it)\frac{-1/2-it}{4}
+             \Gamma(5/4-it/2).
+\]
+Gamma 函数无零点，另一个线性因子在实轴上也无零点；
+\(\zeta(1/2-it)\) 的零点为离散集。因此 \(\widehat h_0\ne0\) 几乎处处。
+对每个 \(r\in\R\)，令 \(f_r(y)=e^{r/2}f_0(e^ry)\)，
+则 \(f_r\in\Schwartz_0^{\mathrm{ev}}\)，且
+\(\mathbf Ef_r(x)=h_0(x+r)\)。
+
+若 \(v\in L^2\) 与全部这些平移正交，Plancherel 表明
+\(\overline{\Flog v}\,\Flog h_0\in L^1\)
+的 Fourier 变换恒为零。Fourier 唯一性给出该乘积几乎处处为零。
+由 \(\Flog h_0\ne0\) 几乎处处，得到 \(v=0\)。
+因此这些平移的线性包稠密，所述算术像也稠密。
+\end{proof}
+
+所以若先取普通 \(L^2\) 闭包，商空间将为零，所有评价和 jet 信息都会丢失。
+这说明相对谱空间中的拓扑不是附属技术。上述 Fréchet 拓扑保留的消失阶、
+权 Hilbert 完成中可见的谱、以及普通 \(L^2\) 余核，是不同对象。
+
+\subsection{阿代尔类空间中的同一求和机制}
+
+阿代尔环
+\[
+ \A_{\Q}
+ =\R\times\prod_p'(\Q_p,\Z_p)
+\]
+使用有限分量的受限直积拓扑。Schwartz--Bruhat 函数是下列乘积的有限线性组合：
+\[
+ F_\infty\prod_pF_p.
+\]
+其中实分量为 Schwartz 函数，有限分量局部常值紧支撑，
+且几乎所有 \(F_p=\one_{\Z_p}\)。
+固定标准阿代尔加法特征 $\psi_{\A}$，使对角嵌入的 $\Q$
+在 $\A_{\Q}$ 中的湮灭子仍为 $\Q$，即 $\Q^\perp=\Q$。
+取与此特征相应的自对偶 Haar 测度，定义
+\[
+ (\mathscr F_{\A}F)(\xi)
+ =\int_{\A_{\Q}}F(x)\overline{\psi_{\A}(x\xi)}\,dx.
+\]
+这里的自对偶性指阿代尔空间中的格与 Fourier 测度归一化。
+对 idèle \(x\)，其模为 \(|x|=\prod_v|x_v|_v\)。
+乘积公式 \(|q|=1\)（\(q\in\Q^*\)）允许定义
+\[
+ \Ecal_{\A}F([x])
+ =|x|^{1/2}\sum_{q\in\Q^*}F(qx),
+ \qquad [x]\in C_{\Q}=\A_{\Q}^*/\Q^*.
+\]
+若将代表元改为 \(q_0x\)，指标 \(q\mapsto qq_0\) 只重排求和，
+故映射在类群上良定义。
+
+\begin{proposition}\label{p1a:adelic-Poisson}
+若 \(F(0)=0\) 且 \(\int_{\A_{\Q}}F=0\)，则
+\[
+ \Ecal_{\A}(\mathscr F_{\A}F)([x]^{-1})
+ =\Ecal_{\A}F([x]).
+\]
+当 \(F=f\prod_p\one_{\Z_p}\)，\(f\) 偶，且
+\(x=(u,1,1,\ldots)\) 时，
+\[
+ \Ecal_{\A}F([x])=2(\Ecal f)(u).
+\]
+\end{proposition}
+
+\begin{proof}
+对固定 idèle \(x\)，阿代尔 Poisson 公式为
+\[
+ \sum_{q\in\Q}F(qx)
+ =|x|^{-1}\sum_{q\in\Q}(\mathscr F_{\A}F)(qx^{-1}).
+\]
+在 \(\Q\) 情形，它可直接归约到实 Poisson 公式：
+有限多个非标准局部因子把允许的有理数限制到
+\(d^{-1}\Z\) 中的有限个同余类；局部常值性使有限分量的权函数可写为这些同余类的示性函数的有限线性组合。在每类 \(r+m\Z\) 上应用实 Poisson 公式，
+再对有限剩余类作离散 Fourier 变换，所得有限特征和恰为各 \(p\)-adic
+自对偶 Fourier 因子。实缩放给 \(|x_\infty|^{-1}\)，有限因子给
+\(\prod_p|x_p|_p^{-1}\)，合为 \(|x|^{-1}\)。
+删去两侧的 \(q=0\) 项合法，因为它们分别为 \(F(0)\) 和
+\((\mathscr F_{\A}F)(0)=\int F\)，两者都为零。
+乘以 \(|x|^{1/2}\) 即得反演公式。
+
+最后一种特殊源中，条件 \(q\in\Z_p\) 对所有 \(p\) 成立，
+当且仅当 \(q\in\Z\)。实偶性把非零整数求和化为正整数求和的二倍，
+得到最后一式。
+\end{proof}
+
+该求和映射联结源空间的加法 Fourier 对偶与目标空间的乘法缩放，
+零点则体现为算术像上的消失约束。在 \cite{Con98,CCM07} 中，这一构造被置于指定的
+测试函数拓扑和循环同调范畴中，得到相对谱实现及上同调 Lefschetz 迹公式。
+亚纯完成函数 $\Lambda_\zeta$ 在 $s=0,1$ 的两个极点对应于相对迹中分离的两个特殊方向；
+整函数 $\xiR$ 已由因子 $s(s-1)/2$ 消去这两个极点。
+相应贡献出现在显式公式 \eqref{p1a:explicit-formula} 中。
+
+\subsection{相对上同调记号所表达的对象}
+
+本小节说明相对谱解释的代数来源。所用拓扑循环模、分离余核及同调实现均采用
+\cite[\S4.4，定义~4.9、4.10，式~(4.27)--(4.28)及命题~4.13]{CCM07}
+的构造；以下逐纤维计算说明其中的求和与迹关系。
+
+记 $\mathcal A=\Schwartz(\A_{\Q})\rtimes\Q^*$，
+此处先取代数交叉积，即有限和 $\sum_q f_qU_q$，乘法为
+\[
+ (f_qU_q)(g_rU_r)(x)=f_q(x)g_r(q^{-1}x)U_{qr}.
+\]
+它同时记录函数与乘法轨道作用。存在两个迹
+\[
+ \tau_0^{\mathrm{ad}}\Bigl(\sum_qf_qU_q\Bigr)=f_1(0),\qquad
+ \tau_1^{\mathrm{ad}}\Bigl(\sum_qf_qU_q\Bigr)=\int_{\A_{\Q}}f_1.
+\]
+要核验迹性质，只需比较两个单项的乘积。若 $qr\ne1$，两种次序的迹均为零；
+若 $r=q^{-1}$，第一迹的等式来自原点被乘法固定，第二迹的等式来自
+$x=qy$ 及乘积公式 $|q|=1$。这两个迹因此把双消失条件写成代数中的内在条件。
+
+令
+\[
+ p:\A_{\Q}^*\longrightarrow C_{\Q}
+\]
+为商映射。对 $b\in C_{\Q}$，置 $H_b=\ell^2(p^{-1}(b))$。
+逐纤维正则表示由
+\[
+ \bigl(\rho_{{\mathrm{ad}},b}(f_qU_q)\xi\bigr)(x)
+ =f_q(x)\xi(q^{-1}x),\qquad x\in p^{-1}(b),
+\]
+给出。每个单项是对角乘法与轨道置换的乘积。其迹在 $q\ne1$ 时为零；
+若 $q=1$，选择任一代表元 $x_b\in p^{-1}(b)$，则
+\[
+ \Tr\rho_{{\mathrm{ad}},b}(f_1)
+ =\sum_{r\in\Q^*}f_1(rx_b).
+\]
+改变 $x_b$ 只重排求和，因此该表达式与代表元选择无关。
+这是此前算术求和的未加半密度形式。
+逐纤维迹类性可直接验证：固定 $b$ 后，有限分量的紧支撑条件把允许的 $r$
+限制到一个有界分母的格中，实分量的 Schwartz 衰减使其取值绝对可求和；
+对角算子因此迹类，再乘酉置换仍为迹类。有限和保持此性质。
+于是得到逐纤维映射
+\[
+ \rho_{\mathrm{ad}}:\mathcal A\longrightarrow
+ \prod_{b\in C_{\Q}}\mathfrak S_1(H_b),
+ \qquad a\longmapsto\bigl(\rho_{{\mathrm{ad}},b}(a)\bigr)_b.
+\]
+此式只记录算子族；下述拓扑循环构造还使用所引文献指定的截面空间及其拓扑。
+
+代数循环模在次数 $n$ 处由 $\mathcal A^{\otimes(n+1)}$ 构造。
+面映射将相邻因子相乘，最后一个面映射将最后一个因子与第一个因子相乘；
+循环算子将最后一个因子移到最前。对于非幺代数，先加单位并取相对部分。
+两个迹诱导的循环模态射在含 $\mathcal A$ 因子的张量上由
+\[
+ \tau_j^{{\mathrm{ad}},\natural}(a_0\otimes\cdots\otimes a_n)
+ =\tau_j^{\mathrm{ad}}(a_0\cdots a_n),\qquad j=0,1,
+\]
+给出；与最后一个面映射及循环算子的相容性来自迹性质。记
+\[
+ \mathcal A_0^\natural
+ =\ker\tau_0^{{\mathrm{ad}},\natural}\cap\ker\tau_1^{{\mathrm{ad}},\natural}.
+\]
+
+采用 \cite[定义~4.9、4.10及式~(4.27)--(4.28)]{CCM07} 中的目标拓扑循环模与
+用于余核构造的态射，并分别记为 $\mathcal B^\natural$ 与
+$\rho_{\mathrm{ad}}^\natural$。该构造中的两个映射需要区分：一个通过限制得到算子族，另一个通过取算子迹得到标量函数。
+这里的 $\rho_{\mathrm{ad}}^\natural$ 指文献中用于相对对象的循环模态射。
+其逐次数拓扑、张量积完成及像闭包均依该文定义。
+用本文记号，分离余核写为
+\[
+ \mathcal C_{\mathrm{rel}}^\natural
+ =\mathcal B^\natural/
+   \overline{\rho_{\mathrm{ad}}^\natural(\mathcal A_0^\natural)}.
+\]
+缩放与限制相容，因而下降到相对对象；该相对对象的连续对偶由定义在目标空间上、且在该像上恒为零的连续泛函组成。
+这说明零点评价及高阶 jet 如何成为相对谱数据。
+
+文献把相应的循环余核对象记为 $\mathcal H^1$，并进一步通过其 Tor 同调构造
+记作 $H^1$ 的同调实现；命题~4.13还使用 $HC^0$ 的对偶表述说明谱实现。
+这两个层次依所引文献的具体定义与次数约定区分，不能仅凭记号中的上标“一”将其解释为
+阿代尔类空间的普通奇异上同调。
+
+令
+\[
+ C_{\Q}^1
+ =\ker\bigl(|\cdot|:C_{\Q}\longrightarrow\R_+^*\bigr).
+\]
+将 $C_{\Q}^1$ 的 Haar 测度归一化为一。
+在其平凡字符分量上，缩放作用由商群
+$C_{\Q}/C_{\Q}^1\simeq\R_+^*$ 参数化。
+记所引文献的 $H^1$ 同调实现上的作用为 $\underline\vartheta_{\mathrm{m}}$，
+并按 \cite[定理~4.16及式~(4.40)--(4.45)]{CCM07} 定义本文的半密度归一化作用
+$\vartheta_{\mathrm{rel}}(u)=u^{-1/2}\underline\vartheta_{\mathrm{m}}(u)$，$u>0$。
+对 $\phi\in C_c^\infty(\R)$，令
+$\vartheta_{\mathrm{rel}}(\phi)=\int\phi(r)\vartheta_{\mathrm{rel}}(e^r)\,dr$。
+将 $F_\phi(u)=u^{-1/2}\phi(\log u)$ 代入该定理的式~(4.40)，得到
+\[
+ \Tr_{\mathrm{rel}}\vartheta_{\mathrm{rel}}(\phi)
+ =\sum_\rho\int_{\R}\phi(r)e^{(\rho-1/2)r}\,dr
+ =\sum_\rho\widehat\phi\bigl(i(\rho-1/2)\bigr),
+\]
+其中非平凡零点按重数计。
+再由 $\zeta$ 函数的函数方程，将零点按保重数的对应
+$\rho\mapsto1-\rho$ 重标记，得到本文 $e^{-irz}$ 规范下采用的谱侧
+\[
+ \Tr_{\mathrm{rel}}\vartheta_{\mathrm{rel}}(\phi)
+ =\sum_\rho\widehat\phi\bigl(-i(\rho-1/2)\bigr).
+\]
+这里的迹按文献指定的测试函数拓扑与核型局部凸空间上的迹理论理解，
+并非普通正定 Hilbert 空间中自伴算子的迹。
+全局谱迹定理及其同调比较在此作为背景结果引用；
+在所用测试类中，解析谱侧和两个极点贡献的表达式已由定理~\ref{p1a:explicit} 给出。
+
+后续分析所用的是本章直接建立的 Mellin 因子化、局部 jet 商及其缩放作用，
+不依赖上述全局同调比较。下一章在同一源空间中引入时频截断，并建立阿基米德正迹参照。
+
+
+\section{双截断、Sonin 空间与阿基米德正迹参照}\label{p1a:Sonin}
+
+\subsection{两投影的具体角块}
+
+在 \(\mathcal H^{\mathrm{ev}}\) 上，令
+\[
+ P_R=\one_{[-R,R]},\qquad
+ Q_R=\Fsrc^{-1}P_R\Fsrc.
+\]
+本章先固定 \(R=1\)，简记为 \(P,Q\)，并置
+\[
+ T_1^{\mathrm{ev}}=P\Fsrc P\big|_{\Ran P}.
+\]
+偶空间中的 \(\Fsrc\) 为自伴酉算子，因此 \(T_1^{\mathrm{ev}}\) 自伴。
+其核光滑，且可用指数核的 Taylor 级数在迹范数中展开：
+第 \(j\) 项为秩一算子，迹范数至多
+\[
+ \frac{(2\pi)^j}{j!}\|y^j\|_{L^2(-1,1)}^2
+ =\frac{2(2\pi)^j}{j!(2j+1)}.
+\]
+这些上界可求和。将上述展开压缩到偶子空间，便得到 \(T_1^{\mathrm{ev}}\) 的展开，故 \(T_1^{\mathrm{ev}}\) 为迹类。
+
+\begin{lemma}\label{p1a:concentration}
+\(T_1^{\mathrm{ev}}\) 单射且 \(\|T_1^{\mathrm{ev}}\|<1\)。可选实正交归一基 \(\xi_n\) 使
+\[
+ T_1^{\mathrm{ev}}\xi_n=\kappa_n\xi_n,\qquad
+ 0<|\kappa_n|<1,\qquad \sum_n|\kappa_n|<\infty.
+\]
+定义
+\[
+ \eta_n=\Fsrc\xi_n,\quad
+ s_n=(1-\kappa_n^2)^{1/2},\quad
+ \zeta_n=s_n^{-1}(\eta_n-\kappa_n\xi_n).
+\]
+则 \(\xi_n,\zeta_n\) 为两两正交的实单位向量，且在每个二维块
+\(\Span\{\xi_n,\zeta_n\}\) 上，
+\begin{equation}\label{p1a:projection-block}
+ P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ Q=\begin{pmatrix}\kappa_n^2&\kappa_ns_n\\
+                   \kappa_ns_n&s_n^2\end{pmatrix}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+若 \(T_1^{\mathrm{ev}}f=0\)，则紧支函数 \(f\) 的 Fourier 整函数在实开区间上为零，
+解析唯一性给 \(f=0\)。若 \(\|T_1^{\mathrm{ev}}\|=1\)，紧自伴性使该范数由某个单位向量达到。
+此时 \(\|P\Fsrc f\|=\|f\|\)，故
+\(\Fsrc f\) 也支撑在 \([-1,1]\)，与同一解析唯一性矛盾。
+谱定理给正交本征基；因偶 Fourier 压缩的核为实，可在每个本征空间选实基。
+迹类性给本征值绝对可求和。
+
+由 \(P\eta_n=\kappa_n\xi_n\)，可知 \(\zeta_n\in\ker P\)。
+又
+\[
+ \langle\eta_n,\eta_m\rangle
+ =\langle\xi_n,\xi_m\rangle,\qquad
+ \langle\eta_n-\kappa_n\xi_n,\eta_m-\kappa_m\xi_m\rangle
+ =(1-\kappa_n^2)\delta_{nm},
+\]
+故所述正交性成立。
+因为 \(Q=\Fsrc P\Fsrc\)，
+\[
+ Q\xi_n=\kappa_n\eta_n
+ =\kappa_n^2\xi_n+\kappa_ns_n\zeta_n.
+\]
+同时 \(Q\eta_n=\eta_n\)，由此计算
+\(Q\zeta_n=\kappa_ns_n\xi_n+s_n^2\zeta_n\)，得到矩阵。
+\end{proof}
+
+集中算子 \(PQ P\) 在内窗中的本征值为 \(\kappa_n^2\)，而非 \(\kappa_n\)。
+两种本征值的区别在随后使用 prolate 模态时必须保留。
+
+定义 Sonin 空间
+\begin{equation}\label{p1a:Sonin-def}
+ \mathscr S_1=\ker P\cap\ker Q
+ =\{f\in\mathcal H^{\mathrm{ev}}:
+       f|_{(-1,1)}=(\Fsrc f)|_{(-1,1)}=0\},
+\end{equation}
+记其正交投影为 \(S_1\)。
+
+\begin{proposition}\label{p1a:Sonin-decomposition}
+有正交分解
+\[
+ \mathcal H^{\mathrm{ev}}
+ =\mathscr S_1\oplus\bigoplus_n
+                   \Span\{\xi_n,\zeta_n\}.
+\]
+空间 \(\mathscr S_1\) 为无限维。若
+\(\mathcal R_{\mathrm{out}}=(I-P)(I-Q)(I-P)\)，则
+\begin{equation}\label{p1a:outer-compression}
+ \mathcal R_{\mathrm{out}}=S_1+\sum_n\kappa_n^2|\zeta_n\rangle\langle\zeta_n|.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+考虑
+\[
+ B:\Ran P\oplus\Ran P\longrightarrow\mathcal H^{\mathrm{ev}},
+ \qquad B(f,g)=f+\Fsrc g.
+\]
+交叉项为 \(\langle f,T_1^{\mathrm{ev}}g\rangle\)，所以
+\[
+ \|B(f,g)\|^2\ge(1-\|T_1^{\mathrm{ev}}\|)(\|f\|^2+\|g\|^2).
+\]
+故像 \(\Ran P+\Ran Q\) 闭，且其正交补正是 \(\mathscr S_1\)。
+由 \(\eta_n=\kappa_n\xi_n+s_n\zeta_n\)，这些二维块张成该像。
+在块上直接使用 \eqref{p1a:projection-block}，外压缩 \(\mathcal R_{\mathrm{out}}\) 的矩阵为
+\(\diag(0,\kappa_n^2)\)；在共同核上为恒等，得到
+\eqref{p1a:outer-compression}。
+
+为证无限维，取实偶 \(\varphi\in C_c^\infty(-1/4,1/4)\)，
+\(\|\varphi\|_2=1\)，并对足够大的整数 \(n\) 置
+\[
+ h_n(y)=2^{-1/2}\bigl(e^{2\pi iny}\varphi(y-n)
+                  +e^{-2\pi iny}\varphi(y+n)\bigr).
+\]
+这些函数偶、单位化且支集两两不交，故构成正交序列；同时 \(Ph_n=0\)。
+Fourier 变换由平移到 \(\pm n\) 的两个 Schwartz 波包组成，因而
+\(\|Qh_n\|=\|P\Fsrc h_n\|\to0\)。
+记 \(K=\Ran B\)。由 \(B\) 的下界，
+\[
+ \|\operatorname{proj}_Kh\|
+ \le(1-\|T_1^{\mathrm{ev}}\|)^{-1/2}
+           (\|Ph\|^2+\|Qh\|^2)^{1/2}.
+\]
+因此 \(\|S_1h_n\|\to1\)。若 \(\mathscr S_1\) 有限维，正交序列弱趋于零将给
+\(\|S_1h_n\|\to0\)，矛盾。
+\end{proof}
+
+源 Fourier 反转缩放参数，故一般的缩放将时、频阈值 \((R,R)\)
+改为 \((vR,R/v)\)。固定 Sonin 空间不能承载整个缩放群的限制表示。
+正迹使用的是压缩投影，而非假定一个不存在的缩放不变性。
+
+\subsection{从相位导数计算阿基米德迹}
+
+对 $\phi\in L^1(\R)$，定义缩放表示的积分算子
+\[
+ A_\phi=\int_{\R}\phi(r)\vartheta(e^r)\,dr.
+\]
+积分按强算子意义理解，且 $\|A_\phi\|\le\|\phi\|_1$。
+本节的迹公式均取 $\phi\in C_c^\infty(\R)$。
+在 \(W\) 坐标中，它是卷积算子；在 \(\Flog\) 坐标中，它是乘以
+\(\widehat\phi(t)\) 的算子。定义阿基米德分布
+\[
+ W_\infty(\phi)=\frac1{2\pi}
+           \int_{\R}\widehat\phi(t)m_\infty(t)dt.
+\]
+它与 \eqref{p1a:explicit-formula} 中的阿基米德项一致。
+在本小节涉及 $U_{\mathrm{ph}}$ 或 $P_{\mathrm{out}}$ 的算子等式中，
+$P,Q,A_\phi$ 分别表示其 $W$ 共轭像 $WPW^{-1},WQW^{-1},WA_\phi W^{-1}$；
+迹结论再通过酉共轭转回源偶空间。
+
+\begin{lemma}[平滑交换子的迹类性]\label{p1a:Hankel-trace}
+令 \(P_{\mathrm{out}}\) 为对数空间中乘以 \(\one_{[0,\infty)}\) 的投影。
+若 \(b\in\Schwartz(\R)\)，则
+\([P_{\mathrm{out}},\Flog^{-1}M_b\Flog]\) 为迹类。
+对 $U_{\mathrm{ph}}=\Flog^{-1}M_\upsilon\Flog$ 和
+$\phi\in C_c^\infty(\R)$，算子
+$A_\phi U_{\mathrm{ph}}^*[P_{\mathrm{out}},U_{\mathrm{ph}}]$ 也为迹类。
+\end{lemma}
+
+\begin{proof}
+第一个交换子的核为
+\[
+ (2\pi)^{-1/2}
+ \bigl(\one_{[0,\infty)}(x)-\one_{[0,\infty)}(y)\bigr)
+                         (\Flog^{-1}b)(x-y).
+\]
+它在两个同号象限为零；在异号象限，将负变量取反后得到
+\(k(x+y)\)，\(x,y>0\)，其中 \(k\) 为 Schwartz 函数。
+记 $K$ 为以 $k(x+y)$ 为积分核的半轴 Hankel 算子。其迹类性可用 Laguerre 函数基直接验证。
+令
+\[
+ \mathcal L_{\mathrm{Lag}}=-\partial_x(x\partial_x)+x,\qquad
+ e_n(x)=\sqrt2e^{-x}L_n(2x),\qquad n\in\N_0,
+\]
+其中 $L_n$ 为普通 Laguerre 多项式。$(e_n)$ 是 $L^2(0,\infty)$ 的正交归一基，
+且满足微分恒等式 $\mathcal L_{\mathrm{Lag}}e_n=\lambda_ne_n$，$\lambda_n=2n+1$。
+以下只使用该恒等式与分部积分。
+对核的矩阵元，分别在两个变量中将 \(\mathcal L_{\mathrm{Lag}}^2\) 分部积分；
+端点 \(x=0\) 的边界项因微分表达式中的因子 \(x\) 消失，无穷端因 Schwartz
+衰减消失。故
+\[
+ |\langle e_n,Ke_m\rangle|
+ \le C\lambda_n^{-2}\lambda_m^{-2},
+\]
+其中 \(C\) 可由
+\(\|\mathcal L_{\mathrm{Lag},x}^2\mathcal L_{\mathrm{Lag},y}^2k(x+y)\|_{L^2((0,\infty)^2)}\)
+控制。该范数有限，因为每个导数只是 Schwartz 函数乘以多项式。
+矩阵元绝对可求和，因而秩一展开在迹范数中收敛。
+
+由 Stirling 展开，\(\upsilon\) 的各阶导数至多按对数的幂增长，
+所以 \(\widehat\phi\,\upsilon\) 仍为 Schwartz 函数。
+利用
+\[
+ A_\phi[P_{\mathrm{out}},U_{\mathrm{ph}}]
+ =[P_{\mathrm{out}},A_\phi U_{\mathrm{ph}}]-[P_{\mathrm{out}},A_\phi]U_{\mathrm{ph}}
+\]
+及 \(A_\phi U_{\mathrm{ph}}^*=U_{\mathrm{ph}}^*A_\phi\)，第二个断言由第一部分和有界乘子性得到。
+\end{proof}
+
+\begin{theorem}[有符号几何迹]\label{p1a:signed-trace}
+对 $\phi\in C_c^\infty(\R)$，在源偶空间中，\(A_\phi(I-P-Q)\) 为迹类，并且
+\begin{equation}\label{p1a:arch-signed-trace}
+ \Tr\bigl(A_\phi(I-P-Q)\bigr)=W_\infty(\phi).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+在 \(W\) 坐标中，\(P=I-P_{\mathrm{out}}\)。
+引理 \ref{p1a:cosine-Mellin} 给出
+\[
+ U_{\mathrm{ph}}^*P_{\mathrm{out}}U_{\mathrm{ph}}
+ =(W\Fsrc W^{-1})P
+   (W\Fsrc W^{-1})=Q.
+\]
+这里使用 \(\mathsf R_x P_{\mathrm{out}}\mathsf R_x=P\)。
+因此
+\[
+ U_{\mathrm{ph}}^*[P_{\mathrm{out}},U_{\mathrm{ph}}]
+ =Q-P_{\mathrm{out}}=-(I-P-Q).
+\]
+迹类性由引理 \ref{p1a:Hankel-trace} 得到。
+
+在 Fourier 坐标中，
+\[
+ P_{\mathrm{out}}(t,s)
+ =\tfrac12\delta_0(t-s)+\frac1{2\pi i}\operatorname{pv}\frac1{t-s}.
+\]
+所以交换子去掉了 Dirac 项，且其连续对角延拓为
+\[
+ [P_{\mathrm{out}},U_{\mathrm{ph}}](t,s)
+ =\frac{\upsilon(s)-\upsilon(t)}{2\pi i(t-s)},\qquad
+ [P_{\mathrm{out}},U_{\mathrm{ph}}](t,t)=-\frac{\upsilon'(t)}{2\pi i}.
+\]
+乘上 \(\widehat\phi(t)\overline{\upsilon(t)}\)，得到对角
+\[
+ -\frac1{2\pi i}\widehat\phi(t)
+        \overline{\upsilon(t)}\upsilon'(t)
+ =-\frac1{2\pi}\widehat\phi(t)\,2\theta_\Gamma'(t).
+\]
+为使对角积分完全合法，先在两侧乘光滑紧支频率截断 \(\chi_T\)。
+截断核在紧集上光滑，其迹由对角积分给出；这也可由紧区间上光滑积分算子的迹范数收敛秩一展开验证。因 \(\chi_T\to I\) 强收敛，迹类性保证截断迹趋于原迹。
+又因 \(\widehat\phi\) 快速衰减而 \(\theta_\Gamma'=O(\log(2+|t|))\)，
+对角积分由控制收敛趋于
+\(-\int\widehat\phi(t)m_\infty(t)dt/(2\pi)\)。
+结合前一负号，得到 \eqref{p1a:arch-signed-trace}。
+\end{proof}
+
+\subsection{移入正压缩后的有界修正}
+
+令 \(T_0=I-P-Q\) 及 \(\mathcal R_{\mathrm{out}}=(I-P)(I-Q)(I-P)\)。直接展开有
+\begin{equation}\label{p1a:D-trace-class}
+ \mathcal R_{\mathrm{out}}-T_0=PQ+QP-PQP.
+\end{equation}
+\(QP=\Fsrc(P\Fsrc P)\) 为迹类，
+其余项也为迹类。因此差算子的缩放系数
+\[
+ \delta_{\mathrm{tr}}(v)=\Tr\bigl(\vartheta(v^{-1})(\mathcal R_{\mathrm{out}}-T_0)\bigr)
+\]
+是连续函数。由于差算子和缩放均保实，且差算子自伴，取伴随并使用迹循环性得
+\(\delta_{\mathrm{tr}}(v^{-1})=\delta_{\mathrm{tr}}(v)\)。
+
+当 \(v\ge1\) 时，\(\vartheta(v^{-1})\Ran P\subset\Ran P\)。
+在 \eqref{p1a:D-trace-class} 中，\(PQ\) 项与 \(PQP\) 项的迹因此相消，得到
+\[
+ \delta_{\mathrm{tr}}(v)=\Tr\bigl(\vartheta(v^{-1})QP\bigr)
+ =\sum_n\kappa_n
+       \langle\xi_n,\vartheta(v^{-1})\eta_n\rangle.
+\]
+这一展开在绝对值下由 \(\sum|\kappa_n|\) 控制。
+
+\begin{lemma}\label{p1a:coefficient}
+若 \(v\ge1\)，则
+\[
+ \langle\zeta_n,\vartheta(v^{-1})\xi_n\rangle=0
+\]
+且
+\[
+ \langle\xi_n,\vartheta(v^{-1})\xi_n\rangle
+ =\langle\zeta_n,\vartheta(v^{-1})\zeta_n\rangle
+ +\frac{\kappa_n}{s_n}
+       \langle\xi_n,\vartheta(v^{-1})\zeta_n\rangle.
+\]
+\end{lemma}
+
+\begin{proof}
+第一式来自支集：\(\zeta_n\) 在外窗，压缩后的 \(\xi_n\) 在内窗。
+由 Fourier--缩放反转 \eqref{p1a:Fourier-scaling} 和实向量的自相关对称，
+\[
+ \langle\eta_n,\vartheta(v^{-1})\eta_n\rangle
+ =\langle\xi_n,\vartheta(v)\xi_n\rangle
+ =\langle\xi_n,\vartheta(v^{-1})\xi_n\rangle.
+\]
+代入 \(\eta_n=\kappa_n\xi_n+s_n\zeta_n\)，展开后移项：
+\[
+ s_n^2\langle\xi_n,\vartheta(v^{-1})\xi_n\rangle
+ =s_n^2\langle\zeta_n,\vartheta(v^{-1})\zeta_n\rangle
+  +\kappa_ns_n\langle\xi_n,\vartheta(v^{-1})\zeta_n\rangle.
+\]
+除以 \(s_n^2>0\)，得到第二式。
+\end{proof}
+
+定义乘法群 $\R_+^*$ 上的实值反演对称函数 $\epsilon_{\mathrm{tr}}$，即
+$\epsilon_{\mathrm{tr}}(v^{-1})=\epsilon_{\mathrm{tr}}(v)$。
+等价地，$r\mapsto\epsilon_{\mathrm{tr}}(e^r)$ 为实偶函数。在 $v\ge1$ 上令
+\begin{equation}\label{p1a:epsilon}
+ \epsilon_{\mathrm{tr}}(v)=\sum_n\frac{\kappa_n}{s_n}
+          \langle\xi_n,\vartheta(v^{-1})\zeta_n\rangle.
+\end{equation}
+由 \(\|T_1^{\mathrm{ev}}\|<1\)，\(s_n\ge(1-\|T_1^{\mathrm{ev}}\|^2)^{1/2}>0\)，故该级数绝对一致收敛。
+每项连续，在 \(v=1\) 时为零；因此按反演对称延拓后仍连续，且
+\begin{equation}\label{p1a:epsilon-bound}
+ \|\epsilon_{\mathrm{tr}}\|_\infty
+ \le C_{\mathrm{tr}}:=\sum_n\frac{|\kappa_n|}{\sqrt{1-\kappa_n^2}}<\infty.
+\end{equation}
+将前一引理的结论代入 \(\delta_{\mathrm{tr}}\) 的展开，得到
+\begin{equation}\label{p1a:delta-epsilon}
+ \delta_{\mathrm{tr}}(v)
+ =\sum_n\kappa_n^2
+      \langle\zeta_n,\vartheta(v^{-1})\zeta_n\rangle+\epsilon_{\mathrm{tr}}(v),
+\end{equation}
+先对 \(v\ge1\) 成立，再由反演对称对所有 \(v>0\) 成立。
+
+\begin{theorem}[Sonin 正迹与精确修正]\label{p1a:Sonin-trace}
+对 \(\phi\in C_c^\infty(\R)\)，\(A_\phi S_1\) 为迹类，且
+\begin{equation}\label{p1a:Sonin-identity}
+ \Tr(A_\phi S_1)
+ =W_\infty(\phi)+\int_{\R}\phi(r)\epsilon_{\mathrm{tr}}(e^r)dr.
+\end{equation}
+若 \(g,h\in C_c^\infty(\R)\)，则 \(A_gS_1,A_hS_1\) 为 Hilbert--Schmidt，
+且
+\begin{align}
+ B_\infty(g,h)
+ &:=
+ \Tr(A_hS_1A_g^*)\notag\\
+ &=\int_{\R}m_\infty(t)
+          \overline{\Flog g(t)}\Flog h(t)dt
+   +\iint_{\R^2}\overline{g(x)}
+                \epsilon_{\mathrm{tr}}(e^{x-y})h(y)dx\,dy.\label{p1a:B-comparison}
+\end{align}
+特别地 \(B_\infty[g]\ge0\)。
+\end{theorem}
+
+\begin{proof}
+由 \eqref{p1a:outer-compression}，
+\(\mathcal R_{\mathrm{out}}-S_1=\sum\kappa_n^2|\zeta_n\rangle\langle\zeta_n|\) 为迹类。
+又 \eqref{p1a:D-trace-class} 和定理 \ref{p1a:signed-trace} 保证
+\(A_\phi\mathcal R_{\mathrm{out}}\) 为迹类，故 \(A_\phi S_1\) 也是。
+积分 \eqref{p1a:delta-epsilon}，利用绝对可求和性换序，得到
+\[
+ \Tr(A_\phi\mathcal R_{\mathrm{out}})-W_\infty(\phi)
+ =\sum_n\kappa_n^2\langle\zeta_n,A_\phi\zeta_n\rangle
+   +\int\phi(r)\epsilon_{\mathrm{tr}}(e^r)dr.
+\]
+这里作变量代换 \(r\mapsto-r\) 时，\(\delta_{\mathrm{tr}},\epsilon_{\mathrm{tr}}\) 和实自相关系数均不变。
+再使用 \(\mathcal R_{\mathrm{out}}-S_1\) 的谱展开即得 \eqref{p1a:Sonin-identity}。
+
+取 \(\phi=g^*\ast g\)。因 \(A_\phi=A_g^*A_g\)，
+\(A_g^*A_gS_1\) 为迹类。压缩后是正算子
+\(S_1A_g^*A_gS_1\)，其迹有限，等价于 \(A_gS_1\) 为 Hilbert--Schmidt，
+且该迹为 \(\|A_gS_1\|_{\mathfrak S_2}^2\)。
+极化后，对 \(\phi=g^*\ast h\) 有
+\[
+ \Tr(A_\phi S_1)
+ =\langle A_gS_1,A_hS_1\rangle_{\mathfrak S_2}
+ =\Tr(A_hS_1A_g^*).
+\]
+实 Fourier 轴上的恒等式
+$\widehat\phi(t)=\overline{\widehat g(t)}\widehat h(t)$，$t\in\R$，给出第一积分。第二项展开相关函数并令 \(y=x-r\)，得到
+\[
+ \int(g^*\ast h)(r)\epsilon_{\mathrm{tr}}(e^r)dr
+ =\iint\overline{g(x)}\epsilon_{\mathrm{tr}}(e^{x-y})h(y)dx\,dy,
+\]
+其中使用 \(\epsilon_{\mathrm{tr}}(e^{-r})=\epsilon_{\mathrm{tr}}(e^r)\)。
+这证明所有等式及正性。
+\end{proof}
+
+因此 $\phi\mapsto\Tr(A_\phi S_1)$ 是卷积 $*$-代数
+$C_c^\infty(\R)$ 上的正泛函：其在 $g^*\ast g$ 上的值非负。
+这里的正性不表示任意复测试函数 $\phi$ 的迹值都非负。
+上述计算给出 \cite{CC20} 中正迹比较的具体步骤：相位导数产生有符号迹，
+两投影的角块给出外窗压缩修正，Sonin 投影及 Hilbert--Schmidt 范数平方给出正参照。
+这一构造使用 Sonin 压缩，不要求 $\mathscr S_1$ 在缩放下不变。
+
+\subsection{固定窗口的紧比较及其用途}
+
+在 $\mathcal H_a$ 上定义核算子
+\[
+ (K_{\epsilon,a}h)(x)
+ =\int_{I_a}\epsilon_{\mathrm{tr}}(e^{x-y})h(y)\,dy.
+\]
+下标 $\epsilon$ 在此指已固定的修正函数 $\epsilon_{\mathrm{tr}}$。
+对 $g,h\in\mathcal Q_a$，记其关联型为
+\[
+ E_{\epsilon,a}(g,h)
+ =\langle g,K_{\epsilon,a}h\rangle
+ =\int_{I_a}\int_{I_a}
+       \overline{g(x)}\epsilon_{\mathrm{tr}}(e^{x-y})h(y)dx\,dy.
+\]
+有界核给
+\[
+ \|K_{\epsilon,a}\|_{\mathfrak S_2}\le 2aC_{\mathrm{tr}}.
+\]
+对 $g\in\mathcal Q_a$，下文 $A_g$ 简记以零延拓 $\widetilde g\in L^1(\R)$ 定义的
+积分算子 $A_{\widetilde g}$。
+
+\begin{proposition}\label{p1a:positive-reference}
+型
+\[
+ B_{\infty,a}=q_{\infty,a}+E_{\epsilon,a}
+\]
+在 \(\mathcal Q_a\) 上闭且严格正；对每个固定 \(a\)，存在 \(b_a>0\)，使
+\[
+ B_{\infty,a}[g]\ge b_a\|g\|_2^2.
+\]
+对 $g\in\mathcal Q_a$ 和 $z\in\R$，完整型满足精确恒等式
+\begin{equation}\label{p1a:critical-balance}
+ q_a[g]-z\|g\|_2^2
+ =B_{\infty,a}[g]-
+ \bigl(E_{\epsilon,a}[g]+\mathsf W_a[g]-\pi_a[g]+z\|g\|_2^2\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+有界 Hermitian 扰动保持闭性，且不改变 $q_{\infty,a}$ 的型域与型范数等价类。
+先在光滑型核心 $C_c^\infty(I_a)$ 上由 \eqref{p1a:B-comparison} 得非负性，再用型范数逼近传至全域。
+所需的型范数稠密性通过向内伸缩及磨光得到。
+对 \(r>1\)，令 \(g_r(x)=r\widetilde g(rx)\)，则支集缩入
+\([-a/r,a/r]\)，且
+\(\Flog g_r(t)=\Flog\widetilde g(t/r)\)。
+权 \(\omega(t)=\log(2+|t|)\) 在 \(r\) 接近一时满足
+\(\omega(rt)\le C\omega(t)\)，故伸缩在加权 \(L^2\) 上一致有界。
+先对紧支连续的频率函数证明强连续，再由其加权稠密性得到
+\[
+ \int\omega(t)|\Flog g_r(t)-\Flog\widetilde g(t)|^2dt\longrightarrow0.
+\]
+固定 \(r>1\)，取正的光滑近似单位 \(\rho_\delta\)，使其支集半径小于 \(\supp g_r\) 到区间端点的距离。
+则 \(\rho_\delta*g_r\in C_c^\infty(I_a)\)，其 Fourier 乘子
+\(\widehat\rho_\delta(t)\) 满足绝对值至多一、逐点趋一；
+加权控制收敛给出型范数收敛。先选取接近一的 \(r>1\)，再对该 \(r\) 选取充分小的
+\(\delta>0\)，即得所需稠密性。
+
+若 \(g\ne0\)，其零延拓 \(\widetilde g\) 具有紧支集；相应的 Fourier 整函数在实轴上几乎处处非零。
+因此在对数 Fourier 坐标中乘以 \(\widehat{\widetilde g}\) 的 \(A_g\) 单射。
+命题 \ref{p1a:Sonin-decomposition} 给出非零 Sonin 向量，
+故 \(A_gS_1\ne0\)。
+等式 \eqref{p1a:B-comparison} 延拓至型域时仍成立：
+型范数逼近给 \(A_{g_n}S_1\) 的 Hilbert--Schmidt Cauchy 性，
+而有限窗 \(L^2\) 收敛同时给 \(L^1\) 收敛，故
+\(\|A_{g_n}-A_g\|\le\|g_n-g\|_1\to0\)。
+两个极限相容，得到
+\(B_{\infty,a}[g]=\|A_gS_1\|_{\mathfrak S_2}^2>0\)。
+
+若不存在 \(b_a>0\)，则可取 \(\|g_n\|_2=1\) 而
+\(B_{\infty,a}[g_n]\to0\)。
+等价型范数有界和命题 \ref{p1a:closed-Weil} 的紧嵌入给
+\(L^2\) 强收敛子列，极限 \(g\) 满足 \(\|g\|_2=1\)。
+再取型域弱收敛子列，闭正型的下半连续性给
+\(B_{\infty,a}[g]=0\)，矛盾。
+最后从 \(B_{\infty,a}=q_{\infty,a}+E_{\epsilon,a}\) 和
+\eqref{p1a:full-form} 直接相减，得 \eqref{p1a:critical-balance}。
+\end{proof}
+
+上述紧比较是相对于正参照度量的。具体地，固定实数 $z$，令
+$\iota_a:(\mathcal Q_a,B_{\infty,a})\to\mathcal H_a$ 为紧包含，
+并令 $R_{a,z}$ 为有界型
+$E_{\epsilon,a}+\mathsf W_a-\pi_a+z\langle\cdot,\cdot\rangle$
+在 $\mathcal H_a$ 上的表示算子。则
+\[
+ \mathbb K_a(z)=\iota_a^*R_{a,z}\iota_a
+\]
+在正参照 Hilbert 空间上紧且自伴，因为 \(\iota_a\) 及其伴随均为紧算子，而 \(R_{a,z}\) 有界且自伴。
+由式~\eqref{p1a:critical-balance} 极化，
+\[
+ q_a(g,h)-z\langle g,h\rangle
+ =B_{\infty,a}\bigl(g,(I-\mathbb K_a(z))h\bigr).
+\]
+这里的紧性属于正参照型空间上的 $\mathbb K_a(z)$；素数平移在普通 $L^2$ 空间上的紧性不由此推出。
+对 $z\in\R$，称 $0\ne g\in\mathcal Q_a$ 为参数 $z$ 的临界向量，是指
+\[
+ q_a(h,g)=z\langle h,g\rangle\qquad(h\in\mathcal Q_a).
+\]
+由闭型表示定理，这等价于 $g\in\Dom(A_a)$、$A_ag=zg$；
+由上述比较式，又等价于 $\mathbb K_a(z)g=g$。
+此时式 \eqref{p1a:critical-balance} 中的正参照值与括号内的值相等且均为正，
+所以临界关系不迫使正迹为零。正参照的严格正性也不直接证明完整型正性；
+有限个素数幂、两个极点方向及迹修正项共同参与该平衡。
+后续分析围绕同一双截断分解展开：内窗的集中模态由 prolate 的区间实现描述，
+共同外窗的 Sonin 空间则与指定整线实现的负谱联系起来。
+两者使用同一对投影，但作用空间、算子定义域及谱参数分别确定。
+
+\section{Prolate 的区间实现：集中算子与算术源}\label{p1b:sec:ir}
+
+前面的构造中，缩放作用确定谱参数，算术求和引入 $\zeta$ 因子；本节说明 prolate 理论如何提供一类适合算术求和的源函数。关键是两个截断的近相交几何。严格的时限与严格的带限没有非零交集；对每个泄漏阈值 $\delta\in(0,1)$，当两个窗的共同半宽充分大时，存在支撑于时间窗内的单位向量，其频率窗内能量大于 $1-\delta$。这一量化陈述由下文命题~\ref{p1b:prop:shannon} 给出。集中问题具有变分意义，并且存在一个与其积分算子交换的二阶微分算子。后者提供可依次编号的模态以及端点条件，使近相交空间能够被具体研究\cite{CC20,CC21}。
+
+\subsection{有限 Fourier 算子、集中及泄漏}
+
+本节 $R>0$ 是物理加法空间中的截断半宽，与对数半宽 $a$ 分别使用。令 $P_R$ 为 $L^2(\R,dy)$ 中乘以 $\one_{[-R,R]}$ 的投影，置
+\[
+ Q_R=\Fsrc^{-1}P_R\Fsrc,\qquad
+ T_R=P_R\Fsrc P_R\big|_{P_RL^2},\qquad
+ C_R=P_RQ_RP_R\big|_{P_RL^2}.
+\]
+把 $P_RL^2$ 识别为 $L^2(-R,R)$。积分公式为
+\begin{align}
+ (T_Rf)(y)&=\int_{-R}^{R}e^{-2\pi iyt}f(t)\,dt,\label{p1b:eq:finite-fourier}\\
+ (C_Rf)(y)&=\int_{-R}^{R}\frac{\sin(2\pi R(y-t))}{\pi(y-t)}f(t)\,dt.\label{p1b:eq:sinc}
+\end{align}
+第二个核在对角线上按连续值 $2R$ 定义。
+
+\begin{proposition}\label{p1b:prop:concentration}
+$C_R=T_R^*T_R$ 是紧、正、单射的算子，并满足
+\[
+ 0<\langle f,C_Rf\rangle<\|f\|_2^2
+ \qquad\bigl(0\ne f\in L^2(-R,R)\bigr).
+\]
+$T_R$ 正规，且
+\[
+ T_R^*=\mathsf R_yT_R=T_R\mathsf R_y,
+ \qquad(\mathsf R_yf)(y)=f(-y).
+\]
+若 $C_Rf=\chi f$，$\|f\|_2=1$，并记 $\widetilde f$ 为 $f$ 到 $\R$ 的零延拓，则
+\[
+ \|P_R\Fsrc\widetilde f\|_2^2=\chi,
+ \|(I-P_R)\Fsrc\widetilde f\|_2^2=1-\chi.
+\]
+\end{proposition}
+\begin{proof}
+核 \eqref{p1b:eq:finite-fourier} 在有限正方形上平方可积，故 $T_R$ 是 Hilbert--Schmidt 算子。把 $T_R^*T_R$ 的两重积分换序，内层积分为
+\[
+ \int_{-R}^{R}e^{2\pi is(y-t)}\,ds
+ =\frac{\sin(2\pi R(y-t))}{\pi(y-t)},
+\]
+得到 \eqref{p1b:eq:sinc}。若 $T_Rf=0$，紧支函数 $\widetilde f$ 的 Fourier 变换在一个实区间上为零；其整延拓和解析唯一性给出 $f=0$。若 $\langle f,(I-C_R)f\rangle=0$，Plancherel 表明 $\Fsrc\widetilde f$ 支撑于 $[-R,R]$；它作为整函数在窗外开区间为零，再次得到 $f=0$。伴随核是 $e^{2\pi iyt}$，换元 $y\mapsto-y$ 或 $t\mapsto-t$ 给出所列伴随等式，因而 $T_R$ 正规。最后两个等式直接由 $C_R=T_R^*T_R$ 和 Plancherel 得出。
+\end{proof}
+
+因此，集中本征值 $\chi$ 与泄漏振幅 $\sqrt{1-\chi}$ 是不同量。有限 Fourier 本征值还有相位，不能把这三个对象统一写成同一个谱值。
+
+\subsection{自然的微分实现及其端点}
+
+定义微分表达式
+\begin{equation}\label{p1b:eq:prolate-expression}
+ \mathcal P_Rf=-\frac{d}{dy}\left((R^2-y^2)f'(y)\right)
+ +(2\pi Ry)^2f(y).
+\end{equation}
+这里端点是正则奇点；自然条件不是 $f(\pm R)=0$。为避免从形式积分分部直接推断自伴性，先用 Legendre 展开确定实现。
+
+令 $p_n$ 为 $L^2(-1,1)$ 中的实正交归一 Legendre 多项式，取最高次系数为正，定义
+\[
+ L_0\sum_{n\ge0}f_np_n=\sum_{n\ge0}n(n+1)f_np_n,
+ \quad
+ \Dom L_0=\left\{f:\sum_{n\ge0}n^2(n+1)^2|f_n|^2<\infty\right\}.
+\]
+其闭型为 $\sum n(n+1)|f_n|^2$，型域由使该级数有限的 $L^2(-1,1)$ 向量组成。
+对 $c\ge0$，令 $L_c=L_0+c^2M_{t^2}$，并记固定窗口对应的参数为
+$c_R=2\pi R^2$。定义酉伸缩
+\[
+ (U_Rf)(t)=R^{1/2}f(Rt),
+\]
+并由 $U_R\mathcal P_R^{\mathrm{int}}U_R^{-1}=L_{c_R}$ 定义本节的自然实现。
+
+\begin{proposition}\label{p1b:prop:regular-domain}
+$\mathcal P_R^{\mathrm{int}}$ 是下有界自伴算子，具有紧预解式。$C^\infty([-R,R])$ 是算子核心，且其算子域可以写为
+\begin{equation}\label{p1b:eq:int-domain}
+ \left\{f\in L^2(-R,R):
+ \begin{aligned}
+ &f,(R^2-y^2)f'\in AC_{\mathrm{loc}},\quad \mathcal P_R f\in L^2,\\
+ &\lim_{y\to\pm R}(R^2-y^2)f'(y)=0
+ \end{aligned}\right\}.
+\end{equation}
+域中每个函数在两端均有有限极限，并可连续延拓至端点。
+\end{proposition}
+\begin{proof}
+在 Legendre 坐标中 $L_0$ 是实对角自伴算子，特征值趋于无穷。$c^2t^2$ 是有界非负实乘子，故 $L_c$ 在 $\Dom L_0$ 上自伴、下有界；由预解式恒等式，其预解式紧。有限 Legendre 线性组合构成 $L_0$ 与 $L_c$ 的共同算子核心，因为两算子的图范数等价。
+
+记 Legendre 微分表达式为
+$\ell_{\mathrm{Leg}}f=-((1-t^2)f')'$。对 $f\in C^\infty[-1,1]$，反复积分分部得到
+\[
+ [n(n+1)]^m\langle p_n,f\rangle
+ =\langle p_n,\ell_{\mathrm{Leg}}^{\,m}f\rangle.
+\]
+边界项均因 $1-t^2$ 消失，故光滑函数属于对角定义的算子域，其 Legendre 系数快速衰减。因此 $C^\infty[-1,1]$ 在 $L_c$ 的图范数下稠密于 $\Dom L_c$，亦即 $L_c|_{C^\infty[-1,1]}$ 的图闭包等于 $L_c$。
+
+现在核对最大域的端点描述。先不加有界势，令 $g=-((1-t^2)f')'\in L^2$。因为 $g\in L^1$，通量 $(1-t^2)f'$ 在两端存在有限极限，记为 $b_\pm$。积分 $f'=((1-t^2)f')/(1-t^2)$ 表明 $f$ 最多有对数增长，故 $(1-t^2)f(t)\to0$。因此
+\[
+ b_--b_+=\int_{-1}^1g(t)\,dt,
+ \qquad
+ b_-+b_+=2\int_{-1}^1tf(t)\,dt-\int_{-1}^1tg(t)\,dt.
+\]
+两端通量因而定义了最大域上关于图范数连续的线性泛函。多项式的两个通量为零，所以图闭包也满足 $b_\pm=0$。
+
+反过来，若两个通量为零，分部积分给出
+\[
+ \langle p_n,g\rangle=n(n+1)\langle p_n,f\rangle.
+\]
+Parseval 即给 $\sum n^2(n+1)^2|f_n|^2=\|g\|_2^2<\infty$，故 $f\in\Dom L_0$。最后，由
+\[
+ (1-t^2)f'(t)=\int_t^1g(s)\,ds
+\]
+及 Cauchy--Schwarz，在 $t$ 接近 $1$ 时有 $|f'(t)|\le C(1-t)^{-1/2}$；它可积，故 $f$ 在 $1$ 有有限极限，另一端相同。加回有界势只把 $g$ 换为 $L_cf-c^2t^2f$，不改变最大域或通量条件。伸缩回 $(-R,R)$ 得到结论。
+\end{proof}
+
+\begin{proposition}\label{p1b:prop:prolate-simple}
+$\mathcal P_R^{\mathrm{int}}$ 的特征值可严格递增编号为 $\nu_{0,R}<\nu_{1,R}<\cdots$，每个特征值单重。可以选择实单位特征函数 $\varphi_{n,R}$，满足
+\[
+ \varphi_{n,R}(-y)=(-1)^n\varphi_{n,R}(y).
+\]
+其中 $\varphi_{0,R}$ 在 $(-R,R)$ 严格为正，特别基态为偶。
+\end{proposition}
+\begin{proof}
+对同一特征值的两个实解 $f,g$，由微分方程可知，加权 Wronskian
+\[
+ (R^2-y^2)(fg'-f'g)
+\]
+为常数。域条件使 $f,g$ 在端点有限且通量趋零，故此常数为零。常微分方程的唯一性给出两解线性相关，从而所有本征值单重。
+
+在标准区间上，记 $L_c$ 的闭非负型为 $\mathfrak q_c^{\mathrm{int}}$，即
+\[
+ \mathfrak q_c^{\mathrm{int}}[f]
+ =\sum_{n\ge0}n(n+1)|f_n|^2
+       +c^2\int_{-1}^{1}t^2|f(t)|^2\,dt,
+ \qquad f_n=\langle p_n,f\rangle.
+\]
+其型域由 $\sum_{n\ge0}n(n+1)|f_n|^2<\infty$ 给出，
+有限 Legendre 和在型范数下稠密。
+前一命题的域刻画给出 $C^\infty[-1,1]\subset\Dom L_c$；
+对这类函数积分分部得到
+\[
+ \mathfrak q_c^{\mathrm{int}}[f]
+ =\int_{-1}^{1}(1-t^2)|f'(t)|^2\,dt
+        +c^2\int_{-1}^{1}t^2|f(t)|^2\,dt.
+\]
+现在说明在闭型域内取绝对值的合法性。
+对实向量 $f\in\Dom\mathfrak q_c^{\mathrm{int}}$，选择实有限 Legendre 和 $f_j$
+在型范数下收敛到 $f$，并取 $\varepsilon_j\downarrow0$。令
+\[
+ h_j(t)=\sqrt{f_j(t)^2+\varepsilon_j^2}.
+\]
+则 $h_j\in C^\infty[-1,1]$，且
+\[
+ |h_j'(t)|\le |f_j'(t)|,
+ \qquad
+ \|h_j-|f_j|\|_2\le\sqrt2\,\varepsilon_j.
+\]
+因而 $h_j\to|f|$ 于 $L^2(-1,1)$，并有
+\[
+ \mathfrak q_c^{\mathrm{int}}[h_j]
+ \le\mathfrak q_c^{\mathrm{int}}[f_j]
+      +c^2\varepsilon_j^2\int_{-1}^{1}t^2\,dt.
+\]
+右侧收敛到 $\mathfrak q_c^{\mathrm{int}}[f]$，所以 $h_j$ 在型范数下有界。
+在型域这一 Hilbert 空间中取弱收敛子列，其 $L^2$ 极限必为 $|f|$。
+由闭型的下半连续性得到
+\[
+ |f|\in\Dom\mathfrak q_c^{\mathrm{int}},\qquad
+ \mathfrak q_c^{\mathrm{int}}[|f|]\le\mathfrak q_c^{\mathrm{int}}[f].
+\]
+若 $f$ 是实单位极小向量，则 $\||f|\|_2=1$，
+min--max 原理给出反向不等式，故 $|f|$ 仍为极小向量。
+由闭型表示定理，它属于 $L_c$ 的算子域并且是基态本征函数。
+该非负函数在内部满足光滑二阶方程；若在内部取零，
+则该点导数亦为零，由初值唯一性只能恒零，与单位范数矛盾。
+取 $c=c_R$ 并经 $U_R^{-1}$ 伸缩回 $(-R,R)$，得到严格正的
+$\varphi_{0,R}$。反射保持严格正基态线，故基态偶。
+
+为固定其余宇称，在 $(-1,1)$ 中让参数 $c$ 从零连续增加。算子差 $(c^2-d^2)M_{t^2}$ 有界，其范数在 $c\to d$ 时趋于零，因此预解式范数连续；min--max 又给出每个按序本征值连续。单重性保证对应秩一谱投影连续。反射在该线上取值 $+1$ 或 $-1$，不能随 $c$ 改变。在 $c=0$ 时本征向量为 $p_n$，其宇称为 $(-1)^n$，故所有 $c$ 皆然。
+\end{proof}
+
+\subsection{积分与微分算子为何交换}
+
+\begin{theorem}\label{p1b:thm:commute}
+$T_R$ 和 $C_R$ 保持 $\Dom\mathcal P_R^{\mathrm{int}}$，并与 $\mathcal P_R^{\mathrm{int}}$ 交换。存在非零数 $\kappa_{n,R}$，使
+\[
+ T_R\varphi_{n,R}=\kappa_{n,R}\varphi_{n,R},\qquad
+ C_R\varphi_{n,R}=\chi_{n,R}\varphi_{n,R},\qquad
+ \chi_{n,R}=|\kappa_{n,R}|^2\in(0,1).
+\]
+对于本稿的负号 Fourier 核，\(\kappa_{n,R}=(-i)^n\sqrt{\chi_{n,R}}\)。
+\end{theorem}
+\begin{proof}
+写 $K(y,t)=e^{-2\pi iyt}$，直接求导得到
+\[
+ \mathcal P_{R,y}K
+ =\bigl(4\pi^2R^2(y^2+t^2)-4\pi^2y^2t^2-4\pi iyt\bigr)K
+ =\mathcal P_{R,t}K.
+\]
+若 $f\in\Dom\mathcal P_R^{\mathrm{int}}$，对 $t$ 积分分部产生的边界项为
+\[
+ \left[(R^2-t^2)\bigl(K_t(y,t)f(t)-K(y,t)f'(t)\bigr)\right]_{-R}^{R}=0.
+\]
+第一项因为 $f$ 有有限端值而为零，第二项因为通量条件而为零。因此
+$\mathcal P_RT_Rf=T_R\mathcal P_Rf$。$T_Rf$ 在闭窗光滑，自然满足通量零，所以该等式确实是算子域上的交换关系。伴随也交换，故 $C_R$ 交换。由本征空间单重，两个积分算子在每条本征线上为标量；单射性及命题~\ref{p1b:prop:concentration} 给出所述非零性和模。
+
+下面用小参数扰动确定有限 Fourier 特征值的相位。反射与伴随公式先给出 $\kappa_{n,R}$ 在偶数 $n$ 时为实，在奇数 $n$ 时为纯虚。它随 $R>0$ 连续，且从不为零；因此只需在小 $R$ 时确定符号。
+在标准区间取 $L_c$ 的实单位本征函数 $\psi_{n,c}$，使
+$\psi_{n,c_R}=U_R\varphi_{n,R}$，并在 $c=0$ 附近选择其 $p_n$ 系数为正。
+令 $\epsilon=c^2$。这里可在 $\Dom L_0$ 的图范数中选择
+$L_0+\epsilon M_{t^2}$ 的简单本征向量，使其关于实参数 $\epsilon$
+在零附近解析。具体地，对 $z\notin\spec L_0$，
+$L_0(L_0-z)^{-1}=I+z(L_0-z)^{-1}$ 表明
+$(L_0-z)^{-1}$ 是从 $L^2(-1,1)$ 到带图范数的 $\Dom L_0$
+的有界映射，而
+\[
+ (L_0+\epsilon M_{t^2}-z)^{-1}
+ =(L_0-z)^{-1}
+   \bigl(I+\epsilon M_{t^2}(L_0-z)^{-1}\bigr)^{-1}.
+\]
+当 $\epsilon$ 充分小时，右端的 Neumann 级数在上述两空间之间的算子范数下收敛，
+且关于围住 $n(n+1)$ 并避开其余谱的固定曲线上的参数一致收敛。
+因此相应 Riesz 投影也作为 $L^2(-1,1)\to\Dom L_0$ 的映射解析。
+将该投影作用于 $p_n$，再作实单位归一化并保持 $p_n$ 系数为正，
+便得到前述 $\psi_{n,c}$，且
+\[
+ \psi_{n,c}\longrightarrow p_n
+ \quad\text{于 $\Dom L_0$ 的图范数},\qquad c\downarrow0.
+\]
+为把这一收敛用于原点取值，任选含原点的闭区间
+$J\Subset(-1,1)$。内部正则性估计给出
+\[
+ \|v\|_{H^2(J)}
+ \le C_{\mathrm{est},J}
+       \bigl(\|L_0v\|_{L^2(-1,1)}+\|v\|_{L^2(-1,1)}\bigr),
+ \qquad v\in\Dom L_0.
+\]
+将其应用于 $v=\psi_{n,c}-p_n$，再用一维 Sobolev 嵌入
+$H^2(J)\hookrightarrow C^1(J)$，得到局部 $C^1$ 收敛，特别是
+\[
+ \psi_{2m,c}(0)\longrightarrow p_{2m}(0),
+ \qquad
+ \psi'_{2m+1,c}(0)\longrightarrow p'_{2m+1}(0).
+\]
+这两个极限均非零，故充分小的 $c>0$ 时，相应原点值和导数
+分别具有 $p_{2m}(0)$ 和 $p'_{2m+1}(0)$ 的符号。
+乘以 $t$ 在 Legendre 基中的相邻系数均为正，故乘以 $t^2$ 的 $n$ 到 $n-2$ 系数也为正。逐项比较本征方程，在第 $k$ 个下降步首次出现的系数为
+\[
+ \epsilon^k\prod_{j=1}^{k}
+ \frac{\langle p_{n-2j},t^2p_{n-2j+2}\rangle}
+ {n(n+1)-(n-2j)(n-2j+1)}+O(\epsilon^{k+1}),
+\]
+首项严格为正。对 $n=2m$，积分只读取 $p_0$ 系数，故积分的首项为正，而 $p_{2m}(0)$ 的符号为 $(-1)^m$。在 $y=0$ 对有限 Fourier 本征方程取值，得到 $\kappa_{2m,R}$ 的符号为 $(-1)^m$。对 $n=2m+1$，对该方程在原点求导，利用 $\int_{-1}^1t\psi_{2m+1,c}(t)\,dt$ 的首项为正和 $p_{2m+1}'(0)$ 的符号为 $(-1)^m$，得到 $\kappa_{2m+1,R}$ 的相位为 $-i(-1)^m$。连续性和非零性把该相位延伸到所有 $R>0$。
+\end{proof}
+
+这里按微分特征值对模态编号，以 $n$ 表示其编号。上述证明给出完整共同本征基及 Fourier 相位；集中值的严格排序需要额外的集中算子理论，不能只从交换关系推出。下面的计数结论不需要预先使用这种排序。
+
+\begin{proposition}[近相交空间的规模]\label{p1b:prop:shannon}
+对固定 $\delta\in(0,1)$，当 $R\to\infty$ 时，
+\[
+ \#\{n:\chi_{n,R}>1-\delta\}=4R^2+O_\delta(\log(2+R)),
+\]
+其偶子空间中的相应计数为 $2R^2+O_\delta(\log(2+R))$。
+\end{proposition}
+\begin{proof}
+由 $C_R=T_R^*T_R$，$\Tr C_R=\|T_R\|_{\mathfrak S_2}^2=4R^2$。
+置 $k_R(t)=\sin(2\pi Rt)/(\pi t)$。平移卷积核的平方给出
+\[
+ \Tr C_R^2
+ =\int_{-2R}^{2R}(2R-|t|)|k_R(t)|^2\,dt.
+\]
+又 $\int_\R|k_R(t)|^2dt=2R$，所以
+\[
+ \Tr(C_R-C_R^2)
+ =2R\int_{|t|>2R}|k_R(t)|^2dt
+ +\int_{|t|\le2R}|t||k_R(t)|^2dt
+ =O(\log(2+R)).
+\]
+最后一个估计在 $|t|\le R^{-1}$ 用 $|k_R|\le2R$，在其余区域用 $|k_R|\le(\pi|t|)^{-1}$ 即得。若 $N_\delta$ 是所求计数，则
+\[
+ N_\delta-\sum_n\chi_{n,R}
+ =\sum_{\chi_{n,R}>1-\delta}(1-\chi_{n,R})
+ -\sum_{\chi_{n,R}\le1-\delta}\chi_{n,R}.
+\]
+两项分别由 $(1-\delta)^{-1}\sum\chi(1-\chi)$ 和 $\delta^{-1}\sum\chi(1-\chi)$ 控制。集中算子在偶子空间上的限制之迹为
+\[
+ \Tr(C_R|_{\mathrm{ev}})
+ =\frac12\Tr C_R+\frac12\Tr(\mathsf R_yC_R)
+ =2R^2+O(1),
+\]
+因为后一迹为 $\int_{-R}^{R}k_R(2y)dy=\pi^{-1}\int_0^{4\pi R^2}(\sin t)/t\,dt$，一致有界。偶部的缺陷迹不超过全迹，重复前面的估计即可。
+\end{proof}
+
+\subsection{两个消失条件及源空间}
+
+算术求和使用偶源的两个消失条件 $f(0)=0$ 和 $\int_\R f=0$，分别约束原点值与积分；满足二者的源简称双消失源。对 prolate 模态定义 $m_{n,R}=\int_{-R}^{R}\varphi_{n,R}(y)dy$。在原点取有限 Fourier 方程得到精确关系
+\begin{equation}\label{p1b:eq:moment-origin}
+ m_{n,R}=\kappa_{n,R}\varphi_{n,R}(0).
+\end{equation}
+对模态的线性组合，该恒等式并不使零积分条件与原点消失条件自动等同。例如
+\[
+ f_R=m_{0,R}\varphi_{4,R}-m_{4,R}\varphi_{0,R}
+\]
+满足零积分，而其原点值为
+\[
+ f_R(0)=\varphi_{0,R}(0)\varphi_{4,R}(0)
+ (\kappa_{0,R}-\kappa_{4,R}).
+\]
+这个公式保留了不同模态的有限 Fourier 特征值之差，不能以近似 Fourier 不变性替代精确的两个消失条件。
+
+若要在有限参数就精确满足两个条件，可取任意三个线性无关的偶模态，在其张成空间上取两个线性泛函 $f\mapsto f(0)$ 与 $f\mapsto\int f$ 的公共核。其维数至少一，因而存在非零双消失源。零延拓后，它是紧支撑、有限变差的偶函数，在原点附近光滑且为 $O(y^2)$。其算术像的周期化仍可严格定义，下一节将证明它属于 Schwartz 双消失源之周期化像的 $L^2$ 闭包。
+
+集中值接近一说明源及其 Fourier 变换在两个物理窗中高度集中，支集和 Poisson 对偶因而指出应控制的乘法窗两端。要把这种物理空间集中转成算术求和后的误差界，还须给出源上的点态或加权求和估计，不能只用 $L^2$ 泄漏替代。该构造给出一类候选源，但尚未给出它们与完整 Weil 型谱底本征空间之间的逼近关系。有限区间 prolate 基态的单重和偶性是本节已证的模型性质，与完整 Weil 型的相应性质分别处理。
+
+\section{周期缩放、有限秩扰动的谱三元组与精确 \texorpdfstring{$\zeta$}{zeta}-cycle}\label{p1b:sec:cycles}
+
+本章把两类构造区分清楚：有限秩投影修正产生用于研究零附近谱的谱三元组；精确 $\zeta$-cycle 则由完整算术求和像的正交补定义。两者共享缩放圆和源函数，但有限秩选择本身不等于精确算术余空间\cite{CC21}。
+
+\subsection{乘法圆与合法的有限秩投影修正}
+
+给定 $L>0$，令 $\mu_L=e^L$，$\mathcal C_L=\R/L\Z\simeq\R_+^*/\mu_L^\Z$。本稿以 $(-L/2,L/2)$ 为基本区间；与 Weil 窗比较时 $L=2a$。圆的 Hilbert 空间为 $H_L=L^2(\mathcal C_L,dx)$，周期 Dirac 算子为
+\[
+ D_L=-i\partial_x,\qquad
+ \Dom D_L=H^1_{\mathrm{per}}(-L/2,L/2).
+\]
+采用统一相位的基函数
+$e_{L,n}(x)=(-1)^nL^{-1/2}e^{2\pi inx/L}$，$n\in\Z$，
+其谱值为 $2\pi n/L$，且两个端值均为 $L^{-1/2}$。
+圆反射记为 $(\mathsf R_Lh)(x)=h(-x)$（按模 $L$ 理解）；它是 $H_L$ 上的酉对合。
+
+\begin{proposition}\label{p1b:prop:finite-rank-triple}
+若 $\Pi$ 是有限秩正交投影，$\Ran\Pi\subset\Dom D_L$，则
+\[
+ D^{\mathrm{cyc}}_{L,\Pi}=(I-\Pi)D_L(I-\Pi),\qquad
+ \Dom D^{\mathrm{cyc}}_{L,\Pi}=\Dom D_L
+\]
+是 $D_L$ 的有界有限秩自伴扰动，作用于完整空间 $H_L$，并在 $\Ran\Pi$ 上为零。在乘法表示 $g\mapsto M_g$ 下，三元组
+\[
+ \bigl(C^\infty(\mathcal C_L),H_L,D^{\mathrm{cyc}}_{L,\Pi}\bigr)
+\]
+是谱三元组。若另外 $\mathsf R_L\Pi=\Pi\mathsf R_L$，则其谱关于零对称。对固定 $L,\Pi$，当 $E\to\infty$ 时，
+\[
+ N^{\mathrm{cyc}}_{L,\Pi}(E)
+ :=\Tr\one_{[-E,E]}(D^{\mathrm{cyc}}_{L,\Pi})
+ =\frac L\pi E+O_{L,\Pi}(1).
+\]
+这里及下文的谱计数均按本征空间维数计重。在反射相容时，正谱段 $(0,E]$ 中的计数为 $LE/(2\pi)+O_{L,\Pi}(1)$。
+\end{proposition}
+\begin{proof}
+在 $\Ran\Pi$ 中取标准正交基 $h_1,\ldots,h_r\in\Dom D_L$。算子
+\[
+ D_L\Pi f=\sum_{j=1}^{r}\langle h_j,f\rangle D_Lh_j
+\]
+有界且有限秩。$\Pi D_L$ 在 $\Dom D_L$ 上等于 $D_L\Pi$ 的伴随 $(D_L\Pi)^*$ 的限制，所以也有唯一有界延拓。因此
+\[
+ D^{\mathrm{cyc}}_{L,\Pi}
+ =D_L-\Pi D_L-D_L\Pi+\Pi D_L\Pi=D_L+B
+\]
+中 $B$ 是有界有限秩自伴算子。$I-\Pi$ 保持 $\Dom D_L$，故最初的压缩公式与同域扰动确实相同。有界扰动定理给出自伴性；预解式恒等式给出紧预解式。
+
+对光滑周期 $g$，乘法 $M_g$ 保持 $H^1_{\mathrm{per}}$，且
+\[
+ [D^{\mathrm{cyc}}_{L,\Pi},M_g]=-iM_{g'}+[B,M_g]
+\]
+有界。这逐项验证了谱三元组的定义。若 $\Pi$ 与反射交换，利用 $\mathsf R_LD_L\mathsf R_L=-D_L$ 得出同样的反对易关系，故非零谱成正负对。
+
+为核对按重数的谱计数，设 $s=\operatorname{rank}B$。在共同型域 $\Dom D_L$ 上，两个非负闭型 $\|D_Lf\|_2^2$ 与 $\|D^{\mathrm{cyc}}_{L,\Pi}f\|_2^2$ 在 $\ker B$ 上相同。对前者的 $[0,E^2]$ 谱子空间与 $\ker B$ 取交，其维数损失至多 $s$；该交空间上后者 Rayleigh 商不超过 $E^2$。min--max 给出 $N^{\mathrm{cyc}}_{L,\Pi}(E)\ge N^{\mathrm{cyc}}_{L,0}(E)-s$。交换两者重复即得反向不等式。因此两计数相差至多 $s$，而 $D_L$ 的计数是 $2\lfloor LE/(2\pi)\rfloor+1$。反射相容时，再扣除有限维零空间并除以二，得到正谱计数。
+\end{proof}
+
+实际可先将上一章的若干算术源像按本章定义周期化，再投影到有限三角空间，取其张成空间的正交投影。周期化与先选基本区间作硬限制是不同映射，构造时固定所用的一种。若需反射相容，把反射像一并加入；丢去线性相关向量后再正交化。这样 $\Ran\Pi$ 是光滑三角函数空间，因此满足所需定义域条件。仅有 $L^2$ 候选却不验证 $\Ran\Pi\subset\Dom D_L$，不足以使用上述命题。
+
+\subsection{周期化与有限变差源的闭包性质}
+
+对定义于对数坐标、满足
+\[
+ \sum_{k\in\Z}\sup_{|x|\le L/2}|g(x+kL)|<\infty
+\]
+的函数 $g$，定义其周期化
+\[
+ (\Sigma_Lg)(x)=\sum_{k\in\Z}g(x+kL).
+\]
+对满足 $f(0)=\int f=0$ 的偶 Schwartz 源 $f$，写
+\[
+ \mathbf E f(x)=e^{x/2}\sum_{n\ge1}f(ne^x),\qquad
+ \mathcal A_Lf=\Sigma_L\mathbf E f.
+\]
+本章源空间 $\Schwartz_0^{\mathrm{ev}}$ 取复线性空间；实值源构成复共轭的不动点实子空间
+$\{f\in\Schwartz_0^{\mathrm{ev}}:\overline f=f\}$。以下引理验证所用源像满足上述周期化条件。
+
+\begin{lemma}\label{p1b:lem:periodization}
+若 $f$ 在 $(0,\infty)$ 有限变差，在无穷远满足对每个 $M>0$ 均有 $f(y)=O_M(y^{-M})$，在原点附近为 $O(y^2)$，且 $\int_0^\infty f(y)dy=0$，则 $\mathbf E f(x)=O(e^{x/2})$ 于 $x\to-\infty$，并在 $x\to+\infty$ 任意指数衰减。因此周期化在基本区间上一致绝对收敛，定义有界可测圆函数。若 $f\in\Schwartz_0^{\mathrm{ev}}$，周期化还在所有光滑半范数中收敛。
+\end{lemma}
+\begin{proof}
+对 $u>0$，比较每个网格区间上的积分与右端取值，有限变差估计给出
+\[
+ \left|u\sum_{n\ge1}f(nu)-\int_0^\infty f(t)dt\right|
+ \le u\operatorname{Var}_{(0,\infty)}f.
+\]
+故 $|\Ecal f(u)|\le C\sqrt u$。在 $u\ge1$，任意 $M>1$ 给出
+\[
+ |\Ecal f(u)|\le C_{\mathrm{est},M}u^{1/2-M}\sum_{n\ge1}n^{-M}.
+\]
+代入 $u=e^x$ 后，周期化级数的正、负两侧尾项分别由几何级数控制，且这种控制对基本区间内的 $x$ 一致，因而得到一致绝对收敛。对于 Schwartz 双消失源，Poisson 恒等式 $\Ecal(\Fsrc f)(u)=\Ecal f(u^{-1})$ 将大端衰减传至小端。同一论证应用于缩放导数，其作用在源端保持 Schwartz 性和两个消失条件，便得到每阶导数的任意指数衰减以及光滑半范数收敛。
+\end{proof}
+
+\begin{lemma}\label{p1b:lem:bv-closure}
+在引理~\ref{p1b:lem:periodization} 的条件下，再假定偶延拓的 $f$ 在原点附近光滑，则 $\Sigma_L\mathbf E f$ 属于 $\mathcal A_L(\Schwartz_0^{\mathrm{ev}})$ 的 $L^2(\mathcal C_L)$ 闭包。
+\end{lemma}
+\begin{proof}
+令 $\rho_j\in C_c^\infty(\R)$ 为非负单位质量近似单位，定义
+\[
+ f_j(y)=\int_\R\rho_j(t)e^{t/2}f(e^ty)\,dt.
+\]
+在 $y>0$ 上，这是对数变量中的光滑卷积；原点附近可在积分号下对原来的偶光滑函数求导，仍得到偶光滑延拓且 $f_j(0)=0$。对数导数可转移到光滑核 $\rho_j$ 上，因而每阶对数导数也保持无穷远快速衰减；换回普通导数只增加有限个 $y^{-1}$ 因子。结合原点附近的偶光滑性，得到所有 Schwartz 半范数有限。而
+\[
+ \int_0^\infty f_j(y)dy
+ =\int\rho_j(t)e^{-t/2}\,dt\int_0^\infty f(y)dy=0.
+\]
+所以 $f_j\in\Schwartz_0^{\mathrm{ev}}$。直接换元验证
+\[
+ \mathbf E(e^{t/2}f(e^t\,\cdot))(x)=\mathbf E f(x+t).
+\]
+周期化后得到圆平移的光滑平均。圆平移在 $L^2$ 中强连续，故这些平均趋向 $\Sigma_L\mathbf E f$。所有交换由上一引理的一致几何控制保证。
+\end{proof}
+
+这使有限窗 prolate 双消失源进入精确算术像的闭包，而不要求其不连续的零延拓本身已经属于 Schwartz 空间。
+
+\subsection{字符系数与精确周期判据}
+
+定义
+\[
+ H_\zeta(L)=\overline{\mathcal A_L(\Schwartz_0^{\mathrm{ev}})}^{\,\perp}\subset H_L.
+\]
+称 $\mathcal C_L$ 为 $\zeta$-cycle，当且仅当 $H_\zeta(L)\ne0$。闭包在圆的 $L^2$ 范数中取；这里没有把强 Schwartz 商改成 Hilbert 商。
+
+\begin{theorem}[精确 $\zeta$-cycle 定理]\label{p1b:thm:cycle}
+令 $\tau_n=2\pi n/L$。则
+\begin{equation}\label{p1b:eq:cycle-decomposition}
+ H_\zeta(L)
+ =\overline{\Span}\left\{
+ (-1)^nL^{-1/2}e^{i\tau_nx}:\zeta\left(\tfrac12+i\tau_n\right)=0\right\}.
+\end{equation}
+特别地，$\mathcal C_L$ 是 $\zeta$-cycle 当且仅当存在临界线零点纵坐标 $\gamma\ne0$ 与整数 $n$，满足 $L\gamma=2\pi n$。对每个 $m\in\Z_{\ge1}$，有限覆盖 $\mathcal C_{mL}\to\mathcal C_L$ 将 $H_\zeta(L)$ 等变嵌入 $H_\zeta(mL)$。
+\end{theorem}
+\begin{proof}
+首先核对源像的圆平移不变性。令 $f_t(y)=e^{t/2}f(e^ty)$；它仍为偶 Schwartz 双消失源，且由前一证明 $\mathcal A_Lf_t(x)=\mathcal A_Lf(x+t)$。所以像的闭包及其正交补均为平移不变闭子空间。圆平移的共同本征基是 $e_n(x):=e_{L,n}(x)=(-1)^nL^{-1/2}e^{i\tau_nx}$，每条字符线一维。因此只需判定哪些 $e_n$ 与全部源像正交。
+
+利用周期化级数的绝对收敛，先展开该级数，再将各平移区间上的积分合并，得到
+\[
+ \langle e_n,\mathcal A_Lf\rangle
+ =(-1)^nL^{-1/2}\int_\R\mathbf E f(x)e^{-i\tau_nx}dx.
+\]
+在 Mellin 绝对收敛半平面先逐项积分，再用源的两个消失条件延拓至临界线，给出
+\begin{equation}\label{p1b:eq:character-mellin}
+ \langle e_n,\mathcal A_Lf\rangle
+ =(-1)^nL^{-1/2}\zeta\left(\tfrac12-i\tau_n\right)
+ \int_0^\infty f(y)y^{-1/2-i\tau_n}dy.
+\end{equation}
+具体地，右侧 Mellin 积分在 $\Re s>-2$ 全纯，$s=1$ 处的 $\zeta$ 极点因零积分而消失；左侧则由 Poisson 双端衰减在整个 $s$ 平面延拓，所以恒等式定理允许在 $s=1/2-i\tau_n$ 取值。若该 $\zeta$ 值为零，所有系数都为零，故 $e_n\in H_\zeta(L)$。
+
+反向需要排除源端 Mellin 泛函恒为零的可能。取显式实偶源
+\[
+ f_\circ(y)=\pi y^2(3-2\pi y^2)e^{-\pi y^2}.
+\]
+它在原点消失；由 Gaussian 积分 $\int f_\circ=0$。令 $s=1/2-i\tau_n$，逐项计算得到
+\[
+ \int_0^\infty f_\circ(y)y^{s-1}dy
+ =-\frac14s(s-1)\pi^{-s/2}\Gamma(s/2).
+\]
+对实 $\tau_n$，$s$ 不等于零或一，而 Gamma 函数无零点且在此无极点，故该值非零。因此当 $e_n$ 与全部源像正交时，式~\eqref{p1b:eq:character-mellin} 迫使 $\zeta(1/2-i\tau_n)=0$。$\zeta(\overline s)=\overline{\zeta(s)}$ 将其等价改写为 $\zeta(1/2+i\tau_n)=0$。这证明逐字符判据及正交分解。
+
+圆覆盖的拉回把 $e^{2\pi inx/L}$ 变成 $e^{2\pi i(mn)x/(mL)}$，谱参数不变，所以由刚证的分解得到等变嵌入。拉回若要成为等距映射，需乘 $m^{-1/2}$，因为本稿 Haar 测度的圆总质量等于圆长。
+\end{proof}
+
+该定理给出圆字符与临界线零点之间的精确 Hilbert 空间对应。然而每个圆字符空间是一维的，即使对应 $\zeta$ 零点的解析重数更高，这个普通圆 Hilbert 空间也不自动记录高阶消失。离线零点也没有被本定理排除。强拓扑商、jet 和相应同调构造所保留的信息，需要在其实际拓扑中另外研究。
+
+有限秩模型用于在圆 Dirac 算子中研究零附近的谱；精确周期判据则确定完整求和像何时具有非零正交补。对固定 $L,\Pi$，上述有限秩扰动的高能计数仍为线性，不能产生 $E\log E$ 渐近。下一节采用整线 prolate 实现得到后一尺度。
+
+
+\section{Prolate 的整线实现：奇异边界、Sonin 负谱与平方根模型}\label{p1b:uv-section}
+
+内窗中的集中问题只使用了 prolate 微分表达式的一部分。
+同一表达式在窗外的最高阶系数改变符号，因而其谱不再下有界。
+本节在整条实线上确定实际的自伴定义域，并由此解释负谱所对应的特征向量为何属于 Sonin 空间。
+随后证明带有界余项的负谱两主项计数律。这里的结论是高能计数的联系；
+它没有将某个 prolate 特征值逐项识别为某个 zeta 零点。
+
+\subsection{最大域、内部奇点及边界形式}
+
+固定 $R>0$，置 $p(y)=y^2-R^2$、$k_R^{\mathrm{wave}}=2\pi R$，并写
+\begin{equation}\label{p1b:uv-expression}
+ \mathcal P_R f=(pf')'+(k_R^{\mathrm{wave}})^2y^2f.
+\end{equation}
+它与第\,\ref{p1b:sec:ir}\,节的内窗表达式相同。以 Schwartz 空间
+$\Schwartz(\R)$ 为起始域，记该对称算子的图闭包为
+$\mathcal P_{R,\min}$，其伴随为 $\mathcal P_{R,\max}$。
+本节的最小、最大实现均相对于这一全线起始域定义。
+
+\begin{lemma}\label{p1b:uv-max-domain}
+最大域可以写成
+\[
+ \Dom\mathcal P_{R,\max}
+ =\{f\in L^2(\R):\mathcal P_Rf\in L^2(\R)
+       \text{，等式按分布理解}\}.
+\]
+若 $f$ 属于此域，则 $pf'$ 在每个有界区间上有 $H^1$ 代表，
+特别在 $r_0\in\{-R,R\}$ 的两侧具有同一个极限 $b_{r_0}(f)$。
+还存在有限部 $A_{r_0,-}(f),A_{r_0,+}(f)$，使
+\begin{equation}\label{p1b:uv-finite-asym}
+ f(y)=\frac{b_{r_0}(f)}{p'(r_0)}\log|y-r_0|+A_{r_0,\pm}(f)
+       +O(|y-r_0|^{1/2}),\qquad y\to r_0\pm.
+\end{equation}
+因而内部奇点的独立边界数据是共同通量 $b_{r_0}(f)$ 与有限部跳跃
+$\Delta_{r_0}(f)=A_{r_0,+}(f)-A_{r_0,-}(f)$。
+\end{lemma}
+\begin{proof}
+伴随域的分布刻画由 $\Schwartz$ 的分布对偶定义直接得到。
+若 $h=\mathcal P_Rf$，则
+$(pf')'=h-(k_R^{\mathrm{wave}})^2y^2f\in L^2_{\mathrm{loc}}$。
+若一个分布的导数属于 $L^2_{\mathrm{loc}}$，则该分布与其导数的一个原函数之差为常数，
+故 $pf'\in H^1_{\mathrm{loc}}$。一维 Sobolev 估计给出
+$pf'=b_{r_0}+O(|y-r_0|^{1/2})$。又
+$p(y)=p'(r_0)(y-r_0)+O((y-r_0)^2)$，所以在任一侧
+\[
+ f'(y)=\frac{b_{r_0}}{p'(r_0)(y-r_0)}+O(|y-r_0|^{-1/2})+O(1).
+\]
+扣除对数项后积分即得有限部和余项。
+同一 $H^1$ 代表的连续性保证两侧的 $b_{r_0}$ 相同。
+有限部允许跳跃，因为分布导数中的 $\Delta_{r_0}\delta_0(y-r_0)$
+乘以 $p$ 后为零；它不会产生额外的不属于 $L^2$ 的分布项。
+\end{proof}
+
+为描述无穷远的边界值，先考虑齐次方程
+$\mathcal P_Rf=\nu f$。令 $g(y)=yf(y)$，在 $y>R$ 上有
+\begin{equation}\label{p1b:uv-infty-system}
+ g''+\frac{2R^2}{yp}g'
+ +\left((k_R^{\mathrm{wave}})^2+\frac{(k_R^{\mathrm{wave}})^2R^2-\nu}{p}
+              -\frac{2R^2}{y^2p}\right)g=0.
+\end{equation}
+除常系数项 $(k_R^{\mathrm{wave}})^2$ 外，系数是可积的 $O(y^{-2})$ 扰动。
+将方程写成一阶系统，使用常系数基本矩阵消去振荡项，
+所得系统的系数在无穷远可积。对其 Volterra 积分方程作逐次迭代，并用 Gronwall 不等式控制余项，得到两个解
+\begin{equation}\label{p1b:uv-infty-solutions}
+ \begin{aligned}
+ f_\pm(y)&=y^{-1}e^{\pm i k_R^{\mathrm{wave}}y}(1+O(y^{-1})),\\
+ f_\pm'(y)&=\pm i k_R^{\mathrm{wave}}y^{-1}e^{\pm i k_R^{\mathrm{wave}}y}+O(y^{-2}).
+ \end{aligned}
+\end{equation}
+二者都属于 $L^2(R+1,\infty)$。负无穷远同理。
+对于最大域中的非齐次解，固定一个 $\nu$ 并令
+$h=(\mathcal P_R-\nu)f$，式 \eqref{p1b:uv-infty-system} 的右端增加
+$yh(y)/p(y)$；它在尾部属于 $L^1$，因为 $h\in L^2$ 且 $y/p(y)=O(y^{-1})$。
+同一个积分方程因此给出两端的振荡边界系数。
+
+这些系数的存在和连续性还可以直接从积分方程定量看出。
+令 $Z=(g,g')^t$、
+$A_0=\left(\begin{smallmatrix}0&1\\-(k_R^{\mathrm{wave}})^2&0\end{smallmatrix}\right)$；
+则 $Z'=(A_0+B(y))Z+(0,yh/p)^t$，其中 $B\in L^1(X,\infty)$。
+矩阵 $e^{yA_0}$ 在实轴上有界且逆有界。对 $e^{-yA_0}Z$ 使用
+变常数公式及 Gronwall 不等式，其范数由
+\[
+ C_{\mathrm{est},R,X,\nu}\bigl(|Z(X)|+\|yh/p\|_{L^1(X,\infty)}\bigr)
+ \le C_{\mathrm{est},R,X,\nu}\bigl(|Z(X)|+\|h\|_2\bigr)
+\]
+控制。其导数可积，故该向量有有限极限，即所需的两个振荡系数。
+
+为核对所有边界数据的图范数连续性，取包围一个有限奇点的紧区间 $J$，
+并在同一较大区间内选择避开奇点的紧区间 $K$。
+在 $K$ 的稍大邻域用光滑截断 $\chi_{\mathrm{loc}}$ 乘方程并积分。
+由于 $p$ 在该处符号固定且绝对值有正下界，取实部、用
+$2ab\le\frac12a^2+2b^2$ 吸收交叉项，得到
+\[
+ \|f'\|_{L^2(K)}\le C_{\mathrm{est},R,J,K,\nu}(\|f\|_2+\|h\|_2).
+\]
+再由 $(pf')'=h+(\nu-(k_R^{\mathrm{wave}})^2y^2)f$，可控制 $pf'$ 在 $K$ 上的 $H^1$ 范数。
+取 $K$ 内一个点作为积分起点，并将上式的右端沿 $J$ 积分，便有
+\[
+ \|pf'\|_{H^1(J)}
+ \le C_{\mathrm{est},R,J,K,\nu}(\|f\|_2+\|h\|_2).
+\]
+这给出通量 $b_{r_0}$ 的连续性。有限部则由固定侧点 $y_0$ 的公式
+\[
+ A_{r_0,\pm}(f)=f(y_0)-\frac{b_{r_0}}{p'(r_0)}\log|y_0-r_0|
+ +\int_{y_0}^{r_0\pm}
+ \left(\frac{pf'(s)}{p(s)}-\frac{b_{r_0}}{p'(r_0)(s-r_0)}\right)ds
+\]
+控制：被积函数的绝对值至多
+$C(|b_{r_0}|+\|(pf')'\|_2|s-r_0|^{-1/2})$，可积。
+侧点值 $f(y_0)$ 由上面的局部 $H^1$ 估计控制。
+无穷远的振荡系数则由 $Z(X)$ 的局部估计和前述变常数公式控制。
+因此以下所用的有限部、通量和振荡边界泛函，均在最大域的图范数下连续。
+
+定义 Green 边界形式
+\[
+ \mathfrak b_R(f,g)=\langle f,\mathcal P_{R,\max}g\rangle
+       -\langle\mathcal P_{R,\max}f,g\rangle.
+\]
+分部积分给出
+\begin{equation}\label{p1b:uv-green}
+ \mathfrak b_R(f,g)=
+ [p(\overline f g'-\overline {f'}g)]_{-\infty}^{-R-}
+ +[p(\overline f g'-\overline {f'}g)]_{-R+}^{R-}
+ +[p(\overline f g'-\overline {f'}g)]_{R+}^{\infty}.
+\end{equation}
+有限奇点处对数项相消，贡献为
+\[
+ \overline{b_{r_0}(f)}\Delta_{r_0}(g)
+       -\overline{\Delta_{r_0}(f)}b_{r_0}(g).
+\]
+无穷远的贡献由式 \eqref{p1b:uv-infty-solutions} 的两个振荡系数给出。
+所有这些边界泛函在最大域的图范数下连续。
+
+\begin{proposition}\label{p1b:uv-boundary-dimension}
+商空间
+$\mathfrak E_R^{\mathrm{bd}}=\Dom\mathcal P_{R,\max}/
+\Dom\mathcal P_{R,\min}$
+为八维，Green 形式在其上非退化。最小对称算子的亏指数为
+$n_\pm=\dim\ker(\mathcal P_{R,\max}\mp i)=4$。
+\end{proposition}
+\begin{proof}
+每个内部奇点提供 $(b_{r_0},\Delta_{r_0})$ 两个数据，每个无穷远端点提供两个振荡数据，
+共八个。它们可以独立实现：在有限点用局部截断的常数跳跃和匹配对数函数；
+在尾部用截断的 $y^{-1}e^{i k_R^{\mathrm{wave}}y}$ 和 $y^{-1}e^{-i k_R^{\mathrm{wave}}y}$。
+这些函数均属于最大域，且其余端点的数据为零。
+Green 形式在每一对这样的数据上是非退化的标准二元形式。
+一个最大域向量与整个最大域的 Green 配对为零，当且仅当其全部八个数据为零；
+按伴随的定义，这正是最小域。商的维数因此为八。
+由于微分表达式的系数为实数，复共轭交换两个亏空间，故二者维数相等；维数之和为八，故各为四。
+\end{proof}
+
+\subsection{由两个截断确定的自伴实现}
+
+令 $P_R$ 为 $[-R,R]$ 的乘法投影，
+$Q_R=\Fsrc^{-1}P_R\Fsrc$。
+在 Schwartz 测试函数空间上，直接计算得
+\begin{equation}\label{p1b:uv-F-commute}
+ \Fsrc\mathcal P_R
+       =\mathcal P_R\Fsrc.
+\end{equation}
+例如令 $D_y=(2\pi i)^{-1}\partial_y$，则
+$\mathcal P_R=4\pi^2(D_y(R^2-y^2)D_y+R^2y^2)$；
+Fourier 变换将 $(y,D_y)$ 变成 $(-D_y,y)$，而
+$D_yy^2D_y=yD_y^2y$，从而两边相同。
+分布对偶和图闭包使该关系在最大域与最小域上继续成立。
+
+置
+\[
+ \beta_+(y)=\one_{[-R,R]}(y),\qquad
+ \beta_-(y)=R^{-1}y\one_{[-R,R]}(y).
+\]
+它们在最大域中：分布导数的端点原子乘以 $p$ 后消失，
+剩余项属于 $L^2$。其 Fourier 变换也在最大域中。
+\begin{theorem}\label{p1b:uv-canonical-extension}
+定义
+\begin{equation}\label{p1b:uv-global-domain}
+ \Dom\mathcal P_R^{\mathrm{glob}}
+ =\Dom\mathcal P_{R,\min}
+  +\Span\{\beta_+,\beta_-,
+      \Fsrc\beta_+,\Fsrc\beta_-\},
+\end{equation}
+并令其作用为最大算子的限制。则 $\mathcal P_R^{\mathrm{glob}}$ 自伴，
+与 $\Fsrc,P_R,Q_R$ 交换；这里所说的交换包括以下要求：$\Fsrc,P_R,Q_R$ 均保持 $\Dom\mathcal P_R^{\mathrm{glob}}$，
+并在该域上满足相应的算子等式。
+它是 $\mathcal P_{R,\min}$ 的自伴扩张中同时与 $P_R,Q_R$ 交换的唯一一个。
+\end{theorem}
+\begin{proof}
+先验证式 \eqref{p1b:uv-global-domain} 中四个商向量线性无关。
+取偶光滑截断 $\chi$，使其在 $\pm R$ 邻域为一、远离这些邻域为零，令
+\[
+ \alpha_+=\chi\log|y^2-R^2|,\qquad
+ \alpha_-=R^{-1}y\alpha_+.
+\]
+这些是带对数奇点的最大域向量，不是光滑函数。
+由式 \eqref{p1b:uv-green} 计算
+\[
+ \mathfrak b_R(\beta_\pm,\alpha_\pm)=4R\ne0,
+ \qquad \mathfrak b_R(\beta_\pm,\alpha_\mp)=0.
+\]
+Fourier 变换保持 Green 形式，故
+$\mathfrak b_R(\Fsrc\beta_\pm,
+\Fsrc\alpha_\pm)=4R$。
+另一方面，紧支撑的 $L^1$ 函数 $\alpha_\pm$ 的 Fourier 变换光滑，
+所有有限奇点的通量和跳跃为零，所以
+\[
+ \mathfrak b_R(\beta_\pm,\Fsrc\alpha_\pm)=0,
+ \qquad
+ \mathfrak b_R(\Fsrc\beta_\pm,\alpha_\pm)=0.
+\]
+用这四个配对依次测试一个线性组合，得到其全部系数为零。
+
+四个 $\beta$ 型向量彼此 Green 配对为零。
+对两个紧支向量，结论由通量为零得到；对两个 Fourier 像，由
+Fourier 不变性得到；对混合配对，Fourier 像在有限点光滑，
+而紧支向量的无穷远振荡边界系数均为零，故混合 Green 配对仍为零。
+因此它们张成边界空间中关于 Green 形式的四维极大各向同性子空间。
+自伴扩张的 Green 形式判据便给出自伴性。
+
+Fourier 变换交换两个生成向量族，其平方为反射，故保持该定义域。
+再看 $P_R$。域中任一 $f$ 的两端通量为零；因此
+\[
+ \mathcal P_R(P_Rf)=P_R\mathcal P_Rf
+\]
+在分布意义成立，未产生端点原子。
+$P_Rf$ 的无穷远数据为零，有限点通量也为零，
+其边界商类因而是 $\beta_+,\beta_-$ 的线性组合。
+故 $P_Rf$ 仍在式 \eqref{p1b:uv-global-domain} 中。
+这证明与 $P_R$ 交换，再由 Fourier 不变性得到与 $Q_R$ 交换。
+
+若另一自伴扩张 $T$ 与两个投影交换，则其域包含 $P_R\Schwartz$ 和
+$Q_R\Schwartz$。选择 Schwartz 函数在内窗分别等于 $1$ 和 $y/R$，
+可知 $\beta_\pm\in\Dom T$。
+若 $P_Rh_\pm=\beta_\pm$，则
+$Q_R\Fsrc^{-1}h_\pm
+=\Fsrc^{-1}\beta_\pm
+=\pm\Fsrc\beta_\pm$；
+最后一个符号由宇称给出。故 Fourier 像也在 $\Dom T$ 中。
+故 $T$ 包含所构造的自伴算子。两个自伴算子间不存在真包含，因而相等。
+\end{proof}
+
+在最大域内，上述自伴域也可由边界数据刻画：两个有限奇点的通量均为零；
+将 $f$ 分成偶、奇部分 $f_{\mathrm{ev}},f_{\mathrm{odd}}$，则当 $y\to+\infty$ 时，
+\[
+ \begin{aligned}
+ f_{\mathrm{ev}}(y)
+ &=a_{\mathrm{ev}}(f)\frac{\sin(k_R^{\mathrm{wave}}y)}y+o(y^{-1}),\\
+ f_{\mathrm{odd}}(y)
+ &=a_{\mathrm{odd}}(f)\frac{\cos(k_R^{\mathrm{wave}}y)}y+o(y^{-1}).
+ \end{aligned}
+\]
+这里
+\[
+ \Fsrc\beta_+(y)=\frac{\sin(k_R^{\mathrm{wave}}y)}{\pi y},
+\]
+而 $\Fsrc\beta_-$ 的首项与 $\cos(k_R^{\mathrm{wave}}y)/y$ 成比例。
+各振幅系数允许为零，负无穷远的边界数据由宇称决定。
+这也显示其外窗限制在偶、奇空间中分别是 $L^2(R,\infty)$ 上的
+两个分离边界条件问题。
+
+对一般 $R>0$，记偶 Sonin 空间为
+\[
+ \mathscr S_R
+ :=\{f\in\mathcal H^{\mathrm{ev}}:P_Rf=Q_Rf=0\};
+\]
+其中等式均在 $L^2$ 中理解。$R=1$ 时与第\,\ref{p1a:Sonin}\,节的定义一致。
+
+\begin{proposition}\label{p1b:uv-spectrum-sonin}
+$\mathcal P_R^{\mathrm{glob}}$ 有紧预解式，谱在正、负两侧均无界。
+它的负特征值单重，负特征向量满足
+\[
+ P_Rf=0,\qquad P_R\Fsrc f=0,
+\]
+特别地，其中的偶特征向量属于偶 Sonin 空间 $\mathscr S_R$；
+奇特征向量满足相同的两个消失条件，属于相应的奇宇称双外窗空间。
+\end{proposition}
+\begin{proof}
+内窗和外窗、外窗内的偶和奇分量分别约化该算子。
+每个外窗半线问题的两端均为 limit-circle：有限端点的两支为
+常数和对数，无穷远两支由式 \eqref{p1b:uv-infty-solutions} 给出，
+它们都平方可积。
+取非实谱参数，满足左、右边界条件的解为 $u,v$。
+对应 Green 核在 $x<y$ 为 $u(x)v(y)/W_p(u,v)$，
+其中 $W_p(u,v)=p(y)(u(y)v'(y)-u'(y)v(y))$ 是加权 Wronskian，且为非零常数；
+在 $x>y$ 时交换 $x,y$。此处采用所讨论分离实现减去谱参数的预解式核约定。因为两解在整个半线上均属 $L^2$，该核为 Hilbert--Schmidt。
+内窗的 Green 核同理。有限个紧预解式的直和仍紧。
+
+取支撑于外窗固定紧区间的高频光滑函数，二次型中的
+$-\int p|f'|^2$ 使 Rayleigh 商趋于负无穷。
+再取 $f_T(y)=T^{-1/2}f(y/T)$，其中 $f\in C_c^\infty(1,2)$ 为单位向量。
+导数项保持有界，势项为正的 $T^2$ 量级，故商趋于正无穷。
+这些函数属于最小域，证明两侧无界。
+
+在每个宇称外窗问题中，有限端点的无对数条件将齐次解限制为一条线，
+故特征值单重。偶、奇外窗谱互不相交：若同一个实参数同时满足二者，
+该唯一正则解在无穷远既只能为正弦相位、又只能为余弦相位，
+只能使两个振荡系数都为零；积分方程的唯一性遂给解为零，矛盾。
+
+内窗算子严格为正，因为其型为
+\[
+ \int_{-R}^{R}(R^2-y^2)|f'|^2\,dy
+       +(k_R^{\mathrm{wave}})^2\int_{-R}^{R}y^2|f|^2\,dy,
+\]
+它在非零向量上不可能为零。若 $\mathcal P_R^{\mathrm{glob}}f=\nu f$ 且
+$\nu<0$，则交换关系给出 $\mathcal P_R^{\mathrm{int}}(P_Rf)=\nu P_Rf$。内窗算子严格为正，故 $P_Rf=0$。
+将同一论证用于 $\Fsrc f$，得到第二个消失条件。
+负谱只能来自两条互不相交的单重外窗谱，故在全空间仍单重。
+\end{proof}
+
+负谱的 Sonin 双消失性质直接来自两个投影的约化性和内窗算子的严格正性。
+
+\subsection{Liouville 坐标与负谱的计数}
+
+以下固定 $R>0$，只考虑偶外窗约化空间
+\[
+ H_R:=\{f\in\mathcal H^{\mathrm{ev}}:P_Rf=0\},
+ \qquad
+ \mathcal P_R^{\mathrm{ev,out}}
+ :=\mathcal P_R^{\mathrm{glob}}|_{H_R},
+\]
+其中限制算子的定义域为 $\Dom\mathcal P_R^{\mathrm{glob}}\cap H_R$。
+先用 $f\mapsto\sqrt2f|_{(R,\infty)}$ 将 $H_R$ 酉识别为 $L^2(R,\infty)$，
+并以同一记号表示运输后的自伴算子。再定义 Liouville 酉变换
+\[
+ y=R\cosh t,\qquad
+ (U_{\mathrm{Liouv},R}f)(t)=p(y)^{1/4}f(y),\qquad t>0.
+\]
+因为 $dy=\sqrt p\,dt$，它将 $L^2(R,\infty;dy)$ 酉映到 $L^2(0,\infty;dt)$。
+直接微分给出
+\begin{equation}\label{p1b:uv-liouville}
+ \begin{aligned}
+ U_{\mathrm{Liouv},R}\mathcal P_R^{\mathrm{ev,out}}U_{\mathrm{Liouv},R}^{-1}
+ &=\partial_t^2+V_R(t),\\
+ V_R(t)&=c_R^2\cosh^2t+\frac14\coth^2t-\frac12,
+ \qquad c_R=2\pi R^2.
+ \end{aligned}
+\end{equation}
+右侧取定义域 $U_{\mathrm{Liouv},R}\Dom\mathcal P_R^{\mathrm{ev,out}}$，
+保留上述有限端点条件和无穷远固定相位。
+例如微分表达式 $\nabla=p^{1/4}\partial_yp^{1/4}$ 在光滑紧支测试函数上满足 $U_{\mathrm{Liouv},R}\nabla U_{\mathrm{Liouv},R}^{-1}=\partial_t$，且
+\[
+ \nabla^2=\partial_y p\partial_y+\frac{p''}{4}-\frac{p'^2}{16p}.
+\]
+代入 $p'=2y,p''=2$ 即得到式 \eqref{p1b:uv-liouville}。
+对一般算子域中的零通量向量，有限端点条件给出
+$U_{\mathrm{Liouv},R}f(t)=a_{\mathrm{end}}(f)\sqrt t+O(t^{3/2})$，不含 $\sqrt t\log t$ 项。
+若 $f$ 是齐次谱方程的解，正则奇点展开进一步给出
+$U_{\mathrm{Liouv},R}f(t)=a_{\mathrm{end}}(f)\sqrt t(1+O(t^2))$；下面的相位计数使用的正是这种齐次解。
+
+对 $T>0$，定义按重数的负谱计数
+\[
+ N_R^-(T)
+ :=\Tr\one_{[-T^2,0)}(\mathcal P_R^{\mathrm{ev,out}}).
+\]
+这里 $T$ 是负能量绝对值的平方根；以下渐近始终取 $R$ 固定、$T\to\infty$。
+\begin{theorem}\label{p1b:uv-counting}
+当 $T\to\infty$ 时，
+\begin{equation}\label{p1b:uv-count-law}
+ N_R^-(T)=\frac{T}{\pi}
+       \left(\log\frac{2T}{\pi R^2}-1\right)
+       +O_R(1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+先把谱计数化为一个可控的相位积分。对谱参数 $-T^2$，
+式 \eqref{p1b:uv-liouville} 给出
+\[
+ u''+(K_T^2+g)u=0,
+ \quad K_T=(T^2+c_R^2\cosh^2t)^{1/2},
+ \quad g=\frac1{4\sinh^2t}-\frac14.
+\]
+在 $t=0$ 选取无对数支，并固定其 $\sqrt t$ 系数为一。
+在 $0<t\le T^{-1}$ 上作变量代换 $r=Tt$，并令
+$v(r)=\sqrt T\,u(r/T)$。方程成为
+\[
+ v''+\left(1+\frac1{4r^2}+\eta_T(r)\right)v=0,
+ \qquad \sup_{0<r\le1}|\eta_T(r)|\le C_{\mathrm{est},R}T^{-2}.
+\]
+这个误差界来自 $\coth^2t-t^{-2}$ 在 $[0,1]$ 的有界延拓。
+为完整控制正则支，取
+$v_0(r)=\sqrt rJ_0(r)$、$w_0(r)=\sqrt rY_0(r)$；其 Wronskian 为 $2/\pi$。
+无对数支满足实际的 Volterra 方程
+\[
+ \begin{aligned}
+ v(r)&=v_0(r)-\int_0^rG(r,s)\eta_T(s)v(s)\,ds,\\
+ G(r,s)&=\frac\pi2\bigl(v_0(s)w_0(r)-w_0(s)v_0(r)\bigr).
+ \end{aligned}
+\]
+Bessel 函数在 $0< s\le r\le1$ 的级数给出
+\[
+ |G(r,s)|\le C\sqrt{rs}\bigl(1+\log(r/s)\bigr),\qquad
+ |\partial_rG(r,s)|\le C\sqrt{s/r}\bigl(1+\log(r/s)\bigr).
+\]
+这里的对数仅以 $\log(r/s)$ 出现，是核中两个对数支相减的结果。
+在加权空间
+\[
+ \|v\|_*:=\sup_{0<r\le1}
+       \left(\frac{|v(r)|}{\sqrt r}+\sqrt r|v'(r)|\right)
+\]
+上，该积分算子的范数为 $O_R(T^{-2})$。确实，将两条核估计代入后，
+所需积分均由
+$\int_0^rs(1+\log(r/s))ds\le Cr^2$ 控制。
+充分大 $T$ 时使用收敛 Neumann 级数，得到唯一正则解及
+$\|v-v_0\|_*\le C_{\mathrm{est},R}T^{-2}$。
+又
+$J_0(r)=\pi^{-1}\int_0^\pi\cos(r\sin\alpha)\,d\alpha\ge\cos1>0$
+于 $[0,1]$，故大 $T$ 时 $v(r)>0$。
+因此这一段没有零点，其末端 Pr\"ufer 角可取在一个固定长度区间内，
+而 $\int_0^{T^{-1}}K_Tdt=O_R(1)$。
+这便证明了所需的一致有界端点相位误差。
+
+现在在整个 $[t_0,\infty)$ 上作 Liouville--Green 变换，其中 $t_0=T^{-1}$：
+\[
+ s_T(t)=\int_{t_0}^tK_T(v)\,dv,\qquad
+ w_T(s_T(t))=K_T(t)^{1/2}u(t).
+\]
+以 $s=s_T(t)$ 为变量，直接微分给出
+\[
+ \partial_s^2w_T+(1+r_T^{\mathrm{LG}})w_T=0,
+ \qquad
+ r_T^{\mathrm{LG}}(s_T(t))
+ =\frac g{K_T^2}-\frac{K_T''}{2K_T^3}
+       +\frac{3(K_T')^2}{4K_T^4}.
+\]
+这里有一致的可积扰动估计
+\[
+ \begin{split}
+ \int_0^\infty|r_T^{\mathrm{LG}}(s)|\,ds
+ &\le\int_{t_0}^\infty
+ \left(\frac{|g|}{K_T}+\frac{|K_T''|}{2K_T^2}
+       +\frac{3(K_T')^2}{4K_T^3}\right)dt\\
+ &=O_R(1).
+ \end{split}
+\]
+为核对最后一行，先由 $K_T$ 的表达式得到
+$0\le K_T'\le K_T$、$0\le K_T''\le2K_T$。
+在 $t=\log(2+T)$ 分割积分，并分别使用 $K_T\ge T$ 与
+$K_T\ge c_R\cosh t$，可得
+\[
+ \int_0^\infty K_T^{-1}\,dt
+ =O_R\bigl(T^{-1}\log(2+T)\bigr).
+\]
+这控制了两个导数项。对势项，在 $[t_0,1]$ 上有
+\[
+ \int_{t_0}^1\frac{|g|}{K_T}\,dt
+ \le\frac C{T}\int_{1/T}^1(1+t^{-2})\,dt=O(1),
+\]
+而 $g$ 在 $[1,\infty)$ 上有界，故其余部分也由前一估计控制。
+
+选择连续 Pr\"ufer 角，使
+\[
+ w_T=\mathfrak a_{R,T}\sin\Theta_{R,T},\qquad
+ \partial_sw_T=\mathfrak a_{R,T}\cos\Theta_{R,T},\qquad
+ \mathfrak a_{R,T}>0.
+\]
+由于端点估计给出 $u(t_0)>0$，初始角可唯一取在 $(0,\pi)$ 内，
+并随充分大的 $T$ 连续变化。微分得到
+\[
+ \partial_s\Theta_{R,T}=1+r_T^{\mathrm{LG}}\sin^2\Theta_{R,T},
+ \qquad
+ \partial_s\log\mathfrak a_{R,T}
+ =-r_T^{\mathrm{LG}}\sin\Theta_{R,T}\cos\Theta_{R,T}.
+\]
+因此 $\Theta_{R,T}(s)-s$ 在无穷远有极限，其绝对值为 $O_R(1)$；
+同时 $\mathfrak a_{R,T}(s)$ 收敛到一个严格正数。
+在任意紧 $T$ 区间上，初值和方程系数连续依赖于 $T$，尾积分一致收敛，
+故上述相位极限也随 $T$ 连续。
+这些相位与原解的关系由精确公式
+\[
+ \bigl(w_T,\partial_sw_T\bigr)
+ =K_T^{1/2}\left(u,\frac{u'}{K_T}+\frac{K_T'}{2K_T^2}u\right)
+\]
+给出。
+
+定义收敛积分
+\[
+ J_R(T)=\int_0^\infty\bigl(K_T(t)-c_R\sinh t\bigr)\,dt.
+\]
+无穷远的边界相位以 $c_R\cosh t=k_R^{\mathrm{wave}}y$ 为基准。
+因为
+\[
+ \lim_{b\to\infty}
+ \left(\int_0^bK_T(t)\,dt-c_R\cosh b\right)
+ =J_R(T)-c_R
+\]
+且 $\int_0^{t_0}K_T\,dt=O_R(1)$，上述 Pr\"ufer 极限表明：
+相对于该边界基准的连续实值相位与 $J_R(T)$ 的差为 $O_R(1)$。
+
+下面证明相位关于参数的可微性，并据此建立相位与谱计数之间的联系。
+记 $\mathfrak e=T^2$，以 $u_{\mathfrak e}(t)/\sqrt t\to1$ 规范正则解。
+有限端点的 Frobenius 展开使该解关于 $\mathfrak e$ 局部 $C^1$，并给出
+\[
+ \partial_{\mathfrak e}u_{\mathfrak e}(t)=O(t^{5/2}),\qquad
+ \partial_{\mathfrak e}u_{\mathfrak e}'(t)=O(t^{3/2}),\qquad t\downarrow0,
+\]
+其中估计在紧参数区间上一致。
+在无穷远，将式 \eqref{p1b:uv-infty-system} 中的 $\nu$ 置为 $-\mathfrak e$，
+并用其常系数基本矩阵消去振荡项。所得一阶系统
+$Y'=\widetilde B_{\mathfrak e}(y)Y$ 的矩阵满足
+\[
+ \|\widetilde B_{\mathfrak e}(y)\|
+ +\|\partial_{\mathfrak e}\widetilde B_{\mathfrak e}(y)\|
+ \le C_{\mathrm{est},R,\mathcal I}\,y^{-2}
+\]
+于任意紧参数区间 $\mathfrak e\in\mathcal I$ 和充分大的 $y$。
+对其 Volterra 方程及参数导数使用 Gronwall 不等式，
+得到基本矩阵及其参数导数在无穷远的局部一致极限。
+行列式公式又表明该极限矩阵可逆，故非零解的两个实振荡系数不同时为零。
+它们关于 $\mathfrak e$ 局部 $C^1$，所以在 $[0,\infty)$ 上可选择
+正振幅 $a_R(\mathfrak e)>0$ 和连续展开的实相位 $\delta_R(\mathfrak e)$，
+使二者均局部 $C^1$。
+
+具体地，令 $K_0(t)=c_R\cosh t$，则
+\[
+ \begin{aligned}
+ u_{\mathfrak e}(t)
+ &=a_R(\mathfrak e)K_0(t)^{-1/2}
+   \sin\bigl(c_R\cosh t+\delta_R(\mathfrak e)\bigr)
+   +o\bigl(K_0(t)^{-1/2}\bigr),\\
+ u_{\mathfrak e}'(t)
+ &=a_R(\mathfrak e)K_0(t)^{1/2}
+   \cos\bigl(c_R\cosh t+\delta_R(\mathfrak e)\bigr)
+   +o\bigl(K_0(t)^{1/2}\bigr).
+ \end{aligned}
+\]
+这两个展开在一次参数微分后仍成立，余项在紧参数区间上一致。
+由于 $K_T/K_0\to1$，这里的相位与前述 Pr\"ufer 极限给出的相位在模 $2\pi$ 的意义下相同。
+两种连续实值展开在充分大的 $T$ 区间上只差一个固定的 $2\pi$ 整数倍，故
+\[
+ \delta_R(T^2)=J_R(T)+O_R(1).
+\]
+
+关于 $\mathfrak e$ 微分原方程，Lagrange 恒等式给出
+\[
+ \bigl(u_{\mathfrak e}\partial_{\mathfrak e}u_{\mathfrak e}'
+       -u_{\mathfrak e}'\partial_{\mathfrak e}u_{\mathfrak e}\bigr)'
+ =-u_{\mathfrak e}^2.
+\]
+有限端点的 Wronskian 极限为零；上述可微渐近展开给出其无穷远极限为
+$-a_R(\mathfrak e)^2\delta_R'(\mathfrak e)$。因而
+\[
+ \delta_R'(\mathfrak e)
+ =a_R(\mathfrak e)^{-2}\int_0^\infty u_{\mathfrak e}(t)^2\,dt>0.
+\]
+该积分有限，因为正则解在两端均平方可积。
+偶边界条件恰为 $\delta_R(\mathfrak e)\in\pi\Z$；
+每次穿过这个相位类恰对应一个单重特征值。
+计数区间 $[-T^2,0)$ 对应于 $0<\mathfrak e\le T^2$，所以
+\[
+ N_R^-(T)
+ =\left\lfloor\frac{\delta_R(T^2)}\pi\right\rfloor
+  -\left\lfloor\frac{\delta_R(0)}\pi\right\rfloor.
+\]
+这也处理了排除零特征值及上端点取闭的约定。于是
+\begin{equation}\label{p1b:uv-phase-count}
+ N_R^-(T)=\frac1\pi J_R(T)+O_R(1).
+\end{equation}
+
+最后计算积分的两主项。对 $T>0$ 可在积分下微分，得到
+\[
+ J_R'(T)=\int_0^\infty
+       \frac T{\sqrt{T^2+c_R^2\cosh^2t}}\,dt.
+\]
+置 $v=e^{-t}$、$\epsilon=c_R/(2T)$，则
+\[
+ J_R'(T)=\int_0^1
+ \frac{dv}{\sqrt{v^2+\epsilon^2(1+v^2)^2}}.
+\]
+将它与 $\int_0^1(v^2+\epsilon^2)^{-1/2}dv$
+相减，均值定理给出差的绝对值至多
+\[
+ \frac32\epsilon^2\int_0^1
+       \frac{v^2}{(v^2+\epsilon^2)^{3/2}}\,dv
+ =O(\epsilon^2\log(2+\epsilon^{-1})).
+\]
+比较积分为 $\arsinh(1/\epsilon)$，故
+\[
+ J_R'(T)=\log(4T/c_R)+O_R(T^{-2}\log(2+T)).
+\]
+从一个固定正数积分至 $T$，误差项可积，因而
+\[
+ J_R(T)=T\bigl(\log(4T/c_R)-1\bigr)+O_R(1).
+\]
+代入 $c_R=2\pi R^2$ 和式 \eqref{p1b:uv-phase-count}，即得结论。
+\end{proof}
+
+该证明同时控制了奇异端点、整个尾区间上的可积相位误差和固定无穷远边界条件。
+作为文献对照，\cite[推论~1.2、注~1.4]{TWW26} 给出了相应整线问题的有界余项计数。
+作空间变量除以 $R$ 的酉伸缩并取算子负号后，其势参数为 $\mu=c_R^2$，
+能量参数为 $T^2$，无穷远波数为 $\sqrt\mu$。
+该文的计数同时包含偶、奇两支；这两支的相位类相差 $\pi/2$，
+故其计数之差有界，所得全空间公式与式 \eqref{p1b:uv-count-law} 一致。
+
+\subsection{Darboux 因子化及其闭谱模型}
+
+以下采用上一小节的酉识别，将偶外窗空间 $H_R$ 视为 $L^2(R,\infty)$。
+在该半线上置 $\nabla=p^{1/4}\partial_yp^{1/4}$，取微分方程
+$\mathcal P_Ru=0$ 的一组基本实解 $u_1,u_2$。对 $\omega\notin\R$，
+令 $u_\omega=u_1+\omega u_2$。若 $u_\omega(y_0)=0$，取实部和虚部便迫使
+$u_1(y_0)=u_2(y_0)=0$，与两解的 Wronskian 非零矛盾。因此
+$u_\omega$ 无零点，可以定义 $w_\omega=(\nabla u_\omega)/u_\omega$。
+直接计算得到 Riccati 恒等式
+\[
+ \sqrt p\,w_\omega'+w_\omega^2
+ =-(k_R^{\mathrm{wave}})^2y^2+\frac{p''}{4}-\frac{p'^2}{16p},
+\]
+从而在光滑函数上有微分表达式的因子化
+\begin{equation}\label{p1b:uv-factorization}
+ \mathcal P_R=(\nabla+w_\omega)(\nabla-w_\omega).
+\end{equation}
+下面为这一因子化指定 Hilbert 空间和闭算子定义域。
+
+令
+\[
+ H_R^\times:=H_R\ominus\ker\mathcal P_R^{\mathrm{ev,out}},
+ \qquad
+ \mathcal P_R^\times
+ :=\mathcal P_R^{\mathrm{ev,out}}|_{H_R^\times}.
+\]
+被删去的零特征空间有限维，不影响高能计数。取 $H_R^\times$ 中的实标准正交本征基
+$\{\phi_n\}_{n\ge1}$，使
+\[
+ \mathcal P_R^\times\phi_n=\nu_{n,R}^{\mathrm{out}}\phi_n,
+ \qquad \nu_{n,R}^{\mathrm{out}}\ne0,
+ \qquad |\nu_{n,R}^{\mathrm{out}}|\longrightarrow\infty.
+\]
+对每个 $n$ 选择 $r_n\in\C$，使 $r_n^2=\nu_{n,R}^{\mathrm{out}}$，并置
+\[
+ f_{n,\omega}=(\nabla-w_\omega)\phi_n,
+ \qquad g_{n,\omega}=f_{n,\omega}/r_n.
+\]
+由式 \eqref{p1b:uv-factorization}，$f_{n,\omega}\ne0$，且这些函数线性无关。
+在其代数线性包上指定内积，使 $\{g_{n,\omega}\}$ 为标准正交系；亦即
+\[
+ \left\|\sum_n d_nf_{n,\omega}\right\|_{R,\omega}^2
+ =\sum_n |d_n|^2|\nu_{n,R}^{\mathrm{out}}|
+ \qquad\text{（有限和）}.
+\]
+按此内积完备化得到 $\widetilde H_{R,\omega}$。这一空间的范数由上述谱数据定义，不预先将其等同于 Lebesgue 测度下的函数范数。
+
+\begin{proposition}\label{p1b:uv-dirac-model}
+在 $H_R^\times\oplus\widetilde H_{R,\omega}$ 上定义
+\[
+ \begin{aligned}
+ \mathcal D_{R,\omega}(\phi_n,0)&=r_n(0,g_{n,\omega}),\\
+ \mathcal D_{R,\omega}(0,g_{n,\omega})&=r_n(\phi_n,0),
+ \end{aligned}
+\]
+其定义域由满足
+\[
+ \sum_n |\nu_{n,R}^{\mathrm{out}}|(|a_n|^2+|b_n|^2)<\infty
+\]
+的向量 $\sum_n\bigl(a_n(\phi_n,0)+b_n(0,g_{n,\omega})\bigr)$ 组成。
+则 $\mathcal D_{R,\omega}$ 是闭正规算子，具有紧预解式，且
+\[
+ \begin{aligned}
+ \spec(\mathcal D_{R,\omega})&=\{\pm r_n:n\ge1\},\\
+ \mathcal D_{R,\omega}^{\,2}
+ &=\mathcal P_R^\times\oplus\widetilde{\mathcal P}_{R,\omega}^{\times}.
+ \end{aligned}
+\]
+其中 $\widetilde{\mathcal P}_{R,\omega}^{\times}g_{n,\omega}
+=\nu_{n,R}^{\mathrm{out}}g_{n,\omega}$，其定义域由
+$\sum_n|\nu_{n,R}^{\mathrm{out}}|^2|b_n|^2<\infty$ 给出；
+平方算子的定义域相应由
+\[
+ \sum_n|\nu_{n,R}^{\mathrm{out}}|^2(|a_n|^2+|b_n|^2)<\infty
+\]
+给出。在代数核心
+$\mathscr D_{\mathrm{alg}}=\Span\{(\phi_n,0),(0,g_{n,\omega}):n\ge1\}$ 上，
+$\mathcal D_{R,\omega}$ 的微分表示为
+\[
+ \left.\mathcal D_{R,\omega}\right|_{\mathscr D_{\mathrm{alg}}}
+ =\begin{pmatrix}0&\nabla+w_\omega\\ \nabla-w_\omega&0\end{pmatrix}.
+\]
+\end{proposition}
+\begin{proof}
+在第 $n$ 个二维正交子空间内，算子矩阵为
+$r_n\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$。
+它是正规矩阵，特征值为 $\pm r_n$。这些矩阵的 Hilbert 直和取最大定义域，
+恰得到命题中的加权平方可和条件，因此算子闭且正规。
+平方逐块为 $\nu_{n,R}^{\mathrm{out}}I$，其最大域正是所列的二次权域。
+有限个块的截断在相应图范数下收敛，故 $\mathscr D_{\mathrm{alg}}$ 是算子核心。
+由 $|\nu_{n,R}^{\mathrm{out}}|\to\infty$，对固定
+$z\notin\{\pm r_n:n\ge1\}$，各块预解式的范数趋于零，因而
+$(\mathcal D_{R,\omega}-z)^{-1}$ 紧。
+最后，因式分解给出
+\[
+ (\nabla+w_\omega)f_{n,\omega}
+ =\nu_{n,R}^{\mathrm{out}}\phi_n,
+ \qquad
+ (\nabla+w_\omega)g_{n,\omega}=r_n\phi_n,
+\]
+结合 $(\nabla-w_\omega)\phi_n=r_ng_{n,\omega}$，即得代数核心上的微分矩阵。
+\end{proof}
+
+由于 $\nu_{n,R}^{\mathrm{out}}$ 同时有正有负，这个平方根模型的谱位于
+$\R\cup i\R$，且具有非实的纯虚谱，因此是非自伴的正规算子。
+更换 $\omega$ 改变 Darboux 因子及构造 $\widetilde H_{R,\omega}$ 所用的函数族，
+但不改变上述特征值集合及其重数。
+
+\begin{corollary}\label{p1b:uv-zeta-scale}
+取 $R=\sqrt2$。记 $N_{\mathrm{model}}(E)$ 为 $2\mathcal D_{R,\omega}$
+在正虚谱段 $i(0,E]$ 中按重数计算的特征值数。则当 $E\to\infty$ 时，
+\[
+ N_{\mathrm{model}}(E)
+ =\frac E{2\pi}\left(\log\frac E{2\pi}-1\right)
+ +O(1).
+\]
+\end{corollary}
+\begin{proof}
+每个负特征值 $\nu_{n,R}^{\mathrm{out}}$ 恰给出一个正虚特征值
+$2i\sqrt{-\nu_{n,R}^{\mathrm{out}}}$。由端点约定，
+$N_{\mathrm{model}}(E)=N_{\sqrt2}^-(E/2)$。
+将 $R^2=2$、$T=E/2$ 代入式 \eqref{p1b:uv-count-law} 即得。
+\end{proof}
+
+关于文献中的对数修正，\cite[定理~5.1、式~(33)]{CM22}
+在相同的正虚谱阈值下另写有 $-\log E/(2\pi)$ 项及 $O(1)$ 余项。
+在本文指定的定义域、谱分支和尺度下，上述证明表明，该计数函数与两主项之和的差有界，
+因而该附加无界对数项不能作为同一计数函数的渐近修正。
+是否计入上端点至多使计数相差一，不影响这一结论。
+
+区间集中模态和整线 Sonin 负谱来自同一微分表达式，
+但分别采用不同的自伴定义域及谱参数尺度；平方根模型还指定了第二个 Hilbert 空间。
+下一节讨论循环向量及 Jacobi 表示，以说明这一共同微分表达式的表示论来源。
+
+\section{循环向量、Gamma 谱测度与 Jacobi 统一}\label{p1c:cyclic}
+
+此前的两类 prolate 实现使用同一个微分表达式，却选择不同的空间和边界条件。
+为说明这一共同表达式来自何处，本节先暂时离开边界问题，研究缩放生成元和一个循环向量所确定的代数结构。
+这一结构既能恢复经典 prolate 表达式，也能在有限位集改变后重新构造 \cite{CCM24}。
+重构的对象包括谱测度和正交次数分解；相应微分表达式的自伴实现仍由定义域和边界条件确定。
+
+\subsection{循环对与谱测度}
+
+设 $T$ 是无限维 Hilbert 空间 $\mathcal K$ 上的自伴算子，$g$ 是单位向量，并满足
+\[
+ g\in\bigcap_{j\ge0}\Dom T^j,
+ \qquad \overline{\Span\{T^jg:j\ge0\}}=\mathcal K.
+\]
+称 $(T,g)$ 为\emph{多项式循环对}。这里要求多项式循环，而不只要求有界 Borel 函数的循环性。
+置 $\mathcal F_n(T,g)=\Span\{g,Tg,\ldots,T^ng\}$。
+固定循环对后，将这一过滤简记为 $\mathcal F_n$。
+
+\begin{proposition}\label{p1c:canonical}
+存在唯一概率测度 $\mu$ 及酉同构
+\[
+ V:\mathcal K\longrightarrow L^2(\R,d\mu),\qquad
+ Vg=1,\qquad VTV^{-1}=M_t,
+\]
+其中 $M_t$ 取最大乘法定义域。多项式在 $L^2(\mu)$ 中稠密，且
+$V\mathcal F_n$ 为次数至多 $n$ 的多项式空间。
+将 $1,t,t^2,\ldots$ 按正首项系数正交化，所得 $P_n$ 满足
+\begin{equation}\label{p1c:jacobi-general}
+ tP_n=a_nP_{n+1}+b_nP_n+a_{n-1}P_{n-1},
+ \qquad a_n>0,\quad b_n\in\R,
+\end{equation}
+约定 $a_{-1}=0$。
+\end{proposition}
+\begin{proof}
+令 $\mu(B)=\langle g,\one_B(T)g\rangle$。
+谱定理给出
+\[
+ \langle p(T)g,q(T)g\rangle=\int\overline{p(t)}q(t)\,d\mu(t).
+\]
+因而映射 $p(T)g\mapsto p$ 在稠密子空间上等距。
+其像的闭包是整个 $L^2(\mu)$：由有界函数版本的循环谱定理，像空间可取为 $L^2(\mu)$；
+多项式循环假设恰好说明该谱空间中的多项式稠密。
+该等距映射因此延拓为酉同构。自伴算子由谱投影确定，故它将完整的 $T$ 变为最大乘法算子，
+不只是在多项式上给出形式交织。
+若某个非零多项式 $p$ 满足 $p(T)g=0$，则循环谱测度支撑于 $p$ 的有限根集，
+这会使 $\mathcal K$ 有限维，矛盾。因此各 $\mathcal F_n$ 的维数为 $n+1$。
+
+对 $k\le n-2$，有
+\[
+ \langle P_k,tP_n\rangle=\langle tP_k,P_n\rangle=0,
+\]
+因为 $tP_k$ 的次数不超过 $n-1$。次数又说明 $tP_n$ 只涉及 $P_0,\ldots,P_{n+1}$，
+故只剩式 \eqref{p1c:jacobi-general} 的三项。
+自伴性给出 $b_n$ 为实数及上下副对角的共轭关系；正首项系数使 $a_n>0$。
+最后，谱测度满足 $\int f\,d\mu=\langle g,f(T)g\rangle$，故其唯一性和循环对的酉等价不变量性质均成立。
+\end{proof}
+
+谱模型中的次数算子 $\mathsf N_\mu$ 定义为
+\[
+ \mathsf N_\mu P_n=nP_n,\qquad
+ \Dom\mathsf N_\mu
+ =\left\{\sum_{n\ge0}u_nP_n\in L^2(\mu):
+             \sum_{n\ge0}n^2|u_n|^2<\infty\right\}.
+\]
+在原空间中，令
+\[
+ e_n=V^{-1}P_n,\qquad
+ \mathsf N_{T,g}=V^{-1}\mathsf N_\mu V,
+ \qquad
+ \Dom\mathsf N_{T,g}
+ =V^{-1}\Dom\mathsf N_\mu.
+\]
+于是 $\mathsf N_{T,g}e_n=ne_n$。
+两种模型的算子及其定义域由 $V$ 酉共轭。
+这一构造依赖内积中的正交化，不能只由过滤 $\mathcal F_n$ 的向量空间结构确定。
+
+\begin{proposition}\label{p1c:even-cyclic}
+存在自伴酉算子 $\gamma_{\mathrm{cyc}}$ 满足 $\gamma_{\mathrm{cyc}} g=g$、$\gamma_{\mathrm{cyc}} T\gamma_{\mathrm{cyc}}=-T$，当且仅当
+$\mu(-B)=\mu(B)$。存在时，$\gamma_{\mathrm{cyc}}$ 唯一，且
+$\gamma_{\mathrm{cyc}}e_n=(-1)^ne_n$、$b_n=0$。
+\end{proposition}
+\begin{proof}
+偶测度使 $F(t)\mapsto F(-t)$ 成为谱模型中的酉对合，且将乘法算子变为其负。
+由 $V$ 将它拉回即得到所需 $\gamma_{\mathrm{cyc}}$。
+反之，对任意有界 Borel 函数 $f$，谱演算给
+\[
+ \int f(t)\,d\mu(t)
+ =\langle\gamma_{\mathrm{cyc}} g,f(T)\gamma_{\mathrm{cyc}} g\rangle
+ =\langle g,f(-T)g\rangle
+ =\int f(-t)\,d\mu(t).
+\]
+若 $\gamma_{\mathrm{cyc},1},\gamma_{\mathrm{cyc},2}$ 都满足条件，则 $\gamma_{\mathrm{cyc},1}\gamma_{\mathrm{cyc},2}$ 固定每个 $T^ng$，因稠密性而为恒等算子。
+偶、奇多项式彼此正交，故 Gram--Schmidt 过程不混合宇称，得到 $P_n(-t)=(-1)^nP_n(t)$。
+于是 $b_n=\int t|P_n(t)|^2d\mu(t)=0$。
+\end{proof}
+
+\subsection{次数代数与局部紧的谱三元组}
+
+令 $c_0(\N_0)$ 在 $\mathcal K$ 上通过
+$f\mapsto f(\mathsf N_{T,g})$ 作用，稠密代数取有限支撑序列 $c_c(\N_0)$。
+三元组 $(c_c(\N_0),\mathcal K,T)$ 满足非幺谱三元组的条件：
+对任意 $f\in c_c$，$f(\mathsf N_{T,g})$ 保持 $\Dom T$，
+且 $[T,f(\mathsf N_{T,g})]$ 有唯一有界延拓；
+对 $f\in c_0$，$f(\mathsf N_{T,g})(1+T^2)^{-1/2}$ 紧。
+后一条件是局部紧性，不要求 $T$ 自身具有紧预解式。
+实际上，有限支撑 $f$ 给出有限秩算子；一般 $c_0$ 元素由有限支撑元素在算子范数下逼近，故局部紧性立即成立。
+
+在偶循环对中，式 \eqref{p1c:jacobi-general} 的对角线为零。
+在原空间的正交基 $e_n=V^{-1}P_n$ 中，对 $f\in c_c(\N_0)$ 有
+\begin{equation}\label{p1c:commutator-bound}
+ \sup_n a_n|f(n+1)-f(n)|\le \|[T,f(\mathsf N_{T,g})]\|
+ \le2\sup_n a_n|f(n+1)-f(n)|.
+\end{equation}
+为验证下界，取矩阵元
+$\langle e_{n+1},[T,f(\mathsf N_{T,g})]e_n\rangle=a_n(f(n)-f(n+1))$。
+上界则把非零副对角分为偶边和奇边；每一组是互不相交的 $2\times2$ 块，
+其范数等于该组边权绝对值的上确界，再用三角不等式。
+以点值态 $f\mapsto f(n)$ 定义谱距离
+\[
+ d_T(n,m)=\sup\bigl\{|f(n)-f(m)|:
+ f\in c_c(\N_0,\R),\quad
+ \|[T,f(\mathsf N_{T,g})]\|\le1\bigr\}.
+\]
+由上述交换子估计，
+\[
+ \frac12\sum_{j=n}^{m-1}\frac1{a_j}
+ \le d_T(n,m)\le\sum_{j=n}^{m-1}\frac1{a_j},\qquad n<m.
+\]
+上界来自逐边求和；下界可取在 $n$ 以前恒等于该边长和、在 $[n,m]$ 上按边长递减、
+在 $m$ 以后为零的有限支撑函数，再除以二。
+
+偶分次下 $T^2$ 分别保持偶次、奇次空间。
+令 $\mathcal D_{\mathrm{pol}}=\Span\{e_n:n\ge0\}$。
+这是 $T$ 与 $\mathsf N_{T,g}$ 的共同不变稠密定义域。
+对固定 $\tau\in\R$，$-T^2+\tau\mathsf N_{T,g}$
+在该域上的两个宇称块具有矩阵元
+\begin{align}
+ J^{+}_{n,n}&=-a_{2n-1}^2-a_{2n}^2+2n\tau,
+ &J^{+}_{n,n+1}&=-a_{2n}a_{2n+1},\\
+ J^{-}_{n,n}&=-a_{2n}^2-a_{2n+1}^2+(2n+1)\tau,
+ &J^{-}_{n,n+1}&=-a_{2n+1}a_{2n+2}.
+\end{align}
+再次应用三项递推关系，逐项计算即可得到这些式子。
+这些矩阵给出共同不变域上的对称算子；其自伴实现需另行确定。
+
+\subsection{Gaussian 循环向量的精确谱测度}
+
+以下取 $\mathcal K=\mathcal H^{\mathrm{ev}}=L^2(\R,dy)^{\mathrm{ev}}$，
+使用命题~\ref{p1a:unitary-generator} 中的自伴缩放生成元，并取
+\[
+ \mathbb S=-i(y\partial_y+\tfrac12),\qquad
+ \Dom\mathbb S=W^{-1}H^1(\R),\qquad
+ g(y)=2^{1/4}e^{-\pi y^2}.
+\]
+缩放群为 $(e^{it\mathbb S}f)(y)=e^{t/2}f(e^ty)$。
+先对 $f\in\Schwartz(\R)^{\mathrm{ev}}$ 定义
+\begin{equation}\label{p1c:unitary-mellin}
+ U_\infty f(t)=\frac1{\sqrt\pi}\int_0^\infty f(y)y^{-1/2-it}\,dy.
+\end{equation}
+它等于 $\Flog W$，故按 Plancherel 定理唯一延拓为
+$\mathcal H^{\mathrm{ev}}\to L^2(\R,dt)$ 的酉同构，且
+$U_\infty\mathbb S U_\infty^{-1}=M_t$，其中 $M_t$ 取最大乘法定义域。
+对一般 $L^2$ 向量，式 \eqref{p1c:unitary-mellin} 按这一延拓理解。
+对 $g$ 作变量替换 $v=\pi y^2$，得到
+\begin{equation}\label{p1c:gamma-factor}
+ \begin{aligned}
+ A_\infty(t)&:=U_\infty g(t)
+ =2^{-3/4}\pi^{-3/4+it/2}\Gamma(\tfrac14-\tfrac{it}2),\\
+ d\mu_\infty(t)&=\frac{|\Gamma(1/4+it/2)|^2}{(2\pi)^{3/2}}\,dt.
+ \end{aligned}
+\end{equation}
+这一具有 Gamma 函数模平方密度的概率测度，下文简称 Gamma 谱测度。
+Gamma 函数无零点，故 $A_\infty(t)\ne0$ 于实轴。
+映射 $V_\infty f=U_\infty f/A_\infty$ 是到 $L^2(\mu_\infty)$ 的酉同构。
+
+循环性由 Hermite 函数的完备性直接验证。
+对 $e^{-\pi y^2}p(y^2)$ 作用 $\mathbb S$ 后，多项式因子关于 $y^2$ 的次数增加一，且最高次项的系数非零。
+归纳得到
+\[
+ \Span\{\mathbb S^jg:0\le j\le n\}
+ =\{e^{-\pi y^2}p(y^2):\deg p\le n\}.
+\]
+右侧是前 $n+1$ 个偶 Hermite 函数的线性包，其并在偶 $L^2$ 空间中稠密。
+所以 $(\mathbb S,g)$ 确为多项式循环对。
+
+直接计算特征函数可同时核对谱测度的归一化：
+\begin{align}\label{p1c:characteristic}
+ \int e^{iut}\,d\mu_\infty(t)
+ &=\langle g,e^{iu\mathbb S}g\rangle\notag\\
+ &=\sqrt2 e^{u/2}\int_{\R}
+     e^{-\pi(1+e^{2u})y^2}\,dy
+ =\left(\cosh u\right)^{-1/2}.
+\end{align}
+在 $u=0$ 得总质量为一；二阶导数给 $\int t^2d\mu_\infty=1/2$。
+
+设 $h_n$ 为实值、$L^2$ 归一化的 Hermite 函数，固定
+\[
+ h_n(y)=\frac{2^{1/4}}{\sqrt{2^n n!}}
+ H_n(\sqrt{2\pi}\,y)e^{-\pi y^2},
+ \qquad H_n(v)=(-1)^ne^{v^2}\partial_v^ne^{-v^2}.
+\]
+偶函数的显式展开为
+\[
+ h_{2m}(y)=\sqrt{(2m)!}\sum_{k=0}^m
+ \frac{(-1)^{m-k}2^{-m+3k+1/4}\pi^k y^{2k}}
+ {(2k)!(m-k)!}e^{-\pi y^2}.
+\]
+逐项使用 $\Gamma(z+k)=\Gamma(z)(z)_k$，得到
+\begin{equation}\label{p1c:hermite-polynomial}
+ \frac{U_\infty h_{2m}(t)}{A_\infty(t)}
+ =\sqrt{(2m)!}\sum_{k=0}^m
+ \frac{(-1)^{m-k}2^{-m+3k}(1/4-it/2)_k}{(2k)!(m-k)!}.
+\end{equation}
+右侧确为次数 $m$ 的多项式。
+令 $e_m=i^mh_{2m}$，则 $P_m=V_\infty e_m$ 是实系数的标准正交多项式，且首项系数为正。
+这些谱侧多项式由 Hermite 函数的 Mellin 变换及 Gamma 递推得到，
+与源坐标中的 Hermite 多项式 $H_n$ 是不同的多项式系。
+
+\subsection{缩放、次数和 prolate 表达式}
+
+以 Hermite 展开定义标准自伴谐振子算子
+\[
+ \begin{aligned}
+ H_{\mathrm{osc}}h_n&=2\pi(2n+1)h_n,\\
+ \Dom H_{\mathrm{osc}}
+ &=\left\{\sum_{n\ge0}u_nh_n:
+       \sum_{n\ge0}(2n+1)^2|u_n|^2<\infty\right\}.
+ \end{aligned}
+\]
+它在 Schwartz 空间上的微分表达式为 $-\partial_y^2+4\pi^2y^2$。
+限制到偶子空间后，$H_{\mathrm{osc}}h_{2m}=2\pi(4m+1)h_{2m}$，因此
+Gaussian 循环对的源空间次数算子为
+\[
+ \mathsf N_\infty
+ :=\mathsf N_{\mathbb S,g}
+ =V_\infty^{-1}\mathsf N_{\mu_\infty}V_\infty
+ =\frac{H_{\mathrm{osc}}|_{\mathcal H^{\mathrm{ev}}}}{8\pi}-\frac14,
+\]
+其中两边的定义域均由相应 Hermite 系数的加权平方可和性确定。
+从 $y\partial_y h_{2m}$ 的最高次项，或从升降公式，逐项得到
+\[
+ \mathbb S h_{2m}=i a_mh_{2m+2}-i a_{m-1}h_{2m-2},
+ \qquad a_m=\frac12\sqrt{(2m+1)(2m+2)}.
+\]
+因而在 $e_m=i^mh_{2m}$ 中 $\mathbb S$ 的 Jacobi 副对角为正的 $a_m$。
+其谱距离与
+$\sum_{j=n}^{m-1}(j+1)^{-1}$ 等价，故与
+$|\log(m+1)-\log(n+1)|$ 等价。
+
+在 $\Schwartz(\R)^{\mathrm{ev}}$ 上直接展开
+\[
+ \mathbb S^2=-y^2\partial_y^2-2y\partial_y-\tfrac14
+\]
+给出关键恒等式
+\begin{equation}\label{p1c:prolate-number}
+ \mathcal P_R=-\mathbb S^2+R^2H_{\mathrm{osc}}-\tfrac14
+ =-\mathbb S^2+8\pi R^2\mathsf N_\infty+2\pi R^2-\tfrac14.
+\end{equation}
+这正是先前微分表达式
+$-\partial_y((R^2-y^2)\partial_y)+(2\pi Ry)^2$。
+在 $V_\infty$ 坐标中，它变为
+$-t^2+8\pi R^2\mathsf N_{\mu_\infty}+2\pi R^2-1/4$。
+因此，双截断的微分算子可同时用缩放生成元和由循环向量确定的正交次数算子表示。
+式 \eqref{p1c:prolate-number} 在偶 Schwartz 共同不变测试域上成立；
+有限区间和整线实现的定义域仍分别采用前文指定的边界条件。
+
+例如，$\Fsrc$ 在偶源空间上的 $\pm1$ 本征空间分别由 $h_{4n}$、$h_{4n+2}$ 生成。
+在适当基相位下，prolate 两个 Jacobi 矩阵的副对角和对角分别为
+\begin{align}
+ A_n^+&=\tfrac14\sqrt{(4n+1)(4n+2)(4n+3)(4n+4)},\\
+ B_n^+&=-8n^2-2n-\tfrac34+2\pi R^2(8n+1),\\
+ A_n^-&=\tfrac14\sqrt{(4n+3)(4n+4)(4n+5)(4n+6)},\\
+ B_n^-&=-8n^2-10n-\tfrac{15}4+2\pi R^2(8n+5).
+\end{align}
+这里 $\pm$ 是源 Fourier 分次，不是源函数的反射宇称；本节源函数均为偶函数。
+这些系数由前述 $\mathbb S^2$ 的一般公式代入得到，并保留了零阶常数 $-1/4$。
+
+\subsection{双消失 Hermite 源与完成函数的多项式理想}
+
+循环表示还解释算术求和与完成函数之间的代数联系 \cite{CC21,CCM24}。
+对 $\ell\ge1$ 定义
+\[
+ f_\ell^+=h_{4\ell}-\frac{h_{4\ell}(0)}{h_0(0)}h_0,
+ \qquad
+ f_\ell^-=h_{4\ell+2}-\frac{h_{4\ell+2}(0)}{h_2(0)}h_2.
+\]
+两者分别为源 Fourier 的 $+1$、$-1$ 本征函数，且在原点 $y=0$ 消失。
+因此其积分也消失，即满足 $f(0)=0$ 与 $\int_{\R}f=0$ 两个条件。
+沿用普通 Mellin 变换
+\[
+ M_0f(s)=\int_0^\infty f(y)y^{s-1}\,dy.
+\]
+对任意偶 Hermite 线性组合，该积分先在 $\Re s>0$ 中定义；逐项 Gamma 递推给
+$M_0f(s)=L_\infty(s)B_f(s)$，其中
+$L_\infty(s)=\pi^{-s/2}\Gamma(s/2)$，$B_f$ 是多项式。
+其余 $s$ 值处按这一等式作亚纯延拓。
+对于 $f=f_\ell^\pm$，零积分给 $B_f(1)=0$；源 Fourier 的本征关系和 Mellin 函数方程给
+$B_f(s)=\pm B_f(1-s)$，故 $B_f(0)=0$。
+于是存在多项式 $C_\ell^\pm$ 使
+\[
+ B_{f_\ell^\pm}(s)=s(s-1)C_\ell^\pm(s).
+\]
+这里 Mellin 函数方程可先对 Gaussian 多项式逐项验证：
+Gamma 递推及 $\Fsrc h_{2m}=(-1)^mh_{2m}$ 给出该等式，
+也可由 Schwartz 函数的余弦 Mellin 公式推出。
+
+在绝对收敛的右半平面，求和换序给
+\[
+ \mathcal M(\Ecal f)(z)=\zeta(s)M_0f(s),\qquad s=\tfrac12-iz.
+\]
+双消失条件下的 Poisson 对偶使左侧整延拓。
+结合 $\xiR(s)=\xiR(1-s)$，得到
+\begin{equation}\label{p1c:xi-multiples}
+ \mathcal M(\Ecal f_\ell^\pm)(z)
+ =2C_\ell^\pm(\tfrac12-iz)\,\Xi(z).
+\end{equation}
+最高次项不因低阶 Hermite 校正而改变。
+由式 \eqref{p1c:hermite-polynomial}，$B_{f_\ell^+}$ 的次数为 $2\ell$，
+$B_{f_\ell^-}$ 的次数为 $2\ell+1$；故 $C_\ell^+$、$C_\ell^-$ 的次数分别为 $2\ell-2$、$2\ell-1$。
+它们关于 $s=1/2$ 分别为偶、奇。
+按次数三角消元，$C_\ell^\pm(1/2-iz)$ 的线性包正是全部多项式。
+所以所有 $\Xi$ 的多项式倍数，都来自上述双消失 Hermite 源的有限线性组合。
+
+令 $\mathcal O(\C)$ 取复紧集上一致收敛的 Fr\'echet 拓扑。
+对于 Fr\'echet 空间上的连续线性算子 $A$，本节采用连续可逆性谱
+\[
+ \spec_{\mathrm{cont}}(A)
+ :=\{w\in\C:A-wI\text{ 不具有连续线性双侧逆}\}.
+\]
+
+\begin{theorem}\label{p1c:entire-quotient}
+式 \eqref{p1c:xi-multiples} 右侧函数的闭线性包为闭理想
+$\Xi\mathcal O(\C)$。
+在 Fr\'echet 商
+\[
+ \mathcal Z=\mathcal O(\C)/\Xi\mathcal O(\C)
+\]
+上，乘法诱导的连续算子
+\[
+ \mathsf M_z[F]=[zF]
+\]
+良定义，并满足 $\spec_{\mathrm{cont}}(\mathsf M_z)=\{w\in\C:\Xi(w)=0\}$。
+\end{theorem}
+\begin{proof}
+任意 $H\in\mathcal O(\C)$ 的 Taylor 多项式在复紧集上一致趋于 $H$，
+故 $\Xi H$ 是多项式倍数的极限。
+另一方面，理想 $\Xi\mathcal O(\C)$ 可描述为：在 $\Xi$ 每个 $m$ 重零点 $w$ 处，
+函数满足 $F^{(j)}(w)=0$，$0\le j<m$，即其 $(m-1)$-jet 为零。
+由 Cauchy 公式可知，各阶导数评价都是连续泛函，故这一集合闭。
+满足这些 jet 条件的函数除以 $\Xi$ 后奇点皆可去，确为整函数，故该描述准确。
+
+若 $\Xi(w)\ne0$，函数
+\[
+ B_w(z)=\frac{1-\Xi(z)/\Xi(w)}{z-w}
+\]
+为整函数，且
+$(z-w)B_w(z)+\Xi(z)/\Xi(w)=1$。
+闭理想在乘以任意整函数下不变，故 $\mathsf M_z$ 以及
+$\mathsf M_{B_w}[F]=[B_wF]$ 均良定义且连续。
+上式表明 $\mathsf M_{B_w}$ 是 $\mathsf M_z-wI$ 的连续双侧逆。
+若 $\Xi(w)=0$，点值评价下降为商上的非零连续泛函，
+它消去 $(\mathsf M_z-wI)\mathcal Z$，故 $\mathsf M_z-wI$ 不满射。
+两种情形给出所述谱集。
+\end{proof}
+
+该商同时保留零点重数所对应的 jet 信息。
+这是整函数 Fr\'echet 商上的连续可逆性谱实现；尚未在该商空间上赋予使诱导算子 $\mathsf M_z$ 自伴的正定 Hilbert 内积。
+它实现全部非平凡零点，因而并不先验排除离开实轴的谱参数。
+此处的作用是把算术求和、循环向量和完成函数放在同一严格代数机制中。
+
+\section{有限 Euler 因子与半局部 Sonin 运输}\label{p1c:semilocal}
+
+加入有限位会改变同一函数向量空间上的 Hilbert 内积，
+并相应改变正交投影、正交多项式及其次数算子。
+本节给出这些变化的算子公式，并建立不同有限位集之间的 Sonin 空间同构 \cite{CCM24}。
+
+\subsection{径向空间及两类局部源}
+
+令 $S=\{\infty\}\cup\mathcal P$，其中 $\mathcal P$ 为有限素数集，定义
+\[
+ \A_S=\R\times\prod_{p\in\mathcal P}\Q_p,
+ \qquad
+ \Gamma_S=\{\pm\prod_{p\in\mathcal P}p^{n_p}:n_p\in\Z\},
+ \qquad X_S=\A_S/\Gamma_S.
+\]
+令 $K_S$ 为紧单位群
+$\{\pm1\}\times\prod_{p\in\mathcal P}\Z_p^*$
+在 $X_S$ 的乘法作用中的像；以下取不变部分始终指这个紧群。
+由于 $\prod_{v\in S}|\gamma|_v=1$，模 $|x|_S=\prod_{v\in S}|x_v|_v$ 下降到商。
+在所有坐标均非零的主层，$\Gamma_S$ 的作用有基本域
+\[
+ \mathfrak F_S=(0,\infty)\times\prod_{p\in\mathcal P}\Z_p^*.
+\]
+各有限坐标的加法 Haar 测度 $dy_p$ 取 $\operatorname{vol}(\Z_p)=1$，并令
+\[
+ d\omega_p=(1-p^{-1})^{-1}dy_p\big|_{\Z_p^*}.
+\]
+这是有限位 $p$ 的单位群 $\Z_p^*$ 上的概率 Haar 测度。固定商测度 $d\nu_S$ 为基本域上
+$2\,du\prod_p d\omega_p$ 的像，坐标为零的部分取零测度。
+因而对可积商函数 $h$，
+\[
+ \int_{X_S}h\,d\nu_S
+ =2\int_0^\infty\int_{\prod_p\Z_p^*}
+       h([(u,(z_p)_p)])\prod_p d\omega_p(z_p)\,du.
+\]
+对 $K_S$ 不变的 $L^2$ 等价类 $h$，令 $H_h$ 为满足
+$h([x])=H_h(|x|_S)$ 几乎处处的径向代表；$H_h$ 在 $du$-零集外唯一确定。
+上述测度规范给出 $\|h\|^2=2\int_0^\infty|H_h(u)|^2du$。
+定义
+\[
+ \begin{aligned}
+ w_S:\mathcal K_S:=L^2(X_S,d\nu_S)^{K_S}
+       &\longrightarrow L^2(\R_+,d^*u),\\
+ (w_Sh)(u)&=\sqrt2u^{1/2}H_h(u).
+ \end{aligned}
+\]
+这给出酉同构。在 $S=\{\infty\}$ 时，将商函数识别为实线偶函数，
+得到 $w_\infty f(u)=\sqrt2u^{1/2}f(u)$，与前文规范一致。
+本节的空间运输均作用于这些径向 Hilbert 空间。
+
+在 $\Q_p$ 上记 $B_{p,j}=\one_{\{|y|_p\le p^j\}}$、$e_{p,j}^{\mathrm{shell}}=B_{p,j}-B_{p,j-1}$。
+取导子为 $\Z_p$ 的标准加性字符和上述自对偶 Haar 测度，则
+\begin{equation}\label{p1c:padic-balls}
+ \mathscr F_p B_{p,j}=p^jB_{p,-j},\qquad
+ \sigma_p:=e_{p,0}^{\mathrm{shell}}-p^{-1}e_{p,1}^{\mathrm{shell}},
+ \qquad \mathscr F_p\sigma_p=\sigma_p.
+\end{equation}
+第一式可由字符在球上积分时的消去性质得到；把 $e_{p,j}^{\mathrm{shell}}=B_{p,j}-B_{p,j-1}$ 代入，即得 $\mathscr F_p\sigma_p=\sigma_p$。
+此外 $\sigma_p$ 及其 Fourier 变换均在 $|y|_p<1$ 上为零。
+
+\begin{lemma}\label{p1c:local-sonin}
+满足 $f(u\,\cdot)=f$ 于 $L^2(\Q_p)$（对每个 $u\in\Z_p^*$），且
+\[
+ f(y)=0\quad\text{几乎处处于 }|y|_p<1,
+ \qquad
+ (\mathscr F_pf)(\xi)=0\quad\text{几乎处处于 }|\xi|_p<1
+\]
+的 $L^2(\Q_p)$ 函数构成一维空间 $\C\sigma_p$。
+\end{lemma}
+\begin{proof}
+这样的函数 $f$ 可在 $L^2$ 中写为 $\sum_{j\ge0}c_je_{p,j}^{\mathrm{shell}}$。
+由式 \eqref{p1c:padic-balls}，每个 $\mathscr F_p e_{p,j}^{\mathrm{shell}}$ 支撑于 $|\xi|_p\le p$。
+Fourier 的酉性和支撑条件的闭性说明 $\mathscr F_p f$ 也支撑于该球。
+它又在 $|\xi|_p<1$ 上消失，故
+$\mathscr F_p f=\alpha e_{p,0}^{\mathrm{shell}}+\beta e_{p,1}^{\mathrm{shell}}$。
+再变换一次，要求 $f$ 在 $|y|_p<1$ 消失，得到
+\[
+ \alpha(1-p^{-1})+\beta(p-1)=0,
+ \quad\text{即}\quad \beta=-\alpha/p.
+\]
+所以 $\mathscr F_p f$ 为 $\sigma_p$ 的倍数，再用其 Fourier 变换不变性得到结论。
+这个论证只使用 $L^2$ 收敛，不要求把一般 $L^2$ 壳层级数在原点逐项求值。
+\end{proof}
+
+对 $f\in\Schwartz(\R)^{\mathrm{ev}}$，分别将
+$f\otimes\bigotimes_p\one_{\Z_p}$ 和 $f\otimes\bigotimes_p\sigma_p$
+沿 $\Gamma_S^+=\Gamma_S\cap\Q_{>0}$ 求和，所得商函数记为 $\eta_S f$、$\theta_S f$。
+源的偶性已经处理 $\Gamma_S$ 中的符号，不再把同一项重复计入。
+先对紧支撑光滑偶源计算，再由 Schwartz 衰减取得绝对收敛，得到径向表达式
+\begin{align}\label{p1c:eta-theta-radial}
+ w_S\eta_S f(u)&=\sum_{\mathbf n\ge0}
+      \Bigl(\prod_p p^{-n_p/2}\Bigr)
+      (w_\infty f)\bigl(u\prod_pp^{n_p}\bigr),\\
+ w_S\theta_S f&=\prod_{p\in\mathcal P}(I-p^{-1/2}\mathsf T_{-\log p})(w_\infty f),
+\end{align}
+其中 $\mathsf T_b g(u)=g(e^bu)$。
+它与\SectionRef{p1a:scaling}的对数平移满足
+$\mathcal U\mathsf T_b\mathcal U^{-1}=\mathsf T_{-b}^{\mathrm{log}}$。
+对第一个式子，在基本域的有限单位坐标上，$\one_{\Z_p}(p^{n_p}x_p)$
+恰好要求 $n_p\ge0$；第二个式子则只保留每个素数的 $n_p=0,-1$ 两项。
+
+\subsection{Euler 乘子、对偶性与度量}
+
+令 $U_S=(2\pi)^{-1/2}\mathcal M w_S$。
+它是径向空间到 $L^2(\R,dt)$ 的酉同构，且 $U_\infty$ 与式 \eqref{p1c:unitary-mellin} 一致。
+在 $\mathcal K_S$ 上定义自伴缩放生成元
+\[
+ \mathbb S_S=U_S^{-1}M_tU_S,\qquad
+ \Dom\mathbb S_S
+ =U_S^{-1}\{F\in L^2(\R,dt):tF(t)\in L^2(\R,dt)\}.
+\]
+相应酉缩放作用为 $\vartheta_S(v)=e^{-i(\log v)\mathbb S_S}$。
+对 $g(e^bu)$ 作变量替换得到乘子 $e^{itb}$。
+于是式 \eqref{p1c:eta-theta-radial} 给出
+\begin{equation}\label{p1c:euler-multipliers}
+ U_S\eta_S=m_S(t)U_\infty,
+ \qquad U_S\theta_S=d_S(t)U_\infty,
+\end{equation}
+其中
+\[
+ m_S(t)=\prod_{p\in\mathcal P}(1-p^{-1/2+it})^{-1},\qquad
+ d_S(t)=\prod_{p\in\mathcal P}(1-p^{-1/2-it})=\overline{m_S(t)}^{-1}.
+\]
+每个几何级数均按算子范数收敛，因为 $p^{-1/2}<1$。
+因此两映射都有唯一有界可逆延拓，且
+\begin{equation}\label{p1c:duality}
+ \theta_S^*\eta_S=I,\qquad
+ \theta_S=(\eta_S^{-1})^*,\qquad
+ \langle\theta_Sf,\eta_Sg\rangle=\langle f,g\rangle.
+\end{equation}
+这些恒等式由实轴上的 $\overline{d_S}m_S=1$ 直接得到。
+范数估计为
+\[
+ \prod_p(1+p^{-1/2})^{-1}\|f\|\le\|\eta_Sf\|
+ \le\prod_p(1-p^{-1/2})^{-1}\|f\|,
+\]
+以及
+\[
+ \prod_p(1-p^{-1/2})\|f\|\le\|\theta_Sf\|
+ \le\prod_p(1+p^{-1/2})\|f\|.
+\]
+所有常数仅针对固定有限 $S$。
+谱乘子公式同时给出
+\[
+ \eta_S\Dom\mathbb S=\Dom\mathbb S_S,
+ \qquad
+ \mathbb S_S\eta_Sf=\eta_S\mathbb Sf
+ \quad(f\in\Dom\mathbb S),
+\]
+因为 $m_S$ 及其逆有界并与乘法算子 $M_t$ 交换。
+$\theta_S$ 满足相同的定义域交织；各阶幂与酉缩放群也相应交织。
+
+商上的 Fourier 变换可以先在求和源上定义，并核验它确实与代表无关。
+令 $(\operatorname{Sum}_S\Phi)([x])=\sum_{\gamma\in\Gamma_S^+}\Phi(\gamma x)$，其中源为有限个张量积的线性组合；
+每个张量积由实偶 Schwartz 函数和有限坐标上的径向局部常值紧支函数组成。
+在基本域上展开内积，再利用其中一个求和将积分区域展开为整个 $\A_S$，得到
+\[
+ \langle\operatorname{Sum}_S\Phi,\operatorname{Sum}_S\Psi\rangle
+ =C_S\sum_{\gamma\in\Gamma_S^+}\langle\Phi,\Psi(\gamma\,\cdot)\rangle_{L^2(\A_S)},
+ \qquad C_S=\prod_{p\in\mathcal P}(1-p^{-1})^{-1}.
+\]
+常数 $C_S$ 来自 $d\omega_p=(1-p^{-1})^{-1}dy_p|_{\Z_p^*}$。
+基本域测度中的实因子 $2$ 与偶源在整个实轴上的积分相配，故展开后的常数正是上述 $C_S$。
+对上述源，局部球的交叠体积与实 Schwartz 衰减使右侧绝对收敛。
+例如有限坐标均取 $\one_{\Z_p}$ 时，设
+$A=\sum_{n_p>0}n_p\log p$、$B=\sum_{n_p<0}|n_p|\log p$，
+相应积分的绝对值至多 $C e^{-\max(A,B)}\le C e^{-(A+B)/2}$，可按各素数的几何级数求和；
+一般局部球只平移这些指标并改变常数。
+此处的源张量 Fourier 记为
+$\mathscr F_{\A_S}=\Fsrc\otimes\bigotimes_p\mathscr F_p$。
+因 $\prod_{v\in S}|\gamma|_v=1$，它把
+$\Psi(\gamma\,\cdot)$ 变为 $(\mathscr F_{\A_S}\Psi)(\gamma^{-1}\,\cdot)$。
+对源施加上述 Fourier 变换后，由 Plancherel 定理及 $(\Gamma_S^+)^{-1}=\Gamma_S^+$ 可知，右侧保持不变。
+所以 $\operatorname{Sum}_S\Phi\mapsto\operatorname{Sum}_S\mathscr F_{\A_S}\Phi$ 与代表无关，并延拓为酉变换；
+其平方来自 $x\mapsto-x$，在此商上为恒等。
+记其在径向空间 $\mathcal K_S$ 上的酉延拓为 $\mathscr F_S$。
+
+有限坐标 Fourier 变换固定上述两类局部源，因而在稠密源空间上有
+\begin{equation}\label{p1c:fourier-intertwine}
+ \mathscr F_S\eta_S=\eta_S\Fsrc,\qquad
+ \mathscr F_S\theta_S=\theta_S\Fsrc.
+\end{equation}
+在径向谱坐标中，这些交织还给出商 Fourier 的具体酉相位。
+由偶循环分次，
+\[
+ U_\infty\Fsrc f(t)
+ =\frac{A_\infty(t)}{A_\infty(-t)}U_\infty f(-t).
+\]
+将其代入第一式 \eqref{p1c:fourier-intertwine}，得到
+\[
+ U_S\mathscr F_Sh(t)
+ =\frac{m_S(t)A_\infty(t)}{m_S(-t)A_\infty(-t)}U_Sh(-t).
+\]
+乘子的模为一，且连续进行两次反射时相应乘子的乘积为一，因此上述带反射的变换是酉对合。
+第二式也成立，因为 $d_S(t)/d_S(-t)=m_S(t)/m_S(-t)$。
+
+半局部 Gaussian 向量 $\eta_Sg$ 不必是单位向量。
+若要使用概率谱测度，必须置
+\[
+ Z_S=\int|m_S(t)|^2d\mu_\infty(t),\qquad
+ g_S=Z_S^{-1/2}\eta_Sg,
+ \qquad d\mu_S=Z_S^{-1}|m_S|^2d\mu_\infty.
+\]
+由 $\eta_S$ 的可逆性及其与缩放的交织，$(\mathbb S_S,g_S)$ 是多项式循环对。
+按\SectionRef{p1c:cyclic}的构造定义其源空间次数算子
+$\mathsf N_S:=\mathsf N_{\mathbb S_S,g_S}$。
+次数过滤满足
+$\mathcal F_n(\mathbb S_S,g_S)=\eta_S\mathcal F_n(\mathbb S,g)$，
+但正交化使用 $\mu_S$，故在循环多项式域上一般不成立
+$\mathsf N_S\eta_S=\eta_S\mathsf N_\infty$。
+对固定 $\tau\in\R$，$-\mathbb S_S^2+\tau\mathsf N_S$
+在该共同不变域上定义了对称表达式；其自伴实现仍需指定完整定义域。
+
+\subsection{Sonin 运输的满射证明}
+
+在源偶空间中记 $P_R$ 为内窗投影，并令 $\mathscr S_R=\ker P_R\cap\ker Q_R$。
+半局部模内窗投影定义为
+\[
+ (P_{R,S}h)([x])=\one_{\{|x|_S\le R\}}h([x]),
+ \qquad
+ w_SP_{R,S}w_S^{-1}=M_{\one_{(0,R]}}.
+\]
+再定义
+\[
+ Q_{R,S}=\mathscr F_S^{-1}P_{R,S}\mathscr F_S,
+ \qquad
+ \mathscr S_{R,S}=\ker P_{R,S}\cap\ker Q_{R,S}.
+\]
+这就是半局部模内窗和频内窗同时消失的径向 Sonin 空间。
+由第一类局部源的支撑，
+\[
+ \eta_S\Ran P_R\subset\Ran P_{R,S}.
+\]
+确实，若 $f$ 支撑于 $|y|\le R$，而商点的模 $|x|_S>R$，
+则在任何对求和有贡献的代表上，有限坐标模均不大于一，实坐标模必大于 $R$，该项为零。
+再用式 \eqref{p1c:fourier-intertwine}，得到频内窗的相同包含。
+
+对于第二类局部源，若总模小于 $R$，则或者某个有限坐标模小于一，使 $\sigma_p$ 消失，
+或者实坐标模小于 $R$，使 $f$ 消失；对 Fourier 变换也一样。
+所以
+\[
+ \theta_S\mathscr S_R\subset\mathscr S_{R,S}.
+\]
+
+\begin{theorem}\label{p1c:sonin-stability}
+对每个有限 $S$ 和 $R>0$，
+\[
+ \theta_S:\mathscr S_R\longrightarrow\mathscr S_{R,S}
+\]
+是有界可逆的拓扑同构。
+\end{theorem}
+\begin{proof}
+只需证明满射。给定 $h\in\mathscr S_{R,S}$，令 $f=\theta_S^{-1}h$。
+对任意源内窗向量 $v\in\Ran P_R$，由对偶性及内窗包含得
+\[
+ \langle f,v\rangle=\langle\theta_Sf,\eta_Sv\rangle
+ =\langle h,\eta_Sv\rangle=0.
+\]
+对任意频内窗向量同理，使用 Fourier 交织即得相同结论。
+因此 $f$ 与两个内窗都正交，属于 $\mathscr S_R$。
+有界逆直接继承自整个径向空间上的逆。
+\end{proof}
+
+特别地，$\eta_S$ 和 $\theta_S$ 在此承担不同作用：前者运输内窗测试向量，后者运输双外窗空间，
+两者通过式 \eqref{p1c:duality} 配对。这是满射论证的实质。
+
+若 $j:\mathscr S_R\hookrightarrow\mathcal H^{\mathrm{ev}}$ 为包含，$M_S=\theta_S^*\theta_S$，
+则半局部 Hilbert 内积下的正交投影拉回后为
+\begin{equation}\label{p1c:metric-projection}
+ \theta_S^{-1}P_{\mathscr S_{R,S}}\theta_S
+ =j(j^*M_Sj)^{-1}j^*M_S.
+\end{equation}
+为证该式，注意右侧算子的像包含于 $j\mathscr S_R$；对任意 $x$，$x$ 与该算子作用于 $x$ 所得向量之差，在 $M_S$ 内积下与该空间正交：
+对 $v\in\mathscr S_R$，代入便有
+$\langle jv,M_S(x-j(j^*M_Sj)^{-1}j^*M_Sx)\rangle=0$。
+严格正下界保证压缩度量 $j^*M_Sj$ 可逆。
+因此 $\theta_S^{-1}P_{\mathscr S_{R,S}}\theta_S$ 是 $M_S$ 内积下的正交投影。
+一般不能将它替换为原内积下的 $P_{\mathscr S_R}=jj^*$。
+
+\subsection{整函数向量空间与有限位依赖的 de Branges 范数}
+
+为使拓扑和解析延拓均明确，先对 $f\in\mathscr S_R$ 定义
+\[
+ \mathcal M_{\mathrm{comp},R}f(s)=L_\infty(s)\int_R^\infty f(y)y^{-s}\,dy,
+ \qquad \Re s>\tfrac12.
+\]
+积分在该半平面局部一致收敛，因为
+\[
+ \left|\int_R^\infty f(y)y^{-s}dy\right|
+ \le\frac{\|f\|_{L^2(\R)}}{\sqrt2}
+ \left(\frac{R^{1-2\Re s}}{2\Re s-1}\right)^{1/2}.
+\]
+余弦 Fourier 的 Mellin 恒等式给出临界线上的 $L^2_{\mathrm{loc}}$ 边界关系
+\begin{equation}\label{p1c:completed-functional}
+ \mathcal M_{\mathrm{comp},R}f(s)=\mathcal M_{\mathrm{comp},R}(\Fsrc f)(1-s).
+\end{equation}
+验证时先在平滑衰减函数上对余弦核积分；系数等式
+\[
+ 2\Gamma(s)(2\pi)^{-s}\cos(\pi s/2)
+ =\frac{L_\infty(s)}{L_\infty(1-s)}
+\]
+由 Gamma 反射及倍角公式得到。
+再用 Mellin Plancherel 将等式延拓到偶 $L^2$ 的临界边界值。
+因 $f$ 和 $\Fsrc f$ 都有同一内空窗，右侧在 $\Re s<1/2$ 全纯。
+两半平面的边界值相等，故它们拼接为整函数。
+这里可直接使用如下局部拼接事实：两侧全纯函数若有相等的 $L^2_{\mathrm{loc}}$ 边界值，
+且在距边界为 $\epsilon$ 的平行线上局部 $L^2$ 范数有界，便由矩形轮廓积分和 Cauchy--Schwarz，
+令 $\epsilon\downarrow0$，得到跨界的 Morera 条件。
+在本情形，上述 Mellin Plancherel 给出所需有界性；Gamma 因子在任意有限边界段上光滑且有界。
+左右半平面的 Gamma 因子没有极点，故拼接后没有剩余奇点。
+
+利用上述整函数延拓，在谱变量中定义
+\[
+ G_f(z)=\pi^{-1/2}\mathcal M_{\mathrm{comp},R}f(\tfrac12+iz),\qquad z\in\C.
+\]
+在实轴上，Mellin Plancherel 给出几乎处处的边界值恒等式
+$G_f(t)=L_\infty(1/2+it)U_\infty f(t)$。
+将映射 $f\mapsto G_f$ 的像记为 $\mathfrak B_R$，赋以
+\[
+ \|G_f\|_{R,\mathrm{arch}}^2=
+ \int_{\R}\frac{|G_f(t)|^2}{|L_\infty(1/2+it)|^2}\,dt=\|f\|^2.
+\]
+Fourier 唯一性使该范数确定，且像因 $\mathscr S_R$ 闭而完备。
+
+\begin{proposition}\label{p1c:debranges}
+$\mathfrak B_R$ 的每点评价连续，$G\mapsto G^\#(z)=\overline{G(\bar z)}$ 为反线性等距，
+且若 $G(w)=0$、$\Im w\ne0$，则
+\[
+ G(z)\frac{z-\bar w}{z-w}\in\mathfrak B_R,
+ \qquad
+ \left\|G(z)\frac{z-\bar w}{z-w}\right\|_{R,\mathrm{arch}}=\|G\|_{R,\mathrm{arch}}.
+\]
+因而 $\mathfrak B_R$ 是以实谱轴为对称轴的 de Branges 空间。
+\end{proposition}
+\begin{proof}
+右、左半平面的 Cauchy--Schwarz 界分别用 $f$、$\Fsrc f$ 控制点值。
+对临界线上的点，围以一个小矩形，用 Cauchy 公式；水平边上可能出现的界
+$|\Re s-1/2|^{-1/2}$ 可积，竖边则远离临界线。
+由此得到每个固定点的 $|G_f(z)|\le C_{\mathrm{est},R,z}\|f\|$。
+式 \eqref{p1c:completed-functional} 说明反线性映射对应源上的
+$f\mapsto\overline{\Fsrc f}$，故保持 Sonin 条件及范数。
+
+最后证明零点翻转所得的函数仍属于该空间，而不只是证明实轴上的模不变。
+用完成变量 $s$，设 $s_w=1/2+iw$、$s_w^\flat=1-\overline{s_w}$。
+在正半轴的偶源模型中令 $A_{\mathrm{dil}}=y\partial_y+1$，取闭实现
+$\Dom A_{\mathrm{dil}}=W^{-1}H^1(\R)$；在酉对数坐标中它等于 $\partial_x+1/2$。
+其谱为 $\spec(A_{\mathrm{dil}})=1/2+i\R$。
+由于 $\Im w\ne0$，有 $\Re s_w\ne1/2$，故
+$R_{s_w}^{\mathrm{dil}}=(A_{\mathrm{dil}}-s_w)^{-1}$ 有界。
+定义
+\[
+ f_1=f+(s_w-s_w^\flat)R_{s_w}^{\mathrm{dil}} f.
+\]
+在 $\Re s=1/2$ 的 Mellin $L^2$ 边界值意义下，
+\[
+ M_0f_1(1-s)=\frac{s-s_w^\flat}{s-s_w}M_0f(1-s).
+\]
+令 $F=Wf$，并记对数坐标中的逆为
+$\widetilde R_{s_w}=WR_{s_w}^{\mathrm{dil}}W^{-1}$。
+若 $\Re s_w<1/2$，则
+\[
+ \widetilde R_{s_w}F(x)=\int_{-\infty}^xe^{(s_w-1/2)(x-v)}F(v)\,dv,
+\]
+故保持左空窗。若 $\Re s_w>1/2$，则
+\[
+ \widetilde R_{s_w}F(x)=-\int_x^\infty e^{(s_w-1/2)(x-v)}F(v)\,dv.
+\]
+在空窗内，右侧为常数乘 $e^{(s_w-1/2)x}$；该常数正比于
+$\int_R^\infty f(y)y^{-s_w}dy$，因 $\mathcal M_{\mathrm{comp},R}f(s_w)=0$ 而为零。
+所以两种情形都保持源空窗。
+
+源 Fourier 满足 $\Fsrc A_{\mathrm{dil}}\Fsrc^{-1}=1-A_{\mathrm{dil}}$。
+因此其对偶空窗按相同论证处理：当需要消去一个尾常数时，
+式 \eqref{p1c:completed-functional} 将该常数的消失转为同一个零点条件。
+于是 $f_1\in\mathscr S_R$。
+在 $\Re s=1/2$ 上，$(s-s_w^\flat)/(s-s_w)$ 的模为一；Mellin Plancherel 给 $\|f_1\|=\|f\|$。
+完成变量转回 $z$ 后正是所述零点翻转。
+\end{proof}
+
+对半局部空间定义临界轴上的变换
+\[
+ G_{S,h}(t)=\ell_S(t)U_Sh(t),\qquad
+ \ell_S(t)=L_\infty(\tfrac12+it)\prod_{p\in\mathcal P}(1-p^{-1/2-it})^{-1}.
+\]
+式 \eqref{p1c:euler-multipliers} 给出
+$G_{S,\theta_Sf}(t)=G_f(t)$，在实轴上几乎处处成立。
+由 Sonin 满射定理，每个 $h\in\mathscr S_{R,S}$ 唯一写为 $h=\theta_Sf$；
+因而 $G_{S,h}$ 的边界值唯一延拓为 $G_f$，所有半局部 Sonin 向量对应完全相同的整函数集合 $\mathfrak B_R$。
+$\ell_S$ 在此仅表示实轴上的完成乘子；它不是预先选定的 Hermite--Biehler 整函数表示。
+改变的是范数
+\begin{equation}\label{p1c:entire-metric}
+ \|G\|_{R,S}^2=\int_{\R}\frac{|G(t)|^2}{|\ell_S(t)|^2}\,dt.
+\end{equation}
+其与阿基米德范数的比较为
+\[
+ \prod_p(1-p^{-1/2})^2\|G\|_{R,\mathrm{arch}}^2
+ \le\|G\|_{R,S}^2\le
+ \prod_p(1+p^{-1/2})^2\|G\|_{R,\mathrm{arch}}^2.
+\]
+评价连续性由范数等价保持；权重为实轴上的偶函数，故反射保持范数；
+零点翻转所乘的因子在实轴上的模为一，故该变换也保持式 \eqref{p1c:entire-metric} 所定义的范数。
+因此这些是同一整函数向量空间上的不同 de Branges Hilbert 度量。
+空间稳定不意味着最低本征方向或正交次数保持。
+
+\section{Metaplectic 规范与 Jacobi 表示的实际刚性}\label{p1c:metaplectic}
+
+\SectionRef{p1c:cyclic}的次数构造对任意偶循环对都成立。
+经典 Gaussian 对还具有额外的 $\mathfrak{sl}_2$ 结构。
+精确比较这两个层次，必须同时固定 Lie 代数的尺度和最低权；
+只有对易关系而不固定最低权，不能唯一选出 Gaussian 谱测度。
+以下在共同不变稠密定义域上比较循环对与 metaplectic 微分表示 \cite{CCM24}，
+并分别说明 Lie 代数关系、自伴闭包和酉等价的含义。
+
+\subsection{微分表示与共同不变定义域}
+
+取实 Lie 代数 $\mathfrak g=\mathfrak{sl}_2(\R)$ 的基 $h,e_+,e_-$ 满足
+\[
+ [h,e_+]=2e_+,\qquad[h,e_-]=-2e_-,\qquad[e_+,e_-]=h.
+\]
+标准 metaplectic 表示的微分形式在共同不变稠密定义域 $\Schwartz(\R)$ 上为
+\begin{equation}\label{p1c:metaplectic-differential}
+ \rho_{\mathrm{mp}}(h)=y\partial_y+\tfrac12,
+ \quad\rho_{\mathrm{mp}}(e_+)=i\pi y^2,
+ \quad\rho_{\mathrm{mp}}(e_-)=\frac{i}{4\pi}\partial_y^2.
+\end{equation}
+直接计算
+$[y\partial_y,y^2]=2y^2$、$[y\partial_y,\partial_y^2]=-2\partial_y^2$、
+$[y^2,\partial_y^2]=-4y\partial_y-2$，即可逐项验证上述三关系。
+将 $\rho_{\mathrm{mp}}$ 复线性延拓到 $\mathfrak g_{\C}$，并令
+$k=i(e_--e_+)$。其像在 Schwartz 域上是对称算子，且
+\[
+ \rho_{\mathrm{mp}}(k)=\left.\frac{H_{\mathrm{osc}}}{4\pi}\right|_{\Schwartz(\R)},
+ \qquad
+ \overline{\rho_{\mathrm{mp}}(k)}=\frac{H_{\mathrm{osc}}}{4\pi}.
+\]
+这里 $H_{\mathrm{osc}}$ 是\SectionRef{p1c:cyclic}按 Hermite 展开定义的自伴谐振子。
+有限 Hermite 和在其图范数中稠密，故 $\rho_{\mathrm{mp}}(k)$ 本质自伴。
+限制到偶子空间后，其自伴闭包为 $2\mathsf N_\infty+1/2$。
+在偶 Schwartz 共同不变测试域上，$\rho_{\mathrm{mp}}(h)=i\mathbb S$，并且
+\[
+ \mathcal P_R=\rho_{\mathrm{mp}}(h)^2+4\pi R^2\rho_{\mathrm{mp}}(k)-\tfrac14.
+\]
+这把 prolate 微分表达式写为包络代数中一个指定元素的像。
+该恒等式不替代整线自伴实现所需的边界条件。
+
+Casimir 元
+$\Omega_{\mathfrak g}=h^2+2(e_+e_-+e_-e_+)$ 的微分像为 $-3/4$。
+例如，在上述共同不变域上展开 $y^2\partial_y^2$ 和 $\partial_y^2y^2$，
+后者等于 $y^2\partial_y^2+4y\partial_y+2$；相加后与
+$(y\partial_y+1/2)^2$ 的二阶、一阶项恰好相消，只剩 $-3/4$。
+偶、奇 Hermite 子空间的最低 $k$ 权分别为 $1/2$、$3/2$。
+
+\subsection{一般 Jacobi Ansatz 与尺度条件}
+
+在 $\ell^2(\N_0)$ 中以 $e_n$ 表示标准正交基，并置
+$\mathcal D_{\mathrm{fin}}=c_c(\N_0)$。定义自伴次数算子
+\[
+ \mathsf N e_n=ne_n,\qquad
+ \Dom\mathsf N=
+ \left\{v=(v_n):\sum_{n\ge0}n^2|v_n|^2<\infty\right\}.
+\]
+令 $J_{\mathrm{fin}}$ 是定义域恰为 $\mathcal D_{\mathrm{fin}}$ 的对称 Jacobi 算子，
+\[
+ J_{\mathrm{fin}}e_n=a_ne_{n+1}+a_{n-1}e_{n-1},
+ \qquad a_n>0,\qquad a_{-1}=0.
+\]
+这里的 $J_{\mathrm{fin}}$ 表示缩放生成元本身的 Jacobi 模型，
+不同于\SectionRef{p1c:cyclic}中二次 prolate 表达式的宇称块 $J^\pm$。
+$\mathcal D_{\mathrm{fin}}$ 是以下代数运算的共同不变稠密定义域。
+记 $K_{J,N}=[J_{\mathrm{fin}},\mathsf N]$，逐个基向量计算给
+\begin{equation}\label{p1c:double-commutator}
+ [[J_{\mathrm{fin}},\mathsf N],\mathsf N]=J_{\mathrm{fin}},\qquad
+ [J_{\mathrm{fin}},[J_{\mathrm{fin}},\mathsf N]]e_n
+ =2(a_{n-1}^2-a_n^2)e_n.
+\end{equation}
+第一式来自相邻次数差的平方为一；第二式中 $e_{n\pm2}$ 系数抵消，对角项如所示。
+
+尝试指定 $\sigma(h)=iJ_{\mathrm{fin}}$、
+$\sigma(k)=\tau(\mathsf N+c_{\mathrm{lw}})$，其中 $\tau,c_{\mathrm{lw}}\in\R$；
+第一式与 $\rho_{\mathrm{mp}}(h)=i\mathbb S$ 的微分规范一致。
+由复化 Lie 代数中的恒等式
+\[
+ e_+=\frac i2\left(k+\tfrac12[h,k]\right),\qquad
+ e_-=\frac i2\left(-k+\tfrac12[h,k]\right)
+\]
+必须有
+\begin{equation}\label{p1c:ansatz-generators}
+ \sigma(e_+)=\frac{i\tau}2(\mathsf N+c_{\mathrm{lw}})-\frac\tau4 K_{J,N},
+ \qquad
+ \sigma(e_-)=-\frac{i\tau}2(\mathsf N+c_{\mathrm{lw}})-\frac\tau4 K_{J,N}.
+\end{equation}
+直接用 $[\mathsf N,K_{J,N}]=-J_{\mathrm{fin}}$ 得
+\[
+ [\sigma(e_+),\sigma(e_-)]=\frac{\tau^2}{4}\sigma(h).
+\]
+所以非平凡表示必须满足 $\tau^2=4$；选正最低权方向时取 $\tau=2$。
+次数算子不能不经缩放就与这个 Lie 基的 $k$ 等同。
+
+\begin{theorem}[指定 Jacobi Ansatz 的参数分类]\label{p1c:correct-rigidity}
+在 $\mathcal D_{\mathrm{fin}}$ 上指定
+\[
+ \begin{aligned}
+ \sigma(h)&=iJ_{\mathrm{fin}}, &\sigma(k)&=2(\mathsf N+c_{\mathrm{lw}}),\\
+ \sigma(e_+)&=i(\mathsf N+c_{\mathrm{lw}})-\tfrac12K_{J,N}, &
+ \sigma(e_-)&=-i(\mathsf N+c_{\mathrm{lw}})-\tfrac12K_{J,N}.
+ \end{aligned}
+\]
+这些算子满足全部 $\mathfrak{sl}_2$ 对易关系，当且仅当
+\begin{equation}\label{p1c:family-coefficients}
+ a_n^2=(n+1)(n+2c_{\mathrm{lw}}),\qquad c_{\mathrm{lw}}>0.
+\end{equation}
+Casimir 的像为 $4c_{\mathrm{lw}}(c_{\mathrm{lw}}-1)I$。
+若另外固定 $a_0^2=1/2$，则唯一得到 $c_{\mathrm{lw}}=1/4$；
+此时 $J_{\mathrm{fin}}$ 的自伴闭包与循环向量组成的对
+$(\overline{J_{\mathrm{fin}}},e_0)$，酉等价于 Gaussian 偶循环对 $(\mathbb S,g)$。
+等价地，可固定 Casimir 为 $-3/4$ 并指定最低 $k$ 权为 $1/2$。
+这里的参数分类是共同不变域上的 Lie 代数表示分类，不断言每个参数所对应的表示都能下降为同一给定群的表示。
+\end{theorem}
+\begin{proof}
+由 $[h,[h,k]]=4k$ 和式 \eqref{p1c:double-commutator}，必要条件为
+\[
+ a_n^2-a_{n-1}^2=2(n+c_{\mathrm{lw}}).
+\]
+从 $a_{-1}=0$ 累加得
+$a_n^2=2\sum_{j=0}^n(j+c_{\mathrm{lw}})=(n+1)(n+2c_{\mathrm{lw}})$。
+正性在 $n=0$ 处要求 $c_{\mathrm{lw}}>0$，此条件也保证以后所有系数为正。
+
+反之，置 $B_{\mathrm{lw}}=\mathsf N+c_{\mathrm{lw}}$。
+递推条件等价于 $[J_{\mathrm{fin}},K_{J,N}]=-4B_{\mathrm{lw}}$，
+而 $[\mathsf N,K_{J,N}]=-J_{\mathrm{fin}}$ 已经成立。因此
+\[
+ [\sigma(h),\sigma(e_+)]
+ =[iJ_{\mathrm{fin}},iB_{\mathrm{lw}}-K_{J,N}/2]
+ =-K_{J,N}+2iB_{\mathrm{lw}}=2\sigma(e_+),
+\]
+\[
+ [\sigma(h),\sigma(e_-)]
+ =[iJ_{\mathrm{fin}},-iB_{\mathrm{lw}}-K_{J,N}/2]
+ =K_{J,N}+2iB_{\mathrm{lw}}=-2\sigma(e_-),
+\]
+以及
+\[
+ [\sigma(e_+),\sigma(e_-)]=-i[B_{\mathrm{lw}},K_{J,N}]
+ =iJ_{\mathrm{fin}}=\sigma(h).
+\]
+故三关系全部成立，且对易关系不再给 $c_{\mathrm{lw}}$ 附加条件。
+
+为计算 Casimir，利用 $K_{J,N}$ 的上下副对角与 $J_{\mathrm{fin}}$ 的上下副对角只差符号，展开可得
+\[
+ \sigma(\Omega_{\mathfrak g})e_n
+ =\bigl[-2(a_n^2+a_{n-1}^2)+4(n+c_{\mathrm{lw}})^2\bigr]e_n
+ =4c_{\mathrm{lw}}(c_{\mathrm{lw}}-1)e_n.
+\]
+若 $a_0^2=1/2$，式 \eqref{p1c:family-coefficients} 在 $n=0$ 处给 $2c_{\mathrm{lw}}=1/2$。
+若只给 Casimir $-3/4$，则 $c_{\mathrm{lw}}=1/4$ 或 $3/4$，
+必须再选最低权才能区分偶、奇支。
+Gaussian 情形的系数已由\SectionRef{p1c:cyclic}独立导出；
+同一 Jacobi 数据的唯一自伴谱实现由下一小节的确定性证明给出。
+相同的归一化正交多项式将两边都酉映至同一谱模型，并将循环向量映至常数 $1$，
+故上述识别是循环对的酉等价，不依赖群表示分类。
+\end{proof}
+
+这个定理给出了所需唯一性条件的精确范围。
+只要求对易关系及正 Jacobi 系数时，$c_{\mathrm{lw}}=1/2$、$a_n=n+1$
+就是不同于 Gaussian 偶对的明确例子。
+而若取 $\sigma(k)=\mathsf N+c_{\mathrm{lw}}$，则由式 \eqref{p1c:ansatz-generators}
+必有 $[\sigma(e_+),\sigma(e_-)]=\sigma(h)/4$，不满足本节固定 Lie 基的关系。
+因此从 Jacobi 结构选出 metaplectic 偶支，需要尺度规范和最低权信息两者。
+比较时须同时记录两边的规范：\cite[\S5.2, 式~(74)--(80), Theorem~5.2]{CCM24}
+在其式~(74) 中写 $\sigma(h)=-iA$、$\sigma(k)=N+c$，其中 $A,N,c$ 沿用该文符号；
+本文则取 $\sigma(h)=iJ_{\mathrm{fin}}$、$\sigma(k)=2(\mathsf N+c_{\mathrm{lw}})$。
+因此，此处对该文唯一性表述的修正，限定为本节固定 Lie 基和上述归一化下的结论：
+仅用 Lie 代数关系不能固定最低权参数。
+能否将共同不变域上的微分表示积分为酉群表示，以及所得表示能否下降到某一指定覆盖群，
+都是额外的群层次问题，不包含在本定理的分类结论内。
+Gaussian 偶分支的系数、测度及其与经典 prolate 的关系，则由前面的独立计算确定。
+
+\subsection{谱测度与矩问题的确定性}
+
+上述参数族还可直接写出谱测度。
+对 $c_{\mathrm{lw}}>0$ 令
+\begin{equation}\label{p1c:general-measure}
+ d\mu_{c_{\mathrm{lw}}}(t)=
+ \frac{2^{2c_{\mathrm{lw}}-2}}{\pi\Gamma(2c_{\mathrm{lw}})}
+ |\Gamma(c_{\mathrm{lw}}+it/2)|^2\,dt.
+\end{equation}
+Beta 积分给
+\[
+ \frac{\Gamma(c_{\mathrm{lw}}+iv)\Gamma(c_{\mathrm{lw}}-iv)}{\Gamma(2c_{\mathrm{lw}})}
+ =2\int_{\R}\frac{e^{2ivx}}{(2\cosh x)^{2c_{\mathrm{lw}}}}\,dx.
+\]
+Fourier 反演（或先乘 Gaussian 截断再控制收敛）因此给
+\begin{equation}\label{p1c:general-char}
+ \int e^{iut}\,d\mu_{c_{\mathrm{lw}}}(t)=(\cosh u)^{-2c_{\mathrm{lw}}}.
+\end{equation}
+在 $u=0$ 得质量一；Gamma 的垂直线渐近保证
+$v\mapsto\int e^{vt}d\mu_{c_{\mathrm{lw}}}(t)$ 在 $|\Re v|<\pi/2$ 全纯。
+因此，特征函数可关于变量 $u$ 解析延拓到 $|\Im u|<\pi/2$ 的条带。在该条带内，可在积分号下对 $u$ 求导。
+矩母函数则为
+$\int e^{vt}d\mu_{c_{\mathrm{lw}}}(t)=(\cos v)^{-2c_{\mathrm{lw}}}$，
+在原点取值为一的解析支上理解。
+
+为核对 Jacobi 系数，定义多项式 $Q_n^{(c_{\mathrm{lw}})}$ 的生成函数
+\[
+ \sum_{n\ge0}Q_n^{(c_{\mathrm{lw}})}(t)v^n
+ =(1+v^2)^{-c_{\mathrm{lw}}}\exp(t\arctan v),\qquad |v|\text{ 足够小}.
+\]
+式 \eqref{p1c:general-char} 的虚参数版本给
+\[
+ \int\left(\sum_nQ_n^{(c_{\mathrm{lw}})}(t)v^n\right)
+      \left(\sum_mQ_m^{(c_{\mathrm{lw}})}(t)w^m\right)d\mu_{c_{\mathrm{lw}}}(t)
+ =(1-vw)^{-2c_{\mathrm{lw}}}.
+\]
+比较系数得
+$\int Q_n^{(c_{\mathrm{lw}})}Q_m^{(c_{\mathrm{lw}})}d\mu_{c_{\mathrm{lw}}}
+=\delta_{nm}(2c_{\mathrm{lw}})_n/n!$。
+对生成函数求导又给
+\[
+ tQ_n^{(c_{\mathrm{lw}})}=(n+1)Q_{n+1}^{(c_{\mathrm{lw}})}
+ +(n+2c_{\mathrm{lw}}-1)Q_{n-1}^{(c_{\mathrm{lw}})}.
+\]
+将 $Q_n^{(c_{\mathrm{lw}})}$ 乘以 $\sqrt{n!/(2c_{\mathrm{lw}})_n}$，恰得到
+式 \eqref{p1c:family-coefficients} 的正交 Jacobi 系数。
+
+多项式在 $L^2(\mu_{c_{\mathrm{lw}}})$ 中稠密，可用指数矩直接证明。
+若 $u$ 与所有多项式正交，则复测度 $u\,d\mu_{c_{\mathrm{lw}}}$ 的 Fourier 变换在某个包含原点的条带内全纯，
+且它在原点的各阶导数均为零，故在该条带内恒为零；Fourier 唯一性给 $u=0$。
+此外 $a_n\asymp n+1$，故 $\sum a_n^{-1}=\infty$。
+由这一条件可直接证明 $J_{\mathrm{fin}}$ 本质自伴：若 $J_{\mathrm{fin}}^*v=iv$ 且 $v\in\ell^2$，
+离散 Green 恒等式给
+\[
+ \sum_{j=0}^n|v_j|^2=a_n\Im(\overline{v_n}v_{n+1}).
+\]
+非零解使左侧最终有正下界，从而
+$|v_n|^2+|v_{n+1}|^2\ge C/a_n$，与可求和性矛盾。
+对 $-i$ 同理，所以 $J_{\mathrm{fin}}$ 本质自伴，闭包 $\overline{J_{\mathrm{fin}}}$ 是其唯一自伴实现。
+
+为说明这确实给出矩确定性，设 $\nu$ 是具有同一矩序列的另一概率测度。
+其正交多项式定义从 $\ell^2(\N_0)$ 到 $L^2(\nu)$ 的等距嵌入
+$V_\nu^{\mathrm{mom}}$，像为多项式闭包 $\mathcal H_{\nu,\mathrm{pol}}$。
+最大乘法算子 $M_t$ 满足
+$M_tV_\nu^{\mathrm{mom}}v=V_\nu^{\mathrm{mom}}J_{\mathrm{fin}}v$，$v\in\mathcal D_{\mathrm{fin}}$。
+由 $M_t$ 的闭性，该等式延拓到 $v\in\Dom\overline{J_{\mathrm{fin}}}$。
+因 $J_{\mathrm{fin}}$ 本质自伴，
+$V_\nu^{\mathrm{mom}}\overline{J_{\mathrm{fin}}}(V_\nu^{\mathrm{mom}})^{-1}$
+是 $\mathcal H_{\nu,\mathrm{pol}}$ 上的自伴算子。
+对 $h\in\mathcal H_{\nu,\mathrm{pol}}$，解
+$(\overline{J_{\mathrm{fin}}}-i)v=(V_\nu^{\mathrm{mom}})^{-1}h$ 得
+$(M_t-i)V_\nu^{\mathrm{mom}}v=h$；乘法算子逆的唯一性遂给
+$(M_t-i)^{-1}h\in\mathcal H_{\nu,\mathrm{pol}}$，对 $-i$ 同理。
+故 $\mathcal H_{\nu,\mathrm{pol}}$ 是乘法算子的约化子空间，
+且其中常数向量的 resolvent 配对由 $\overline{J_{\mathrm{fin}}}$ 唯一确定。
+因此 $\int(t-z)^{-1}d\nu(t)$ 与 $\mu_{c_{\mathrm{lw}}}$ 的 Stieltjes 变换相等，
+其唯一性使 $\nu$ 只能是 \eqref{p1c:general-measure}。
+这证明 Hamburger 矩问题确定，而不是仅以若干初始矩识别分布。
+
+在 $c_{\mathrm{lw}}=1/4$ 时，式 \eqref{p1c:general-measure} 正是 \eqref{p1c:gamma-factor}；
+在 $c_{\mathrm{lw}}=1/2$ 时它为 $dt/(2\cosh(\pi t/2))$。
+前者的特征函数及其解析延拓由式 \eqref{p1c:characteristic} 给出，其偶矩为
+$1,1/2,7/4,139/8,\ldots$。
+这些值是生成函数的结果，不承担证明唯一性的工作。
+
+\subsection{结构关系及其适用范围}
+
+缩放的 Gaussian 循环对给出含 Gamma 函数密度的谱测度、正交次数和经典 prolate 的共同表达式；
+双消失 Hermite 源的算术求和给出完成函数的多项式理想；
+有限 Euler 因子使半局部 Sonin 空间对应同一整函数向量空间，同时改变其 Hilbert 范数。
+Metaplectic 关系在指定尺度与最低权后解释经典系数的刚性，
+不能仅凭形式 Lie 关系选出唯一循环对。
+
+这些结果为研究完整 Weil 闭型的谱底本征空间提供几何背景，
+尚不识别该本征空间与任何指定 prolate 源的关系。
+同样，非酉 Sonin 运输不自动保持谱底、谱隙或次数算子；
+从包络代数表达式到半局部自伴 prolate 算子仍需要具体定义域和边界选择。
+本文据此构造了相互联系的空间、算子及算术映射，
+但尚未建立由这些结构识别完整 Weil 谱底本征方向的结论。
+下一篇将从完整 Weil 闭型及其谱底出发，讨论这些结构如何用于有关实零点和 Riemann 假设的条件性归约。
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Con98}
+A. Connes, \emph{Trace formula in noncommutative geometry and the zeros of the Riemann zeta function},
+Selecta Math. (N.S.) \textbf{5} (1999), 29--106;
+arXiv:math/9811068v1 (1998).
+\bibitem{CCM07}
+A. Connes, C. Consani and M. Marcolli,
+\emph{The Weil proof and the geometry of the adeles class space},
+arXiv:math/0703392v1 (2007).
+\bibitem{CC20}
+A. Connes and C. Consani,
+\emph{Weil positivity and trace formula, the archimedean place},
+Selecta Math. (N.S.) \textbf{27} (2021), Paper No. 77;
+本文核对的初稿为 arXiv:2006.13771v1 (2020).
+\bibitem{CC21}
+A. Connes and C. Consani,
+\emph{Spectral triples and $\zeta$-cycles},
+Enseign. Math. \textbf{69} (2023), 93--148;
+预印本 arXiv:2106.01715 (2021).
+\bibitem{CM22}
+A. Connes and H. Moscovici,
+\emph{The UV prolate spectrum matches the zeros of zeta},
+Proc. Natl. Acad. Sci. USA \textbf{119} (2022), no. 22, e2123174119.
+\bibitem{CCM24}
+A. Connes, C. Consani and H. Moscovici,
+\emph{Zeta zeros and prolate wave operators: semilocal adelic operators},
+Ann. Funct. Anal. \textbf{15} (2024), Paper No. 87;
+本文核对版本为 arXiv:2310.18423v2.
+\bibitem{TWW26}
+K. Taira, M. Willems and M. Wrochna,
+\emph{Large eigenvalues of the Connes--Moscovici operator},
+arXiv:2609.32639v1 (2026).
+\end{thebibliography}
+\end{document}

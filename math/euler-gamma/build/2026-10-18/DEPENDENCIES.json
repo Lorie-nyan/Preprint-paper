@@ -1,0 +1,1185 @@
+{
+  "description": "Task-local build dependencies for the unchanged Euler-Gamma aomart manuscript; no global package installation and no source/class substitution.",
+  "created_utc": "2026-10-18T10:48:20.905026+00:00",
+  "tex_engine": "pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)",
+  "archives_and_downloaded_files": [
+    {
+      "source": "https://mirrors.ctan.org/macros/latex/contrib/aomart.zip",
+      "resolved_source": "https://tex.org.uk/macros/latex/contrib/aomart.zip",
+      "size_bytes": 1803172,
+      "sha256": "7bd735a3fb50192831417d71366af878f6e4af17236db71abc6f8a1d40eef6a6",
+      "name": "aomart",
+      "version": "2026/08/12 v1.38"
+    },
+    {
+      "name": "yhmath",
+      "source": "https://mirrors.ctan.org/fonts/yhmath.zip",
+      "resolved_source": "https://mirror.apps.cam.ac.uk/pub/tex-archive/fonts/yhmath.zip",
+      "size_bytes": 332748,
+      "sha256": "4a44b387658652f3acca73ddee9f15c809486c51f2ef947c28b7400c03deee3e",
+      "version": "2020/03/17 v1.6"
+    },
+    {
+      "name": "cmtiup",
+      "source": "https://mirrors.ctan.org/fonts/cm/cmtiup.zip",
+      "resolved_source": "https://tex.org.uk/fonts/cm/cmtiup.zip",
+      "size_bytes": 603095,
+      "sha256": "8b24bb0a14fb4f72d840ae95419f4135987d0e068dd432e48f0a60a4d7f0147e",
+      "version": "2025/06/15 v2.2"
+    },
+    {
+      "name": "cmtiup-tds",
+      "source": "https://mirrors.ctan.org/install/fonts/cm/cmtiup.tds.zip",
+      "resolved_source": "https://tex.org.uk/install/fonts/cm/cmtiup.tds.zip",
+      "size_bytes": 751019,
+      "sha256": "e782a03d6907763cfc8192b749daa554efa9d97d06dda169202f7b3c636dd574",
+      "version": "2025/06/15 v2.2"
+    },
+    {
+      "name": "cm-super/dvips/cm-super-ts1.enc",
+      "version": "0.3.4 (2008-07-09)",
+      "source": "https://mirrors.ctan.org/fonts/ps-type1/cm-super/dvips/cm-super-ts1.enc",
+      "resolved_source": "https://tex.org.uk/fonts/ps-type1/cm-super/dvips/cm-super-ts1.enc",
+      "size_bytes": 2900,
+      "sha256": "558da5de87db45ed719dda9c679e6b164d520b21d9100357dcf17124291ed97c",
+      "installed_path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc"
+    },
+    {
+      "name": "cm-super/dvips/cm-super-ts1.map",
+      "version": "0.3.4 (2008-07-09)",
+      "source": "https://mirrors.ctan.org/fonts/ps-type1/cm-super/dvips/cm-super-ts1.map",
+      "resolved_source": "https://tex.org.uk/fonts/ps-type1/cm-super/dvips/cm-super-ts1.map",
+      "size_bytes": 27973,
+      "sha256": "e7906fae5ee5d56fe8343f245a8c440670420b98dcb4dec055046221d35c82d1",
+      "installed_path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/map/dvips/cm-super/cm-super-ts1.map"
+    },
+    {
+      "name": "cm-super/pfb/sfrm1095.pfb",
+      "version": "0.3.4 (2008-07-09)",
+      "source": "https://mirrors.ctan.org/fonts/ps-type1/cm-super/pfb/sfrm1095.pfb",
+      "resolved_source": "https://tex.org.uk/fonts/ps-type1/cm-super/pfb/sfrm1095.pfb",
+      "size_bytes": 145929,
+      "sha256": "3f353abccd39dc18dd1e9356092a70548ddcdc3bd9496e597a4792eeef4dda5e",
+      "installed_path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/type1/public/cm-super/sfrm1095.pfb"
+    },
+    {
+      "name": "cm-super/COPYING",
+      "version": "0.3.4 (2008-07-09)",
+      "source": "https://mirrors.ctan.org/fonts/ps-type1/cm-super/COPYING",
+      "resolved_source": "https://tex.org.uk/fonts/ps-type1/cm-super/COPYING",
+      "size_bytes": 17992,
+      "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+      "installed_path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/doc/fonts/cm-super/COPYING"
+    },
+    {
+      "name": "cm-super/README",
+      "version": "0.3.4 (2008-07-09)",
+      "source": "https://mirrors.ctan.org/fonts/ps-type1/cm-super/README",
+      "resolved_source": "https://tex.org.uk/fonts/ps-type1/cm-super/README",
+      "size_bytes": 9630,
+      "sha256": "8d5eaaae218d4330992b506cd080ddac5a91382103b697eb3d1456957c8a68fe",
+      "installed_path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/doc/fonts/cm-super/README"
+    }
+  ],
+  "active_dependencies_from_baseline_fls": [
+    {
+      "path": "/usr/share/texlive/texmf-dist/web2c/texmf.cnf",
+      "size_bytes": 40399,
+      "sha256": "624ed5587722dc013533b63e7ae31688751e59cd5e5bd18f35d5186e7a984ddb",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/var/lib/texmf/web2c/pdftex/pdflatex.fmt",
+      "size_bytes": 6800786,
+      "sha256": "57b3ed699b6f253b26fc2a99259340cf5fc60b6f8ce1e107205b285515ce6481",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex_dl14.map",
+      "size_bytes": 87436,
+      "sha256": "27e9d932b27954e1ca6f840feaf632ee4ee4b3158b8fa07c3656fec559d06858",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/map/dvips/yhmath/yhmath.map",
+      "size_bytes": 28,
+      "sha256": "bf63803ba349379b26d12d3562dd556786a86399562a1a53af038620c9ac8b5d",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/map/dvips/cm-super/cm-super-ts1.map",
+      "size_bytes": 27973,
+      "sha256": "e7906fae5ee5d56fe8343f245a8c440670420b98dcb4dec055046221d35c82d1",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/baseline-build/aomart.cls",
+      "size_bytes": 27088,
+      "sha256": "e9108259f43868dc0a1c50ed288904fe07b25eb4e719e5d6410d66d1d846433f",
+      "declared_version": "2026/08/12 v1.38 Typesetting articles for the Annals of Mathematics",
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/amscls/amsart.cls",
+      "size_bytes": 61881,
+      "sha256": "c8bf939ae935d62d4ced49e4e8f9f4f5ff3dd4a4bc8e0abd4991f5737caee4f7",
+      "declared_version": "2020/05/29 v2.20.6",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty",
+      "size_bytes": 88371,
+      "sha256": "da22219a49c094141141bb29034c438d1ccba8a9afe6cdd5d15b96c15bf56901",
+      "declared_version": "2023/05/13 v2.17o AMS math features",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr10.tfm",
+      "size_bytes": 1296,
+      "sha256": "87f2d8981927644cbecaf3d639e96e348ea4e7be49d8804468bd8ba9ff3f5244",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty",
+      "size_bytes": 4474,
+      "sha256": "981dbcccfc3a2449768ae5b1cb7b8b1468bb1f7842429067cd6f6ef0ade42fc2",
+      "declared_version": "2022/04/08 v2.04 operator names",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty",
+      "size_bytes": 2444,
+      "sha256": "2bf2e4f0efe99c33bfd757e1dee1b4267742f8af3e449d6bdb4342c2917b1bce",
+      "declared_version": "2021/08/26 v2.01 AMS text",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty",
+      "size_bytes": 4173,
+      "sha256": "1232e78c8af6c4bc16c024fe33b9c4c3322679ad6887be22bc013ddb8d254ed9",
+      "declared_version": "1999/11/30 v2.0 generic functions",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty",
+      "size_bytes": 2222,
+      "sha256": "f69355f4b0a8b650296fe2fd9471783a6940e6525efd5d7d306b5477daef494d",
+      "declared_version": "1999/11/29 v1.2d Bold Symbols",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd",
+      "size_bytes": 961,
+      "sha256": "48355e960333be747dd7b4500e76fde7c3ef0b1fa9c74ec0f1438af0d3a661a4",
+      "declared_version": "2013/01/14 v3.01 AMS symbols A",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty",
+      "size_bytes": 5949,
+      "sha256": "dab8b0e621267acfd89736cf97bdcc02647c545c0719c4997be8a7d1bf98f9c3",
+      "declared_version": "2013/01/14 v3.01 Basic AMSFonts support",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty",
+      "size_bytes": 18450,
+      "sha256": "cc6791065900f898299156662bf8a8d7d462daf2bb9af5a84bca6eb63dcac0a0",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/lastpage/lastpage.sty",
+      "size_bytes": 2868,
+      "sha256": "335188b23685eb7a68791367bcc15d14f1abfebf202371684a65ce7971d89475",
+      "declared_version": "2023/10/14 v2.0e lastpage: 2.09 or 2e? (HMM)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/lastpage/lastpage2e.sty",
+      "size_bytes": 2720,
+      "sha256": "a472117660d5cca5372f6c7cffaadeb63740de512bd4d099fa179820bf7920dc",
+      "declared_version": "2023/10/14 v2.0e % Decide which 2e lastpage version to use (HMM)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/lastpage/lastpagemodern.sty",
+      "size_bytes": 9166,
+      "sha256": "e3f827136c614f52fc0b387f161c9ba89c6fa4e4dab4a92ae38b5169974e6f1a",
+      "declared_version": "2023-10-14 v2.0e % Refers to last page's name (HMM; JPG)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/iftex/ifpdf.sty",
+      "size_bytes": 480,
+      "sha256": "92b2cd262dc42d529a9467c66ebf181468f262756fa150c554a10f5a99b91217",
+      "declared_version": "2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty",
+      "size_bytes": 7237,
+      "sha256": "2de50639c1f27201f2b4d04e9083e0a51fc5a73b8908eea2e80d6e3205636d4a",
+      "declared_version": "2022/02/03 v1.0f TeX engine tests",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty",
+      "size_bytes": 8010,
+      "sha256": "e9fe8e56401707f18a3d18716dadfd1dab999d02118c82af05691599cedec445",
+      "declared_version": "2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty",
+      "size_bytes": 2671,
+      "sha256": "8434ad08617159240fd19b4fcae8bf79a6137af413f3798c8a750e9839f8902e",
+      "declared_version": "2022/05/29 v1.15 key=value parser (DPC)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty",
+      "size_bytes": 18387,
+      "sha256": "36e2e612e708d04785971d6bcfed324d0a0f9ce337ea73680e69dd2603d0327a",
+      "declared_version": "2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty",
+      "size_bytes": 4023,
+      "sha256": "c2a4f1d01abaf7ad739f1af03238ebb6ab35a7bbfbd5d713acceddda4fb043d5",
+      "declared_version": "2021/08/11 v1.11 sin cos tan (DPC)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg",
+      "size_bytes": 1224,
+      "sha256": "feb91e48789a21e4acced98e952c77a2e2cf4a77e01bf147b59fa56a1b3f2008",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def",
+      "size_bytes": 19448,
+      "sha256": "6b0d3c7739f5344c3356bb0cef98bc17d8710e1e060914f42390d6503141c249",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/zref/zref-savepos.sty",
+      "size_bytes": 3611,
+      "sha256": "7577287f1ef52a75678550ebcd654c8b3bf0039e5b7a49f77beb9926da8ebffe",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/zref/zref-base.sty",
+      "size_bytes": 20785,
+      "sha256": "8558725c90ca848e8bbdc11b46509bc1e79bfa69ff374b206e73fd8e5de13ed1",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty",
+      "size_bytes": 17865,
+      "sha256": "8fea89995d37ba4c69137186faafc589c470edcc5026d8a31aadbe5cef47dcb4",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty",
+      "size_bytes": 8356,
+      "sha256": "8c3e23b8bb7d940ff26cb0cf96e0151f540acf55020dc3c1aa8bcdb2eb66305c",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty",
+      "size_bytes": 13815,
+      "sha256": "e3fcf7f3372a27bb478eb9488eca1e25ed382480d02a6898f190bd955388e055",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty",
+      "size_bytes": 5412,
+      "sha256": "c42f0c2628dc5fbd95b535cf8cd3cc964347653c099d38c0d416f896d84e8240",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty",
+      "size_bytes": 20089,
+      "sha256": "2df7e0bd148c99d8097352b8ac9948dccf91d61ba360dcf43f82206933b6045b",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty",
+      "size_bytes": 7734,
+      "sha256": "a7db2834e02bd11be0e62a3be15e3dc293ba1be9196f19b29b9d98bfdbeb7514",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty",
+      "size_bytes": 3935,
+      "sha256": "1d9f36f4e9674bef594a47cac7d5781e9f7e0c7c8edf9f72769f4dc6f10d1b5f",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty",
+      "size_bytes": 220920,
+      "sha256": "3e2bd51be23486a776165ebda8bdef7d442c0b779db14652dcc1e40429b1c1ad",
+      "declared_version": "2024-01-20 v7.01h % Hypertext links for LaTeX",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty",
+      "size_bytes": 19007,
+      "sha256": "b3f0e56366c11b85dae521f9a48a6fd415dec1ce8c83152fde813a9f64445b49",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty",
+      "size_bytes": 17914,
+      "sha256": "8acaa03eda19a8158780356701e905e354e1dc47dc736e6e26fc860c12a15e14",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty",
+      "size_bytes": 11026,
+      "sha256": "1bd958ef4ce46f3d15f7c77f6c2d084289e0e6d6017d5a3a341d83f0998b99a7",
+      "declared_version": "2023-11-26 v2.56 Cross-referencing by name of section",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty",
+      "size_bytes": 9878,
+      "sha256": "1bd5d42025520bef74f8808af99cf3f3be7d2e3774b9931bf85c11ba81bb6cab",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty",
+      "size_bytes": 8371,
+      "sha256": "26ab10fd43fd5a90f98bcbed3a99978808da8878eb73835db4e0346371aee41e",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty",
+      "size_bytes": 22555,
+      "sha256": "70595629ec990ba8c0b6e6a54afcff2603464e6fce380a54a98549a78d2fc74a",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty",
+      "size_bytes": 46845,
+      "sha256": "b10381f0017ae75bd03dc9175b35ad56b93fdd24f2a47dd4aa9c6987ef35ccdb",
+      "declared_version": "2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def",
+      "size_bytes": 14249,
+      "sha256": "860fb14ebfbd12904aca6dff9e05fad399529d7fe8c00d9b130f02bbc892925d",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty",
+      "size_bytes": 31769,
+      "sha256": "1343ba1b10b245bfd199c22947249af1d756808690c7811c90f07fe0a3772080",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def",
+      "size_bytes": 117112,
+      "sha256": "70942bf5c0f0725234b8677e18170952b39b5959d6b1d5f9ccfb1ec88a049bf5",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/url/url.sty",
+      "size_bytes": 12796,
+      "sha256": "2373f56849ac606473e77053e5c1d14c92aba312b3f684e02a130eaf36f2de47",
+      "declared_version": "2013/09/16 \\space ver 3.4 \\space Verb mode for urls, etc.",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty",
+      "size_bytes": 33961,
+      "sha256": "af5c7196c69dc9d28225189169b60c9b9039125bc1756c04d54886f0a3e1891e",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty",
+      "size_bytes": 40635,
+      "sha256": "050f2ad3a3671a1f4f9bcf97784836301bc751507e7ada546632379406aea103",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/atbegshi/atbegshi.sty",
+      "size_bytes": 24708,
+      "sha256": "a73003b4bb2dc8a814533ddbd31600e6626827799c2a465d03ef42e7a33fa71b",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty",
+      "size_bytes": 3045,
+      "sha256": "6720c4cf09cf91e8055b9ad4b54275cbd690be65b1f36805fa457c059d2e29a2",
+      "declared_version": "2021/01/10 v1.0c Emulation of the original atbegshi^^Jpackage with kernel methods",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def",
+      "size_bytes": 48154,
+      "sha256": "1189381de3bd489df7cd3547548a4888d0171c0ba1cb90cda424afae3b955b89",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/atveryend/atveryend.sty",
+      "size_bytes": 19336,
+      "sha256": "a62143db8b3bf1e52082c32e3feb7450bc90c000c6c48a38fa51cf96a6075eae",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty",
+      "size_bytes": 2462,
+      "sha256": "95a2509f9ade1283bc842ed5c90084853892b67ab7acccfbf85b8acd38e1d7e3",
+      "declared_version": "2020/08/19 v1.0a Emulation of the original atveryend package^^Jwith kernel methods",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty",
+      "size_bytes": 9714,
+      "sha256": "7e22b1ca949259c61d3721bca0a56bcccf7e47cfc776027c5863941635c07aa1",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty",
+      "size_bytes": 7008,
+      "sha256": "9d11c81501953d689787ff14c073d2f1eda5874068db9e882b8dbbf9a9d863b0",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/environ/environ.sty",
+      "size_bytes": 4378,
+      "sha256": "2efd7043a5a2ec8d495bd7575408b118ba737b9303259cffa74572d28b0da608",
+      "declared_version": "2014/05/04 v0.3 A new way to define environments",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty",
+      "size_bytes": 1380,
+      "sha256": "8e9907a5787d119339d60775c68d4a42e84f0b3993acf567600440dd161c52f8",
+      "declared_version": "2009/09/17 v1.1 Trim spaces around a token list",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/tex/latex/yhmath/yhmath.sty",
+      "size_bytes": 4859,
+      "sha256": "dc2f096b6bf72b4236b76d97c7cb00e7cf8dd954a39ceac9701bb8971cd43d1a",
+      "declared_version": "2020/03/17 v1.6",
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/tex/latex/cmtiup/cmtiup.sty",
+      "size_bytes": 1396,
+      "sha256": "b2dc8055bc5ea70e724b8c077fd9d00b7d2bf2fe55af77d028e763c3c23fe432",
+      "declared_version": "2025/06/15 v2.2 Upright Digits and Punctuation in Computer Modern Italic",
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty",
+      "size_bytes": 13829,
+      "sha256": "70838b061b56569dd3ed9f339b1bdd1c78ba185de49f27ceae331c97f48b5986",
+      "declared_version": "2013/01/14 v3.01 AMS font symbols",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty",
+      "size_bytes": 62269,
+      "sha256": "3bf3c7550c81c3aa1bf4d39c14fe1c31e1e1599bf709c9ba2c180ee609f18c76",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty",
+      "size_bytes": 10214,
+      "sha256": "9c9da7f39469dd6ab1cb765cd5ef87dd72792c8eb9426e4619faecd00e9f2345",
+      "declared_version": "2023/07/08 v4.3 Infix arithmetic (KKT,FJ)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty",
+      "size_bytes": 5582,
+      "sha256": "c3ae1e23f43029fbfc271e3b1440a692e1cd924d1810430b99e4f2aa5b9ccf09",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/jknapltx/mathrsfs.sty",
+      "size_bytes": 300,
+      "sha256": "6d2238466f0dac4e47571bc31d8a2bcbf8b3609cb2bfc2c25343e0878eb5bc43",
+      "declared_version": "1996/01/01 Math RSFS package v1.0 (jk)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty",
+      "size_bytes": 51697,
+      "sha256": "a217353d233e54e8c0944d87ea2924ec1f20d849a35b749698df03884856e5e3",
+      "declared_version": "2019/06/20 v3.9 Customized lists",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def",
+      "size_bytes": 30006,
+      "sha256": "f1081e3391243f0d67554da9841fec0c050d76d9865033e92d3ef82cf537d23e",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr9.tfm",
+      "size_bytes": 1292,
+      "sha256": "2ffa73e8446c1d46c3509a0f65ff97d4d09de46f48e1ce578a1004498b67dba9",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr6.tfm",
+      "size_bytes": 1300,
+      "sha256": "106afa9172f0c00e58b9f5cbc72b302a18aaeeaddf50caca145af9cc0b81afd2",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi9.tfm",
+      "size_bytes": 1524,
+      "sha256": "20672649a2f07eef8fe07ccb42eeb731023e48f2e0797ecef57c0887da46c032",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi6.tfm",
+      "size_bytes": 1512,
+      "sha256": "ab6ecb4aaba9ca1b4259b1d1f64309a785bbaeb09183fd79a066b7764a448a28",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy9.tfm",
+      "size_bytes": 1116,
+      "sha256": "b57c5c42a7991a004ee1b40b340d7bd12cc75ab0a6f7daf7a207827504f91712",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm",
+      "size_bytes": 1116,
+      "sha256": "137eb9f38f661c66309614066a7b5d63d8969d33aba0c9efee9f844a4ce65b50",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/tex/latex/yhmath/OMXyhex.fd",
+      "size_bytes": 415,
+      "sha256": "7f0ba01c566e778640d476bc8e987999d0e7966d2a94bb8cc4f5d1ef9d86bcc9",
+      "declared_version": "2013/07/03 v1.1 YH's humble contribution to TeX maths (NP)",
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/tfm/public/yhmath/yhcmex10.tfm",
+      "size_bytes": 1684,
+      "sha256": "c8b00cecf39a4bc3462e56f0d64be45e56cb68999d62bc54db6b57f7f2e02a63",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm",
+      "size_bytes": 916,
+      "sha256": "3b54bde5cb0e0bd071eea7bc702ed3a1a284f786779ef8e75b06eba4104bb9f2",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam7.tfm",
+      "size_bytes": 928,
+      "sha256": "719d100c110fa1cfae9ad0b63e6c21753f4980f925fa516c1a04961e206f69d5",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam5.tfm",
+      "size_bytes": 924,
+      "sha256": "c800d1dfd533040219fcc06d52e0e00c2a20fb9b0039fe9f58ccec53fd003a9f",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd",
+      "size_bytes": 961,
+      "sha256": "e20f21f6ed631cbe3a627d5da5fef82367732a7d51207f8df5ee7e9c77ee342e",
+      "declared_version": "2013/01/14 v3.01 AMS symbols B",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm",
+      "size_bytes": 908,
+      "sha256": "d9f5f519ec718e9dbccb8527c1f5d3b4a008dfb946377f97f71611b385d3d010",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm",
+      "size_bytes": 940,
+      "sha256": "361b5530a4b410c6274e9330c11e993843c62e394323aeaa6e0aee61e8042444",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm",
+      "size_bytes": 940,
+      "sha256": "9e0909a297a3097e50960158d324006ddd5302db665400fa1fdf966df14e1a17",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/jknapltx/ursfs.fd",
+      "size_bytes": 548,
+      "sha256": "cc04370270787fdb4058ea78aba2e4ce927d3da4a3ac585b7cb57c47e09bfffd",
+      "declared_version": "1998/03/24 rsfs font definition file (jk)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/rsfs/rsfs10.tfm",
+      "size_bytes": 688,
+      "sha256": "863f5a439583ec3bf15929a2ef4d0e4b82732ba189cd637437d51daafe1dd600",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/rsfs/rsfs5.tfm",
+      "size_bytes": 684,
+      "sha256": "2d249b2e2162c3c90631fece3d3bf136b9908ad5014bb6f4ba93349261a64964",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii",
+      "size_bytes": 71627,
+      "sha256": "5dd3675b88c7b61d3703e6bf35ed75623acc6b163dff7b1477b485cee8ad71cb",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty",
+      "size_bytes": 13886,
+      "sha256": "3d2226e3d68b4255061baa496cc9cbc107816a7d364720c1bd8c83dccb047b64",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg",
+      "size_bytes": 678,
+      "sha256": "10db2171b6e267720299c10b9e84f92c5cf069941dbfe3760e198304e49d5324",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty",
+      "size_bytes": 7233,
+      "sha256": "db5153a66a97071b91dc2a2ed59f9b8c87f90082e08573c8c94dba2a46b002bf",
+      "declared_version": "2022/01/06 v1.3d Standard LaTeX Color (DPC)",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg",
+      "size_bytes": 1213,
+      "sha256": "a3529ccdadc8248b4c5d7c34ceea53bdc1509b54f18a192ad51b924bd297d8df",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx",
+      "size_bytes": 2885,
+      "sha256": "0804bb6e9e1eeeaeda861f29206d308194ea7cc846e38abaa344cdefa1d408cd",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm",
+      "size_bytes": 1328,
+      "sha256": "ae296e8e41b2b0f73e9a17fdc42c743b9ddcc58d23c30acaa3411206f7824780",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm",
+      "size_bytes": 1324,
+      "sha256": "0eb2f13840155007c2d3c59b074322a3aa7358b9643aa314f3146468ae7f0806",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmcsc10.tfm",
+      "size_bytes": 1300,
+      "sha256": "0d691f70f365e55b83096764fe0c65338842d704bd5b979ed0c6882f9e17ce0d",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr8.tfm",
+      "size_bytes": 1292,
+      "sha256": "4c5ae243ac0aa254e7ec7f0602cc2a4351e5011ff0cb6dc150a5f6de19585de6",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/vf/public/yhmath/yhcmex10.vf",
+      "size_bytes": 2112,
+      "sha256": "8b691b2eeb02db8e52cf5b3cc134b6f3152829304d7180d6efc9db50b2a95b11",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmex10.tfm",
+      "size_bytes": 992,
+      "sha256": "0890bccea1dd4d27f001ac30e86c63af35bc803e0557c35aafb1903c8d208e92",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/tfm/public/yhmath/yrcmex10.tfm",
+      "size_bytes": 1620,
+      "sha256": "9f061e366e9a6ddfc674613bc65f0be34e3ae49a3900db2d27575306346f6f7d",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm",
+      "size_bytes": 1528,
+      "sha256": "e442c5487f84df70218ff37f775c87060856f5b6e04c011b6cadbbadfcf46645",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi8.tfm",
+      "size_bytes": 1520,
+      "sha256": "65af8c1e162a952cab8e93c834fcf43ce09b508e6c16e512ebb673cd850b0d41",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm",
+      "size_bytes": 1124,
+      "sha256": "0ca13d421ac7133271aed7c935099ecf3d1d08ac9e15f81acb34a16564ab8a46",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm",
+      "size_bytes": 1120,
+      "sha256": "84c37f07ca360c41ad0a0fba7387d279d72457c69bdae03653208c683d8de6bc",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/tfm/public/cmtiup/cmtiup10.tfm",
+      "size_bytes": 2924,
+      "sha256": "070bd48803b1523efec27f9e3a9d871b04c7212c00f1e7cf343f52783df6b8f9",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/vf/public/cmtiup/cmtiup10.vf",
+      "size_bytes": 1136,
+      "sha256": "472cb192a2ce1a32ed3c607f85b44e509c95a9a674ba6d9f7e551d9b35bb682d",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmti10.tfm",
+      "size_bytes": 1480,
+      "sha256": "46a66e937f809c4fbe317947b583a14b408aca41ecb835eca3be46391190432a",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx8.tfm",
+      "size_bytes": 1332,
+      "sha256": "6dab44c885b7cbf567771d9cfa565f3df34d0e8124132b9b6f9fdc496a1c2eda",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx6.tfm",
+      "size_bytes": 1344,
+      "sha256": "38ded79d7cce07fa28921f37f6b88e67bd86951a3e5af709c219d63454786ce1",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmss10.tfm",
+      "size_bytes": 1316,
+      "sha256": "431472f34665b6243a32936215f2e17d1f124cdf8513e86e2bedc4c3de3f980b",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmss8.tfm",
+      "size_bytes": 1296,
+      "sha256": "25650d37e11bee41e03dc4757a1b6f1a64f27a53c664aa618d1a8ded54d96ed5",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/tfm/public/cmtiup/cmtiup8.tfm",
+      "size_bytes": 2948,
+      "sha256": "7f04ec2761b188429243393cc5aed377abf03c1618da36e2714afeb96ecfbe35",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/tfm/public/cmtiup/cmtiup7.tfm",
+      "size_bytes": 2936,
+      "sha256": "80cb3abda7cd050f07cb7d0a4ba9d6a265f4870b2bc6ffb5d299e559ecf6fefd",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/tex/latex/amsfonts/ueuf.fd",
+      "size_bytes": 1047,
+      "sha256": "97ae9b28e952c5f06675b3d55c1b08be62ccabe070b9bab99163a85628686091",
+      "declared_version": "2013/01/14 v3.01 Euler Fraktur",
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm10.tfm",
+      "size_bytes": 1040,
+      "sha256": "f0b7018ade501b4647c116a9ed1df10612cf8c173d0657ea17c5f1f6003fd1a1",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm7.tfm",
+      "size_bytes": 1040,
+      "sha256": "23cdb6f111156554ea02f45f63c38a31e8e591d497b3810e7c71304f866dde74",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm",
+      "size_bytes": 1536,
+      "sha256": "2dff1d6a6df24e5dc7b7bd7af9c6d65160bdb39a2a6acf18b33a71d962520118",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc",
+      "size_bytes": 2900,
+      "sha256": "558da5de87db45ed719dda9c679e6b164d520b21d9100357dcf17124291ed97c",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx7.tfm",
+      "size_bytes": 1336,
+      "sha256": "e7b284f0ee98b7773be9b57ca652b4bb14391370509a424b5b62b06b5cae86e4",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx5.tfm",
+      "size_bytes": 1332,
+      "sha256": "a746151d8e3a521965bbfae2666e1528374a514375daa7d620e9b89ebbbfb0ae",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/euler/eufm5.tfm",
+      "size_bytes": 1040,
+      "sha256": "a7293dbf5c5c9d6dcbe75405f1a628788e0bc23b0a00e7b289d21eae163f7285",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/rsfs/rsfs7.tfm",
+      "size_bytes": 692,
+      "sha256": "e297800adb9ce3be66837f230a258cf134c1a56b916a9daa12c2d58870b67c3a",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/tfm/public/cmtiup/cmtiup9.tfm",
+      "size_bytes": 2920,
+      "sha256": "fc0f23a4cd05317d1291592e0a8445844e46cf6a66c7977e13c43d950e6255ff",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx9.tfm",
+      "size_bytes": 1328,
+      "sha256": "9fb9cbe254c828bc6bdcc0ca66f81b6cb9b713edf0ef1b7fa67e231920112499",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmss9.tfm",
+      "size_bytes": 1320,
+      "sha256": "904af036b1e2e1d1375cf763959ef9517a2fc3e24ac94dbb6290574cfafc0b50",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/vf/public/cmtiup/cmtiup9.vf",
+      "size_bytes": 1132,
+      "sha256": "e0c0b5671dfe66a0c5aa2917016ad11ddab16b8fe6b8607ded6c0f0c05f41398",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmti9.tfm",
+      "size_bytes": 1476,
+      "sha256": "bae91797b96e40fbeb97e2ea3184070e7cf707b72422c7c107edf1d1d5a10abb",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb",
+      "size_bytes": 34811,
+      "sha256": "ca41102968b817bf6e8b22fd6de205ca23bf5088218511cce0c8129e1577cb70",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb",
+      "size_bytes": 32080,
+      "sha256": "c838238f31d86a9f198873dfaf501601a4fc966845b9c59e7dc251c4e85d1f1f",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb",
+      "size_bytes": 32166,
+      "sha256": "fe99cd3dcadd182a24b86e593e56d2e900c992311218c43779f858ed6e1c3b31",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb",
+      "size_bytes": 32001,
+      "sha256": "06c64598f2ff53539677835e26630083d32abd5258d7e4fa029d742ba213d2f5",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb",
+      "size_bytes": 30251,
+      "sha256": "791b31aa1db8608d0144b3a40fc0fe53383a60f6b00d0e8fd9f06ac4a11df8cb",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb",
+      "size_bytes": 36299,
+      "sha256": "e3661061e8aa474d6de5ffa916edceb0e3d8b998862018c147f0357fce00bcd7",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb",
+      "size_bytes": 37166,
+      "sha256": "c31dbaffb861162eadf3a7210bdf271b0dda577841aed4c0572069b0d52662b6",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb",
+      "size_bytes": 35469,
+      "sha256": "f396f52d9ed3498c15aa7e694baef74c0a11119624fcd6db66dad4ac76972cb0",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb",
+      "size_bytes": 36094,
+      "sha256": "c7d9ebe6b8313e0eeee8f9ed4d4e7069c74cfa9d9b64295f0f487e4662281a62",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb",
+      "size_bytes": 35752,
+      "sha256": "fdcede8794018df5f2b58f0905fb20a2b418ed8f67b73ee12445855dfbe5b1be",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb",
+      "size_bytes": 32734,
+      "sha256": "9fe20cb9ef24a0f4c74d38a65d4eee5cff3165f3b8600407ceba396aeb2b7617",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb",
+      "size_bytes": 32762,
+      "sha256": "b37e8671820b0753c6e233eaa3230c6ab9cff04e6c4baee312d60ae261e5aba1",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb",
+      "size_bytes": 32726,
+      "sha256": "8150cbfac5cfe53040327df171c3059f10730b32cabf2504b01713d639a11feb",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb",
+      "size_bytes": 33993,
+      "sha256": "ba5207eea69eaa9b598de2bd3d9aef27c4ff9831524400f70ff6a0dd3e36059b",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb",
+      "size_bytes": 24457,
+      "sha256": "c9071fd676395df32520c3d906f2829898ea735f66c40a40578dec3c0ac51738",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb",
+      "size_bytes": 24420,
+      "sha256": "7f5744c7caf27c407888cadae84be6cd7c05f34cf2c5df385b8f69fa349a3feb",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb",
+      "size_bytes": 32569,
+      "sha256": "62ee8cef552017551cd3e026a483e700730103eceaad959c87b7730017f59cff",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb",
+      "size_bytes": 32587,
+      "sha256": "73eed8a83a07d8ef04d240da22bce1fd3646074f46179e3677f4f42a542f20b6",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb",
+      "size_bytes": 32626,
+      "sha256": "2313392f0f4cd974d9da5fb54a52feae126059759edc04a4e47e33ea6027418b",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb",
+      "size_bytes": 32442,
+      "sha256": "8049871d56d74fe3f8f2375afbb1e59b149bf6835027b4a101051cfca1c1a779",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb",
+      "size_bytes": 37944,
+      "sha256": "b6f162e1549a649c7e9b2edfb77306f60e1b0da74547f33cba39ff6ba0bdd473",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb",
+      "size_bytes": 36310,
+      "sha256": "8eba22ca33c0bb7c77d634c3c017ce458580959bd865a2439638f2898ed3b95a",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/euler/eufm10.pfb",
+      "size_bytes": 21098,
+      "sha256": "0d4adc0d8d6b3fd993fe138b6863126d7122cd1ae180d0a19eca0759bf7d0975",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb",
+      "size_bytes": 31764,
+      "sha256": "f2e3b470b988a46272125e917531690d3c4d03ac7238f112b07337f972a537fa",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb",
+      "size_bytes": 34694,
+      "sha256": "d2121de7e7c14490a2d352e3b62e62882d6c300235464bfa577e6055696e6e62",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb",
+      "size_bytes": 35309,
+      "sha256": "bd86d36def0f2d226cf773a195a88f88e424759f3ddaaf654de2ae670906734e",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/usr/share/texlive/texmf-dist/fonts/type1/public/rsfs/rsfs10.pfb",
+      "size_bytes": 16077,
+      "sha256": "60ba5026b2feb5cac34615abbcaaa4e9746b43c1f9ad9c0a81b97fa60ac69a26",
+      "declared_version": null,
+      "origin": "preinstalled TeX Live 2023/Debian runtime"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/type1/public/cm-super/sfrm1095.pfb",
+      "size_bytes": 145929,
+      "sha256": "3f353abccd39dc18dd1e9356092a70548ddcdc3bd9496e597a4792eeef4dda5e",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    },
+    {
+      "path": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf/fonts/type1/public/yhmath/yhcmex.pfb",
+      "size_bytes": 29149,
+      "sha256": "497a3ce6bff76e05ac614d20ed45016c0820943c932b393e2c3ce365e4314145",
+      "declared_version": null,
+      "origin": "official CTAN archive listed above"
+    }
+  ],
+  "local_texmf": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/texmf",
+  "compile_helper": "/workspace/scratch/97ba2eb82002/tmp/eg-tex/toolchain/compile-local.py",
+  "compile_helper_sha256": "5cd287591c89e35e42268c5bf4b1bfef29c3d7f414a82315a75b627125bbb7bd",
+  "font_maps_loaded_in_driver": [
+    "yhmath.map",
+    "cm-super-ts1.map"
+  ],
+  "notes": [
+    "The CM-Super subset supplies only sfrm1095.pfb, the outline counterpart of the tcrm1095 font used by the source; metrics and source are unchanged.",
+    "The aomart and yhmath class/package files were generated with the official supplied .ins files.",
+    "cmtiup TDS archive supplies official prebuilt virtual fonts; source archive is also retained.",
+    "All other dependencies were already installed in TeX Live 2023/Debian.",
+    "The exact unchanged baseline has 51 pages, no overfull boxes or unresolved references, no Type 3 fonts, and 8 underfull vboxes. Two existing hyperref metadata warnings remove unskip at source line 74."
+  ]
+}

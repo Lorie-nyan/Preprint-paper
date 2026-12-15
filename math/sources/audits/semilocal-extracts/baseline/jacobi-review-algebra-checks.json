@@ -1,0 +1,635 @@
+{
+  "kind": "independent-review-finite-exact-algebra",
+  "formal_record": false,
+  "is_certificate": false,
+  "program": "checks/jacobi-review-algebra.py",
+  "dependencies": "Python standard library only",
+  "scope": [
+    "M3: 23 low-order identities on an artificial nonsymmetric positive finite Gram measure",
+    "A5: 21 formal q^2 coefficient identities in Q(sqrt(2)), j=0,...,20",
+    "No actual Euler moments, interval enclosures, algorithm replay, infinite tail, or LC/LP certificate is computed",
+    "Finite checks diagnose signs and indices; the review's general proofs remain the mathematical basis"
+  ],
+  "gram_input": {
+    "points": [
+      "-2",
+      "-1",
+      "0",
+      "1",
+      "3"
+    ],
+    "probability_weights": [
+      "1/9",
+      "2/9",
+      "1/3",
+      "2/9",
+      "1/9"
+    ],
+    "orthogonal_degrees": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "reference_alpha_ell": "(ell+1)/7",
+    "reference_beta_ell": "(ell+2)/5"
+  },
+  "groups": [
+    {
+      "anchor": "M3",
+      "count": 23,
+      "passed": 23
+    },
+    {
+      "anchor": "A5",
+      "count": 21,
+      "passed": 21
+    }
+  ],
+  "check_count": 44,
+  "passed_count": 44,
+  "all_passed": true,
+  "checks": [
+    {
+      "anchor": "M3",
+      "identity": "sigma_jj_equals_h_j",
+      "indices": {
+        "j": 0
+      },
+      "left": "1",
+      "right": "1",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_diagonal_equals_direct_inner_product",
+      "indices": {
+        "j": 0
+      },
+      "left": "1/9",
+      "right": "1/9",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "sigma_jj_equals_h_j",
+      "indices": {
+        "j": 1
+      },
+      "left": "152/81",
+      "right": "152/81",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_diagonal_equals_direct_inner_product",
+      "indices": {
+        "j": 1
+      },
+      "left": "617/684",
+      "right": "617/684",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "sigma_jj_equals_h_j",
+      "indices": {
+        "j": 2
+      },
+      "left": "653/114",
+      "right": "653/114",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_diagonal_equals_direct_inner_product",
+      "indices": {
+        "j": 2
+      },
+      "left": "21843/49628",
+      "right": "21843/49628",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "sigma_jj_equals_h_j",
+      "indices": {
+        "j": 3
+      },
+      "left": "15016/1959",
+      "right": "15016/1959",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_diagonal_equals_direct_inner_product",
+      "indices": {
+        "j": 3
+      },
+      "left": "-197095/1225681",
+      "right": "-197095/1225681",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 1,
+        "ell": 1
+      },
+      "left": "152/81",
+      "right": "152/81",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 1,
+        "ell": 2
+      },
+      "left": "622/567",
+      "right": "622/567",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 1,
+        "ell": 3
+      },
+      "left": "141934/19845",
+      "right": "141934/19845",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 1,
+        "ell": 4
+      },
+      "left": "836944/138915",
+      "right": "836944/138915",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 1,
+        "ell": 5
+      },
+      "left": "127707964/4862025",
+      "right": "127707964/4862025",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 2,
+        "ell": 1
+      },
+      "left": "0",
+      "right": "0",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 2,
+        "ell": 2
+      },
+      "left": "653/114",
+      "right": "653/114",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 2,
+        "ell": 3
+      },
+      "left": "2725/798",
+      "right": "2725/798",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 2,
+        "ell": 4
+      },
+      "left": "15508/665",
+      "right": "15508/665",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 2,
+        "ell": 5
+      },
+      "left": "670259/97755",
+      "right": "670259/97755",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 3,
+        "ell": 1
+      },
+      "left": "0",
+      "right": "0",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 3,
+        "ell": 2
+      },
+      "left": "0",
+      "right": "0",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 3,
+        "ell": 3
+      },
+      "left": "15016/1959",
+      "right": "15016/1959",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 3,
+        "ell": 4
+      },
+      "left": "-4768/4571",
+      "right": "-4768/4571",
+      "passed": true
+    },
+    {
+      "anchor": "M3",
+      "identity": "modified_chebyshev_mixed_recurrence",
+      "indices": {
+        "j": 3,
+        "ell": 5
+      },
+      "left": "4485296/159985",
+      "right": "4485296/159985",
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 0
+      },
+      "left": {
+        "rational": "6",
+        "sqrt2_coefficient": "-3/2"
+      },
+      "right": {
+        "rational": "6",
+        "sqrt2_coefficient": "-3/2"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 1
+      },
+      "left": {
+        "rational": "-9/2",
+        "sqrt2_coefficient": "27/4"
+      },
+      "right": {
+        "rational": "-9/2",
+        "sqrt2_coefficient": "27/4"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 2
+      },
+      "left": {
+        "rational": "867/32",
+        "sqrt2_coefficient": "-249/16"
+      },
+      "right": {
+        "rational": "867/32",
+        "sqrt2_coefficient": "-249/16"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 3
+      },
+      "left": {
+        "rational": "-4185/128",
+        "sqrt2_coefficient": "855/32"
+      },
+      "right": {
+        "rational": "-4185/128",
+        "sqrt2_coefficient": "855/32"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 4
+      },
+      "left": {
+        "rational": "502635/8192",
+        "sqrt2_coefficient": "-10185/256"
+      },
+      "right": {
+        "rational": "502635/8192",
+        "sqrt2_coefficient": "-10185/256"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 5
+      },
+      "left": {
+        "rational": "-2359161/32768",
+        "sqrt2_coefficient": "27909/512"
+      },
+      "right": {
+        "rational": "-2359161/32768",
+        "sqrt2_coefficient": "27909/512"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 6
+      },
+      "left": {
+        "rational": "55106667/524288",
+        "sqrt2_coefficient": "-144837/2048"
+      },
+      "right": {
+        "rational": "55106667/524288",
+        "sqrt2_coefficient": "-144837/2048"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 7
+      },
+      "left": {
+        "rational": "-251179929/2097152",
+        "sqrt2_coefficient": "361647/4096"
+      },
+      "right": {
+        "rational": "-251179929/2097152",
+        "sqrt2_coefficient": "361647/4096"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 8
+      },
+      "left": {
+        "rational": "84069368955/536870912",
+        "sqrt2_coefficient": "-7020585/65536"
+      },
+      "right": {
+        "rational": "84069368955/536870912",
+        "sqrt2_coefficient": "-7020585/65536"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 9
+      },
+      "left": {
+        "rational": "-375187546305/2147483648",
+        "sqrt2_coefficient": "16664505/131072"
+      },
+      "right": {
+        "rational": "-375187546305/2147483648",
+        "sqrt2_coefficient": "16664505/131072"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 10
+      },
+      "left": {
+        "rational": "7379719947171/34359738368",
+        "sqrt2_coefficient": "-77736087/524288"
+      },
+      "right": {
+        "rational": "7379719947171/34359738368",
+        "sqrt2_coefficient": "-77736087/524288"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 11
+      },
+      "left": {
+        "rational": "-32431741251273/137438953472",
+        "sqrt2_coefficient": "178738833/1048576"
+      },
+      "right": {
+        "rational": "-32431741251273/137438953472",
+        "sqrt2_coefficient": "178738833/1048576"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 12
+      },
+      "left": {
+        "rational": "2453818155949251/8796093022208",
+        "sqrt2_coefficient": "-1624521717/8388608"
+      },
+      "right": {
+        "rational": "2453818155949251/8796093022208",
+        "sqrt2_coefficient": "-1624521717/8388608"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 13
+      },
+      "left": {
+        "rational": "-10659432060457425/35184372088832",
+        "sqrt2_coefficient": "3654510825/16777216"
+      },
+      "right": {
+        "rational": "-10659432060457425/35184372088832",
+        "sqrt2_coefficient": "3654510825/16777216"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 14
+      },
+      "left": {
+        "rational": "196266866343954075/562949953421312",
+        "sqrt2_coefficient": "-16302383325/67108864"
+      },
+      "right": {
+        "rational": "196266866343954075/562949953421312",
+        "sqrt2_coefficient": "-16302383325/67108864"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 15
+      },
+      "left": {
+        "rational": "-844916194935470745/2251799813685248",
+        "sqrt2_coefficient": "36093907935/134217728"
+      },
+      "right": {
+        "rational": "-844916194935470745/2251799813685248",
+        "sqrt2_coefficient": "36093907935/134217728"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 16
+      },
+      "left": {
+        "rational": "976282309556610887835/2305843009213693952",
+        "sqrt2_coefficient": "-1270383404265/4294967296"
+      },
+      "right": {
+        "rational": "976282309556610887835/2305843009213693952",
+        "sqrt2_coefficient": "-1270383404265/4294967296"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 17
+      },
+      "left": {
+        "rational": "-4172545610520457436145/9223372036854775808",
+        "sqrt2_coefficient": "2778741606465/8589934592"
+      },
+      "right": {
+        "rational": "-4172545610520457436145/9223372036854775808",
+        "sqrt2_coefficient": "2778741606465/8589934592"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 18
+      },
+      "left": {
+        "rational": "74215940654585832223275/147573952589676412928",
+        "sqrt2_coefficient": "-12094886571075/34359738368"
+      },
+      "right": {
+        "rational": "74215940654585832223275/147573952589676412928",
+        "sqrt2_coefficient": "-12094886571075/34359738368"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 19
+      },
+      "left": {
+        "rational": "-315321047407211477195025/590295810358705651712",
+        "sqrt2_coefficient": "26204094949725/68719476736"
+      },
+      "right": {
+        "rational": "-315321047407211477195025/590295810358705651712",
+        "sqrt2_coefficient": "26204094949725/68719476736"
+      },
+      "passed": true
+    },
+    {
+      "anchor": "A5",
+      "identity": "second_coefficient_y_j_difference",
+      "indices": {
+        "j": 20
+      },
+      "left": {
+        "rational": "22172679794920866755498955/37778931862957161709568",
+        "sqrt2_coefficient": "-226171692161415/549755813888"
+      },
+      "right": {
+        "rational": "22172679794920866755498955/37778931862957161709568",
+        "sqrt2_coefficient": "-226171692161415/549755813888"
+      },
+      "passed": true
+    }
+  ]
+}

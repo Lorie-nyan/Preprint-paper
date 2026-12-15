@@ -1,0 +1,116 @@
+{
+  "stage": "local-and-comparison-extraction",
+  "formal_records_updated": false,
+  "primary_inputs": [
+    {
+      "id": "Loke-Savin-v1",
+      "authors": "Hung Yean Loke and Gordan Savin",
+      "title": "A representation theoretic approach to Kohnen’s plus space of modular forms of half integral weight",
+      "url": "https://arxiv.org/pdf/0902.1264v1",
+      "version": "arXiv:0902.1264v1",
+      "pdf_pages_read_one_based": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "locators": [
+        "sections 1-3",
+        "Theorem 6",
+        "Corollary 10",
+        "Proposition 12"
+      ],
+      "used_by_local_claims": [
+        "H7",
+        "H8"
+      ],
+      "verification": "primary versioned PDF read directly; local PDF byte payload not cached or rehashed",
+      "verified_scope": "odd splitting; dyadic K1(4), K0 and genuine types; abstract complex-algebra relations; no star-isomorphism or Sonin conclusion"
+    },
+    {
+      "id": "Fargues-Scholze-v4",
+      "authors": "Laurent Fargues and Peter Scholze",
+      "title": "Geometrization of the local Langlands correspondence",
+      "url": "https://arxiv.org/pdf/2102.13459v4",
+      "version": "arXiv:2102.13459v4",
+      "pdf_pages_read_one_based": [
+        193,
+        194,
+        196,
+        197,
+        198
+      ],
+      "locators": [
+        "VI.1.6-VI.1.9",
+        "VI.2.1-VI.2.4"
+      ],
+      "used_by_local_claims": [
+        "G7"
+      ],
+      "verification": "primary versioned PDF read directly; local PDF byte payload not cached or rehashed",
+      "verified_scope": "local Hecke and Grassmannian types, characteristic-zero geometric DVR input and exact-position loci; no specific G9 test-chart construction"
+    }
+  ],
+  "inherited_inputs": [
+    {
+      "id": "CCM24-v2",
+      "registry": "baseline/external-inputs.json",
+      "formal_records": [
+        "CCM24-P4.5",
+        "CCM24-T4.6"
+      ],
+      "use": "local Sonin and Hilbertian background, not repeated acceptance"
+    },
+    {
+      "id": "CCMq24-v1",
+      "registry": "baseline/external-inputs.json",
+      "use": "A4-A5 normalization reused through existing manuscript; no new formal or fixed-p asymptotic claim"
+    },
+    {
+      "id": "CCM07-T4.16",
+      "registry": "baseline/corpus-records.json",
+      "use": "frozen global formal dependency only; no new global class comparison"
+    }
+  ],
+  "held_or_excluded": [
+    {
+      "input": "specific Schubert valuation test chart and its Grassmannian morphism",
+      "used_by_local_claims": [
+        "G9"
+      ],
+      "state": "explicit HYP retained",
+      "used_as_unconditional_dependency": false,
+      "note": "matrix algebra verified; geometry of the exact test chart not established by the source read scope"
+    },
+    {
+      "input": "Loke-Savin normalized star-isomorphism for the proposed candidate",
+      "state": "not established",
+      "used_as_unconditional_dependency": false
+    },
+    {
+      "input": "literal Weil-index phase versus chosen splitting and type character",
+      "state": "specific lifts kept in hypotheses; no inferred bridge",
+      "used_as_unconditional_dependency": false
+    },
+    {
+      "input": "Gelbart original-book proposition-number check",
+      "state": "not directly reread",
+      "used_as_unconditional_dependency": false
+    },
+    {
+      "input": "Meyer analytic cyclic excision / Voigt equivariant comparison hypotheses",
+      "state": "not invoked as a proved dependency",
+      "used_as_unconditional_dependency": false
+    },
+    {
+      "input": "SJW finite Jacobi certificate and FTA companion certificate",
+      "state": "no replay in this stage",
+      "used_as_unconditional_dependency": false
+    }
+  ],
+  "scope": "proof manuscripts distinguish external background from direct finite proofs and retained geometric/completion hypotheses"
+}

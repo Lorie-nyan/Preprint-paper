@@ -1,0 +1,143 @@
+{
+  "kind": "independent-review-additional-primary-source-registration",
+  "formal_record": false,
+  "reviewer": "independent-subagent-jacobi-domains",
+  "entries": [
+    {
+      "id": "CM-prolate-v1-review-source-cache",
+      "previous_external_input": "CM-prolate-v1",
+      "version": "arXiv:2112.05500v1",
+      "title": "Prolate spheroidal operator and Zeta",
+      "authors": [
+        "Alain Connes",
+        "Henri Moscovici"
+      ],
+      "official_metadata_url": "https://arxiv.org/abs/2112.05500v1",
+      "official_pdf_url": "https://arxiv.org/pdf/2112.05500v1",
+      "official_source_url": "https://arxiv.org/src/2112.05500v1",
+      "cache_path": "work/paper-reading/semilocal-jacobi-weil/CCM_Semilocal_Jacobi_Weil_Preprint_CN_Source_Prompt00-07_Integrated111/primary_sources/cm2112v1-source.tar",
+      "container_sha256": "d67b8719bf5c22db9bc86af64a2dc821deb0238327ecb7613722ed47d1fd98ae",
+      "container_size_bytes": 171027,
+      "container_format": "tarfile-readable supplied source archive",
+      "supplied_manifest": {
+        "path": "work/paper-reading/semilocal-jacobi-weil/CCM_Semilocal_Jacobi_Weil_Preprint_CN_Source_Prompt00-07_Integrated111/release_manifest_sha256.txt",
+        "line": 72,
+        "sha256_pin_matches": true
+      },
+      "archive_members": [
+        {
+          "path": "Draft2.tex",
+          "size_bytes": 54217
+        },
+        {
+          "path": "blackhole4.pdf",
+          "size_bytes": 56796
+        },
+        {
+          "path": "compareplots1.pdf",
+          "size_bytes": 16100
+        },
+        {
+          "path": "compareplots2.pdf",
+          "size_bytes": 21849
+        },
+        {
+          "path": "compareplots3.pdf",
+          "size_bytes": 31069
+        },
+        {
+          "path": "subgraph5.pdf",
+          "size_bytes": 40685
+        }
+      ],
+      "read_member": {
+        "path": "Draft2.tex",
+        "size_bytes": 54217,
+        "sha256": "436460365b5dab63f6eac58f4c6f54a96d1a7d46c3c0193a719f71610e7fff9c",
+        "read_line_ranges": [
+          [
+            217,
+            222
+          ],
+          [
+            235,
+            312
+          ],
+          [
+            458,
+            638
+          ]
+        ],
+        "claim_line_ranges": {
+          "Z4": [
+            [
+              251,
+              312
+            ],
+            [
+              567,
+              633
+            ]
+          ],
+          "Z5": [
+            [
+              297,
+              312
+            ],
+            [
+              471,
+              495
+            ],
+            [
+              499,
+              610
+            ]
+          ]
+        },
+        "locators": [
+          "prol1",
+          "prol2",
+          "op1adjoint",
+          "Definition of Wsa / L_beta",
+          "thmwsa / Theorem 2.6"
+        ]
+      },
+      "supplied_pdf": {
+        "path": "work/paper-reading/semilocal-jacobi-weil/CCM_Semilocal_Jacobi_Weil_Preprint_CN_Source_Prompt00-07_Integrated111/primary_sources/cm2112v1.pdf",
+        "sha256": "426114ae0d3e28e5caf722afb4a1050a85c2732d0b04b7b861ec9ff70c346303",
+        "size_bytes": 554208,
+        "manifest_line": 73,
+        "sha256_pin_matches": true
+      },
+      "version_identification": {
+        "basis": [
+          "Supplied archive name and release manifest identify cm2112v1; local hashes match that provided container",
+          "Draft2.tex:217,221-222 gives the title and authors",
+          "Official arXiv v1 metadata and official v1 PDF were reread through the web tool",
+          "Draft2.tex maximum-domain, beta-vector, distinguished-domain and Theorem 2.6 structure was cross-checked against official PDF pp.2,5-7"
+        ],
+        "official_metadata_and_pdf_text_crosschecked": true,
+        "live_source_archive_byte_equality_verified": false,
+        "live_source_archive_attempts": [
+          {
+            "method": "web tool TeX Source link",
+            "result": "Internal Error; no payload"
+          },
+          {
+            "method": "standard-library urllib in-memory read",
+            "result": "WinError 10013 network restriction; no payload"
+          }
+        ],
+        "limit": "The supplied container/member byte identity and primary v1 text correspondence are verified. No fresh remote source-download byte equality is asserted."
+      },
+      "used_by_local_claims": [
+        "Z4",
+        "Z5"
+      ],
+      "scope": "Schwartz initial operator, distributional maximum domain, beta cutoff vectors, distinguished domain and its parity restriction; no new parameter-path regularity or finite-place realization claim",
+      "formal_record": false,
+      "changes_frozen_external_inputs": false,
+      "root_identity_recheck_passed": true
+    }
+  ]
+}

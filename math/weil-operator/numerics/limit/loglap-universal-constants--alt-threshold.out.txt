@@ -1,0 +1,50 @@
+# loglap-universal-constants--alt-threshold: (ALT) threshold on true primes, engine K (corpus), brentq xtol=1e-10
+# (analysis re-run on the thresholds computed by the full run stored in attempts/A/limit/loglap-universal-constants--alt-threshold-fullrun.out.txt)
+N=   80  lam2_ALT = 2.651631492   g(2.55)=+0.01923 g(2.75)=-0.01055   [2.2s]   corpus 2.651631  diff +4.92e-07
+N=  120  lam2_ALT = 2.651515132   g(2.55)=+0.01921 g(2.75)=-0.01056   [3.6s]   corpus 2.651515  diff +1.32e-07
+N=  160  lam2_ALT = 2.651468118   g(2.55)=+0.01921 g(2.75)=-0.01056   [5.2s]   corpus 2.651468  diff +1.18e-07
+N=  240  lam2_ALT = 2.651428054   g(2.55)=+0.01920 g(2.75)=-0.01056   [8.7s]
+N=  320  lam2_ALT = 2.651411086   g(2.55)=+0.01920 g(2.75)=-0.01056   [14.3s]
+N=  480  lam2_ALT = 2.651396454   g(2.55)=+0.01919 g(2.75)=-0.01056   [26.1s]
+N=  640  lam2_ALT = 2.651390161   g(2.55)=+0.01919 g(2.75)=-0.01056   [42.5s]
+N=  960  lam2_ALT = 2.651384606   g(2.55)=+0.01919 g(2.75)=-0.01056   [100.9s]
+N= 1440  lam2_ALT = 2.651381386   g(2.55)=+0.01919 g(2.75)=-0.01056   [256.1s]
+N= 1920  lam2_ALT = 2.651379949   g(2.55)=+0.01919 g(2.75)=-0.01056   [358.1s]
+
+# successive differences and ratios (1/N law => ratio of differences ~ ratio of 1/N-differences)
+  80->120: d = -1.164e-04   d/(1/N1-1/N0) = +0.02793
+  120->160: d = -4.701e-05   d/(1/N1-1/N0) = +0.02257
+  160->240: d = -4.006e-05   d/(1/N1-1/N0) = +0.01923
+  240->320: d = -1.697e-05   d/(1/N1-1/N0) = +0.01629
+  320->480: d = -1.463e-05   d/(1/N1-1/N0) = +0.01405
+  480->640: d = -6.293e-06   d/(1/N1-1/N0) = +0.01208
+  640->960: d = -5.555e-06   d/(1/N1-1/N0) = +0.01067
+  960->1440: d = -3.220e-06   d/(1/N1-1/N0) = +0.00927
+  1440->1920: d = -1.437e-06   d/(1/N1-1/N0) = +0.00828
+
+# Richardson in h=1/N
+  audit_one(80,120) = 2.6512824
+  audit_one(120,160) = 2.6513271
+  audit_one(160,240) = 2.6513479
+  audit_one(240,320) = 2.6513602
+  audit_one(320,480) = 2.6513672
+  audit_one(480,640) = 2.6513713
+  audit_one(640,960) = 2.6513735
+  audit_one(960,1440) = 2.6513749
+  audit_one(1440,1920) = 2.6513756
+  poly deg 1 in 1/N on last 3 points: lam2_inf = 2.6513752  (c1=+0.0090)
+  poly deg 1 in 1/N on last 4 points: lam2_inf = 2.6513746  (c1=+0.0099)
+  poly deg 1 in 1/N on last 10 points: lam2_inf = 2.6513567  (c1=+0.0203)
+  poly deg 2 in 1/N on last 3 points: lam2_inf = 2.6513763  (c1=+0.0060)
+  poly deg 2 in 1/N on last 4 points: lam2_inf = 2.6513762  (c1=+0.0063)
+  poly deg 2 in 1/N on last 10 points: lam2_inf = 2.6513740  (c1=+0.0093)
+
+# power law lam_N = lam_inf + c N^(-alpha): exact 3-point solves on triples (N, rN, r^2N)
+  (80,160,320): alpha = 1.518   lam2_inf = 2.6513805
+  (120,240,480): alpha = 1.462   lam2_inf = 2.6513785
+  (160,320,640): alpha = 1.447   lam2_inf = 2.6513780
+  (240,480,960): alpha = 1.415   lam2_inf = 2.6513775
+  (480,960,1920): alpha = 1.347   lam2_inf = 2.6513769
+  (640,960,1440): alpha = 1.345   lam2_inf = 2.6513769
+  LSQ fit on last 5 points: lam2_inf = 2.6513770  c = 0.0823  alpha = 1.352   (1-sigma from fit: 3.5e-08)
+done

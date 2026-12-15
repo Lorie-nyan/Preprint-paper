@@ -1,0 +1,5 @@
+# Preserve the input bytes of the archived manuscripts and experiment records.
+* -text
+*.pdf binary
+*.docx binary
+*.xlsx binary

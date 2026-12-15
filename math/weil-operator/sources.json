@@ -1,0 +1,1632 @@
+{
+  "date": "2026-10-25",
+  "source_baseline": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+  "scope": "来源身份和派生稿指纹，不是数学复核或旧证书重跑",
+  "entries": [
+    {
+      "source_path": "route-c/papers/Multiplicity Transfer and Regularity Defects for Semilocal Weil Operators.tex",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "2627e00299cf5daa8eb8a3277ec9460d3f74be1cb3feb42ca1539b57f441189d",
+      "current_path": "weil-operator/papers/multiplicity-regularity.tex",
+      "current_sha256": "2627e00299cf5daa8eb8a3277ec9460d3f74be1cb3feb42ca1539b57f441189d",
+      "original_bytes_preserved": true,
+      "retention_scope": "完整规范成果与原来源记录；重构不升级数学或复核状态。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-c/papers/IMPORT-2026-10-13-route-a-multiplicity.json",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "b554872f6776a3bfaed25089892a66fcee988e9ac4eef5bd1916b11c660a7d09",
+      "current_path": "weil-operator/reviews/multiplicity-import-2026-10-13.json",
+      "current_sha256": "b554872f6776a3bfaed25089892a66fcee988e9ac4eef5bd1916b11c660a7d09",
+      "original_bytes_preserved": true,
+      "retention_scope": "完整规范成果与原来源记录；重构不升级数学或复核状态。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "4b8b3b7bd1704ecc37d66b14c3fcbb0c1da6d63c300423e42a51ea079bb9cae3",
+      "current_path": "weil-operator/papers/ground-parity-noncrossing.tex",
+      "current_sha256": "c36a88807566d7d5f71189dce6a721e58b3c71499c5785cd85145d6d6edbcdac",
+      "original_bytes_preserved": false,
+      "retention_scope": "完整规范成果与原来源记录；重构不升级数学或复核状态。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.pdf",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "8a4e3d27d26ae6c54ef73e7a5d6ea908a304afe6899d2e3489ca9a0b56e5f5c4",
+      "current_path": "weil-operator/papers/ground-parity-noncrossing.pdf",
+      "current_sha256": "085bdeaa35797ced74ba26d0dad1231bbb8e053114ada8f28d415831c88e404b",
+      "original_bytes_preserved": false,
+      "retention_scope": "完整规范成果与原来源记录；重构不升级数学或复核状态。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/papers/polefree-weil-form.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "6654bcb1d49f92aaf1b5f9654d11f6190257946b13b8da485b85dc8ed2fdd148",
+      "current_path": "weil-operator/papers/polefree-weil-form.md",
+      "current_sha256": "6654bcb1d49f92aaf1b5f9654d11f6190257946b13b8da485b85dc8ed2fdd148",
+      "original_bytes_preserved": true,
+      "retention_scope": "完整规范成果与原来源记录；重构不升级数学或复核状态。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/papers/real-zeros-simplicity.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "946195f70bd97679bf3f2e3d488a59b0a6cb1a0f64ee921444f72425089c96a4",
+      "current_path": "weil-operator/papers/real-zeros-simplicity.md",
+      "current_sha256": "946195f70bd97679bf3f2e3d488a59b0a6cb1a0f64ee921444f72425089c96a4",
+      "original_bytes_preserved": true,
+      "retention_scope": "完整规范成果与原来源记录；重构不升级数学或复核状态。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/papers/ground-parity-noncrossing/archive-map.json",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "d36bf6336df016ccf7a82dd834f3fd16e71db9eac6956e13fa27d34272d1737b",
+      "current_path": "weil-operator/reviews/ground-parity/archive-map.json",
+      "current_sha256": "d36bf6336df016ccf7a82dd834f3fd16e71db9eac6956e13fa27d34272d1737b",
+      "original_bytes_preserved": true,
+      "retention_scope": "原独立审查及覆盖事实；旧保留表不是2026-10-25现行清单。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "d7bb2be6dd21c95f1bccbaeed617189ea1a58863ca293d56ad9728f6cd67cfa5",
+      "current_path": "weil-operator/reviews/ground-parity/independent-review.md",
+      "current_sha256": "d7bb2be6dd21c95f1bccbaeed617189ea1a58863ca293d56ad9728f6cd67cfa5",
+      "original_bytes_preserved": true,
+      "retention_scope": "原独立审查及覆盖事实；旧保留表不是2026-10-25现行清单。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/papers/polefree-weil-form--check.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "511cb9470aacc5ae74df352b41a3d03065fc38fce22b430a8af1d4197f49bc6a",
+      "current_path": "weil-operator/numerics/polefree/polefree-weil-form--check.py",
+      "current_sha256": "511cb9470aacc5ae74df352b41a3d03065fc38fce22b430a8af1d4197f49bc6a",
+      "original_bytes_preserved": true,
+      "retention_scope": "原PF算式核对脚本与输出，未在重构中重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/papers/polefree-weil-form--check.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a82130ce771cff9f5a7dc3a1bf9952859dfd43487f7cfaa2bc05430378944d5e",
+      "current_path": "weil-operator/numerics/polefree/polefree-weil-form--check.out.txt",
+      "current_sha256": "a82130ce771cff9f5a7dc3a1bf9952859dfd43487f7cfaa2bc05430378944d5e",
+      "original_bytes_preserved": true,
+      "retention_scope": "原PF算式核对脚本与输出，未在重构中重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/nx/h6-h7/status.json",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a104958f6a0a3b6ac6652efd4a4552f96a919b77823f9649b9f7b28680bdc9ec",
+      "current_path": "weil-operator/reviews/contact-origin/status.json",
+      "current_sha256": "a104958f6a0a3b6ac6652efd4a4552f96a919b77823f9649b9f7b28680bdc9ec",
+      "original_bytes_preserved": true,
+      "retention_scope": "H6/H7正文已入ground-parity第6节；保存原来源、复核与发布事实。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/nx/h6-h7/sources.json",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "7215b4ad909392df32af7f76bd4238960ed5a5ee7e1e45395730c59cf0f072a3",
+      "current_path": "weil-operator/reviews/contact-origin/sources.json",
+      "current_sha256": "7215b4ad909392df32af7f76bd4238960ed5a5ee7e1e45395730c59cf0f072a3",
+      "original_bytes_preserved": true,
+      "retention_scope": "H6/H7正文已入ground-parity第6节；保存原来源、复核与发布事实。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/nx/h6-h7/publication.json",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a4ebdc99500464ac2ff34fda0eb2c89648a36619f03727b9a5995ca09a9d7861",
+      "current_path": "weil-operator/reviews/contact-origin/publication.json",
+      "current_sha256": "a4ebdc99500464ac2ff34fda0eb2c89648a36619f03727b9a5995ca09a9d7861",
+      "original_bytes_preserved": true,
+      "retention_scope": "H6/H7正文已入ground-parity第6节；保存原来源、复核与发布事实。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "reorganization/chat-drafts/01-complete-semilocal-weil-form.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "c4291aea1c3a4c142df34923ef4d5f9adfcae770a9be000bf0bbf88620cf68e9",
+      "current_path": "weil-operator/supplements/complete-semilocal-weil-form.md",
+      "current_sha256": "897468003ac0c64352aa4eb863401760c001476f04dc3cc3a0dd71fb95e26dd1",
+      "original_bytes_preserved": false,
+      "retention_scope": "完整派生正文；graph-core/型对偶残差/whole-cluster Ritz投影等新增部分仍未独立复核。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "reorganization/chat-drafts/02-spectral-bottom-multiplicity-and-projections.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "195ed55135d9ba7a469a97fdb48f3992cea3cd9de4f9ef73f435ec3b8ac41d37",
+      "current_path": "weil-operator/supplements/spectral-bottom-multiplicity-and-projections.md",
+      "current_sha256": "10fc2622604ae88accb486f24676c6c6c480967ec2d105fd5c47b68526588137",
+      "original_bytes_preserved": false,
+      "retention_scope": "完整派生正文；graph-core/型对偶残差/whole-cluster Ritz投影等新增部分仍未独立复核。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "reorganization/chat-drafts/CLAIM-MAP.tsv",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a33f0a847e77605d3ae3f5eedb4c2468f4e22a1b47dc885b87f2060d8c48a5b2",
+      "current_path": "weil-operator/reviews/chat-drafts-claim-map.tsv",
+      "current_sha256": "300b9dbdc792fa611198e557bea3aa9a7466f2389ff26f908f9a3dc25598864a",
+      "original_bytes_preserved": false,
+      "retention_scope": "前两稿的逐命题来源和状态子集；第三稿由prolate专题保存。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/blind-hyperplane-and-moments.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "f055d4d4609feea8d4614779b42edcf6223ef480e3753a7d3a4ece368578f296",
+      "current_path": "weil-operator/supplements/finite/blind-hyperplane-and-moments.md",
+      "current_sha256": "44682ababe024d607c3292d53f79ef19392417bad5bf745ca01a44ccde931afb",
+      "original_bytes_preserved": false,
+      "retention_scope": "定理27′在矩问题确定性下的全阶收敛/完备性及相关前提；(SUF) 与 Grönwall 的数值诊断、经更正的各阶阈值和实际旧矩表。新稿明确只证明有限阶充分证书。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/block-lower-bound.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "100e969d151b4954531ee3a6c8c415538938da828419f0991e3193edf7c75490",
+      "current_path": "weil-operator/supplements/finite/block-lower-bound.md",
+      "current_sha256": "7d85d9d3530b0babf0b9f551765c031ab5bd7f6e8813b8fc929536883a1f37d0",
+      "original_bytes_preserved": false,
+      "retention_scope": "Fourier 扇区精确矩阵元；周期化边角 Gram 与 1.5721/1.57211 范数预算；秩一 Sherman–Morrison 显式补项；远尾界、Gershgorin 惯性证书及至 λ²=3 的实际覆盖。新稿第8节只给普遍机制。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/completeness-obstruction.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "ca90d12a8d98a519ef12f650198e5cf1dd8af5d510c2569263f09bdf74c64a0f",
+      "current_path": "weil-operator/supplements/finite/completeness-obstruction.md",
+      "current_sha256": "e986af35269a58b72c2248fb314348d601a817c82c24173584cc20a56ac08569",
+      "original_bytes_preserved": false,
+      "retention_scope": "定理35：奇极点向量 N 的自相关 G_N 与 m1 级数闭式（收敛率更正为 O(k^-2)）；命题36：与 e^{±x/2} Gram 相容的三维交叉族及质量常数锐性；实际控制证书和18项更正。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/critical-locus.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "280a662ccdf184b48e328122f5f2074c15017e0622b7fb57259821545d090080",
+      "current_path": "weil-operator/supplements/finite/critical-locus.md",
+      "current_sha256": "0a6cc2f3d51d8a6170f91fc0055677d9426762fa3cb119bcfaba1ef28a8357f1",
+      "original_bytes_preserved": false,
+      "retention_scope": "单原子权重仿射族、角窗支撑、权重微扰的前三阶系数、位置允许区间与临界余量表；M1 的 (D+)/(BETA) 条件性端点符号判据。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/endpoint-criterion.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "e2187733dec7d39c6618997a961ce4aedc86c34ab612df326628b38b689984ad",
+      "current_path": "weil-operator/supplements/finite/endpoint-criterion.md",
+      "current_sha256": "f9eb3f03c2822d542e0f19c1e1337486e65c71287516b6368e21637b254129c1",
+      "original_bytes_preserved": false,
+      "retention_scope": "定理3：带单原子角窗的 N 一致浓缩界 Λ0≥Θ1(1−ρM)，ρM≤1 的量词；有限端点等价所需全区间(a)/有符号锚点；定理5端点零点和及 Landau 条件下朴素拆分发散。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/moment-certificates.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a36748e9132121c6311f2a786db4b807c73dd2c661004a3dfdf6fdeaedfda857",
+      "current_path": "weil-operator/supplements/finite/moment-certificates.md",
+      "current_sha256": "3737f05db4914dc7cfb83f18327113d346e1630bec961f939a5580371d3e62ce",
+      "original_bytes_preserved": false,
+      "retention_scope": "N 在算子域及 QW0 N=h 的逐点初等闭式；m1 的 Li2 闭式、m2 的一维严格积分、对数端点 h0；矩对原子权的一/二次多项式结构；7个格点 audit_two<1 证书及解析向量归约。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/sector-monotonicity.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "ae68c79c0b39af2017977cdc4f7c6b2c22f76fee972466e503eea18819539f6d",
+      "current_path": "weil-operator/supplements/finite/sector-monotonicity.md",
+      "current_sha256": "0aee1fa4d645f96754407cc183b263276198c0711b4fcd491ba51efb22512d95",
+      "original_bytes_preserved": false,
+      "retention_scope": "定理20：奇原函数偶试探的 Rayleigh 差等于协方差减极点代价的完整恒等式；其在真实奇极小元上的充分性；表E截断正 Hankel 的秩 r 双侧谱界。新稿没有重证该PW分解。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/secular-duality.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "ecf4546f46e69616e0421d70540c680fc8984e22b1a0a7875a6778e35067c38a",
+      "current_path": "weil-operator/supplements/finite/secular-duality.md",
+      "current_sha256": "521494b944fe5ddb25a27815f3e008cd4ef6a56ec29153f9466eb887b47273d4",
+      "original_bytes_preserved": false,
+      "retention_scope": "有限型(5.2) Darboux块恒等式 NÃ−B̃N=2|b><1|；两个久期函数 G/Φ 的谱对偶及 c=ξ0G(ε+)；完整 a_n/b_n 闭式与 Chebyshev误差的有限窗 Fourier 系数；稳定求值和加性试探恒等式。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/n-uniform-window.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "97d112d6ccdc43c0d74e927792114f83a392ddef58bd4d78f63c33a037f4b98a",
+      "current_path": "weil-operator/supplements/finite/n-uniform-window.md",
+      "current_sha256": "0c592c4895209118ae468556c335520bb4dfda98812db326b7e8b8af921ada55",
+      "original_bytes_preserved": false,
+      "retention_scope": "∫W 的 Li2/Ti2 闭式；τ00 初等上界 U；Θ 的一致有限和下界；奇浓缩算子 mψ(c) 与层饼谱底界 E(a)；无原子域内的实际 N 一致比较。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/e-minus-u-monotone.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "40ca301e0b78c5ee1845bd228bacec786e626741b5ef295a69cd8958c0444198",
+      "current_path": "weil-operator/supplements/finite/e-minus-u-monotone.md",
+      "current_sha256": "a7fa112cc8e4d5abd3602ea2a9ee23a57c2e21d813e9aeb4ce61039ded8b18cb",
+      "original_bytes_preserved": false,
+      "retention_scope": "t Θ′(t)≥1 (t≥1) 的 Euler–Maclaurin 有理函数下界及六次多项式正性；E+log a 与 U+log a 的严格反向单调性；单端点 λ²=1.814906 认证。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/analytic-window-interval.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a4ec9d8ad1006c9d15d16ea96b0f5d609397b19bc1eeec933d471004b778c90d",
+      "current_path": "weil-operator/supplements/finite/analytic-window-interval.md",
+      "current_sha256": "39d7abef92d843906ab4ecd950accfbc04351be3ca0f6edd839a24ec992064ee",
+      "original_bytes_preserved": false,
+      "retention_scope": "命题 W1：U<Λ8 在 (0,log2] 与 E>U 至 λ²=1.814906 的实际 Arb 区间证书；U 严格凸、唯一极小点及 L≤0.05 的一致渐近预算。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/eps1-interval-certificate.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "893c27c71a2625e258a74b194b66917f6f0ac649ee43bc70fceb36f9e222ce90",
+      "current_path": "weil-operator/supplements/finite/eps1-interval-certificate.md",
+      "current_sha256": "0cfd7cf01c07b4ad6cf6e3097a65990923427e0616f37617837466cd86d0ba55",
+      "original_bytes_preserved": false,
+      "retention_scope": "G(u)=u w(u) 于 (0,log2] 的严格递增证明；D_a 与 B_a 的分拆单调包络；λ²∈(1.814906,2] 对 N=1 与 N≥2 分别认证的实际32/4片区间证书。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/nondeg-interval-certificate.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "2f1d9f88349b1135a6b6e5317e1eaa0b6dda2fa369e745db176eda7b8d0ea615",
+      "current_path": "weil-operator/supplements/finite/nondeg-interval-certificate.md",
+      "current_sha256": "10a6a3a0f664bac411561e3fbe25a3e6a22643313f2ec3475501d25f8adc3c86",
+      "original_bytes_preserved": false,
+      "retention_scope": "固定 M 的 A_M/ρM/B_M 单调包络证明；(2,2.015289137] 的192片定向区间证书、ρM≤1 前提与二进右端点。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/refined-tails-window.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "e0bff5fcd43193151048cf2191dac924b930492fc418fe098024d2ed72dc7ae4",
+      "current_path": "weil-operator/supplements/finite/refined-tails-window.md",
+      "current_sha256": "5adb1dc63ccfc735de3fa4d5168bdf0109699a0fac936f78cb52a94f27e91035",
+      "original_bytes_preserved": false,
+      "retention_scope": "增广 Fourier 试验空间逆矩阵公式；精细远尾中的 Θ″/Θ‴ 显式界、三阶 EM/Abel、矩 Gram 包围及重复计数无害引理；至 λ²=4.5 的完整 CA 覆盖与相应数值。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "f5399de160f227ceb90155fe8a4b8b61b12cf5e9a43da63b9c87ee5416d8fdd9",
+      "current_path": "weil-operator/supplements/finite/certificate-audit.md",
+      "current_sha256": "577ec6c17981730de6739e60c5680dae81344aee919becfe88c130f0912ee584",
+      "original_bytes_preserved": false,
+      "retention_scope": "164 个承重下界的定向舍入复跑、35/34 有限实例的计数澄清、四个单原子反例证书、log-Laplacian 六端点的松弛及向外舍入修订。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/object/halfline-toeplitz-hankel.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "55f9547df2d96817201c8cd3005bd19e0213ef5046e2e4435ff5b69f55e12d08",
+      "current_path": "weil-operator/supplements/object/halfline-toeplitz-hankel.md",
+      "current_sha256": "ef26d53605c4bf1f425884d26313a9c26e0cff291d5edef25d4f1935e8358990",
+      "original_bytes_preserved": false,
+      "retention_scope": "H2/H3/H3.4：半线 T/X 的绝对收敛零点表示、线上逐项半正定、非实离线四点轨道和实离线两点轨道的精确系数；全型域=log权域的伸缩/磨光密度证明。新稿3.1只吸收素数侧折叠。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/object/levy-dirichlet-form.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "0987756307563d0f283127936526c05f6c88ad2559cae0d0bef7e20912e64c0b",
+      "current_path": "weil-operator/supplements/object/levy-dirichlet-form.md",
+      "current_sha256": "c1ed6a25868a0604e4f38f96c95f6dc1c078689c43f67142b7dfc4c2245152f9",
+      "original_bytes_preserved": false,
+      "retention_scope": "从属Brown/完全Bernstein识别；无活跃原子时去极点两扇区逐k谱支配；纯跳跃/TP2路线与旧尝试、数值及撤回更正。新附录修正Σ非紧，不等于覆盖旧稿所有主张。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/object/perron-frobenius-in-corpus.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "97cd8493a2e5d2d3bedb69e483678bec5e6521311bdf305f94091f61b4fa32c1",
+      "current_path": "weil-operator/supplements/object/perron-frobenius-in-corpus.md",
+      "current_sha256": "c825833d7c8099b1366c83aef01f8b221710accb28c1273c656cffeb85e9b440",
+      "original_bytes_preserved": false,
+      "retention_scope": "对任意满足(W1)–(W3)的跳跃密度和非负原子（不限固定阿基米德密度）的闭性、保正、Dyson两步遍历及PF定理的自足证明。指定PF论文中实际族定理只覆盖其特化，不重印这一通用证明。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/object/real-zeros-unconditional.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "5f02648c519e9e39e0f334600f1b0ba4a285c81d6a375362f7bbfb3344866079",
+      "current_path": "weil-operator/supplements/object/real-zeros-unconditional.md",
+      "current_sha256": "cb28311a17d5004ac6ea7d69b2d9035c2d29219e8e1949a42a44983636952cb6",
+      "original_bytes_preserved": false,
+      "retention_scope": "定理1：任意连续实偶卷积核之任一单重非零极端本征值的Fourier实零点结论；Toeplitz/Carathéodory–Fejér阶梯逼近的完整证明。新稿没有该连续核定理，不能用型(5.2)定理替代。",
+      "transformation": "保留连续核定理及§§0–1完整证明；去极点重复特化统一PF/RZ。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/object/type52-sign-formula.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "d55303025786819e21f2a86cac40f7c9eaf8d84d98dd6262157bf4c6b8745f55",
+      "current_path": "weil-operator/supplements/object/type52-sign-formula.md",
+      "current_sha256": "e34304ce33906724d72444ed697053639d664cdcdc508f335aafd5aa1ed02726",
+      "original_bytes_preserved": false,
+      "retention_scope": "有限型(5.2)的S1–S4、Cauchy谱基结构、3×3交叉集余维一和端点为零的精确模型；POS有限N排交叉、β的零点和与独有双引擎网格。新稿连续MT接口不覆盖该套有限说明及实例。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/archimedean-positive-contact.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "86f83409629fcf28afa0bcd8b1931378578c2140f689897285665366dc99fdf1",
+      "current_path": "weil-operator/supplements/limit/archimedean-positive-contact.md",
+      "current_sha256": "8f27d892d0855ae8152b3ffb78867dce1ea105860c6107ce5e091c09912d1dea",
+      "original_bytes_preserved": false,
+      "retention_scope": "空原子 s*=lambda^2∈(2.100,2.102) 的严格接触证书；接触谱底 0.00104≤theta*<0.00106 及全窗口 H_a≥I/5000；主 Arb 实现与实空间 Ritz／Young–Schur 独立实现的参数、无限尾与输出说明",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/beurling-witness-certificate.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "041bd57676cd4f710ec4af231fc7f0827fac75e11077d700ae6f4c21cde4e4ef",
+      "current_path": "weil-operator/supplements/limit/beurling-witness-certificate.md",
+      "current_sha256": "e90038ca09329a89b88efe0991484673be790a65ec639670521d3f2d2b01ad14",
+      "original_bytes_preserved": false,
+      "retention_scope": "lambda^2=3、ell=(3/4)log3、c*∈(11/32,13/16) 的严格实例；该实例 GAP_sec 失败但 SIMP 成立的球算术证书和复跑参数",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/boundary-rank-one.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "2720a217faffda32e296d8945e3498de248f7a9faa1240e3dc7d24c002f837c9",
+      "current_path": "weil-operator/supplements/limit/boundary-rank-one.md",
+      "current_sha256": "cc368f853bc2312a1c5c7e3ea38786007cb7916f20579d11937f97494b378b22",
+      "original_bytes_preserved": false,
+      "retention_scope": "半直线对数 Laplace 的 Mellin 乘子与 -log x 项；局部边界 germ 的一阶 Mellin 方程及系数 kappa；无耦合原子区的边界分析、耦合障碍及边界廓线数值",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/boundary-rank-one--review.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "370c62aba85e909506d910eabd5f56fbf1b160a717c741f072c54780f8f81a67",
+      "current_path": "weil-operator/supplements/limit/boundary-rank-one--review.md",
+      "current_sha256": "e3e18db8670b98c96b66a74e86d145e1bedf680eaed4f70ba668bf385bd3217f",
+      "original_bytes_preserved": false,
+      "retention_scope": "复 Mellin 参数的积分公式补证；定理 B 第六步的配对移线引理与两列截断高度；epsilon 参数、单位分解与加权 Gagliardo 半范数补写",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/boundary-rank-one--review-incremental.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "2eb07f48967d7d135221de6c79e96fb53f97708cdce6786137f485ed884bcde1",
+      "current_path": "weil-operator/supplements/limit/boundary-rank-one--review-incremental.md",
+      "current_sha256": "c3152570f70fe6dbb023d3d789dd49e019b89f7e47d3d56f3dba932d53748e64",
+      "original_bytes_preserved": false,
+      "retention_scope": "BRO-I-01—09 的独立复核意见和依赖图处置；配对移线、Mellin Parseval、二进 Gagliardo 引理的增量核查事实",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/function-field-transport.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a8bddd567d78c7c1e45a8bb6faf6d7e33097f86ebd25311d64b681f21ef816c3",
+      "current_path": "weil-operator/supplements/limit/function-field-transport.md",
+      "current_sha256": "0369bfbd26451a50b4dbe4eb16b14fa5c5624d2e89fd36f5697a56dc1b4cab47",
+      "original_bytes_preserved": false,
+      "retention_scope": "显式公式／闭点原子的完整函数域字典；临界窗基态 Laurent 多项式与 zeta 分子的逐系数识别及可分性条件；2162 条曲线、11560 个实例的扫描与独立复跑；Markov／塑性数窗口及正面余一机制的独立状态",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/logarithmic-laplacian-second-eigenfunction.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "f4228cff4ed4e21c4c5da2ccc3c137ba23a5105e6111c75a9ad51224a8ba43d8",
+      "current_path": "weil-operator/supplements/limit/logarithmic-laplacian-second-eigenfunction.md",
+      "current_sha256": "5ef0bb35a83bcdeef1d077d3d79a1b23256b813023489c397e9eb1eb317c4b48",
+      "original_bytes_preserved": false,
+      "retention_scope": "Dirichlet 对数 Laplace 的精确伸缩协变与普适性；正基态对称递减的重排定理与假设核验；第二偶本征函数一次变号／Fourier 系数符号推出 ND 的独立判据；第二谱原子质量的 Markov–Krein 层级与模型／带原子数值反例；核对数凸排除 TP2 的论证",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/loglap-odd-lower-certificate.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "56eeb460fb5d9905c55dba619806293cb8704222a8115e501f5c6748b91bc0ef",
+      "current_path": "weil-operator/supplements/limit/loglap-odd-lower-certificate.md",
+      "current_sha256": "db0ccd92113d7a7351b688c095efdfc4ff7109cced832e2c1890d62c6a4668f3",
+      "original_bytes_preserved": false,
+      "retention_scope": "mu_1^-(L_1)≥0.8663255093 的严格奇尾块证书；与严格上界结合的 [0.8663255093,0.8665755676] 包络及具体无限尾预算",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/loglap-universal-constants.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "e2f1ba98e3215d70ab55c87d43681d64212c6099ebd599238efe21712ed18027",
+      "current_path": "weil-operator/supplements/limit/loglap-universal-constants.md",
+      "current_sha256": "a6783564293cb41c6d6fd641b99035ed2b23b01c6261319350a2621226eeba93",
+      "original_bytes_preserved": false,
+      "retention_scope": "mu_1^-(L_1)≤0.8665755676 的 Arb 上界；五个普适常数的大 N 外推及原错误值纠正；真素数宇称交替 ALT 的约 2.651377 阈值及 N=1920 检验",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/offline-leading-order.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "9526bf168041184549ccaac7a6fb58b20d0098dd534defe9094f38d2b8d9d425",
+      "current_path": "weil-operator/supplements/limit/offline-leading-order.md",
+      "current_sha256": "732bd4d10482629961f8bb11e3ec26a62c67d8fa620bc76db220ffac9003f2d5",
+      "original_bytes_preserved": false,
+      "retention_scope": "线上 Rayleigh 商在端点／双端离线指数张成上的显式统一界 S1B；有限离线族双侧最高层渐近 ASY 及 O(a+exp(2Theta_prime a)) 精化；单个四元组的闭式与显式余项、直接夹逼推论；这些主阶定理的独立与增量复核记录",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/primitive-commutator.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "ec72ff7b367421500509e6fb6459eefd941885fb7dcb2c5f64046a90637e1f9f",
+      "current_path": "weil-operator/supplements/limit/primitive-commutator.md",
+      "current_sha256": "bd2fb455d3cec3bd069984bdb1f766816847bec5431251764e3535815fe8fd54",
+      "original_bytes_preserved": false,
+      "retention_scope": "满足同型原函数秩二对易式而分别落在 alpha*=0 与 beta*=0 的两个无穷维明确模型；真族／控制族对易矩阵元与正则方向数值检验；每个特征值处的完整正则子空间结构及与旧 Mellin 解释的区分",
+      "transformation": "仅提取§7两个无限维精确模型；§§1–6由MT和ground-parity承载。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/scaling-variation-sign-formula.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "2afd951b831f4851af270f862bf5450cb9d102ffa9c8ba4adb51e1c41900e5aa",
+      "current_path": "weil-operator/supplements/limit/scaling-variation-sign-formula.md",
+      "current_sha256": "19bf8812ecde84867569976f29ce117759e5231ad3467f308209036c5c9fa180",
+      "original_bytes_preserved": false,
+      "retention_scope": "单本征分支尺度变分的对易／自相关跳测度恒等式；素数幂阈值处导数折角与端点常数的精确身份；对数 Laplace 模型阶的 kappa 谱盲结论及量词；Galerkin 端点系数 (log N)^-1/2 衰减与谱差三项相消数据",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/universal-endpoint-certificate.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "ee8c13dbb1dc3bdc946f5e94fef72891ed59d2d7b92259abbaea764486769a95",
+      "current_path": "weil-operator/supplements/limit/universal-endpoint-certificate.md",
+      "current_sha256": "699cc0c594d97436a9f5eb621adad7e47b620d29a7d75245bdc93797a8bf58cd",
+      "original_bytes_preserved": false,
+      "retention_scope": "Si/Ci 闭式矩阵及 Hilbert 角块分解；模型前三偶谱、第二本征向量的严格包络与 e0 纠错复跑；Phi2(y)>0 到 y=7803.8、log(lambda^2)≤31215 的严格窗口；固定 Lp 范数精度的证书视界、精确 Ysharp 与端点符号归约；端点残差系数恒等式及两条跨视界路线的不同未证输入",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/zeros/explicit-formula-interface.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "be6a879d5053fdcd5ae47a3b6ca37a9734b82bd88f6571b510a6ffa050291091",
+      "current_path": "weil-operator/supplements/zeros/explicit-formula-interface.md",
+      "current_sha256": "4d0b9d38059e32dba1129bdff1ac24e816b7a6ad7b8fe6f1f6621275931ba0fe",
+      "original_bytes_preserved": false,
+      "retention_scope": "EF衰减类的完整Weil零点和字典；BV/log端点Fourier尾界与显式τK；m1/m2/m3的零点和及m3合法域；真实零点表、数值矩占比和三链复核。新稿第9节只保留接口边界。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/zeros/explicit-formula-proof.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "690b4e6bd4ae04001312eeb1ab5bc6d1f105ceab399ac5144ff8df1598410c0e",
+      "current_path": "weil-operator/supplements/zeros/explicit-formula-proof.md",
+      "current_sha256": "139723af4591b2eb5ef0e86164f9f827ff142058f066663071586d4e2ed97912",
+      "original_bytes_preserved": false,
+      "retention_scope": "不要求紧支/偶/实值的衰减类(D′)完整围道证明；D_L/D_E辖域转换、避零高度、对数导数部分分式、水平边控制和全部绝对收敛。新稿不包含该EF证明，也没有以公开一手文献完整替代其所有辖域。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/zeros/zero-count-upper-bound.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "8e5dc53c0dded8eabce48b6426d0898ec39b45d9028a30d72577eb9af5edf2e9",
+      "current_path": "weil-operator/supplements/zeros/zero-count-upper-bound.md",
+      "current_sha256": "cef1375865747d3fe04ee1ce1f1f634d7f4dd1f6e57c5d802981e60976a7cc5c",
+      "original_bytes_preserved": false,
+      "retention_scope": "对全部t≥2的N(t)≤Nbar(t)及Backlund/Trudgian常数比较，含[2,e]延拓与严格/非严格计数约定；外部常数版本审计。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/semilocal/adelic-heun-candidate.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "7322cf7cf547a22c00fd7e74940e9c81a5a5619525048743196d2f199c923232",
+      "current_path": "weil-operator/supplements/semilocal/adelic-heun-candidate.md",
+      "current_sha256": "c1776dc7df5951d36b3ac4e1e5ff5026957eee3278a1b61617db0f4a52f40841",
+      "original_bytes_preserved": false,
+      "retention_scope": "由乘积公式下降的 X_V、Y_V 及有限位散射相位；代数 Heun 系数的边界消没唯一性；不确定性算子紧预解与显式 Euler 乘积双侧谱界；强 Sonin 非局部障碍与弱形式的准确辖域",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/semilocal/archimedean-integrality.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "c38ff36f09365b53017bd6873cdc9fb26538b6f8169b5f86fe830fd85cd60e07",
+      "current_path": "weil-operator/supplements/semilocal/archimedean-integrality.md",
+      "current_sha256": "024a7937fb74428a99433cf19b8aabedbe024acdd49ee159de22bcc924d4dd44",
+      "original_bytes_preserved": false,
+      "retention_scope": "c_(n,I)∈Z[1/sqrt2] 的分圆整数交域逐系数证明；原 Cauchy–Binet 整性论证的奇分母缺口及修复；328 个精确系数核验与引理 5.5 所需状态",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/semilocal/forbidden-bands-refuted.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "7033abce000b74c1df4080d29c881c879a7b132b8a134b3cbd02906a6c721f20",
+      "current_path": "weil-operator/supplements/semilocal/forbidden-bands-refuted.md",
+      "current_sha256": "e95e6177c79b170f3670e2bb155ebf3307e465590b9c359b79e1f026308d4a74",
+      "original_bytes_preserved": false,
+      "retention_scope": "lambda 平移反交换子与联合正象限恒等式；有限亏指数下自伴延拓负谱空间相差有限维的条件工具；真实乘法反交换子的禁带及 Bohr 主项；被撤回的相空间符号推论与有限 Sonin 惯性测试的精确范围",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/semilocal/mean-motion-toeplitz.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "d27a1dd55e7eb057cff4d10dd779db760b8a388b5116e023e0869028cfdfedec",
+      "current_path": "weil-operator/supplements/semilocal/mean-motion-toeplitz.md",
+      "current_sha256": "a77fde48b22eeddd7f7966cf21059729588b7fffad027cc0fc5be74d13be3839",
+      "original_bytes_preserved": false,
+      "retention_scope": "Xi_V 的显式 Wiener–Hopf 分解；T_Xi 满射、核空间精确表达及 r=1 指标 +1；r≥2 时核无穷维、非 Fredholm 的明确构造",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/semilocal/moments-and-integrality.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "de67bcda378da8467d81a3691e2012edd896b1dc2b82f4f18270c16898b67878",
+      "current_path": "weil-operator/supplements/semilocal/moments-and-integrality.md",
+      "current_sha256": "2c0ed83727a0030d8898de48144bc952dd653985a67bbb99dbde55ad1fb7efeb",
+      "original_bytes_preserved": false,
+      "retention_scope": "一般半局部矩的格和及乘积／Diophantine 拆分；两个有限位以上不存在单 q 展开的证明；数算子非局部性及 Sonin 强形式的具体有限测试；需与 archimedean-integrality 更正文共同读取的逐子集整性来源",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/semilocal/no-pearson-closure.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "e9ede5fb91b68c0e48227f1f42c7cc9bedbe7429bc17bafec0ddb813add0fcf8",
+      "current_path": "weil-operator/supplements/semilocal/no-pearson-closure.md",
+      "current_sha256": "870afb7ab9223260217e0d06081e056dcd3907288f485d3f08e44c751f13185c",
+      "original_bytes_preserved": false,
+      "retention_scope": "半局部权不满足有理 Pearson、移位或标准闭合的证明；频率 arctan(gamma) 的 Q 线性独立论证；共振下 n^(3/2) 闭合缺陷及条件性非 P-递归定理；具体有限阶闭合搜索及选择规则数值",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/semilocal/precursive-finite-frequencies.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "74c6ec176744265d9d5b6be1aab536ae4e197d067ba505ab555f23362811ccc2",
+      "current_path": "weil-operator/supplements/semilocal/precursive-finite-frequencies.md",
+      "current_sha256": "045d1ff8db791966650868e1791a17cbc92c7f9eaec1a92e7bb15efa7a0fd70f",
+      "original_bytes_preserved": false,
+      "retention_scope": "P-递归序列的非零 Fourier–Bohr 系数只能位于特征多项式单位圆根处；一般 beta 的生成函数／Abel／非奇点有界性自足证明；由共振频率无限性排除 P-递归的准确条件",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/semilocal/riesz-nonmultiplicativity.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "c921380683aa3e67513985969602b7f90f549bc9d88782293ac839be50682c5a",
+      "current_path": "weil-operator/supplements/semilocal/riesz-nonmultiplicativity.md",
+      "current_sha256": "9bd73d8d16bbd70e7a15ca73cfa626e6ba530173d4588e89b90606fab0bbce6f",
+      "original_bytes_preserved": false,
+      "retention_scope": "Delta_ell 为有序 Hardy 与多圆盘 Hardy 两投影之差的取值；r≥2 非乘性的充要刻画及次指数 Diophantine 下界；良性非乘性、平均运动和奇异符号三类 Toeplitz 障碍的区分",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/semilocal/single-prime-resonance.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "b44834ac2f2fb3b16dd1140b16533031a4874d6f4a1f66daac2d8dbf76747ab4",
+      "current_path": "weil-operator/supplements/semilocal/single-prime-resonance.md",
+      "current_sha256": "32a478d64d8713896433576f7fd91fb6f0345371e69d450984c8978aaedee638",
+      "original_bytes_preserved": false,
+      "retention_scope": "Gram 与正／反向 Cholesky 的精确字典；SU(1,1) Bargmann 矩阵元的 Jacobi 多项式闭式；Darboux 给出的 Omega_p 频率律与一阶振幅；二阶频率相消、有限截段行列式正确指标及 C2 数据纠错",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/semilocal/sonin-weak-form.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "56bccbe6f240d97e3b0a6b0a8ca6137dfc71441da202d23a5c3eb4c12ae84d2a",
+      "current_path": "weil-operator/supplements/semilocal/sonin-weak-form.md",
+      "current_sha256": "78c65dfaa3c2bcaa65eea53c83a5cd96ca5d1e8112e6f96040b4558d56e57c91",
+      "original_bytes_preserved": false,
+      "retention_scope": "谱模型字典、双奇偶 Jacobi 链与亏指数判据；CM22 负本征向量的链多项式解精确刻画；截断统计量的 N^-1/4 下限与二次型发散；无穷远边界相位条件与半局部数据精度障碍",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/uv/compression-calkin-faithful.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "e822b356c6c0949e35e6a1ee22f297cc1cb90db114eed60d26f6ca464c109a16",
+      "current_path": "weil-operator/supplements/uv/compression-calkin-faithful.md",
+      "current_sha256": "267646bd5a3b05af10aa08c3e07c6a76954f96cf40b5e0417ac7236f52de4efb",
+      "original_bytes_preserved": false,
+      "retention_scope": "压缩算子及 Calkin 本性范数等于符号上确界的波包证明；C([lambda,+infty]) 等距像与本性谱完整表达；乘性／紧换位子／特征标同构的四个等价条件",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/uv/compression-triple.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "8cba009178f60fa643d00e75d6cb5ee28d854205bfb62b6791c3bf00045a1f57",
+      "current_path": "weil-operator/supplements/uv/compression-triple.md",
+      "current_sha256": "b4d40e5c6dfa6d2149ce8a05e7e9f69dcc03419d9b75eca4c751bf254e64e09e",
+      "original_bytes_preserved": false,
+      "retention_scope": "负谱压缩的精确酉三元组及仅需压缩半幂换位子；Liouville 变量上的 Cesaro 平均态与显式椭圆积分测度；Kantorovich 距离估计与待证 Lipschitz 比较；须由 compression-calkin-faithful 更正的原标量 Calkin 推论及来源事实",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/uv/dirac-normality.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a188c558f577f50ecc464e31018f6510113962303659bb68b04233cd67ba49ed",
+      "current_path": "weil-operator/supplements/uv/dirac-normality.md",
+      "current_sha256": "86c75e5d694104b256d4f8b0e3a939e45cbfe90f6f1afe1833be475ad323ea1b",
+      "original_bytes_preserved": false,
+      "retention_scope": "仿射移谱后平方谱中 -4ab sqrt(|mu|) 项的锐身份；斜自伴禁止 Jordan 块而不禁止重数的精确逻辑区分；E2 不借谱＝零点认同的构造边界与历史更正",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/uv/eigenvector-collision-refuted.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "affb2f0cdac284133cfa8ed6d414bd38c72980f26274375e5382b9f421319be0",
+      "current_path": "weil-operator/supplements/uv/eigenvector-collision-refuted.md",
+      "current_sha256": "3f5497472f5684dfffaf729ceabc0d1835063d1204f904dc3a8a62597d8bae98",
+      "original_bytes_preserved": false,
+      "retention_scope": "CM22 自选内积下正交 2×2 块直和、负谱斜自伴及零点处 Jordan 的准确命题；转移导数 xi_prime 不在原 L2(dx) 的 Wronskian／端点证明；由选错内积导致旧判否失效的逐项更正及负谱算子半边完成情况",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/uv/multiplication-boundedness.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "369e450d1ecd407ec830b33b40a1f3da831f16f08d94804183435507b61549a0",
+      "current_path": "weil-operator/supplements/uv/multiplication-boundedness.md",
+      "current_sha256": "b5b278267bf8f5175f05ffc8680b832553fee5a280f7f4a65daba49be39e7efd",
+      "original_bytes_preserved": false,
+      "retention_scope": "T1 有界、T2 有界且紧的内点椭圆估计／插值软证明；实乘法不对称与使负谱 Dirac 斜自伴的内积唯一性；搬运代数后半幂换位子的精确 Wronskian 矩阵元；prolate 振幅与椭圆积分闭式、态密度及两项 Weyl 计数",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/uv/pminus-commutator-hs.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "bfe64fe5325546b36092a22fe6e23c6d1e0d0d4e6012fd0aa053f3a04473a492",
+      "current_path": "weil-operator/supplements/uv/pminus-commutator-hs.md",
+      "current_sha256": "64a9f07bfcdc41f65f6372b6650bdc1d000a33043669e284ff949e58cd5ba809",
+      "original_bytes_preserved": false,
+      "retention_scope": "极限圆 Sturm–Liouville 自伴算子的预解 Hilbert–Schmidt 性；[a,P_-] 的 Hilbert–Schmidt 估计、谱求和与明确常数依赖；结清 Calkin 乘性条件所需的独立紧性输入",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/uv/two-columns-and-truncation.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "d2552303779f8fe8e9c64866c3da2085e3a300545cf48762634c48474009a51f",
+      "current_path": "weil-operator/supplements/uv/two-columns-and-truncation.md",
+      "current_sha256": "d44dfbf8be4c7a07d8a7d3c89845e336c6635bf007b90a8c57cf41874239067f",
+      "original_bytes_preserved": false,
+      "retention_scope": "负谱限制是正交约化限制而非压缩的准确对象区分；CM22 正谱猜想与负谱构造的完全依赖隔离；Sonin＝全负谱仅为数值输入的审查，以及可和性指数副产品",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/rounds/audit_four-hpl-structure.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "8ba2756bd2f3e32654e7feb4d1b7c5215335832f2cd875555a8eb5c1010804ba",
+      "current_path": "weil-operator/supplements/finite-hankel/audit_four-hpl-structure.md",
+      "current_sha256": "45fe15feaed13970126dfa0d78ea8d196e36044aa8f6af63c232ba319d9042ef",
+      "original_bytes_preserved": false,
+      "retention_scope": "保留有限Hankel轨道、有限见证的完整独立结果和实际前提；仍为proved_pending_review，不恢复NX接续计划。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/rounds/audit_five-hpl-proof.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "5d932498f2ccb174e2f9fd466a4b678a452f77aa6e380f1fc9f4ca534d8c39ee",
+      "current_path": "weil-operator/supplements/finite-hankel/audit_five-hpl-proof.md",
+      "current_sha256": "b1b7d8b0faf018380652535f66e99b560f0cdaad2c4cf7a9b3d886bb1f5f42da",
+      "original_bytes_preserved": false,
+      "retention_scope": "保留有限Hankel轨道、有限见证的完整独立结果和实际前提；仍为proved_pending_review，不恢复NX接续计划。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/rounds/audit_five-theorem-A.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "363d327f549e4bb3e24976f7fbc695711c4d92b3793ff7bf35e5445fe284bf82",
+      "current_path": "weil-operator/supplements/finite-hankel/audit_five-theorem-A.md",
+      "current_sha256": "66ecdb613d74715693189fbd825802933a04b291a310629aa909a86871459083",
+      "original_bytes_preserved": false,
+      "retention_scope": "保留有限Hankel轨道、有限见证的完整独立结果和实际前提；仍为proved_pending_review，不恢复NX接续计划。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/rounds/R05c1-witness-extensions.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a9f995a4b14426dd359c1e05b2af2d113f4031016a6ba9a41afe23e38ab625d0",
+      "current_path": "weil-operator/supplements/finite-hankel/R05c1-witness-extensions.md",
+      "current_sha256": "54f204d54db0cae44aedd6f7ebfc3c85448630d41a301c7b9aa5a4cd478a65e7",
+      "original_bytes_preserved": false,
+      "retention_scope": "保留有限Hankel轨道、有限见证的完整独立结果和实际前提；仍为proved_pending_review，不恢复NX接续计划。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/rounds/R05c1-finite-addendum.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "7c24116be5549bd6983572d32a1b9ed03979ea714acb5af22ba5dc78ba352e26",
+      "current_path": "weil-operator/supplements/finite-hankel/R05c1-finite-addendum.md",
+      "current_sha256": "aaefd135be518d50bf5ca9eaeb80e02ae5a0bd8b2613df29d05b1949f96e7c92",
+      "original_bytes_preserved": false,
+      "retention_scope": "保留有限Hankel轨道、有限见证的完整独立结果和实际前提；仍为proved_pending_review，不恢复NX接续计划。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/rounds/R05c2-delayed-carrier-witnesses.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "56cf1ad87abfe6caaa2ddc59aa4cd75e66b715f581549b0dbfab784152a32ee6",
+      "current_path": "weil-operator/supplements/finite-hankel/R05c2-delayed-carrier-witnesses.md",
+      "current_sha256": "a01834c8916cad67cb722293ef680a0fba12bb95d861924aff87e3cd4ca8a3b2",
+      "original_bytes_preserved": false,
+      "retention_scope": "保留有限Hankel轨道、有限见证的完整独立结果和实际前提；仍为proved_pending_review，不恢复NX接续计划。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/rounds/R05c2-finite-addendum.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "f19d8fd4cb3af94df1501d0526151cfe3a0fd1ddc57209c9d5643017e047bb9a",
+      "current_path": "weil-operator/supplements/finite-hankel/R05c2-finite-addendum.md",
+      "current_sha256": "ef8cdb8af3b99055acce20981a7bd6e7ef9a0dc5af7c98a6ebbe152cdb7c2cc9",
+      "original_bytes_preserved": false,
+      "retention_scope": "保留有限Hankel轨道、有限见证的完整独立结果和实际前提；仍为proved_pending_review，不恢复NX接续计划。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/rounds/R05c3-exact-two-quartet-witnesses.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "02cd08a3249971ce47eb229ec8ebf77cc190c2b4d382e78092fb2cc583d64f59",
+      "current_path": "weil-operator/supplements/finite-hankel/R05c3-exact-two-quartet-witnesses.md",
+      "current_sha256": "8b98f2377a42c7088556fa222607c638fb6d83e5920f73267da8bafc00762bd8",
+      "original_bytes_preserved": false,
+      "retention_scope": "保留有限Hankel轨道、有限见证的完整独立结果和实际前提；仍为proved_pending_review，不恢复NX接续计划。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/rounds/R05c3-finite-addendum.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "276290f3853287a5ed4ca6c399d6c40218efa059c4d1d3696c92c2bce8e72df5",
+      "current_path": "weil-operator/supplements/finite-hankel/R05c3-finite-addendum.md",
+      "current_sha256": "432b5b8e65dec22d693d509d56e830587e820fbcf8c389797e2c4bea8839ed80",
+      "original_bytes_preserved": false,
+      "retention_scope": "保留有限Hankel轨道、有限见证的完整独立结果和实际前提；仍为proved_pending_review，不恢复NX接续计划。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/archive/r05c1-recovery-local/audit_five-theorem-A-addendum-01.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a011457282c0b803d2eec937598987bc033b783fa6fe5c8b862eab2800a84d1b",
+      "current_path": "weil-operator/supplements/finite-hankel/audit_five-theorem-A-addendum-01.md",
+      "current_sha256": "a2a4bf88bfc3fe554cebe339aebef63a558c2009d4677cc04ecd247242c453a5",
+      "original_bytes_preserved": false,
+      "retention_scope": "仅保留恢复稿独有有限见证补证，非整体保留archive。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/reviews/audit_four-hpl-author-check.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "8ad44b32c56434c701cbc04738241117822d4fc2fdeecdbc01aa5bf8b66a1a23",
+      "current_path": "weil-operator/reviews/finite-hankel/audit_four-hpl-author-check.md",
+      "current_sha256": "8ad44b32c56434c701cbc04738241117822d4fc2fdeecdbc01aa5bf8b66a1a23",
+      "original_bytes_preserved": true,
+      "retention_scope": "所保留有限Hankel成果的原作者检查，非独立复核。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/reviews/R05c1-author-check.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "2ae994e0f2db979d3f6fc3a47d278e3bf0eb1f90b06fade419b4c7608bae7471",
+      "current_path": "weil-operator/reviews/finite-hankel/R05c1-author-check.md",
+      "current_sha256": "2ae994e0f2db979d3f6fc3a47d278e3bf0eb1f90b06fade419b4c7608bae7471",
+      "original_bytes_preserved": true,
+      "retention_scope": "所保留有限Hankel成果的原作者检查，非独立复核。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/reviews/R05c2-author-check.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "f9da456476a8ca875e34242f6de5709a68166a2064c2ae8ad2effccc20a80ec6",
+      "current_path": "weil-operator/reviews/finite-hankel/R05c2-author-check.md",
+      "current_sha256": "f9da456476a8ca875e34242f6de5709a68166a2064c2ae8ad2effccc20a80ec6",
+      "original_bytes_preserved": true,
+      "retention_scope": "所保留有限Hankel成果的原作者检查，非独立复核。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/rh-nx/reviews/R05c3-author-check.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "1c08a9c4f49dae13e54452b7a4813ebf6aff47d3fcd05305fae06ae904fabe58",
+      "current_path": "weil-operator/reviews/finite-hankel/R05c3-author-check.md",
+      "current_sha256": "1c08a9c4f49dae13e54452b7a4813ebf6aff47d3fcd05305fae06ae904fabe58",
+      "original_bytes_preserved": true,
+      "retention_scope": "所保留有限Hankel成果的原作者检查，非独立复核。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/analytic-window-interval--num.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "45f2c878202650babeff766d44eb24c52ad291c5e2e89fd42216d514c70dcb38",
+      "current_path": "weil-operator/numerics/finite/analytic-window-interval--num.out.txt",
+      "current_sha256": "45f2c878202650babeff766d44eb24c52ad291c5e2e89fd42216d514c70dcb38",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/analytic-window-interval--num.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "746bedb8f4b8fb31b6abe602e4c39a7c3aae54d0b0392b70d0b42d10360c34bd",
+      "current_path": "weil-operator/numerics/finite/analytic-window-interval--num.py",
+      "current_sha256": "746bedb8f4b8fb31b6abe602e4c39a7c3aae54d0b0392b70d0b42d10360c34bd",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/analytic-window-interval--rigorous.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "acbe3e786bb26d6016595d39747dab34ccefb3cff6c2c342f9eda7c8c56f172f",
+      "current_path": "weil-operator/numerics/finite/analytic-window-interval--rigorous.out.txt",
+      "current_sha256": "acbe3e786bb26d6016595d39747dab34ccefb3cff6c2c342f9eda7c8c56f172f",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/analytic-window-interval--rigorous.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "5c11792c05ab79aec4e036d87d5c2a8a9bd2647f5c7099f22b9484d98f4e9d43",
+      "current_path": "weil-operator/numerics/finite/analytic-window-interval--rigorous.py",
+      "current_sha256": "5c11792c05ab79aec4e036d87d5c2a8a9bd2647f5c7099f22b9484d98f4e9d43",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/block-lower-bound--certs.jsonl",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "02869ef24e34a824265143dcc0f55c4e8b623d506e77b8e5bfc8d00d026c9863",
+      "current_path": "weil-operator/numerics/finite/block-lower-bound--certs.jsonl",
+      "current_sha256": "02869ef24e34a824265143dcc0f55c4e8b623d506e77b8e5bfc8d00d026c9863",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/block-lower-bound--certs.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "731b4d2efc0993d45a222e907cfa122902116f44f5f3f9c51e11eaf9207b09ab",
+      "current_path": "weil-operator/numerics/finite/block-lower-bound--certs.py",
+      "current_sha256": "731b4d2efc0993d45a222e907cfa122902116f44f5f3f9c51e11eaf9207b09ab",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/block-lower-bound--checks.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "204d5f5da999abc15ae730010450ef275d978a7eba081cf24ab518af7f5489ed",
+      "current_path": "weil-operator/numerics/finite/block-lower-bound--checks.py",
+      "current_sha256": "204d5f5da999abc15ae730010450ef275d978a7eba081cf24ab518af7f5489ed",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/block-lower-bound--engine-c-arb.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "1060a3cab0d911cbe66d20ea325e7a5e1f30de48fcd8f64eaa7bcf46c90b8144",
+      "current_path": "weil-operator/numerics/finite/block-lower-bound--engine-c-arb.py",
+      "current_sha256": "1060a3cab0d911cbe66d20ea325e7a5e1f30de48fcd8f64eaa7bcf46c90b8144",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/block-lower-bound--engine-c.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "e4384d85a2b21d08d9fe5441a087d395aaa757f1efb904ce5c0127d993b2a555",
+      "current_path": "weil-operator/numerics/finite/block-lower-bound--engine-c.py",
+      "current_sha256": "e4384d85a2b21d08d9fe5441a087d395aaa757f1efb904ce5c0127d993b2a555",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/block-lower-bound--schur.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "f07ae567043cb1423e767b8b5afa6533fb5dece25d72b868df758bc3dfada195",
+      "current_path": "weil-operator/numerics/finite/block-lower-bound--schur.py",
+      "current_sha256": "f07ae567043cb1423e767b8b5afa6533fb5dece25d72b868df758bc3dfada195",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/block-lower-bound.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "5b675b0436b72d7de686195db0bb1b0f0f1af48f5c4a24fac375f56f9ab62acb",
+      "current_path": "weil-operator/numerics/finite/block-lower-bound.out.txt",
+      "current_sha256": "5b675b0436b72d7de686195db0bb1b0f0f1af48f5c4a24fac375f56f9ab62acb",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--c2-strict.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "01f9c236081f34116cb0994b7e7c4222d194f8ba75b01d7c620b17d865e49943",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--c2-strict.py",
+      "current_sha256": "01f9c236081f34116cb0994b7e7c4222d194f8ba75b01d7c620b17d865e49943",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--e0-rerun.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "94cc28b24df7ef4bb586ac9d39a1016c2ccab6f1567a4c6fb15deffec06731c0",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--e0-rerun.out.txt",
+      "current_sha256": "94cc28b24df7ef4bb586ac9d39a1016c2ccab6f1567a4c6fb15deffec06731c0",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--e0-rerun.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "5e89fda2fb350ee61f5c265ee673d9025ea9d267f8c764d67e918c32408449a9",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--e0-rerun.py",
+      "current_sha256": "5e89fda2fb350ee61f5c265ee673d9025ea9d267f8c764d67e918c32408449a9",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--finiten-all.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "da364f471a87dc8b2ba3b024faa3a95e4cbf49c3b5dac5a8168c4c71162ff40a",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--finiten-all.py",
+      "current_sha256": "da364f471a87dc8b2ba3b024faa3a95e4cbf49c3b5dac5a8168c4c71162ff40a",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--loglap-slack.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a6bf5f6b46136bc9d2c8ed4cb2601a0dad334944a14e9fba363e39e6e15bde07",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--loglap-slack.out.txt",
+      "current_sha256": "a6bf5f6b46136bc9d2c8ed4cb2601a0dad334944a14e9fba363e39e6e15bde07",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--loglap-slack.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "5724c759571bce68ee0ca45b8a560be3b203a9ae90b0d2d97e9f742a4b1db066",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--loglap-slack.py",
+      "current_sha256": "5724c759571bce68ee0ca45b8a560be3b203a9ae90b0d2d97e9f742a4b1db066",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--margins.json",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "9e937673febf8ef786beffdfa85721fa5413974ef598fd7181497778bddf5852",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--margins.json",
+      "current_sha256": "9e937673febf8ef786beffdfa85721fa5413974ef598fd7181497778bddf5852",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--margins.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "9fcd70d7c7d5b2e0a22e88eee62f257849349815ac8d78134fafd751b882265c",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--margins.out.txt",
+      "current_sha256": "9fcd70d7c7d5b2e0a22e88eee62f257849349815ac8d78134fafd751b882265c",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--margins.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "020f07558a857380cfb1a5051cc6cbbc2db32da913edd0efa7fe53d53ae3c640",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--margins.py",
+      "current_sha256": "020f07558a857380cfb1a5051cc6cbbc2db32da913edd0efa7fe53d53ae3c640",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--reruns.json",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "bafdf335ead8f68f997c8610349524c8cccdaa620db3c81bb6735dff5ca22c58",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--reruns.json",
+      "current_sha256": "bafdf335ead8f68f997c8610349524c8cccdaa620db3c81bb6735dff5ca22c58",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--strict-patch.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "12a45734c9f52393c5df92390554bfbd90be7dc3b93586ba1f6e04cb49d314fb",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--strict-patch.py",
+      "current_sha256": "12a45734c9f52393c5df92390554bfbd90be7dc3b93586ba1f6e04cb49d314fb",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/certificate-audit--tokcmp.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "8abf522ccf4a4cfc4cef0471d6a5d8e528bc1b26d69a71677e6015c1a92f5255",
+      "current_path": "weil-operator/numerics/finite/certificate-audit--tokcmp.py",
+      "current_sha256": "8abf522ccf4a4cfc4cef0471d6a5d8e528bc1b26d69a71677e6015c1a92f5255",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/e-minus-u-monotone--check.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "cfce1fc819f7b74702965f4d3aa130e99c5da53ef502ae5d1682c5ed0dc3a4d9",
+      "current_path": "weil-operator/numerics/finite/e-minus-u-monotone--check.out.txt",
+      "current_sha256": "cfce1fc819f7b74702965f4d3aa130e99c5da53ef502ae5d1682c5ed0dc3a4d9",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/e-minus-u-monotone--check.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "c24029140cc3ecc7773c3927ed136032ef22c8090ccb9d678ba98c68d8892343",
+      "current_path": "weil-operator/numerics/finite/e-minus-u-monotone--check.py",
+      "current_sha256": "c24029140cc3ecc7773c3927ed136032ef22c8090ccb9d678ba98c68d8892343",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/eps1-interval-certificate--cert.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "b24459eb5d72bf84ccd5c986c091359bfcc0e7d5467d78d24de7a4a6a609f5e0",
+      "current_path": "weil-operator/numerics/finite/eps1-interval-certificate--cert.out.txt",
+      "current_sha256": "b24459eb5d72bf84ccd5c986c091359bfcc0e7d5467d78d24de7a4a6a609f5e0",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/eps1-interval-certificate--cert.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "ff9060f0bdee25a35dcd31a8d417ae2f4d71aa6ef7df0cda857d21d9c85ae825",
+      "current_path": "weil-operator/numerics/finite/eps1-interval-certificate--cert.py",
+      "current_sha256": "ff9060f0bdee25a35dcd31a8d417ae2f4d71aa6ef7df0cda857d21d9c85ae825",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/nondeg-interval-certificate--cert.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "d995c5c3620ccf9e241ec3ec8d56fe3f2e86cbdf8823b2275f9ed0a974bcb8d2",
+      "current_path": "weil-operator/numerics/finite/nondeg-interval-certificate--cert.out.txt",
+      "current_sha256": "d995c5c3620ccf9e241ec3ec8d56fe3f2e86cbdf8823b2275f9ed0a974bcb8d2",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/nondeg-interval-certificate--cert.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "5c14ffd92a23b4dd4aab273f42e36218af8c23a2a00db7b7fb8394a4fe119d17",
+      "current_path": "weil-operator/numerics/finite/nondeg-interval-certificate--cert.py",
+      "current_sha256": "5c14ffd92a23b4dd4aab273f42e36218af8c23a2a00db7b7fb8394a4fe119d17",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/archimedean-positive-contact--cert.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "8a683631171abc27736131383bcb748fdb50066ee81108c5f884b3621745ef92",
+      "current_path": "weil-operator/numerics/limit/archimedean-positive-contact--cert.out.txt",
+      "current_sha256": "8a683631171abc27736131383bcb748fdb50066ee81108c5f884b3621745ef92",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/archimedean-positive-contact--cert.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "21c6e873914f59a996dd7ac4751c26a1fb614e1e4b54ebe49b27e5725e8669de",
+      "current_path": "weil-operator/numerics/limit/archimedean-positive-contact--cert.py",
+      "current_sha256": "21c6e873914f59a996dd7ac4751c26a1fb614e1e4b54ebe49b27e5725e8669de",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/archimedean-positive-contact--poly-ritz.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "b0a6c320f7460b26127cccf73dfa00ba5b4b79e4826e7e6c880d0fbd5bb5824f",
+      "current_path": "weil-operator/numerics/limit/archimedean-positive-contact--poly-ritz.out.txt",
+      "current_sha256": "b0a6c320f7460b26127cccf73dfa00ba5b4b79e4826e7e6c880d0fbd5bb5824f",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/archimedean-positive-contact--poly-ritz.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "629d43a60f398ed615a5bf012b980422c4bc0308642a3d5fd689f989b6d8bb96",
+      "current_path": "weil-operator/numerics/limit/archimedean-positive-contact--poly-ritz.py",
+      "current_sha256": "629d43a60f398ed615a5bf012b980422c4bc0308642a3d5fd689f989b6d8bb96",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/archimedean-positive-contact--precision.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "c9cecda3e8d226b997b1fdedc974c984c52d393a5f8cb62224386cb32b9958fd",
+      "current_path": "weil-operator/numerics/limit/archimedean-positive-contact--precision.out.txt",
+      "current_sha256": "c9cecda3e8d226b997b1fdedc974c984c52d393a5f8cb62224386cb32b9958fd",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/archimedean-positive-contact--young-schur.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "bf92f566b31b3aedfc4a2d08a879f3171664f9a98918fa1db2761f9914c942c9",
+      "current_path": "weil-operator/numerics/limit/archimedean-positive-contact--young-schur.out.txt",
+      "current_sha256": "bf92f566b31b3aedfc4a2d08a879f3171664f9a98918fa1db2761f9914c942c9",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/archimedean-positive-contact--young-schur.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "84ac0cb8ce2589aca9b9be2a8288bb2079059d03cb169892126d24f2c8f1f7d4",
+      "current_path": "weil-operator/numerics/limit/archimedean-positive-contact--young-schur.py",
+      "current_sha256": "84ac0cb8ce2589aca9b9be2a8288bb2079059d03cb169892126d24f2c8f1f7d4",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/beurling-witness-certificate--cert.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "5d8fae2e5f864072001be696641c8e35123f06bec1b67e5e5dd709b91fee1e8a",
+      "current_path": "weil-operator/numerics/limit/beurling-witness-certificate--cert.out.txt",
+      "current_sha256": "5d8fae2e5f864072001be696641c8e35123f06bec1b67e5e5dd709b91fee1e8a",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/beurling-witness-certificate--cert.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "21a41701d3f9922671f72b624c776f9cc68dca90b81dbb8c5711e0b3af21acc5",
+      "current_path": "weil-operator/numerics/limit/beurling-witness-certificate--cert.py",
+      "current_sha256": "21a41701d3f9922671f72b624c776f9cc68dca90b81dbb8c5711e0b3af21acc5",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/loglap-odd-lower-certificate--cert.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "b1385126bd162556b19d41cdb7a4a7c01ecf8fddb36eeb57f0d4bbac029e4a6a",
+      "current_path": "weil-operator/numerics/limit/loglap-odd-lower-certificate--cert.out.txt",
+      "current_sha256": "b1385126bd162556b19d41cdb7a4a7c01ecf8fddb36eeb57f0d4bbac029e4a6a",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/loglap-odd-lower-certificate--cert.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "5def4a8c8561ba275f4e724fc453be3a430711c41b306f0fede14909ee604295",
+      "current_path": "weil-operator/numerics/limit/loglap-odd-lower-certificate--cert.py",
+      "current_sha256": "5def4a8c8561ba275f4e724fc453be3a430711c41b306f0fede14909ee604295",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/loglap-universal-constants--alt-threshold-fullrun.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "9cd1b55ab92a5ab8d5362d21c768ff7b9261e8ca921f35c74d69337a2a489085",
+      "current_path": "weil-operator/numerics/limit/loglap-universal-constants--alt-threshold-fullrun.out.txt",
+      "current_sha256": "9cd1b55ab92a5ab8d5362d21c768ff7b9261e8ca921f35c74d69337a2a489085",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/loglap-universal-constants--alt-threshold.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "2a00afb5d96f34ad0883dcafed46a280e3d97672da5601d27df6779587be9a81",
+      "current_path": "weil-operator/numerics/limit/loglap-universal-constants--alt-threshold.out.txt",
+      "current_sha256": "2a00afb5d96f34ad0883dcafed46a280e3d97672da5601d27df6779587be9a81",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/loglap-universal-constants--alt-threshold.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "65bb11deafb7ee3792634bcd460642b2ed437334af7c8ad09e1a03dd8c319fcd",
+      "current_path": "weil-operator/numerics/limit/loglap-universal-constants--alt-threshold.py",
+      "current_sha256": "65bb11deafb7ee3792634bcd460642b2ed437334af7c8ad09e1a03dd8c319fcd",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/loglap-universal-constants--constants.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "86b698775fb299254f8b34c6554a14ada4e588fafae604fa4cd2dcbf3f0138a2",
+      "current_path": "weil-operator/numerics/limit/loglap-universal-constants--constants.out.txt",
+      "current_sha256": "86b698775fb299254f8b34c6554a14ada4e588fafae604fa4cd2dcbf3f0138a2",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/loglap-universal-constants--constants.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "a9d8dbbb1b4e1180186495bb3470a78eb61335a70bc6d634b7fd7f8c051f4349",
+      "current_path": "weil-operator/numerics/limit/loglap-universal-constants--constants.py",
+      "current_sha256": "a9d8dbbb1b4e1180186495bb3470a78eb61335a70bc6d634b7fd7f8c051f4349",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/universal-endpoint-certificate--arithcontrol.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "0884de03210b271e7063e2e71ccc69f6ba5a30c02cac5d640874e33a96d2e9ca",
+      "current_path": "weil-operator/numerics/limit/universal-endpoint-certificate--arithcontrol.py",
+      "current_sha256": "0884de03210b271e7063e2e71ccc69f6ba5a30c02cac5d640874e33a96d2e9ca",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/universal-endpoint-certificate--certify.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "f1ad1a5e89d0b95e2667fafcb9127fb527209bac4b8428c4dc9706de83df2df4",
+      "current_path": "weil-operator/numerics/limit/universal-endpoint-certificate--certify.py",
+      "current_sha256": "f1ad1a5e89d0b95e2667fafcb9127fb527209bac4b8428c4dc9706de83df2df4",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/universal-endpoint-certificate--controls.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "eca742d763f1abb26053364f6880f7b9de8aa6280134435d8c5e44a717e1816a",
+      "current_path": "weil-operator/numerics/limit/universal-endpoint-certificate--controls.py",
+      "current_sha256": "eca742d763f1abb26053364f6880f7b9de8aa6280134435d8c5e44a717e1816a",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/universal-endpoint-certificate--matrix.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "381e3d546e01b42ecb23951b0f9254d64a2135d7bfb7222c388034e9e7ca6316",
+      "current_path": "weil-operator/numerics/limit/universal-endpoint-certificate--matrix.py",
+      "current_sha256": "381e3d546e01b42ecb23951b0f9254d64a2135d7bfb7222c388034e9e7ca6316",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/universal-endpoint-certificate--scalars.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "579b82944b562a7445c6558fce51f78f22379c9cad68d2e537299faa3aa2e230",
+      "current_path": "weil-operator/numerics/limit/universal-endpoint-certificate--scalars.py",
+      "current_sha256": "579b82944b562a7445c6558fce51f78f22379c9cad68d2e537299faa3aa2e230",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/universal-endpoint-certificate--verifyform.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "b3be443debda178b06686579e5007c69b645ca09ff48d60f9b69452ac88184e3",
+      "current_path": "weil-operator/numerics/limit/universal-endpoint-certificate--verifyform.py",
+      "current_sha256": "b3be443debda178b06686579e5007c69b645ca09ff48d60f9b69452ac88184e3",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/universal-endpoint-certificate--verifypw.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "8570fc838668af761cad465c8a1427cf5e4214a5e83dbee99dafd684a26afaf3",
+      "current_path": "weil-operator/numerics/limit/universal-endpoint-certificate--verifypw.py",
+      "current_sha256": "8570fc838668af761cad465c8a1427cf5e4214a5e83dbee99dafd684a26afaf3",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/universal-endpoint-certificate.out.txt",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "f79f91847e5b67be22eb20541de9b48c6f79da8cf2f9b6c907d7a73b1ab39193",
+      "current_path": "weil-operator/numerics/limit/universal-endpoint-certificate.out.txt",
+      "current_sha256": "f79f91847e5b67be22eb20541de9b48c6f79da8cf2f9b6c907d7a73b1ab39193",
+      "original_bytes_preserved": true,
+      "retention_scope": "所选严格窗口/反例证书的原脚本或输出；未在重构中重跑或升级NUM。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/recheck--engine-a.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "efc5710f0bb7741956999b4dd4de37efd832be31c77eaeec9a8450e690de1e5c",
+      "current_path": "weil-operator/numerics/finite/recheck--engine-a.py",
+      "current_sha256": "efc5710f0bb7741956999b4dd4de37efd832be31c77eaeec9a8450e690de1e5c",
+      "original_bytes_preserved": true,
+      "retention_scope": "保留证书脚本实际加载的计算模块；不执行旧脚本。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/recheck--engine-b.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "77161f76bee9c72f55f07d4d2f169a9aaa0a4194b267a2c8e93be0f7b0e4fe09",
+      "current_path": "weil-operator/numerics/finite/recheck--engine-b.py",
+      "current_sha256": "77161f76bee9c72f55f07d4d2f169a9aaa0a4194b267a2c8e93be0f7b0e4fe09",
+      "original_bytes_preserved": true,
+      "retention_scope": "保留证书脚本实际加载的计算模块；不执行旧脚本。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/refined-tails--engine-c-arb.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "9b22488948b9c4e465790cecf8ce5321932a50ed6f99c4d5ab87c1d62d910165",
+      "current_path": "weil-operator/numerics/finite/refined-tails--engine-c-arb.py",
+      "current_sha256": "9b22488948b9c4e465790cecf8ce5321932a50ed6f99c4d5ab87c1d62d910165",
+      "original_bytes_preserved": true,
+      "retention_scope": "保留证书脚本实际加载的计算模块；不执行旧脚本。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/refined-tails--engine-c-arb2.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "bb3b27727356487580d406b98dd0eaeb4ce70566fc04192d8783650d7a61bf6c",
+      "current_path": "weil-operator/numerics/finite/refined-tails--engine-c-arb2.py",
+      "current_sha256": "bb3b27727356487580d406b98dd0eaeb4ce70566fc04192d8783650d7a61bf6c",
+      "original_bytes_preserved": true,
+      "retention_scope": "保留证书脚本实际加载的计算模块；不执行旧脚本。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/refined-tails--sectorblock.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "b3f4b252e85d9ad3a463e01aef07ff3de2a8de6f073a991890b7f55365feeb7c",
+      "current_path": "weil-operator/numerics/finite/refined-tails--sectorblock.py",
+      "current_sha256": "b3f4b252e85d9ad3a463e01aef07ff3de2a8de6f073a991890b7f55365feeb7c",
+      "original_bytes_preserved": true,
+      "retention_scope": "保留证书脚本实际加载的计算模块；不执行旧脚本。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/finite/moment-certificates--engine-m.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "575992494602ea4908ebd1be3c55d9bcd5e618a4bb799ebb304e59a41799de0a",
+      "current_path": "weil-operator/numerics/finite/moment-certificates--engine-m.py",
+      "current_sha256": "575992494602ea4908ebd1be3c55d9bcd5e618a4bb799ebb304e59a41799de0a",
+      "original_bytes_preserved": true,
+      "retention_scope": "保留证书脚本实际加载的计算模块；不执行旧脚本。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/infinite-dim-simplicity--engine-k.py",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "2f2f81b6dec2bd9e0510b6a2238252753931fa2e6d979f578d11077b89e8fa9f",
+      "current_path": "weil-operator/numerics/limit/infinite-dim-simplicity--engine-k.py",
+      "current_sha256": "2f2f81b6dec2bd9e0510b6a2238252753931fa2e6d979f578d11077b89e8fa9f",
+      "original_bytes_preserved": true,
+      "retention_scope": "保留证书脚本实际加载的计算模块；不执行旧脚本。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip::semilocal-jacobi-weil-and-finite-type-trace-anomalies/smooth-weil-compression.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "316d14ade76666976ab647e0405da9b7905fe9ec4f48f9a2baebf84c6c66cda6",
+      "current_path": "weil-operator/supplements/smooth-weil-compression.md",
+      "current_sha256": "e855cca5ac1f2b2eb357ae398cd6ab715646666cb0595e6e9c35ecae38083a9d",
+      "original_bytes_preserved": false,
+      "retention_scope": "从已审计ZIP提取的独立完整压缩/证书/惯性证明；未闭合证书前件保留。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。",
+      "source_container": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip",
+      "source_member": "semilocal-jacobi-weil-and-finite-type-trace-anomalies/smooth-weil-compression.md"
+    },
+    {
+      "source_path": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip::semilocal-jacobi-weil-and-finite-type-trace-anomalies/compression-certificates.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "c88fcc316c7eb5da23e0730b5bada72f01e084a08753eb53ba186272245fe11d",
+      "current_path": "weil-operator/supplements/compression-certificates.md",
+      "current_sha256": "b54070e0f88cc3a40865d98da40787cb54568c7e29254ee26322a304d5de7352",
+      "original_bytes_preserved": false,
+      "retention_scope": "从已审计ZIP提取的独立完整压缩/证书/惯性证明；未闭合证书前件保留。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。",
+      "source_container": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip",
+      "source_member": "semilocal-jacobi-weil-and-finite-type-trace-anomalies/compression-certificates.md"
+    },
+    {
+      "source_path": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip::semilocal-jacobi-weil-and-finite-type-trace-anomalies/signed-inertia-density.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "882c9c2d76a438132ac0b00579e5b809d9a7088a6a090b835529b053c388cd20",
+      "current_path": "weil-operator/supplements/signed-inertia-density.md",
+      "current_sha256": "42715f854ac2234a1a59c57360d7c283969fc968a58afa4f0ecb1109b6726806",
+      "original_bytes_preserved": false,
+      "retention_scope": "从已审计ZIP提取的独立完整压缩/证书/惯性证明；未闭合证书前件保留。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。",
+      "source_container": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip",
+      "source_member": "semilocal-jacobi-weil-and-finite-type-trace-anomalies/signed-inertia-density.md"
+    },
+    {
+      "source_path": "deleted-project-historical-source#DOM-E1",
+      "source_commit": null,
+      "source_sha256": null,
+      "current_path": "weil-operator/supplements/window-monotonicity.md",
+      "current_sha256": "8c92ac382a418407fd0c26e74583630d801a8bf496d94b7c8458444c608c8760",
+      "original_bytes_preserved": false,
+      "retention_scope": "保留457–572完整谱底随窗口严格下降证明，无单重假设；原审查范围见提取稿。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "history/originals/numerics/v8_escape.py",
+      "source_commit": null,
+      "source_sha256": null,
+      "current_path": "weil-operator/numerics/polefree-realzeros/v8_escape.py",
+      "current_sha256": "53bed595c50a164e7ad1b94c06287e8bb69b6142a46c5f95c73e0136f30d4ae1",
+      "original_bytes_preserved": false,
+      "retention_scope": "PF/RZ原NUM来源，保留原代码和输出；本次记录未重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "history/originals/numerics/v10_dirichlet_obstruction.py",
+      "source_commit": null,
+      "source_sha256": null,
+      "current_path": "weil-operator/numerics/polefree-realzeros/v10_dirichlet_obstruction.py",
+      "current_sha256": "50648a74f867d56c6663534f0ec330867f7c05640228ca73b1219e1c300f171d",
+      "original_bytes_preserved": false,
+      "retention_scope": "PF/RZ原NUM来源，保留原代码和输出；本次记录未重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "history/originals/numerics/v7.py",
+      "source_commit": null,
+      "source_sha256": null,
+      "current_path": "weil-operator/numerics/polefree-realzeros/v7.py",
+      "current_sha256": "55f59c53685539e6e8f79d0ac98ffbe242004912df05544a689f3a37378eff57",
+      "original_bytes_preserved": false,
+      "retention_scope": "PF/RZ原NUM来源，保留原代码和输出；本次记录未重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "history/originals/numerics/numerics-output.txt",
+      "source_commit": null,
+      "source_sha256": null,
+      "current_path": "weil-operator/numerics/polefree-realzeros/numerics-output.txt",
+      "current_sha256": "337046b0f3a361e50259b651792c1486909752ee79aa6316ee3aa55541922592",
+      "original_bytes_preserved": false,
+      "retention_scope": "PF/RZ原NUM来源，保留原代码和输出；本次记录未重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "history/originals/numerics/v4_det.py",
+      "source_commit": null,
+      "source_sha256": null,
+      "current_path": "weil-operator/numerics/polefree-realzeros/v4_det.py",
+      "current_sha256": "ebdc0bb3ea3dda51a75a374f1a32426bbbd8d017b15888bfa7f7336f6a491bb8",
+      "original_bytes_preserved": false,
+      "retention_scope": "PF/RZ原NUM来源，保留原代码和输出；本次记录未重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "history/originals/numerics/v1_identities.py",
+      "source_commit": null,
+      "source_sha256": null,
+      "current_path": "weil-operator/numerics/polefree-realzeros/v1_identities.py",
+      "current_sha256": "8c22a75bdfcc4a171b39483c968ec40d15100c17944270238aa0c7a85b8e9af0",
+      "original_bytes_preserved": false,
+      "retention_scope": "PF/RZ原NUM来源，保留原代码和输出；本次记录未重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "history/originals/numerics/v5_realroots.py",
+      "source_commit": null,
+      "source_sha256": null,
+      "current_path": "weil-operator/numerics/polefree-realzeros/v5_realroots.py",
+      "current_sha256": "ef66e07cbe613ce5b8e72e1847e4ee0d4fad951019f8410bef4ca6a85d17ddb5",
+      "original_bytes_preserved": false,
+      "retention_scope": "PF/RZ原NUM来源，保留原代码和输出；本次记录未重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "history/originals/numerics/v9_sampling.py",
+      "source_commit": null,
+      "source_sha256": null,
+      "current_path": "weil-operator/numerics/polefree-realzeros/v9_sampling.py",
+      "current_sha256": "73249e7b6a84944938ca20819564400d6ede493a8ee35e70274e77d928417050",
+      "original_bytes_preserved": false,
+      "retention_scope": "PF/RZ原NUM来源，保留原代码和输出；本次记录未重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "history/originals/numerics/README.md",
+      "source_commit": null,
+      "source_sha256": null,
+      "current_path": "weil-operator/numerics/polefree-realzeros/README.md",
+      "current_sha256": "4f5efa1d3094abd252dcb06559126eb3f5dd9acf48e2dafa2ca021c8a4cc4e90",
+      "original_bytes_preserved": false,
+      "retention_scope": "PF/RZ原NUM来源，保留原代码和输出；本次记录未重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "history/originals/numerics/v11_distribution_realization.py",
+      "source_commit": null,
+      "source_sha256": null,
+      "current_path": "weil-operator/numerics/polefree-realzeros/v11_distribution_realization.py",
+      "current_sha256": "8505680a266e3e1a7ef48f0d4d861bb35e6f1ec61777a875ceb4bf5c0b0bc54b",
+      "original_bytes_preserved": false,
+      "retention_scope": "PF/RZ原NUM来源，保留原代码和输出；本次记录未重跑。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/object/type52-parity-free-real-zeros.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "7d5fc0a72bda63a8e00d20a03164a30e32664f3db2de6d34c70a58258fe2cd0d",
+      "current_path": "weil-operator/papers/real-zeros-simplicity.md",
+      "current_sha256": "946195f70bd97679bf3f2e3d488a59b0a6cb1a0f64ee921444f72425089c96a4",
+      "original_bytes_preserved": false,
+      "retention_scope": "RZ-A、RZ-B、RZ-C、RZ-COSTS已保留完整无宇称型(5.2)与铅笔/实零点证明。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/simplicity-not-gap.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "0f31dbf732e3802b9a3761e78e959223dcd60c8fbb386829b7a38182cc9f4c68",
+      "current_path": "weil-operator/supplements/spectral-bottom-multiplicity-and-projections.md",
+      "current_sha256": "10fc2622604ae88accb486f24676c6c6c480967ec2d105fd5c47b68526588137",
+      "original_bytes_preserved": false,
+      "retention_scope": "MT/ground-parity承载有限/无限重数和向下传递；SM-PARTNER保留同能量伙伴不等于对侧谱底的精确反例。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/limit/infinite-dim-simplicity.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "04e8caf5b833eee60a065b8b495b083195a99b7c7afe6ccf3faf662273baafcb",
+      "current_path": "weil-operator/papers/multiplicity-regularity.tex",
+      "current_sha256": "2627e00299cf5daa8eb8a3277ec9460d3f74be1cb3feb42ca1539b57f441189d",
+      "original_bytes_preserved": false,
+      "retention_scope": "MT完整承载固定域尺度/Kato连续性、全参数宇称恢复与GAP1等价；旧数值天花板不作现行证明。",
+      "transformation": "若指纹不同：导航/来源标注、旧调度或难度措辞清理；未新增证明/复核。"
+    },
+    {
+      "source_path": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "b2e4ec06f876c00e455ed7873267ec499c69afa6458c8445953bf6acd4f1c38a",
+      "current_path": "weil-operator/reviews/window-monotonicity-review-2026-10-21.md",
+      "current_sha256": "b78c8a0ecc83183c8e7fb132131b8a03e5283b04810acc7dfd77436e6352d0c5",
+      "original_bytes_preserved": false,
+      "retention_scope": "原审查报告；本专题只消费所提取DOM-E1范围。",
+      "relocation_note": "现行引用路径已调整；原来源指纹保持原版本身份，派生指纹单列。"
+    },
+    {
+      "source_path": "route-a/legacy/attempts/semilocal/weil-representation-refuted.md",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "b863ad3e1a3a8c0cb4f8eace76b392797b7237e81825c8d9c1f5ecda92520272",
+      "current_path": "weil-operator/supplements/semilocal/weil-representation-refuted.md",
+      "current_sha256": "95d2ee7a939eebb510caf5a61c5922dcfc2b8d89e8eb9dae45141930c1653fd2",
+      "original_bytes_preserved": false,
+      "retention_scope": "adelic-Heun与有限位下降实际引用的包络代数/单群元像证明；不排除附属算子。"
+    }
+  ]
+}

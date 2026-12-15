@@ -1,0 +1,73 @@
+# analytic-window-interval numerical (independent engines)  mp.dps=40 (odd sector), 30 (Fourier even block)
+# Theta_arch(0) = -5.3721834192256655822    z1 (first zero of p) = 4.4934094579090641753
+## 1. c_psi (m_psi first reaches 1)
+   panels 0.125 / GL24 : c_psi = 4.874420382863563632542
+   panels 0.0625/ GL48 : c_psi = 4.874420382863563632542     diff = -7.26e-35
+   corpus: 4.8744190 (engine 1, §5.1);  engine 2 printed 4.87441852
+   beta(c*)=1 (trace bound): c* = 3.91841511449496
+   m_psi(1) = 0.06279127449022113
+   m_psi(2) = 0.3556412448861269
+   m_psi(3) = 0.7100055015688532
+   m_psi(4) = 0.912782698420806
+   [0.5s]
+## 2. U(L) on (0, log 2]: stationary point
+   U'(L)=0 at L* = 0.548774617551799294   lambda*^2 = e^L* = 1.7311304208032041   U(L*) = 0.159332358682454405
+   U'(L*-0.05) = -0.194432   U'(L*+0.05) = 0.164901   U''(L*) = 3.5655913
+   sign changes of U' on the 1000-point grid lambda^2 in (1,2]: 1 (at lambda^2 ~ ['1.732'])
+   => U strictly decreasing on (1, 1.731130421], strictly increasing on [1.731130421, 2]  (rigorous proof: attempts/A/finite/analytic-window-interval--rigorous.py)
+## 3. table (Sec 7.2): E [two forms, two resolutions], tau00 [3 ways], eps1^(1), eps1^(2) [Fourier engine], U
+   E nodes: 960 (coarse) / 3792 (fine)
+   lam2=1.3247  E=0.924485060411  [E1-E2=1.8e-26, coarse-fine=1.7e-26, fine E1-E2=1.3e-38]
+              tau00: closed=0.347312690887  quad=0.347312690887  Fourier M00=0.347312690887  (max diff 1.8e-15)
+              eps1^(1)=0.2656007681686  eps1^(2)=0.2573676425003  U=0.34788673568  Lambda_8=1.228084951  Theta(2pi/L)=1.268655363
+              margins: E-U=0.5765983247  E-tau00=0.5771723695  E-eps1^(2)=0.6671174179   [11.9s]
+   lam2=1.5     E=0.556014975975  [E1-E2=4.3e-31, coarse-fine=4.0e-31, fine E1-E2=1.5e-38]
+              tau00: closed=0.2014578083236  quad=0.2014578083236  Fourier M00=0.2014578083236  (max diff 3.7e-17)
+              eps1^(1)=0.1032290283432  eps1^(2)=0.0952876685502  U=0.2031626354941  Lambda_8=0.8729618978  Theta(2pi/L)=0.9025468144
+              margins: E-U=0.3528523405  E-tau00=0.3545571677  E-eps1^(2)=0.4607273074   [12.3s]
+   lam2=1.7     E=0.2826004454867  [E1-E2=2.2e-36, coarse-fine=-6.4e-36, fine E1-E2=1.6e-38]
+              tau00: closed=0.1561599138023  quad=0.1561599138023  Fourier M00=0.1561599138023  (max diff 2.0e-18)
+              eps1^(1)=0.03344508484224  eps1^(2)=0.02637748773604  U=0.1599313858492  Lambda_8=0.6118306238  Theta(2pi/L)=0.6333960495
+              margins: E-U=0.1226690596  E-tau00=0.1264405317  E-eps1^(2)=0.2562229578   [11.5s]
+   lam2=1.8     E=0.1775032038966  [E1-E2=1.3e-36, coarse-fine=-5.9e-36, fine E1-E2=1.6e-38]
+              tau00: closed=0.1568458342231  quad=0.1568458342231  Fourier M00=0.1568458342231  (max diff 6.2e-19)
+              eps1^(1)=0.01894749767083  eps1^(2)=0.01257401762597  U=0.1619358069063  Lambda_8=0.5122394062  Theta(2pi/L)=0.5310260072
+              margins: E-U=0.01556739699  E-tau00=0.02065736967  E-eps1^(2)=0.1649291863   [12.0s]
+   lam2=1.8149  E=0.1631267652414  [E1-E2=7.3e-37, coarse-fine=-6.4e-36, fine E1-E2=1.6e-38]
+              tau00: closed=0.1578189765396  quad=0.1578189765396  Fourier M00=0.1578189765396  (max diff 6.1e-19)
+              eps1^(1)=0.01746083294978  eps1^(2)=0.01120606073169  U=0.1631203922461  Lambda_8=0.4986639523  Theta(2pi/L)=0.5170881205
+              margins: E-U=6.372995341e-6  E-tau00=0.005307788702  E-eps1^(2)=0.1519207045   [11.1s]
+   lam2=1.9     E=0.08633901058452  [E1-E2=1.1e-38, coarse-fine=-7.0e-36, fine E1-E2=1.6e-38]
+              tau00: closed=0.1668067143526  quad=0.1668067143526  Fourier M00=0.1668067143526  (max diff 2.9e-19)
+              eps1^(1)=0.01131791091748  eps1^(2)=0.005813983668646  U=0.1733859019926  Lambda_8=0.4263925282  Theta(2pi/L)=0.4429589825
+              margins: E-U=-0.08704689141  E-tau00=-0.08046770377  E-eps1^(2)=0.08052502692   [11.1s]
+   lam2=1.95    E=0.04495051068537  [E1-E2=-3.8e-39, coarse-fine=-7.1e-36, fine E1-E2=1.6e-38]
+              tau00: closed=0.1743961692488  quad=0.1743961692488  Fourier M00=0.1743961692488  (max diff 2.1e-19)
+              eps1^(1)=0.009098751139453  eps1^(2)=0.004089146835882  U=0.1817791657548  Lambda_8=0.3876291569  Theta(2pi/L)=0.4032509149
+              margins: E-U=-0.1368286551  E-tau00=-0.1294456586  E-eps1^(2)=0.04086136385   [10.3s]
+   lam2=1.99    E=0.01356443722225  [E1-E2=-2.7e-39, coarse-fine=-7.1e-36, fine E1-E2=1.6e-38]
+              tau00: closed=0.1814838550341  quad=0.1814838550341  Fourier M00=0.1814838550341  (max diff 1.5e-19)
+              eps1^(1)=0.007813284230552  eps1^(2)=0.003222969628538  U=0.1895365663426  Lambda_8=0.3583373495  Theta(2pi/L)=0.373269932
+              margins: E-U=-0.1759721291  E-tau00=-0.1679194178  E-eps1^(2)=0.01034146759   [10.3s]
+   lam2=2.0     E=0.005939730489155  [E1-E2=-2.4e-39, coarse-fine=-7.1e-36, fine E1-E2=1.6e-38]
+              tau00: closed=0.1833826575944  quad=0.1833826575944  Fourier M00=0.1833826575944  (max diff 1.1e-19)
+              eps1^(1)=0.007542913932468  eps1^(2)=0.003060238508897  U=0.1916063753889  Lambda_8=0.3512360107  Theta(2pi/L)=0.3660047496
+              margins: E-U=-0.1856666449  E-tau00=-0.1774429271  E-eps1^(2)=0.00287949198   [11.0s]
+   Fourier engine T-doubling check at lambda^2=2: eps1^(2) diff = 1.64e-21
+## 4. thresholds (roots in lambda^2 of the one-variable inequalities)
+   [111.5s for the closed-form thresholds]
+   E=U         : lambda^2 = 1.81490612161    corpus 1.814905117
+   E=tau00     : lambda^2 = 1.82007545214    corpus 1.820075889
+   U=Lambda8   : lambda^2 = 2.18045117883    corpus 2.180451179
+   tau00=Theta : lambda^2 = 2.20872176821    corpus 2.208723551
+   Theta=U     : lambda^2 = 2.19466488763    corpus (m3.py: 2.1946649)
+   E=eps1(1)   : lambda^2 = 1.99781215891    corpus 1.997811529
+   E=eps1(2)   : lambda^2 = 2.00388315607    corpus 2.003882517
+## 5. margins
+   E-U at lambda^2=1.5: 0.3528523405
+   E-U at lambda^2=1.8: 0.01556739699
+   E-U at lambda^2=1.8149: 6.372995341e-6
+   E-eps1^(2) at lambda^2=2: 0.00287949198   (corpus +0.002879022, engine-2 +0.002879492)
+   E-U at lambda^2=1.814905: 1.16767e-6
+   E-U at lambda^2=1.8149061: 2.24969e-8
+# total 333.8s

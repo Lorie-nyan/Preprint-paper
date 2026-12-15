@@ -1,0 +1,101 @@
+{
+  "kind": "user_supplied_paper_import_and_navigation_revision_not_formal_corpus_index",
+  "date": "2026-10-13",
+  "timezone": "America/Los_Angeles",
+  "repository": "ecebudak78-jpg/RH",
+  "target_branch": "main",
+  "observed_main_commit": "2ea0757baeed9f80dd5e49fa8c982cf68190d3b8",
+  "base_tree_sha": "78226018fc647fffd2efdf41f9d88e5a82eea47c",
+  "user_described_scope": "附件是路线 A 既有成果的整理；与路线 C 论文同目录保存，供路线 A／NX 等任务复用，并妥善修订记录。",
+  "storage": "route-c/papers/",
+  "paper": {
+    "id": "route-a-multiplicity-regularity-defects",
+    "title": "Multiplicity Transfer and Regularity Defects for Semilocal Weil Operators",
+    "author_as_stated": "Chen Guo",
+    "route": "A",
+    "source": "local TeX attachment explicitly supplied by the user",
+    "original_filename": "Multiplicity Transfer and Regularity Defects for Semilocal Weil Operators.tex",
+    "repository_path": "route-c/papers/Multiplicity Transfer and Regularity Defects for Semilocal Weil Operators.tex",
+    "size_bytes": 56610,
+    "sha256": "2627e00299cf5daa8eb8a3277ec9460d3f74be1cb3feb42ca1539b57f441189d",
+    "git_blob_sha": "17d01fcdc49f92b16aa81ca40dc1377888dc1295",
+    "original_filename_preserved": true,
+    "original_bytes_preserved": true,
+    "full_text_available": true,
+    "reuse_targets": [
+      "Route A",
+      "NX"
+    ],
+    "version_identity": "SHA-256 of the supplied attachment; no new manuscript version assigned",
+    "read_line_ranges": [
+      [
+        1,
+        290
+      ],
+      [
+        888,
+        930
+      ],
+      [
+        1003,
+        1029
+      ],
+      [
+        1075,
+        1313
+      ],
+      [
+        1391,
+        1481
+      ]
+    ],
+    "read_labels": [
+      "thm:commutator",
+      "thm:multiplicity",
+      "thm:bottom",
+      "thm:global",
+      "prop:plastic",
+      "thm:first-contact",
+      "prop:resolvent-tests",
+      "prop:complete-pairing",
+      "eq:schur-route",
+      "prop:downward"
+    ],
+    "reading_scope": "Abstract, introduction/main statements and selected parity, contact, complete-pairing, Schur-comparison and finite-section passages; full proofs not audited.",
+    "mathematical_audit_performed": false,
+    "compilation_performed": false,
+    "formal_record_crosswalk_verified": false,
+    "claim_boundaries": [
+      "Fixed-operator statements include the archimedean contribution, finite real atomic data and both pole terms.",
+      "The regular subspace requires zero extension in H1(R) and derivative in the form domain.",
+      "Global parity recovery for the genuine prime family is an equivalence, not a proof of global NX.",
+      "The analytic anchor is 1 < lambda^2 <= rho, rho^3 = rho + 1; no extension of other certified windows is asserted.",
+      "First-contact tests use complete eigenspace projections and the complete signed pairing.",
+      "Schur-route conditions on the true odd low space, complement and coupling remain inputs to be proved.",
+      "Strict full-operator preference implies eventual finite-section preference on compact parameter sets; the converse is not supplied."
+    ]
+  },
+  "revised_current_files": [
+    "route-c/papers/README.md",
+    "route-c/papers/CURRENT-SOURCES.json",
+    "route-c/papers/SHA256SUMS",
+    "route-c/README.md",
+    "nx/README.md",
+    "Library/README.md"
+  ],
+  "previous_navigation_manifest": "archive/paper-imports/2026-10-13-route-a-multiplicity/manifest.json",
+  "historical_source_inventory": "route-c/papers/sources.json",
+  "historical_source_inventory_git_blob_sha": "f4096208a62c67009e90c6494728b354028fce56",
+  "historical_source_inventory_preserved": true,
+  "formal_corpus_modified": false,
+  "formal_status_changes": 0,
+  "revision_allocated": false,
+  "audit_thirty_archive_rebuilt": false,
+  "included_in_current_audit_thirty_archive": false,
+  "research_task_started_this_turn": false,
+  "new_research_proof_manuscripts": 0,
+  "independent_reviews_performed": 0,
+  "nx_progress_changed": false,
+  "route_c_progress_changed": false,
+  "validation_scope": "Source-byte identity, Git blob identity, all three paper SHA-256 entries, JSON integrity, relative link targets and scoped remote tree preservation; not a mathematical or compilation audit."
+}

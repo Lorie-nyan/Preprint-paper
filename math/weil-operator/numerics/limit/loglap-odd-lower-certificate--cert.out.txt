@@ -1,0 +1,10 @@
+# loglap-odd-lower-certificate (arb, prec=128, N=800)
+## scalars: b_1 = [0.225705833395070 +/- 1.57e-16], D(1) = [1.16729054759575 +/- 3.76e-15], b_N = [0.249968337132618 +/- 1.12e-16], D(N) = [7.82934165309591 +/- 4.57e-15]   [0.0s]
+## odd block A_11: Ritz value lambda_1(A_11) = 0.8666886654 (upper bound for mu_1^- by min-max; N=1600 gives 0.8665755675)   [0.5s]
+## (T) tail block: lambda_min(A_22) >= Lam = [7.04480392376 +/- 6.03e-13]   (with the unweighted bound ||H0|| <= pi it would be [6.25971806519 +/- 2.96e-12])
+## (G) G0' built [0.4s]; g_rho = [2.1108580e-5 +/- 7.46e-14]; <v,G0 v> = 1.816998e-03 for the Ritz vector; t = [0.10778349 +/- 2.57e-9]
+## (P) S' assembled; float lambda_1(S') = 0.8663255094; congruence products done   [4.8s]
+## (P) Gershgorin: S' - sigma I > 0 for sigma = [0.866325509362 +/- 1.30e-13] (largest off-diagonal row sum 5.44e-13)   [0.4s]
+## CONCLUSION: mu_1^-(L_1) >= 0.8663255093 (outward-rounded; sigma = [0.866325509362130 +/- 2.42e-16]); with `A-LOGLAP-ODD-UPPER-CA`: mu_1^- in [0.8663255093, 0.8665755676]
+   (the extrapolated value 0.8664601 of `A-LOGLAP-ODD-CONSTANT-NUM` lies inside; its distance to the lower bound is 1.346e-04)
+# total 6.1s

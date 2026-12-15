@@ -1,0 +1,1485 @@
+\documentclass{aomart}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+
+\copyrightnote{}
+\makeatletter
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyhead[C]{\scriptsize\shorttitle}%
+  \fancyhead[R]{\footnotesize\thepage}}
+\makeatother
+\fancyhead[CO]{\scriptsize\shorttitle}
+\fancyhead[CE]{\scriptsize\MakeUppercase\shortauthors}
+\fancyhead[RO,LE]{\footnotesize\thepage}
+\fancyfoot{}
+\setlength{\headheight}{18pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Hh}{\mathcal H_a}
+\newcommand{\Qq}{\mathcal Q_a}
+\newcommand{\FF}{\mathscr F}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rankone}[2]{\lvert #1\rangle\langle #2\rvert}
+
+\title[Multiplicity and parity of Weil operators]{Multiplicity Transfer and Regularity Defects for Semilocal Weil Operators}
+\author{Chen Guo}
+\address{No. 2 Yangwangling Street, Yangling Town, Yingcheng, Xiaogan, Hubei 432400, China}
+\email{loc-re@outlook.com}
+\keyword{semilocal Weil operator}
+\keyword{spectral multiplicity}
+\keyword{parity}
+\keyword{primitive operator}
+\keyword{commutator}
+\keyword{regularity defect}
+\subject{primary}{msc2020}{11M06}
+\subject{secondary}{msc2020}{47A10}
+\subject{secondary}{msc2020}{47B25}
+\thanks{The author is an independent researcher and declares no conflict of interest.}
+
+\begin{document}
+\begin{abstract}
+We study the complete semilocal Weil operator on a symmetric logarithmic interval, retaining the archimedean contribution, the effective prime powers and the pole terms. A bounded primitive operator has a commutator whose bounded extension has rank two, with an explicit odd defect vector. This identity implies that the multiplicities of any eigenvalue in the even and odd sectors differ by at most one. We also describe exactly the eigenfunctions whose zero extensions belong to \(H^1(\mathbb R)\) and whose derivatives belong to the form domain: their codimensions in the two sectors sum to one at every eigenvalue. Consequently, simplicity of the bottom eigenvalue at a fixed parameter is equivalent to inequality of the two sector bottoms, and a simple even ground state is equivalent to strict even preference. For the genuine prime family, continuity and a purely analytic small-parameter anchor make global simplicity equivalent to global even simplicity. If the sector bottoms meet, their first contact is detected by precisely one of two explicit spectral projections. The structural results hold for arbitrary finite real atomic perturbations of the archimedean operator. No noncrossing assertion for all parameters is assumed or proved.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+The semilocal Weil quadratic form gives a family of lower bounded
+self-adjoint operators on
+\[
+L^2([\lambda^{-1},\lambda],du/u),\qquad \lambda>1.
+\]
+In logarithmic coordinates the interval is symmetric, and reflection
+splits the operator into even and odd sectors. The existence of a bottom
+eigenvalue follows from compactness of the resolvent. Its multiplicity
+and parity are separate questions. They occur explicitly in the
+spectral constructions of Connes, Consani and Moscovici
+\cite{CCM}, and in the real-zero results for distributional quadratic
+forms of Connes and van Suijlekom \cite{CvS}.
+
+This paper concerns the complete operator, including its pole
+contribution. We prove structural relations between its two sectors,
+for every eigenvalue. These relations give precise equivalences for
+the bottom of the spectrum, while leaving the actual comparison of
+the two sector bottoms as an open problem for the prime family.
+
+\subsection{Operators and notation}
+
+Fix \(a>0\), put \(I_a=(-a,a)\) and
+\(\Hh=L^2(I_a,dx)\), and use inner products linear in the second
+variable. A tilde denotes zero extension to \(\R\).
+The unitary Fourier transform is
+\begin{equation}\label{eq:fourier}
+(\FF v)(t)=(2\pi)^{-1/2}\int_{\R}v(x)e^{-itx}\dd x.
+\end{equation}
+Take a finite list
+\(\mathfrak c=\{(\ell_j,c_j):1\le j\le s\}\), where
+\(0<\ell_j\le2a\) and \(c_j\in\R\); the empty list is allowed.
+Let \(\psi=\Gamma'/\Gamma\) be the digamma function and set
+\begin{equation}\label{eq:symbol}
+m_{a,\mathfrak c}(t)
+=\operatorname{Re}\psi\left(\frac14+\frac{it}{2}\right)
+-\log\pi-2\sum_{j=1}^s c_j\cos(t\ell_j).
+\end{equation}
+The operator \(A=A_{a,\mathfrak c}\) is the closed-form realization
+of this multiplier on zero-extended functions, together with
+\begin{equation}\label{eq:poles}
+(\Pi_a v)(x)=\int_{I_a}2\cosh\frac{x-y}{2}\,v(y)\dd y.
+\end{equation}
+Section~\ref{sec:operator} fixes its form domain and realization.
+All the results about a fixed operator allow arbitrary real \(c_j\).
+
+For the prime family we take \(a=\log\lambda\) and
+\begin{equation}\label{eq:prime-data}
+(\ell_q,c_q)=\left(\log q,\frac{\Lambda(q)}{\sqrt q}\right),
+\qquad 1<q\le\lambda^2,
+\end{equation}
+where \(\Lambda\) is the von Mangoldt function; terms with
+\(\Lambda(q)=0\) may be omitted. Write \(A_\lambda\) for this operator.
+The map \(f(u)\mapsto f(e^x)\) is unitary from the multiplicative
+window space to \(\Hh\). The normalization
+\eqref{eq:symbol}--\eqref{eq:prime-data} is the logarithmic version of
+the semilocal form, with both pole terms retained.
+
+Let \((\gamma v)(x)=v(-x)\). The restrictions of \(A\) to the
+\(\pm1\) eigenspaces \(\mathcal H_a^\pm\) of \(\gamma\) are denoted
+\(M^\pm\). For \(\theta\in\R\), put
+\[
+E^\pm(\theta)=\ker(M^\pm-\theta),\qquad
+m^\pm(\theta)=\dim E^\pm(\theta).
+\]
+The sector bottoms are \(e_\pm=\min\Sp(M^\pm)\), and the full bottom is
+\(\theta_0=\min(e_+,e_-)\). For the prime family we write
+\(e_\pm(\lambda)\).
+
+\subsection{The primitive and the main results}
+
+Define the bounded primitive operator
+\begin{equation}\label{eq:primitive}
+(J_af)(x)=\frac12\int_{I_a}\operatorname{sgn}(x-y)f(y)\dd y
+=\int_{-a}^x f(y)\dd y-\frac12\int_{I_a}f(y)\dd y.
+\end{equation}
+It exchanges parity. The defect in its commutation with \(A\) is
+described by an explicit real odd function. With
+\begin{equation}\label{eq:levy-density}
+\nu(u)=\frac{e^{u/2}}{2\sinh u}\qquad(u>0),
+\end{equation}
+define, for \(0<x<a\),
+\begin{equation}\label{eq:defect-vector}
+\begin{split}
+r_a(x)={}&4\cosh\frac a2\sinh\frac x2
+-\frac12\int_{a-x}^{a+x}\nu(u)\dd u\\
+&-\frac12\sum_{j=1}^s c_j
+             \one_{\{\abs{a-\ell_j}<x\}},
+\end{split}
+\end{equation}
+and extend oddly. The notation \(r_a\) suppresses its dependence on
+\(\mathfrak c\). This function belongs to \(L^2(I_a)\) and is nonzero.
+
+\begin{theorem}[Primitive commutator]\label{thm:commutator}
+For every \(a>0\) and every finite real atomic list \(\mathfrak c\),
+\[
+H^1(I_a)\subset\Dom(A),\qquad AJ_a\in\mathcal B(\Hh).
+\]
+In \(\mathcal B(\Hh)\),
+\begin{equation}\label{eq:bounded-commutator}
+AJ_a+(AJ_a)^*
+=-\bigl(\rankone{r_a}{\one}+\rankone{\one}{r_a}\bigr).
+\end{equation}
+Equivalently, for \(h\in\Dom(A)\),
+\begin{equation}\label{eq:domain-commutator}
+AJ_ah-J_aAh=-r_a\ip{\one}{h}-\one\ip{r_a}{h}.
+\end{equation}
+The bounded operator in \eqref{eq:bounded-commutator} has rank two
+and norm \(\sqrt{2a}\,\norm{r_a}\).
+\end{theorem}
+
+No regularity of an arbitrary eigenfunction is assumed here.
+The smoothing is supplied by \(J_a\) itself. This replaces the
+unbounded differentiation and endpoint functionals appearing in
+finite-dimensional displacement identities by two \(L^2\) vectors.
+
+For the second theorem, let \(\Qq\) denote the form domain of \(A\),
+and define
+\begin{align}
+F^+(\theta)&=E^+(\theta)\cap\one^\perp,&
+F^-(\theta)&=E^-(\theta)\cap r_a^\perp,\label{eq:F-spaces}\\
+G^\pm(\theta)&=\{v\in E^\pm(\theta):
+        \widetilde v\in H^1(\R),\ D_av\in\Qq\},&
+D_a&=\frac{a}{\pi i}\frac{d}{dx}.\label{eq:G-spaces}
+\end{align}
+We call \(G^\pm(\theta)\) the regular subspaces, with precisely the
+two conditions in \eqref{eq:G-spaces}. Let \(P_\theta^\pm\) be
+the orthogonal projections onto \(E^\pm(\theta)\), and let
+\begin{equation}\label{eq:delta}
+\delta_+(\theta)=\one_{\{P_\theta^+\one\ne0\}},\qquad
+\delta_-(\theta)=\one_{\{P_\theta^-r_a\ne0\}}.
+\end{equation}
+
+\begin{theorem}[Multiplicity and regularity defect]\label{thm:multiplicity}
+For every eigenvalue \(\theta\) of \(A\),
+\begin{equation}\label{eq:main-multiplicity}
+\abs{m^+(\theta)-m^-(\theta)}\le1,\qquad
+\delta_+(\theta)+\delta_-(\theta)=1.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:main-regular-images}
+G^-(\theta)=J_aF^+(\theta),\qquad
+G^+(\theta)=J_aF^-(\theta),
+\end{equation}
+and
+\begin{align}
+\codim_{E^+(\theta)}G^+(\theta)
+   &=m^+(\theta)-m^-(\theta)+\delta_-(\theta),\label{eq:codim-plus}\\
+\codim_{E^-(\theta)}G^-(\theta)
+   &=m^-(\theta)-m^+(\theta)+\delta_+(\theta).\label{eq:codim-minus}
+\end{align}
+In particular, the two codimensions sum to one.
+\end{theorem}
+
+The sum in this theorem is exact. It concerns membership in the
+specified regular subspaces; it does not assert that the missing
+direction has a particular endpoint profile. The derivative
+condition in \eqref{eq:G-spaces} is part of the theorem.
+
+\begin{theorem}[The bottom eigenvalue]\label{thm:bottom}
+For each fixed \(A=A_{a,\mathfrak c}\),
+\begin{equation}\label{eq:bottom-equivalence}
+\dim\ker(A-\theta_0)=1\quad\Longleftrightarrow\quad e_+\ne e_-.
+\end{equation}
+The bottom eigenvalue is simple with an even eigenfunction if and
+only if \(e_+<e_-\). In this case its eigenfunction can be chosen
+real, and every nonzero bottom eigenfunction has nonzero integral
+over \(I_a\).
+\end{theorem}
+
+Thus a separate simplicity assumption within the winning sector
+is unnecessary. At a single parameter, a simple bottom eigenvalue
+can belong to either sector. The following global statement uses
+the genuine prime family.
+
+\begin{theorem}[Global parity recovery]\label{thm:global}
+For the family \(A_\lambda\), the following statements are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(e_+(\lambda)\ne e_-(\lambda)\) for every real \(\lambda>1\);
+\item the bottom eigenvalue of \(A_\lambda\) is simple for every
+      real \(\lambda>1\);
+\item the bottom eigenvalue of \(A_\lambda\) is simple and its
+      eigenfunction is even for every real \(\lambda>1\).
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:global} is an equivalence theorem, not an assertion
+that these three global properties hold. Its parity step uses
+continuity and an analytic anchor:
+\begin{equation}\label{eq:plastic-window-intro}
+1<\lambda^2\le\rho,\qquad \rho^3=\rho+1,\quad \rho>1.
+\end{equation}
+This anchor follows from positivity of an explicit jump density.
+If the sector bottoms meet, their first contact occurs beyond
+\eqref{eq:plastic-window-intro}, and exactly one of
+\(P_*^+\one\) and \(P_*^-r_{a_*}\) vanishes
+(Theorem~\ref{thm:first-contact}).
+
+The proofs do not use a hypothesis on the zeros of the zeta function.
+The fixed-operator statements hold equally for arbitrary finite
+real atomic data; the comparison \(e_+<e_-\) on the entire prime
+family requires additional information. We do not identify a
+prolate trial vector with a true ground state, or infer simplicity
+of the full operator from simplicity of its finite sections.
+
+\subsection{Organization}
+
+Section~\ref{sec:operator} fixes the closed-form realization and
+the interior form core. Section~\ref{sec:primitive} proves the
+primitive domain statement and commutator by regularizing the
+archimedean kernel. Section~\ref{sec:multiplicity} proves
+multiplicity transfer, the strict alternative and the exact
+regularity defect. Section~\ref{sec:parity} treats the sector
+bottoms, parameter continuity and the analytic anchor, and proves
+Theorem~\ref{thm:global}. Section~\ref{sec:contact} describes first
+contact through complete spectral pairings. Appendix~\ref{app:finite}
+gives the finite-dimensional counterpart and the downward
+stability statement on compact parameter intervals.
+
+\section{The semilocal Weil operator and its form domain}\label{sec:operator}
+
+We record the realization needed for the proofs. The closed-form
+representation and compact-resolvent framework are standard
+\cite[Chapters~10 and~12]{Schmudgen}; for the semilocal Weil form they are
+also discussed in \cite[Section~3]{CCM}.
+Write
+\[
+\Theta(t)=\operatorname{Re}\psi(1/4+it/2)-\log\pi,\qquad
+C_\infty=-\psi(1/4)+\log\pi.
+\]
+The digamma formulas \cite[5.9.16, 5.11.2]{DLMF} give
+\begin{equation}\label{eq:levy-symbol}
+\Theta(t)+C_\infty
+=2\int_0^\infty(1-\cos(tu))\nu(u)\dd u,\qquad
+\Theta(t)=\log(e+\abs t)+O(1).
+\end{equation}
+For the integral identity, take the real part of
+\(\psi(1/4+it/2)-\psi(1/4)\) and put \(u=s/2\) in its
+integral representation. Near zero,
+\(\nu(u)=1/(2u)+O(1)\); at infinity it decreases exponentially.
+
+Define
+\begin{equation}\label{eq:form-domain}
+\Qq=\left\{v\in\Hh:
+  \int_{\R}\log(e+\abs t)\abs{\FF\widetilde v(t)}^2\dd t<\infty\right\}.
+\end{equation}
+For \(v,w\in\Qq\), the Hermitian form is
+\begin{equation}\label{eq:form}
+q_{a,\mathfrak c}(v,w)
+=\int_{\R}m_{a,\mathfrak c}(t)
+ \overline{\FF\widetilde v(t)}\,\FF\widetilde w(t)\dd t
++\ip{v}{\Pi_a w}.
+\end{equation}
+We abbreviate \(q(v)=q(v,v)\).
+The multiplier differs from \(\log(e+\abs t)\) by a bounded
+function, and \(\Pi_a\) is bounded. Thus the form is densely
+defined, lower bounded and closed on \eqref{eq:form-domain}.
+Its associated self-adjoint operator is the \(A\) used throughout
+the paper. In particular, after adding a sufficiently large
+multiple of \(\norm v^2\), its form norm is equivalent to
+\begin{equation}\label{eq:log-norm}
+\norm v_{\log,a}^2
+=\int_{\R}\log(e+\abs t)\abs{\FF\widetilde v(t)}^2\dd t.
+\end{equation}
+This identifies the realization independently of a formal
+distributional action on eigenfunctions.
+
+For \(\ell>0\), put
+\[
+S_\ell v=\bigl(\widetilde v(\,\cdot-\ell)
+                   +\widetilde v(\,\cdot+\ell)\bigr)|_{I_a}.
+\]
+It is self-adjoint and \(\norm{S_\ell}\le2\).
+The pole operator has the decomposition
+\begin{equation}\label{eq:pole-decomposition}
+\Pi_a=\tfrac12\rankone{P}{P}-\tfrac12\rankone{N}{N},\qquad
+P(x)=2\cosh(x/2),\quad N(x)=2\sinh(x/2).
+\end{equation}
+Hence all finite atomic and pole contributions are bounded
+perturbations of the archimedean realization. They change neither
+the form domain nor compactness of its embedding in \(\Hh\).
+
+For completeness, the last compactness follows directly from
+\eqref{eq:log-norm}. On its unit ball the Fourier tail outside
+\([-T,T]\) has squared norm at most \(1/\log(e+T)\). The map from
+\(\Hh\) to Fourier data on \([-T,T]\) has a square-integrable
+kernel and is compact. Compactness of these low-frequency maps,
+followed by the uniform tail bound, proves compactness of the
+embedding. Therefore \(A\), and its two sector restrictions, have
+compact resolvent. Their spectra are lower bounded and discrete,
+and each eigenvalue has finite multiplicity.
+
+\subsection{An interior form core}
+
+The domain assertion needed for differentiating regular
+eigenfunctions is a form-core statement. The following proof also
+fixes the treatment of the interval endpoints.
+
+\begin{lemma}\label{lem:cores}
+The space \(C_c^\infty(I_a)\) is a form core for \(q_{a,\mathfrak c}\).
+The trigonometric polynomials on \(I_a\) are another form core.
+\end{lemma}
+\begin{proof}
+Use the equivalent norm \eqref{eq:log-norm}.
+For \(v\in\Qq\) and \(0<s<1\), define the zero-extended dilation
+\(v_s(x)=s^{-1/2}\widetilde v(x/s)\). Its support is contained in
+\([-sa,sa]\), and
+\[
+\FF v_s(t)=s^{1/2}\FF\widetilde v(st).
+\]
+Dilation is strongly continuous in
+\(L^2(\R,\log(e+\abs t)\dd t)\) at \(s=1\).
+Indeed the ratios
+\(\log(e+\abs{t/s})/\log(e+\abs t)\) are uniformly bounded for
+\(1/2\le s\le1\); one first checks continuity on smooth functions
+of compact support in the Fourier variable, then uses their
+density in this weighted space. It follows that \(v_s\to v\)
+in \eqref{eq:log-norm}.
+
+For fixed \(s<1\), convolve \(v_s\) with a smooth approximate
+identity supported in an interval shorter than the distance of
+\([-sa,sa]\) from \(\partial I_a\). The convolutions belong to
+\(C_c^\infty(I_a)\). Their Fourier multipliers are bounded by one
+and converge pointwise to one, so dominated convergence gives
+convergence in \eqref{eq:log-norm}. This proves the first claim.
+
+If \(w\in C_c^\infty(I_a)\), its periodic extension is smooth.
+Its Fourier partial sums \(w_N\) converge to \(w\) in
+\(C^1(\overline I_a)\). Integration by parts, including the
+endpoint jumps of the zero extension, gives
+\[
+\abs{\FF(\widetilde w_N-\widetilde w)(t)}
+\le C_a\norm{w_N-w}_{C^1(\overline I_a)}
+          \min(1,\abs t^{-1}).
+\]
+The square of the last factor is integrable with weight
+\(\log(e+\abs t)\). Thus \(w_N\to w\) in the form norm, proving
+the second claim.
+\end{proof}
+
+\begin{lemma}[Interior action and commutation]\label{lem:interior}
+For \(w\in C_c^\infty(I_a)\),
+\begin{equation}\label{eq:interior-action}
+w\in\Dom(A),\qquad
+Aw=(\FF^{-1}(m_{a,\mathfrak c}\FF\widetilde w))|_{I_a}+\Pi_a w
+       \in C^\infty(\overline I_a).
+\end{equation}
+Moreover \(D_aAw=AD_aw\).
+\end{lemma}
+\begin{proof}
+The Fourier transform of \(\widetilde w\) is a Schwartz function.
+The multiplier \(m_{a,\mathfrak c}\) is smooth and has derivatives
+of at most polynomial growth. Its product with this Fourier
+transform is again a Schwartz function. The right side of
+\eqref{eq:interior-action} therefore belongs to \(L^2(I_a)\) and
+is smooth up to the endpoints. Pairing it with arbitrary
+\(v\in\Qq\) in \eqref{eq:form} and applying the representation
+theorem proves \eqref{eq:interior-action}.
+
+The multiplier part commutes with differentiation on zero
+extensions of interior test functions, since
+\(\widetilde{w'}=(\widetilde w)'\). For the pole part,
+\(\partial_x 2\cosh((x-y)/2)=-\partial_y2\cosh((x-y)/2)\).
+Integration by parts in \(y\), with no endpoint term for \(w\),
+gives \((\Pi_aw)'=\Pi_aw'\). This proves the commutation statement.
+\end{proof}
+
+\subsection{The jump representation}
+
+For a zero-extended function define the archimedean energy
+\begin{equation}\label{eq:energy}
+\mathcal E_\nu(v)=\frac12\iint_{\R^2}
+ \abs{\widetilde v(x)-\widetilde v(y)}^2\nu(\abs{x-y})\dd x\dd y.
+\end{equation}
+Plancherel's theorem and \eqref{eq:levy-symbol} imply, first
+for smooth functions and then by closure,
+\begin{equation}\label{eq:energy-form}
+q(v)=\mathcal E_\nu(v)-C_\infty\norm v^2
+-\sum_jc_j\ip{v}{S_{\ell_j}v}+\ip{v}{\Pi_a v}.
+\end{equation}
+Reflection and conjugation preserve the form domain and commute
+with its realization. Thus
+\[
+A=M^+\oplus M^-,\qquad
+\ker(A-\theta)=E^+(\theta)\oplus E^-(\theta).
+\]
+These facts will be used both in the dimension arguments and
+in the continuity proof for the prime family.
+
+\section{The primitive operator and its commutator}\label{sec:primitive}
+
+We first justify the use of \(J_a\) on the whole Hilbert space.
+Constants in this section may depend on \(a\) and the fixed atomic
+list. No estimate uniform as \(a\downarrow0\), or as the list grows,
+is required.
+
+\subsection{The primitive domain statement}
+
+\begin{proposition}\label{prop:primitive-domain}
+The inclusion \(H^1(I_a)\subset\Dom(A)\) is continuous for the
+graph norm. For \(h\in H^1(I_a)\),
+\begin{equation}\label{eq:H1-action}
+Ah=(\FF^{-1}(m_{a,\mathfrak c}\FF\widetilde h))|_{I_a}+\Pi_a h,
+\qquad \norm{Ah}\le C_{a,\mathfrak c}\norm h_{H^1(I_a)}.
+\end{equation}
+The primitive satisfies
+\begin{gather}
+(J_af)'=f,\qquad J_a^*=-J_a,\qquad
+\gamma J_a=-J_a\gamma,\label{eq:J-properties}\\
+(J_af)(\pm a)=\pm\tfrac12\ip{\one}{f},\qquad
+\norm{J_af}_{H^1(I_a)}\le\sqrt{1+a^2}\norm f.\label{eq:J-boundary}
+\end{gather}
+In particular \(J_a\) is injective and \(AJ_a\) is bounded on \(\Hh\).
+\end{proposition}
+
+\begin{proof}
+For \(h\in H^1(I_a)\), integration by parts gives
+\[
+it\int_{I_a}h(x)e^{-itx}\dd x
+=\int_{I_a}h'(x)e^{-itx}\dd x-h(a)e^{-ita}+h(-a)e^{ita}.
+\]
+The one-dimensional trace bound and the \(L^1\) bounds for \(h,h'\)
+therefore imply
+\begin{equation}\label{eq:H1-Fourier}
+\abs{\FF\widetilde h(t)}
+\le C_a\norm h_{H^1(I_a)}\min(1,\abs t^{-1}).
+\end{equation}
+The endpoint values have not been set to zero. Since
+\(\abs{m_{a,\mathfrak c}(t)}\le C_{a,\mathfrak c}
+(1+\log(e+\abs t))\), the product
+\(m_{a,\mathfrak c}\FF\widetilde h\) belongs to \(L^2(\R)\).
+The same estimate shows \(h\in\Qq\).
+For every \(v\in\Qq\), \eqref{eq:form} can now be written
+\(q(h,v)=\ip{T_ah}{v}\), where \(T_ah\) is the right side of
+\eqref{eq:H1-action}. The representation theorem proves
+\(h\in\Dom(A)\), \(Ah=T_ah\), and its norm bound. Thus this is the
+specified closed-form realization, also for nonzero endpoint
+values.
+
+The kernel of \(J_a\) is real and antisymmetric, so \(J_a^*=-J_a\).
+Its Hilbert--Schmidt norm is \(a\), whence \(\norm{J_a}\le a\).
+The remaining identities follow from \eqref{eq:primitive} by
+differentiation and reflection. The derivative identity proves
+injectivity. Combining the \(H^1\) bound with
+\eqref{eq:H1-action} proves boundedness of \(AJ_a\).
+\end{proof}
+
+\begin{remark}\label{rem:domain-jumps}
+The logarithmic order of the multiplier is essential in this
+argument: a jump in a zero extension has Fourier decay of order
+\(\abs t^{-1}\), which remains square integrable after multiplication
+by \(\log(e+\abs t)\). An endpoint-zero condition would unnecessarily
+restrict the primitive domain.
+\end{remark}
+
+\subsection{A truncated convolution identity}
+
+The elementary identity below is used only for bounded kernels.
+It will subsequently be passed to the singular archimedean limit.
+
+\begin{lemma}\label{lem:convolution-commutator}
+Let \(k\in L^1(-2a,2a)\) be real and even, and let
+\[
+(T_kf)(x)=\int_{I_a}k(x-y)f(y)\dd y,\qquad
+r_k(x)=\frac12\int_{a-x}^{a+x}k(u)\dd u\quad(0<x<a),
+\]
+with \(r_k\) oddly extended. Then
+\begin{equation}\label{eq:kernel-commutator}
+[T_k,J_a]=-\bigl(\rankone{r_k}{\one}
+                    +\rankone{\one}{r_k}\bigr).
+\end{equation}
+For \(0<\ell\le2a\) the corresponding formula for \(S_\ell\) holds
+with
+\begin{equation}\label{eq:atomic-defect}
+r_\ell(x)=\tfrac12\operatorname{sgn}(x)
+                   \one_{\{\abs x>\abs{a-\ell}\}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put \(F(u)=\int_0^u k(v)\dd v\); it is odd.
+Fubini's theorem shows that the kernels of \(T_kJ_a\) and
+\(J_aT_k\) are respectively
+\[
+F(x-y)-r_k(x),\qquad F(x-y)+r_k(y).
+\]
+Their difference is \(-r_k(x)-r_k(y)\), proving
+\eqref{eq:kernel-commutator}. The two kernels are integrable on
+the bounded square, which justifies these computations.
+
+Approximate \(\delta_\ell+\delta_{-\ell}\) by even smooth
+convolution kernels. The associated truncated convolution
+operators tend strongly to \(S_\ell\), by continuity of
+translation in \(L^2(\R)\). Their defect vectors tend in
+\(L^2(I_a)\) to \eqref{eq:atomic-defect}: the latter is the
+integral of the two point masses over \((a-x,a+x)\).
+Endpoint conventions affect only null sets. Boundedness of
+\(J_a\) allows the commutator identity to pass to this limit.
+When \(\ell=2a\), both \(S_\ell\) and its defect vector vanish
+almost everywhere.
+\end{proof}
+
+\subsection{Regularization of the archimedean kernel}
+
+For \(0<\varepsilon<\min(1,a/2)\), let
+\(\nu_\varepsilon(u)=\nu(u)\one_{\{u>\varepsilon\}}\), and define
+\begin{align}
+d_\varepsilon&=2\int_\varepsilon^\infty\nu(u)\dd u-C_\infty,\nonumber\\
+k_\varepsilon(u)&=
+\one_{\{\abs u<2a\}}\left(2\cosh\frac theorem_two
+                       -\nu_\varepsilon(\abs u)\right),\nonumber\\
+A_\varepsilon&=d_\varepsilon I+T_{k_\varepsilon}
+                             -\sum_jc_jS_{\ell_j}.\label{eq:A-epsilon}
+\end{align}
+This is a bounded self-adjoint operator. Its archimedean multiplier,
+before restriction, is
+\[
+\Theta_\varepsilon(t)
+=2\int_\varepsilon^\infty(1-\cos(tu))\nu(u)\dd u-C_\infty.
+\]
+The pole kernel and the atomic shifts in \(A_\varepsilon\)
+are unchanged.
+
+\begin{lemma}\label{lem:regularization}
+If \(r_{a,\varepsilon}\) is obtained from \eqref{eq:defect-vector}
+by replacing \(\nu\) with \(\nu_\varepsilon\), then
+\begin{equation}\label{eq:regularization-limits}
+\norm{A_\varepsilon J_a-AJ_a}\le C_{a,\mathfrak c}\sqrt\varepsilon,
+\qquad
+\norm{r_{a,\varepsilon}-r_a}\le C_a\sqrt\varepsilon.
+\end{equation}
+Moreover \(r_a\in L^2(I_a)\) and
+\begin{equation}\label{eq:r-asymptotic}
+r_a(x)=\tfrac14\log(a-x)+O_{a,\mathfrak c}(1)
+\qquad(x\uparrow a).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The multiplier difference is
+\[
+\Delta_\varepsilon(t)
+=\Theta(t)-\Theta_\varepsilon(t)
+=2\int_0^\varepsilon(1-\cos(tu))\nu(u)\dd u.
+\]
+Since \(\nu(u)\le C/u\) for \(0<u<1\),
+\begin{equation}\label{eq:Delta-estimate}
+0\le\Delta_\varepsilon(t)\le
+\begin{cases}
+C\varepsilon^2t^2,&\abs t\le\varepsilon^{-1},\\
+C(1+\log(\varepsilon\abs t)),&\abs t\ge\varepsilon^{-1}.
+\end{cases}
+\end{equation}
+The second estimate follows by dividing the integral at
+\(u=\abs t^{-1}\).
+Proposition~\ref{prop:primitive-domain} gives, uniformly for
+\(\norm f\le1\),
+\[
+\abs{\FF\widetilde{J_af}(t)}
+   \le C_a\min(1,\abs t^{-1}).
+\]
+The pole and atomic terms cancel in the difference. By
+\eqref{eq:H1-action} and Plancherel's theorem,
+\[
+\norm{(A-A_\varepsilon)J_af}^2
+\le C_a\norm f^2
+  \int_{\R}\Delta_\varepsilon(t)^2\min(1,t^{-2})\dd t.
+\]
+The integrals on \(\abs t\le1\), \(1\le\abs t\le\varepsilon^{-1}\)
+and \(\abs t\ge\varepsilon^{-1}\) are respectively
+\(O(\varepsilon^4)\), \(O(\varepsilon)\) and \(O(\varepsilon)\);
+in the last integral put \(v=\varepsilon\abs t\).
+This proves the operator-norm estimate.
+
+The vectors \(r_{a,\varepsilon}\) and \(r_a\) differ only in the
+two endpoint layers of width \(\varepsilon\). In the right layer,
+their difference in absolute value is at most
+\[
+C_a\log\frac{\varepsilon}{a-x}.
+\]
+The square of this bound has integral \(O(\varepsilon)\), and the
+left layer is identical by parity.
+
+Finally, \(\nu(u)=1/(2u)+O(1)\) near zero gives
+\[
+\int_{a-x}^{a+x}\nu(u)\dd u
+=-\tfrac12\log(a-x)+O_a(1).
+\]
+The pole and finite atomic terms in \eqref{eq:defect-vector}
+are bounded, proving \eqref{eq:r-asymptotic}. Away from the
+endpoints \(r_a\) is locally bounded, with finitely many possible
+atomic jumps. Its logarithmic endpoint singularities belong to
+\(L^2\), and show that it is nonzero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:commutator}]
+The domain assertions follow from
+Proposition~\ref{prop:primitive-domain}.
+Applying Lemma~\ref{lem:convolution-commutator} to
+\eqref{eq:A-epsilon} gives
+\[
+[A_\varepsilon,J_a]
+=-\bigl(\rankone{r_{a,\varepsilon}}{\one}
+       +\rankone{\one}{r_{a,\varepsilon}}\bigr).
+\]
+The pole contribution has the coefficient
+\[
+\frac12\int_{a-x}^{a+x}2\cosh(u/2)\dd u
+       =4\cosh(a/2)\sinh(x/2),
+\]
+which agrees with \eqref{eq:defect-vector}.
+Since \(J_a^*=-J_a\) and \(A_\varepsilon\) is bounded
+self-adjoint,
+\([A_\varepsilon,J_a]=A_\varepsilon J_a+
+(A_\varepsilon J_a)^*\).
+The two norm convergences in Lemma~\ref{lem:regularization}
+therefore prove \eqref{eq:bounded-commutator}.
+
+For \(h\in\Dom(A)\) and \(f\in\Hh\),
+\[
+\ip{AJ_af}{h}=\ip{J_af}{Ah}=-\ip f{J_aAh}.
+\]
+Consequently \((AJ_a)^*h=-J_aAh\), proving
+\eqref{eq:domain-commutator} on its asserted domain.
+
+The vectors \(\one\) and \(r_a\) are orthogonal and nonzero.
+On their normalized span, the operator
+\eqref{eq:bounded-commutator} has matrix
+\[
+\begin{pmatrix}
+0&-\sqrt{2a}\,\norm{r_a}\\
+-\sqrt{2a}\,\norm{r_a}&0
+\end{pmatrix},
+\]
+and is zero on the orthogonal complement. Its rank and norm
+follow. Its nonzero eigenvalues are
+\(\pm\sqrt{2a}\,\norm{r_a}\).
+\end{proof}
+
+\section{Multiplicity transfer and regularity defects}\label{sec:multiplicity}
+
+We keep \(a,\mathfrak c\) fixed and suppress them in \(A,J_a,r_a\)
+when no ambiguity results. Every eigenspace considered below is
+finite dimensional, by compactness of the resolvent.
+
+\subsection{The two primitive injections}
+
+\begin{proposition}\label{prop:injections}
+For every \(\theta\in\R\),
+\begin{equation}\label{eq:injections}
+J_aF^+(\theta)\subset E^-(\theta),\qquad
+J_aF^-(\theta)\subset E^+(\theta).
+\end{equation}
+Both maps are injective. In particular
+\(\abs{m^+(\theta)-m^-(\theta)}\le1\).
+\end{proposition}
+\begin{proof}
+If \(f\in F^+(\theta)\), then
+\(\ip{\one}{f}=0\) by definition and \(\ip{r_a}{f}=0\) by parity.
+Theorem~\ref{thm:commutator} is applicable since
+\(f\in\Dom(A)\) and \(J_af\in\Dom(A)\). It gives
+\((A-\theta)J_af=0\); the image is odd.
+For \(g\in F^-(\theta)\), the two pairings vanish in the reverse
+order, so \(J_ag\) is an even eigenfunction with eigenvalue
+\(\theta\). Injectivity is Proposition~\ref{prop:primitive-domain}.
+Because \(F^\pm(\theta)\) have codimension at most one,
+\[
+m^-(\theta)\ge m^+(\theta)-1,\qquad
+m^+(\theta)\ge m^-(\theta)-1.
+\]
+\end{proof}
+
+\subsection{Pairing and the strict alternative}
+
+\begin{proposition}\label{prop:pairing-alternative}
+For \(h\in E^+(\theta_+)\) and \(k\in E^-(\theta_-)\),
+\begin{equation}\label{eq:eigen-pairing}
+(\theta_--\theta_+)\ip h{J_ak}
+       =\ip h\one\,\ip{r_a}{k}.
+\end{equation}
+At every eigenvalue \(\theta\) of \(A\),
+\begin{equation}\label{eq:projection-product}
+\norm{P_\theta^+\one}\,\norm{P_\theta^-r_a}=0,
+\qquad
+\norm{P_\theta^+\one}+\norm{P_\theta^-r_a}>0.
+\end{equation}
+Thus \(\delta_+(\theta)+\delta_-(\theta)=1\).
+\end{proposition}
+\begin{proof}
+Pair \eqref{eq:domain-commutator}, applied to \(k\), with \(h\).
+Self-adjointness and the eigenvalue equations give
+\[
+(\theta_+-\theta_-)\ip h{J_ak}
+=-\ip h\one\,\ip{r_a}{k},
+\]
+proving \eqref{eq:eigen-pairing}.
+At a common eigenvalue the right side is zero for every \(h,k\).
+Taking \(h=P_\theta^+\one\) and \(k=P_\theta^-r_a\) proves
+the product assertion.
+
+Suppose both projections vanish, and let
+\(E_\theta=\ker(A-\theta)=E^+(\theta)\oplus E^-(\theta)\).
+Parity then implies \(E_\theta\perp\one\) and
+\(E_\theta\perp r_a\). The commutator identity gives
+\(J_aE_\theta\subset E_\theta\).
+If \(\theta\) is an eigenvalue, this is a nonzero finite-dimensional
+space. Injectivity of \(J_a\) implies that its restriction has
+an eigenvector \(v\ne0\) with eigenvalue \(\mu\ne0\).
+The equality \(J_av=\mu v\) gives \(v\in H^1(I_a)\) and
+\(\mu v'=v\). Since \(\ip{\one}{v}=0\),
+\((J_av)(-a)=0\), hence \(v(-a)=0\).
+The unique solution of this first-order equation with zero
+initial value is \(v=0\), a contradiction.
+\end{proof}
+
+This argument uses the finite dimensionality of the actual
+eigenspace, rather than a limit of finite-dimensional
+eigenvectors. It also allows a sector eigenspace to be zero.
+
+\subsection{Differentiating the regular subspaces}
+
+\begin{lemma}\label{lem:regular-derivative}
+If \(v\in G^\pm(\theta)\), then \(v'\in E^\mp(\theta)\).
+\end{lemma}
+\begin{proof}
+The zero-extension condition in \eqref{eq:G-spaces} says
+\(v\in H^1_0(I_a)\). For \(z\in H^1(I_a)\),
+integration by parts and the purely imaginary coefficient in
+\(D_a\) give
+\(\ip{D_av}{z}=\ip v{D_az}\).
+By Lemma~\ref{lem:interior}, \(Aw\in H^1(I_a)\) and
+\(D_aAw=AD_aw\) for \(w\in C_c^\infty(I_a)\).
+Using also \(v\in\Dom(A)\), \(D_av\in\Qq\) and
+\(D_aw\in\Dom(A)\), we obtain
+\begin{align*}
+q(D_av,w)
+ &=\ip{D_av}{Aw}
+  =\ip v{D_aAw}
+  =\ip v{AD_aw}\\
+ &=\theta\ip v{D_aw}
+  =\theta\ip{D_av}{w}.
+\end{align*}
+Both sides are continuous in the form norm of \(w\).
+Lemma~\ref{lem:cores} extends this identity to all \(w\in\Qq\).
+The representation theorem then gives
+\(D_av\in\Dom(A)\) and \(AD_av=\theta D_av\).
+Differentiation reverses parity, and the nonzero scalar
+relating \(D_av\) to \(v'\) does not change the eigenspace.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multiplicity}]
+The multiplicity bound and the strict alternative were proved in
+Propositions~\ref{prop:injections} and
+\ref{prop:pairing-alternative}.
+We prove both inclusions in \eqref{eq:main-regular-images}.
+
+For \(f\in F^+(\theta)\), Proposition~\ref{prop:injections} gives
+\(J_af\in E^-(\theta)\).
+Its endpoint values are zero by \eqref{eq:J-boundary}.
+Its derivative is \(f\in\Dom(A)\subset\Qq\), so
+\(J_af\in G^-(\theta)\). For \(g\in F^-(\theta)\),
+the same argument uses \(\ip{\one}{g}=0\), which follows from
+oddness, and gives \(J_ag\in G^+(\theta)\).
+
+Conversely, let \(v\in G^-(\theta)\).
+Lemma~\ref{lem:regular-derivative} gives \(v'\in E^+(\theta)\).
+Since \(v(\pm a)=0\),
+\[
+\ip{\one}{v'}=v(a)-v(-a)=0,\qquad J_av'=v.
+\]
+Thus \(v'\in F^+(\theta)\) and \(v\in J_aF^+(\theta)\).
+If \(v\in G^+(\theta)\), then \(v'\in E^-(\theta)\), again
+\(J_av'=v\), and \(\ip{\one}{v'}=0\).
+Applying \eqref{eq:domain-commutator} to \(v'\) gives
+\[
+0=(A-\theta)J_av'=-\one\ip{r_a}{v'}.
+\]
+Here \(v'\in\Dom(A)\) was supplied by the derivative lemma.
+It follows that \(v'\in F^-(\theta)\).
+This proves the reverse inclusions.
+
+Finally \(J_a\) is injective, so
+\[
+\dim G^+(\theta)=m^-(\theta)-\delta_-(\theta),\qquad
+\dim G^-(\theta)=m^+(\theta)-\delta_+(\theta).
+\]
+Taking codimensions in the two eigenspaces proves
+\eqref{eq:codim-plus}--\eqref{eq:codim-minus}.
+Their sum is one by the strict alternative.
+\end{proof}
+
+\begin{corollary}\label{cor:one-sector}
+An eigenvalue belonging to only one sector is simple.
+For an even such eigenvalue its eigenfunction has nonzero mean;
+for an odd such eigenvalue it has nonzero pairing with \(r_a\).
+At every simple eigenvalue the regular subspace of the full
+eigenspace is zero.
+\end{corollary}
+\begin{proof}
+If \(m^-=0\), the multiplicity bound gives \(m^+=1\), and
+\(\delta_+=1\) by \eqref{eq:main-multiplicity}.
+The odd case is symmetric. At any simple eigenvalue
+the two sector regular codimensions sum to the full eigenspace
+dimension, namely one, so both regular dimensions are zero.
+\end{proof}
+
+\begin{remark}\label{rem:defect-interpretation}
+The defect is measured in the class
+\(\widetilde v\in H^1(\R)\), \(D_av\in\Qq\).
+Corollary~\ref{cor:one-sector} does not by itself say which of
+these two conditions fails. It also does not locate a failure
+of regularity exclusively at \(\partial I_a\).
+In particular the theorem is independent of the existence
+of a pointwise endpoint-profile coefficient.
+\end{remark}
+
+The active projection also refines the multiplicity difference.
+If \(\delta_+=1\), then \(\delta_-=0\) and the two primitive
+injections give \(m^+-m^-\in\{0,1\}\).
+If \(\delta_-=1\), they give \(m^--m^+\in\{0,1\}\).
+These are the precise dimension alternatives; either active
+projection is compatible with equal sector multiplicities.
+
+\section{Ground-state simplicity and parity}\label{sec:parity}
+
+\subsection{The comparison at a fixed parameter}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bottom}]
+If \(e_+<e_-\), then \(m^-(e_+)=0\).
+Theorem~\ref{thm:multiplicity} gives \(m^+(e_+)\le1\), and
+the bottom eigenvalue in the even sector is attained, so
+\(m^+(e_+)=1\). The case \(e_-<e_+\) is the same.
+If \(e_+=e_-\), both sector bottoms are attained, and their
+orthogonal direct sum has dimension at least two.
+This proves \eqref{eq:bottom-equivalence}.
+
+A simple even bottom cannot occur when \(e_-<e_+\), or when
+\(e_-=e_+\); conversely the strict inequality already gives
+simplicity and evenness. Conjugation commutes with \(A\), so
+a real generator of its one-dimensional bottom eigenspace exists.
+If a nonzero even bottom eigenfunction \(v\) had
+\(\ip{\one}{v}=0\), \eqref{eq:injections} would give a nonzero
+odd eigenfunction \(J_av\) at \(e_+\), contrary to \(e_+<e_-\).
+\end{proof}
+
+For odd preference \(e_-<e_+\), the odd bottom is likewise simple
+and its pairing with \(r_a\) is nonzero.
+Theorem~\ref{thm:bottom} is therefore a pointwise statement about
+both possible orderings. It does not select the ordering.
+
+\subsection{Consistency, monotonicity and continuity}
+
+We now restrict to the genuine prime family
+\eqref{eq:prime-data}. Atomic data then vary with the support
+window. This variation must be included when comparing
+different parameters.
+
+\begin{proposition}\label{prop:sector-continuity}
+The functions \(e_+(\lambda)\) and \(e_-(\lambda)\) are
+non-increasing and continuous on \((1,\infty)\).
+These statements include every threshold at which a prime power
+enters the effective list.
+\end{proposition}
+
+\begin{proof}
+Suppose \(1<\lambda_1<\lambda_2\) and \(v\in\mathcal Q_{\log\lambda_1}\).
+Extend \(v\) by zero to the larger interval. Its global zero
+extension and archimedean energy are unchanged, and so is its
+pole pairing. Any additional atomic length satisfies
+\(\log q>2\log\lambda_1\). Its two translated supports do not
+overlap the original interval. Thus its pairing is zero and
+\begin{equation}\label{eq:consistency}
+q_{\lambda_2}(v)=q_{\lambda_1}(v).
+\end{equation}
+The inclusion of form domains preserves parity. The variational
+principle now proves monotonicity separately for the two sectors.
+
+Fix \(\lambda_0>1\) and one parity, and write \(e(\lambda)\)
+for its bottom. For left continuity, monotonicity gives
+\(\lim_{\lambda\uparrow\lambda_0}e(\lambda)\ge e(\lambda_0)\).
+Given \(\eta>0\), Lemma~\ref{lem:cores}, followed by the appropriate
+parity projection, supplies a normalized
+\(v\in C_c^\infty(I_{\log\lambda_0})\) of that parity with
+\(q_{\lambda_0}(v)<e(\lambda_0)+\eta\).
+Its support is contained in \(I_{\log\lambda}\) for
+\(\lambda<\lambda_0\) sufficiently close to \(\lambda_0\).
+Consistency then gives
+\(e(\lambda)\le q_\lambda(v)=q_{\lambda_0}(v)\).
+Letting \(\eta\downarrow0\) proves left continuity.
+
+For right continuity take \(\lambda_n\downarrow\lambda_0\)
+and normalized sector minimizers \(v_n\), all zero extended to
+a common larger interval \(I_{\log L}\), with \(L>\lambda_1\).
+Use throughout the finite prime list \(q\le L^2\).
+Terms inactive on the support of \(v_n\) have zero pairing.
+On the fixed larger Hilbert space this yields
+\begin{equation}\label{eq:fixed-window-form}
+q_{\lambda_n}(v_n)
+=\mathcal E_\nu(v_n)-C_\infty
++\ip{v_n}{B_Lv_n},\qquad
+B_L=\Pi_{\log L}-\sum_{1<q\le L^2}
+                  \frac{\Lambda(q)}{\sqrt q}S_{\log q}.
+\end{equation}
+The operator \(B_L\) is bounded and independent of \(n\).
+Since \(e(\lambda_n)\le e(\lambda_0)\),
+\eqref{eq:fixed-window-form} bounds
+\(\mathcal E_\nu(v_n)\) uniformly. Compactness of the form-domain
+embedding on the larger interval gives a subsequence
+\(v_n\to v\) in \(L^2\), with \(\norm v=1\), the same parity,
+and support in \(I_{\log\lambda_0}\).
+Lower semicontinuity of \(\mathcal E_\nu\) gives
+\(v\in\mathcal Q_{\log\lambda_0}\).
+The bounded perturbation is continuous in \(L^2\), so
+\[
+e(\lambda_0)\le q_{\lambda_0}(v)
+\le\liminf_n q_{\lambda_n}(v_n)
+=\lim_n e(\lambda_n).
+\]
+Together with monotonicity, this proves right continuity.
+
+In this argument an atomic length equal to
+\(2\log\lambda_0\) has zero autocorrelation on the limiting
+support: the translated intervals meet in at most one point.
+Consequently its contribution is zero at the threshold.
+This is why a newly effective prime power does not produce
+a jump in the complete form or in its sector bottoms.
+\end{proof}
+
+Monotonicity of each sector bottom does not imply monotonicity
+or positivity of their difference. Continuity will instead be
+used to propagate a sign once contact is excluded.
+
+\subsection{A purely analytic anchor}
+
+Let \(\rho>1\) be the real root of \(\rho^3=\rho+1\).
+Since \(\rho<2\), the family \(A_\lambda\) has no nonzero
+prime-power atom on \(1<\lambda^2\le\rho\).
+
+\begin{proposition}\label{prop:plastic}
+For \(1<\lambda^2\le\rho\), the full bottom eigenvalue of
+\(A_\lambda\) is simple and its eigenfunction is even.
+A real bottom eigenfunction can be chosen nonnegative.
+In particular \(e_+(\lambda)<e_-(\lambda)\).
+\end{proposition}
+
+\begin{proof}
+Put \(a=\log\lambda\) and define an even density on \(\R\setminus\{0\}\)
+by
+\begin{equation}\label{eq:modified-density}
+w_a(u)=\nu(\abs u)-2\cosh(u/2)\one_{\{\abs u<2a\}}.
+\end{equation}
+For \(u>0\), direct algebra with \(z=e^u\) gives
+\begin{equation}\label{eq:plastic-algebra}
+\nu(u)\ge2\cosh(u/2)
+\quad\Longleftrightarrow\quad z^3-z-1\le0
+\quad\Longleftrightarrow\quad u\le\log\rho.
+\end{equation}
+Thus \(w_a>0\) almost everywhere when \(2a\le\log\rho\);
+possible equality at the threshold length is a null-set issue.
+
+Let \(\mathcal E_{w_a}\) be the energy \eqref{eq:energy}
+with \(\nu(\abs{x-y})\) replaced by \(w_a(x-y)\).
+The integrable kernel
+\(k_a(u)=2\cosh(u/2)\one_{\{\abs u<2a\}}\) satisfies
+\(\int_{\R}k_a(u)\dd u=8\sinh a\). Expanding its difference
+energy shows
+\[
+\mathcal E_{k_a}(v)=8\sinh a\,\norm v^2-\ip v{\Pi_av}.
+\]
+Consequently the complete form, with no atoms in this window, is
+\begin{equation}\label{eq:plastic-form}
+q_\lambda(v)=\mathcal E_{w_a}(v)
+                      +(8\sinh a-C_\infty)\norm v^2.
+\end{equation}
+The energy domains coincide, since the difference density \(k_a\)
+is integrable. In particular the absolute value of a real
+form-domain function again belongs to the form domain.
+
+A real bottom eigenfunction exists by conjugation symmetry.
+For real \(v\),
+\[
+\mathcal E_{w_a}(v)-\mathcal E_{w_a}(\abs v)
+=\iint_{\R^2}w_a(x-y)
+ \bigl(\abs{\widetilde v(x)\widetilde v(y)}
+                     -\widetilde v(x)\widetilde v(y)\bigr)
+                          \dd x\dd y.
+\]
+This is nonnegative, and it is strictly positive if both the
+positive and negative parts of \(v\) are nonzero: the kernel is
+positive almost everywhere between these two subsets of \(I_a\).
+Thus every nonzero real bottom eigenfunction has constant sign.
+
+If the bottom eigenspace had dimension at least two, its real
+part would contain two nonzero orthogonal real eigenfunctions.
+Changing their signs makes both nonnegative. Orthogonality
+then forces their supports to be disjoint up to null sets.
+Their difference is another bottom eigenfunction and has
+both signs, a contradiction. Hence the bottom is simple.
+Reflection preserves a nonnegative generator of this eigenspace
+and its norm; it cannot change its sign. The generator is
+therefore even. The strict sector comparison now follows from
+Theorem~\ref{thm:bottom}.
+\end{proof}
+
+\begin{remark}
+The threshold in \eqref{eq:plastic-algebra} is sharp for positivity
+of the density \eqref{eq:modified-density} on the interval
+difference set. For \(2a>\log\rho\), that density is negative
+on a set of positive measure within \((-2a,2a)\).
+This says where the present anchor argument ceases to apply;
+it does not assert a spectral contact at that threshold.
+Evenness of a ground state outside the window likewise imposes
+no sign condition on the eigenfunction.
+\end{remark}
+
+\subsection{Global recovery of parity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+The equivalence of \textup{(i)} and \textup{(ii)} is
+Theorem~\ref{thm:bottom} applied at every \(\lambda\).
+Clearly \textup{(iii)} implies \textup{(ii)}.
+Assume \textup{(i)} and put
+\(\Delta(\lambda)=e_-(\lambda)-e_+(\lambda)\).
+It is continuous by Proposition~\ref{prop:sector-continuity}
+and never zero. It is positive on the nonempty anchor window
+by Proposition~\ref{prop:plastic}. Since \((1,\infty)\) is
+connected, the intermediate value theorem gives
+\(\Delta(\lambda)>0\) for every \(\lambda>1\).
+Theorem~\ref{thm:bottom} now proves \textup{(iii)}.
+\end{proof}
+
+More locally, if an interval of parameters contains an anchor
+point and has no equality of sector bottoms, the same argument
+gives even preference throughout that interval.
+The quantifier over a connected interval is essential; it
+cannot be removed to deduce evenness from pointwise simplicity.
+
+\section{First contact and spectral pairings}\label{sec:contact}
+
+The two vectors in the primitive commutator give intrinsic
+tests for a possible failure of noncrossing. They are defined
+in \(L^2\), without endpoint evaluation of an eigenfunction.
+
+\subsection{First contact}
+
+\begin{theorem}\label{thm:first-contact}
+For the genuine prime family, put
+\[
+Z=\{\lambda>1:e_+(\lambda)=e_-(\lambda)\}.
+\]
+If \(Z\ne\varnothing\), then \(\lambda_*=\inf Z\) belongs to
+\(Z\) and \(\lambda_*^2>\rho\).
+For \(1<\lambda<\lambda_*\) one has \(e_+(\lambda)<e_-(\lambda)\).
+
+At \(\lambda_*\), put \(a_*=\log\lambda_*\),
+\(\theta_*=e_+(\lambda_*)=e_-(\lambda_*)\), and let
+\(P_*^\pm\) be the projections onto the two eigenspaces at
+\(\theta_*\). With the prime defect vector at \(a_*\), set
+\[
+\alpha_*=\norm{P_*^+\one},\qquad
+\beta_*=\norm{P_*^-r_{a_*}}.
+\]
+Then
+\begin{equation}\label{eq:first-alternative}
+\alpha_*\beta_*=0,\qquad \alpha_*+\beta_*>0.
+\end{equation}
+If \(\alpha_*=0\), then \(J_{a_*}E_*^+\subset E_*^-\cap H^1_0(I_{a_*})\).
+If \(\beta_*=0\), then \(J_{a_*}E_*^-\subset E_*^+\cap H^1_0(I_{a_*})\).
+\end{theorem}
+\begin{proof}
+The analytic anchor excludes \(Z\) from
+\(1<\lambda^2\le\rho\).
+Continuity and strict positivity at \(\lambda=\sqrt\rho\)
+exclude a further neighborhood of that endpoint.
+A sequence in \(Z\) tending to its finite infimum and
+continuity therefore give
+\(\lambda_*\in Z\) and \(\lambda_*^2>\rho\).
+Before that infimum the continuous difference of sector bottoms
+is nonzero, and its sign is positive by the anchor.
+
+The projection alternative is
+Proposition~\ref{prop:pairing-alternative}.
+If \(\alpha_*=0\), every even eigenfunction at \(\theta_*\)
+belongs to \(F_*^+\), so its primitive is an odd eigenfunction
+with zero endpoint values.
+If \(\beta_*=0\), every odd eigenfunction belongs to \(F_*^-\),
+and its primitive is an even eigenfunction, again with zero
+endpoint values.
+\end{proof}
+
+The contact eigenspace contains both an even and an odd direction,
+so its dimension is at least two. No assertion that its total
+dimension is exactly two is needed or obtained.
+
+\subsection{Resolvent tests}
+
+\begin{proposition}\label{prop:resolvent-tests}
+At the first contact,
+\begin{align}
+\alpha_*^2
+ &=\lim_{t\downarrow0}t\,\ip{\one}
+ {(M^+_{\lambda_*}-\theta_*+t)^{-1}\one},\label{eq:alpha-residue}\\
+\beta_*^2
+ &=\lim_{t\downarrow0}t\,\ip{r_{a_*}}
+ {(M^-_{\lambda_*}-\theta_*+t)^{-1}r_{a_*}}.\label{eq:beta-residue}
+\end{align}
+Moreover \(\alpha_*=0\) if and only if
+\[
+(M^+_{\lambda_*}-\theta_*)w=\one
+\]
+is solvable with \(w\in\Dom(M^+_{\lambda_*})\).
+The corresponding odd equation with right side \(r_{a_*}\)
+is solvable if and only if \(\beta_*=0\).
+\end{proposition}
+\begin{proof}
+For either sector operator \(M\), its bottom \(\theta_*\) is
+an isolated eigenvalue of finite multiplicity.
+On the orthogonal complement of its kernel,
+\(M-\theta_*\ge dI\) for some \(d>0\).
+Writing \(P\) for the kernel projection gives
+\[
+t(M-\theta_*+t)^{-1}
+=P+t(M-\theta_*+t)^{-1}(1-P)\longrightarrow P
+\]
+in operator norm. This proves the two limits.
+The equation \((M-\theta_*)w=f\) is solvable exactly when
+\(Pf=0\): on the complement its inverse is bounded and maps
+into the operator domain. Apply this to the two specified
+right sides.
+\end{proof}
+
+These are tests on the entire bottom eigenspaces. In a multiple
+eigenspace, replacing a nonzero projection by the pairing with
+an arbitrarily selected eigenvector would change the assertion.
+
+\subsection{The complete odd pairing}
+
+\begin{proposition}\label{prop:complete-pairing}
+For odd \(g\in\Hh\), let \(h=J_ag\). Then
+\(h\in H^1_0(I_a)\) is even, \(h'=g\), and
+\begin{equation}\label{eq:complete-pairing}
+\begin{split}
+\ip{r_a}{g}
+={}&-2\cosh\frac a2\int_{I_a}\cosh\frac x2\,h(x)\dd x\\
+&+\int_0^{2a}\nu(u)h(a-u)\dd u
++\sum_j c_jh(a-\ell_j).
+\end{split}
+\end{equation}
+Both integrals are absolutely convergent.
+\end{proposition}
+\begin{proof}
+Oddness gives \(\ip{\one}{g}=0\), so
+Proposition~\ref{prop:primitive-domain} supplies the stated
+properties of \(h\).
+For the pole term of \(r_a\), integration by parts on \((0,a)\)
+gives
+\[
+8\cosh(a/2)\int_0^a\sinh(x/2)h'(x)\dd x
+=-4\cosh(a/2)\int_0^a\cosh(x/2)h(x)\dd x.
+\]
+This is the first term of \eqref{eq:complete-pairing}.
+
+For the archimedean term, write
+\(b(x)=\int_{a-x}^{a+x}\nu(u)\dd u\).
+Integration by parts gives
+\[
+-\int_0^a b(x)h'(x)\dd x
+=\int_0^a\bigl(\nu(a-x)+\nu(a+x)\bigr)h(x)\dd x
+=\int_0^{2a}\nu(u)h(a-u)\dd u.
+\]
+To justify the endpoint and the exchanges, use
+\(\abs{h(x)}\le\sqrt{a-\abs x}\,\norm g\).
+In particular \(b(x)h(x)\to0\) as \(x\uparrow a\), and
+\[
+\int_0^{2a}\nu(u)\sqrt{a-\abs{a-u}}\dd u<\infty.
+\]
+One may first integrate on compact subintervals and then pass
+to the endpoints.
+
+The atomic term with length \(\ell_j\) contributes
+\[
+-c_j\int_{\abs{a-\ell_j}}^a g(x)\dd x
+=c_jh(\abs{a-\ell_j})=c_jh(a-\ell_j),
+\]
+using \(h(a)=0\) and evenness. Summing proves the formula.
+\end{proof}
+
+The three terms in \eqref{eq:complete-pairing} retain their
+signs and common origin. Nonvanishing of a partial prime sum
+does not establish nonvanishing of the full pairing.
+
+\subsection{The remaining comparison problem}
+
+For a hypothetical first contact, the two statements
+\[
+P_*^+\one\ne0,\qquad P_*^-r_{a_*}\ne0
+\]
+would contradict \eqref{eq:first-alternative} if both were proved
+for the genuine prime family. Their conjunction therefore
+excludes contact. Conversely, if \(Z\) is empty, both statements
+read as implications from the existence of a first contact
+and hold vacuously. This is an exact reformulation of
+noncrossing, with two explicit tests; it is not a proof that
+either missing arithmetic input is available.
+
+A separate approach to the comparison may begin with an even
+trial vector and a genuine odd low subspace. To specify the
+remaining requirement, choose a normalized even form-domain
+vector \(v_+\) and put \(t=q_\lambda(v_+)\), so \(e_+\le t\).
+Let \(L\) be a finite-dimensional subspace of
+\(\Dom(M^-_\lambda)\), and split the odd space as
+\(L\oplus L^\perp\). In the closed-form block decomposition
+write the low block as \(H\), the coupling as \(B\), and the
+complement realization as \(T\).
+The sufficient conditions are
+\begin{equation}\label{eq:schur-route}
+T-t\ge\tau I>0,\qquad
+S(t)=H-t-B^*(T-t)^{-1}B\succ0.
+\end{equation}
+Indeed, with \(C=(T-t)^{-1}B\), completion of the square gives
+\[
+q_{M^-_\lambda}(u+w)-t\norm{u+w}^2
+=\ip u{S(t)u}
++\norm{(T-t)^{1/2}(w+Cu)}^2.
+\]
+If \(S(t)\ge sI\), the right side is at least
+\(\min(s,\tau)(1+\norm C)^{-2}\norm{u+w}^2\).
+Thus \(e_->t\ge e_+\).
+The compression and coupling are legitimate here because
+\(L\subset\Dom(M^-_\lambda)\): the coupling is bounded and
+the form restricted to the complementary space is closed.
+
+One may build trial spaces from prolate summation vectors,
+impose the moment conditions, and project onto exact reflection
+parity. A residual estimate
+alone does not exclude lower spectrum. The unresolved work in
+\eqref{eq:schur-route} is to control the complete complement
+and the signed coupling correction for the actual prime data.
+Neither the multiplicity theorem nor the regularity-defect
+theorem supplies these inequalities. This paper leaves
+noncrossing for all real \(\lambda>1\) open.
+
+
+\appendix
+\section{Finite sections and downward comparison}\label{app:finite}
+
+We record the finite-dimensional comparison only to identify what
+does, and what does not, pass to the full operator. The matrix
+structure and displacement identity below are familiar from the
+semilocal Weil form; see \cite[Section~5]{CCM}.
+
+\subsection{The difference-quotient identity}
+
+Let \(T\) act on a space with orthonormal basis
+\(\{V_n:-N\le n\le N\}\), where \(N\ge1\), and suppose
+\begin{equation}\label{eq:finite-quotient}
+T_{nn}=a_n,\qquad T_{nm}=\frac{b_n-b_m}{n-m}\quad(n\ne m),
+\qquad a_{-n}=a_n,\quad b_{-n}=-b_n,
+\end{equation}
+with real \(a_n,b_n\). Put
+\[
+\gamma V_n=V_{-n},\qquad D V_n=nV_n,\qquad
+\eta=\sum_{n=-N}^N V_n,\quad
+\beta=\sum_{n=-N}^N b_nV_n.
+\]
+Then \(T\gamma=\gamma T\), \(D\gamma=-\gamma D\), and
+\begin{equation}\label{eq:finite-displacement}
+[D,T]=\rankone{\beta}{\eta}-\rankone{\eta}{\beta}.
+\end{equation}
+Indeed, both sides have \((n,m)\) entry \(b_n-b_m\).
+
+If \(E_N^\pm(\theta)\) are the two parity eigenspaces of \(T\),
+\eqref{eq:finite-displacement} gives injections
+\[
+D:E_N^+(\theta)\cap\eta^\perp\longrightarrow E_N^-(\theta),
+\qquad
+D:E_N^-(\theta)\cap\beta^\perp\longrightarrow E_N^+(\theta).
+\]
+The first restriction is injective because
+\(\ker D=\C V_0\) and \(\ip\eta{V_0}=1\); the second is
+injective because \(\ker D\) is even. Hence
+\[
+\abs{\dim E_N^+(\theta)-\dim E_N^-(\theta)}\le1.
+\]
+As in Theorem~\ref{thm:bottom}, the bottom eigenvalue of \(T\)
+is simple exactly when the two sector bottoms are different,
+and it is simple and even exactly when the even sector bottom
+is strictly smaller.
+
+The injections compare multiplicities at the same eigenvalue.
+They do not make the transferred eigenvector a ground state
+of its new sector. This distinction already occurs in a small
+exact example. For \(N=2\), take
+\begin{gather*}
+a_0=1,\qquad a_1=a_{-1}=0,\qquad a_2=a_{-2}=-\frac3{25},\\
+b_1=\frac12,\qquad b_2=\frac25,\qquad b_{-n}=-b_n.
+\end{gather*}
+In the even basis
+\((V_{-2}+V_2,V_{-1}+V_1,V_0)\) and the odd basis
+\((V_{-2}-V_2,V_{-1}-V_1)\), the coordinate matrices are
+\[
+T^+=
+\begin{pmatrix}
+ 2/25&1/5&1/5\\
+ 1/5&1/2&1/2\\
+ 2/5&1&1
+\end{pmatrix},
+\qquad
+T^-=
+\begin{pmatrix}
+ -8/25&-2/5\\
+ -2/5&-1/2
+\end{pmatrix}.
+\]
+The even basis is not orthonormal. Each matrix has rank one,
+and their traces give
+\[
+\det(sI-T^+)=s^2(s-79/50),\qquad
+\det(sI-T^-)=s(s+41/50).
+\]
+Thus \(0\) is the even bottom with multiplicity two and also
+an odd eigenvalue, whereas the odd bottom is \(-41/50\).
+Every conclusion here follows from the displayed rational
+matrices.
+
+\subsection{What strict preference implies for truncations}
+
+For the actual closed form, take
+\[
+V_n(x)=\frac{(-1)^n}{\sqrt{2a}}e^{i\pi nx/a},
+\qquad
+\mathcal E_N(a)=\spn\{V_n:\abs n\le N\}.
+\]
+These are form-domain vectors, and
+\(\gamma V_n=V_{-n}\). The Galerkin matrix
+\(T_{N,\lambda}=(q_\lambda(V_n,V_m))\) has the structure
+\eqref{eq:finite-quotient}, by the correlation calculation for
+the semilocal form in \cite[Section~5]{CCM}. Let
+\(e_{\pm,N}(\lambda)\) be its sector bottoms.
+
+\begin{proposition}\label{prop:downward}
+Suppose \(K\subset(1,\infty)\) is compact and
+\(e_+(\lambda)<e_-(\lambda)\) for every \(\lambda\in K\).
+Then, for all sufficiently large \(N\),
+\(T_{N,\lambda}\) has a simple even bottom eigenvalue
+for every \(\lambda\in K\).
+\end{proposition}
+
+\begin{proof}
+The parity versions of the form core in
+Lemma~\ref{lem:cores} and the variational principle imply
+\[
+e_{+,N}(\lambda)\downarrow e_+(\lambda),\qquad
+e_{-,N}(\lambda)\ge e_-(\lambda).
+\]
+For fixed \(N\), the matrix entries and hence its sector
+bottoms are continuous in \(\lambda\). For the archimedean
+part this follows by scaling to a fixed interval: the
+Fourier transforms of the zero-extended basis vectors
+have a uniform \(O((1+\abs t)^{-1})\) bound on each compact
+parameter interval, which permits dominated convergence
+in the logarithmically weighted form. The pole terms
+are continuous integrals. Each atomic contribution is
+continuous where it is active and tends to zero when
+its translation reaches the length of the interval.
+Only finitely many prime powers occur on such an interval.
+
+By Proposition~\ref{prop:sector-continuity}, \(e_+\) and
+\(e_-\) are continuous. Dini's theorem therefore makes
+the displayed decreasing convergence uniform on \(K\).
+Choose \(\varepsilon>0\) such that
+\(e_--e_+\ge2\varepsilon\) on \(K\). For large \(N\),
+\[
+e_{+,N}\le e_++\varepsilon<e_-\le e_{-,N}
+\qquad\hbox{on }K.
+\]
+The finite-dimensional multiplicity bound proves the claim.
+\end{proof}
+
+This implication starts from strict preference for the full
+operator. Strict preference in every finite section, by itself,
+allows the two limiting sector bottoms to coincide. The
+primitive argument in the main text acts directly on the
+closed-form realization and does not use that converse.
+
+\begin{thebibliography}{99}
+
+\bibitem{CCM}
+A.~Connes, C.~Consani, and H.~Moscovici,
+\emph{Zeta spectral triples},
+preprint (2025), arXiv:2511.22755v1.
+\url{https://arxiv.org/abs/2511.22755v1}.
+
+\bibitem{CvS}
+A.~Connes and W.~D.~van Suijlekom,
+\emph{Quadratic forms, real zeros and echoes of the spectral action},
+preprint (2025), arXiv:2511.23257v1.
+\url{https://arxiv.org/abs/2511.23257v1}.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions},
+Chapter~5, Gamma Function, Sections~5.9 and~5.11.
+\url{https://dlmf.nist.gov/5.9};
+\url{https://dlmf.nist.gov/5.11}.
+
+\bibitem{Schmudgen}
+K.~Schm\"udgen,
+\emph{Unbounded Self-adjoint Operators on Hilbert Space},
+Graduate Texts in Mathematics \textbf{265},
+Springer, Dordrecht, 2012.
+\url{https://doi.org/10.1007/978-94-007-4753-1}.
+
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,594 @@
+{
+  "baseline_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+  "kind": "derived-selected-mathematical-text",
+  "audit_status": "original proof scopes retained; editorial restructuring is not independent mathematical review",
+  "sources": [
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/terminal-faithfulness.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "6f5f279e259518223d9158c31d6731884e53aba80c5e6d5855401e827140d0ca",
+      "lines": [
+        28,
+        60
+      ],
+      "destination": "arithmetic-geometry/trace-and-quotient.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/terminal-faithfulness.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "6f5f279e259518223d9158c31d6731884e53aba80c5e6d5855401e827140d0ca",
+      "lines": [
+        81,
+        344
+      ],
+      "destination": "arithmetic-geometry/trace-and-quotient.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/equivariant-index-and-descent.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "bcca0e81417c22b6ab834a2ae54b0dcc0def018ba1401b7f75e6e6f1c88b6e70",
+      "lines": [
+        17,
+        43
+      ],
+      "destination": "arithmetic-geometry/effectivity-and-descent.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/equivariant-index-and-descent.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "bcca0e81417c22b6ab834a2ae54b0dcc0def018ba1401b7f75e6e6f1c88b6e70",
+      "lines": [
+        45,
+        180
+      ],
+      "destination": "arithmetic-geometry/effectivity-and-descent.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/annular-frobenius-descent.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "b1feeb208cc46b45cb7a6cc0856915d52e5b044734892874a8bf7c4b946f3062",
+      "lines": [
+        26,
+        39
+      ],
+      "destination": "arithmetic-geometry/effectivity-and-descent.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/annular-frobenius-descent.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "b1feeb208cc46b45cb7a6cc0856915d52e5b044734892874a8bf7c4b946f3062",
+      "lines": [
+        56,
+        219
+      ],
+      "destination": "arithmetic-geometry/effectivity-and-descent.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/framed-divisor-realization.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "72c618125f6167df7cb883655f91099682f39a552733f9fcbce7b533a273ec5b",
+      "lines": [
+        25,
+        53
+      ],
+      "destination": "arithmetic-geometry/effectivity-and-descent.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/framed-divisor-realization.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "72c618125f6167df7cb883655f91099682f39a552733f9fcbce7b533a273ec5b",
+      "lines": [
+        67,
+        187
+      ],
+      "destination": "arithmetic-geometry/effectivity-and-descent.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/higher-rank-lattice-obstruction.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "8750e6c4ed4d70a8acdd672299a5cf68f419cb82f38a3ab664610678a8b63604",
+      "lines": [
+        24,
+        36
+      ],
+      "destination": "arithmetic-geometry/lattice-and-variation.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/higher-rank-lattice-obstruction.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "8750e6c4ed4d70a8acdd672299a5cf68f419cb82f38a3ab664610678a8b63604",
+      "lines": [
+        43,
+        105
+      ],
+      "destination": "arithmetic-geometry/lattice-and-variation.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/coefficient-boundary-audit.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "6cb6699246800e4f0bf9a6a7d14189848addcf1a52557535ab50da8caf02c07a",
+      "lines": [
+        29,
+        61
+      ],
+      "destination": "arithmetic-geometry/lattice-and-variation.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/coefficient-boundary-audit.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "6cb6699246800e4f0bf9a6a7d14189848addcf1a52557535ab50da8caf02c07a",
+      "lines": [
+        63,
+        224
+      ],
+      "destination": "arithmetic-geometry/lattice-and-variation.md"
+    },
+    {
+      "source": "route-b/papers/c1-c3-arithmetic-positivity/semilocal-correspondence-calculus.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "fe8027f1ccb96a5751618b43d8fd04be12d6d7572ab7c150db619dfed6f5450e",
+      "lines": [
+        17,
+        203
+      ],
+      "destination": "arithmetic-geometry/lattice-and-variation.md"
+    },
+    {
+      "source": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip::finite-type-trace-anomaly.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "95616c020aec33aa2ce967f5fd5b5b486c83260fedd176a22939da7ceb7c0962",
+      "lines": [
+        19,
+        184
+      ],
+      "destination": "arithmetic-geometry/proofs/finite-type-trace-anomaly.md"
+    },
+    {
+      "source": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip::local-overlap-and-precision.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "71a4d74ec5c5a4c2908564808de8a7cc6264cb07efc2cb713e5747b9c0b6a914",
+      "lines": [
+        19,
+        216
+      ],
+      "destination": "arithmetic-geometry/proofs/local-overlap-and-precision.md"
+    },
+    {
+      "source": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip::lattice-gallery-and-stratum-descent.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "4c8e89847f2ba813f7bdb6a70aec1c1f7254445dcc7b4c1f22ab5ce14dd468ac",
+      "lines": [
+        20,
+        279
+      ],
+      "destination": "arithmetic-geometry/proofs/lattice-gallery.md"
+    },
+    {
+      "source": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip::relative-comparison-boundaries.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "259fa67b4e9835de50e61cd635cf8934e05a772be3546b5f9164cac753c41f42",
+      "lines": [
+        19,
+        184
+      ],
+      "destination": "arithmetic-geometry/proofs/relative-comparison.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/poschar/c98-lemma3-multiplicity.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "4fd5fa88d935b27723f56f06e03a8e8bf2defad7e1f2ac30909be09e7524ad51",
+      "lines": [
+        31,
+        245
+      ],
+      "destination": "arithmetic-geometry/proofs/discrete-trace.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/compatible-complex-structure-refuted.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "8ffa9ccada57ec054f2291bee4451a427c2e8009b9ea1a19845fd0dfe2b9acc7",
+      "lines": [
+        92,
+        182
+      ],
+      "destination": "arithmetic-geometry/proofs/indefinite-forms.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/indefinite-polarization.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "68014b8ee942794738986f0cad5f69ee10f88b99a2e6bdb322ddb08e0f602250",
+      "lines": [
+        72,
+        154
+      ],
+      "destination": "arithmetic-geometry/proofs/indefinite-forms.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/real-quadratic-refuted.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "aed13462cfb376d78f07b150d1fa44e39f1ade375a35ff412c9002ac58c524b6",
+      "lines": [
+        41,
+        46
+      ],
+      "destination": "arithmetic-geometry/proofs/real-quadratic-effectivity.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/real-quadratic-refuted.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "aed13462cfb376d78f07b150d1fa44e39f1ade375a35ff412c9002ac58c524b6",
+      "lines": [
+        65,
+        102
+      ],
+      "destination": "arithmetic-geometry/proofs/real-quadratic-effectivity.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/real-quadratic-lower-bound.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "a35098f28b3707aab8d43ac718ac406412662787934395d690d52cd8e109fba3",
+      "lines": [
+        23,
+        103
+      ],
+      "destination": "arithmetic-geometry/proofs/real-quadratic-effectivity.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/effectivity-threshold.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "f5de84cf76cfe85b377e8637d11d778b33a55667ea13544fc8425019d88e0aa9",
+      "lines": [
+        94,
+        105
+      ],
+      "destination": "arithmetic-geometry/proofs/effectivity-thresholds.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/effectivity-threshold.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "f5de84cf76cfe85b377e8637d11d778b33a55667ea13544fc8425019d88e0aa9",
+      "lines": [
+        135,
+        157
+      ],
+      "destination": "arithmetic-geometry/proofs/effectivity-thresholds.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/scaling-site/scaling-site-curve.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "862e1ee4cbcd200dc9d41e5c12cd6c456143599a4aa9db99c4552fdb84d218e3",
+      "lines": [
+        862,
+        904
+      ],
+      "destination": "arithmetic-geometry/proofs/scaling-rigidity.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/scaling-site/scaling-site-curve.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "862e1ee4cbcd200dc9d41e5c12cd6c456143599a4aa9db99c4552fdb84d218e3",
+      "lines": [
+        1156,
+        1212
+      ],
+      "destination": "arithmetic-geometry/proofs/scaling-rigidity.md"
+    },
+    {
+      "source": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip::local-hecke-candidate-gates.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "11a2efdb37d983aba72241b8e98ff785d4f7384fc3d61220a2129ed1d9c250e1",
+      "lines": [
+        19,
+        318
+      ],
+      "destination": "arithmetic-geometry/proofs/local-hecke-candidate-gates.md"
+    },
+    {
+      "source": "mobius-boundary/proofs/assembly/halfplane-budget-calibration.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "51b09f2c67e75b4dd8a5658b140fbb50327b20016806a0cf6505dc5526ed50fc",
+      "lines": [
+        45,
+        94
+      ],
+      "destination": "arithmetic-geometry/proofs/mobius-growth-and-variance.md"
+    },
+    {
+      "source": "mobius-boundary/proofs/assembly/halfplane-budget-calibration.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "51b09f2c67e75b4dd8a5658b140fbb50327b20016806a0cf6505dc5526ed50fc",
+      "lines": [
+        117,
+        155
+      ],
+      "destination": "arithmetic-geometry/proofs/mobius-growth-and-variance.md"
+    },
+    {
+      "source": "mobius-boundary/proofs/assembly/fixed-height-zero-exit.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "55b1819873727c76c9ed004d48085e026bca18e5cc01df2bc31e3dbb4c419371",
+      "lines": [
+        75,
+        128
+      ],
+      "destination": "arithmetic-geometry/proofs/mobius-growth-and-variance.md"
+    },
+    {
+      "source": "mobius-boundary/proofs/covariance/prime-center-joint-budget.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "2da6f9f1bacb51a327abb3dc17a2ccc194147fb56b542a04f36f464953fcf08d",
+      "lines": [
+        636,
+        833
+      ],
+      "destination": "arithmetic-geometry/proofs/mobius-growth-and-variance.md"
+    },
+    {
+      "source": "shared/legacy/attempts/phase-integral-log.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "2cccea2f111a7f7b1f9c9e9a3db73633f3ff66659ce11e7c57a695fe0a455245",
+      "lines": [
+        34,
+        116
+      ],
+      "destination": "spectral-results/prolate-models/phase-integrals.md"
+    },
+    {
+      "source": "shared/legacy/attempts/phase-integral-log.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "2cccea2f111a7f7b1f9c9e9a3db73633f3ff66659ce11e7c57a695fe0a455245",
+      "lines": [
+        205,
+        244
+      ],
+      "destination": "spectral-results/prolate-models/phase-integrals.md"
+    },
+    {
+      "source": "shared/legacy/attempts/extension-flow.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "1357e2761b096b3e717ee7ed85ea8cd50edd2a6471d798ceeac87bfe47c1f5cb",
+      "lines": [
+        93,
+        132
+      ],
+      "destination": "spectral-results/prolate-models/phase-integrals.md"
+    },
+    {
+      "source": "shared/legacy/attempts/lco-spectral-flow.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "625557d4dff88c6fac1fb2b52ccbdf7a3a37c066768317ef38d2b63a15c31622",
+      "lines": [
+        31,
+        199
+      ],
+      "destination": "spectral-results/prolate-models/boundary-flow.md"
+    },
+    {
+      "source": "shared/legacy/attempts/canonical-hamiltonian-bohr.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "3d034f3c12f1368fd3f780e49e2e53e842bdfbc518e18e9f5e248d0c248760ff",
+      "lines": [
+        28,
+        98
+      ],
+      "destination": "spectral-results/prolate-models/phase-and-equivariance.md"
+    },
+    {
+      "source": "shared/legacy/attempts/semilocal-structure-function-refuted.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "54b3e417c129cd113140743f333f30196236531056e470d252ee266fcb361101",
+      "lines": [
+        28,
+        74
+      ],
+      "destination": "spectral-results/prolate-models/phase-and-equivariance.md"
+    },
+    {
+      "source": "shared/legacy/attempts/semilocal-equivariance.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "e3d0a4bd4ab4a5b7ce9b7754fefe6910cff91e9f1a140232764d3f1198af4846",
+      "lines": [
+        142,
+        160
+      ],
+      "destination": "spectral-results/prolate-models/phase-and-equivariance.md"
+    },
+    {
+      "source": "shared/legacy/attempts/canonical-hamiltonian-refuted.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "b8cb6dd135d7c4dfe075804de2b797d8d7d2452e01f05c22a1780ffde1dba422",
+      "lines": [
+        145,
+        183
+      ],
+      "destination": "spectral-results/prolate-models/phase-and-equivariance.md"
+    },
+    {
+      "source": "framework/README.md",
+      "commit": null,
+      "sha256": "25cad384098dfc542fa8f4f239bb6df1a69a0c771ca3ad853f55ed599d331767",
+      "lines": [
+        1,
+        55
+      ],
+      "destination": "framework/README.md",
+      "role": "rewritten-current-document"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/topos-mismatch-refuted.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "2b0694ae4d0842bf42c0bcbbb9b4863902e0116a25d775cdebbac1394b12517a",
+      "lines": [
+        154,
+        161
+      ],
+      "destination": "framework/README.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/relative-cohomology.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "c7f775c6abb37308a355feaa8393f61090e69b3d76f88ea974ce9f8062d547e3",
+      "lines": [
+        103,
+        113
+      ],
+      "destination": "framework/README.md"
+    },
+    {
+      "source": "route-b/legacy/attempts/geometry/serre-duality.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "5a97dc13241811676f929d067daedeb764e5640e60bf8d538303dae95e1864b5",
+      "lines": [
+        36,
+        68
+      ],
+      "destination": "framework/README.md"
+    },
+    {
+      "source": "shared/legacy/attempts/extension-flow.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "1357e2761b096b3e717ee7ed85ea8cd50edd2a6471d798ceeac87bfe47c1f5cb",
+      "lines": [
+        137,
+        143
+      ],
+      "destination": "spectral-results/prolate-models/hermite-operator.md",
+      "note": "代数部分保留；图闭包/亏指数按 O1 §4.4(c)–(e) 的已审演绎写出，不以原 NUM 表作为证明。"
+    },
+    {
+      "source": "shared/legacy/attempts/prolate-restriction.md",
+      "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "sha256": "470b41b6297a19b9d7d447801367a778f9b62f022d44e6371344db46506a4c4c",
+      "lines": [
+        94,
+        107
+      ],
+      "destination": "spectral-results/prolate-models/hermite-operator.md",
+      "note": "代数部分保留；图闭包/亏指数按 O1 §4.4(c)–(e) 的已审演绎写出，不以原 NUM 表作为证明。"
+    },
+    {
+      "source": "spectral-results/realizations/proofs/o1-archimedean-sequence-dictionary.md",
+      "commit": null,
+      "sha256": "67508b3b236ac780e7861f9d3c3e1f94e32ba66f4fa02edb508f2ac3879f938e",
+      "lines": [
+        193,
+        205
+      ],
+      "destination": "spectral-results/prolate-models/hermite-operator.md",
+      "role": "current-retained-proof",
+      "note": "§4.4(c)–(e) 的全指标演绎；CM22 Lemma 1.1 总亏指数仍为明确外部前件。"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "arithmetic-geometry/README.md",
+      "sha256": "f78afeee502dbcaea617a37c81d2ea1b39bb1272b25b9747b2fe25664be9eb8d"
+    },
+    {
+      "path": "arithmetic-geometry/effectivity-and-descent.md",
+      "sha256": "3f8b7c88b7770ad867da6d1b10e247390ad0f6cde0fc89b47c1391b2655ef50f"
+    },
+    {
+      "path": "arithmetic-geometry/lattice-and-variation.md",
+      "sha256": "6ed0eeff1129d3767c5a35ab6c88c3ac0e9d276c64940245a56a7da33ae21575"
+    },
+    {
+      "path": "arithmetic-geometry/proofs/discrete-trace.md",
+      "sha256": "0134e55b2337840579f69f028f61a52992d08979e06852003e55d295ad943b9c"
+    },
+    {
+      "path": "arithmetic-geometry/proofs/effectivity-thresholds.md",
+      "sha256": "cedd5fc9d1ae68096c98fae0f4873cbc868fdf4405b195e0e9dd1a79b6204a50"
+    },
+    {
+      "path": "arithmetic-geometry/proofs/finite-type-trace-anomaly.md",
+      "sha256": "6ab491e076e22c0a02faa82ca6f345f91d820d89113a543af73a2bedd56cdbe8"
+    },
+    {
+      "path": "arithmetic-geometry/proofs/indefinite-forms.md",
+      "sha256": "e33acf6f7191c75928aefce18a9d58e016c2a93a066f3224425c9f7539badfd0"
+    },
+    {
+      "path": "arithmetic-geometry/proofs/lattice-gallery.md",
+      "sha256": "209ff7caa6cc98eadb302304edc0bf0496ef124d5e86a0e2e0efc2932591a9f0"
+    },
+    {
+      "path": "arithmetic-geometry/proofs/local-hecke-candidate-gates.md",
+      "sha256": "480aec664b90c1968dd97562887bbb6f0f7ab5fe6c1d02c662dd91656038cb28"
+    },
+    {
+      "path": "arithmetic-geometry/proofs/local-overlap-and-precision.md",
+      "sha256": "4eb462019d784eea7ae48958a4a4afab5f7ec0a17db556904f941621e7e38fc7"
+    },
+    {
+      "path": "arithmetic-geometry/proofs/mobius-growth-and-variance.md",
+      "sha256": "5c2dc64cd1ec90af338c01a21423a6207a24f5c37e30c10767d1148f0647a121"
+    },
+    {
+      "path": "arithmetic-geometry/proofs/real-quadratic-effectivity.md",
+      "sha256": "41e3aad42bdbc8f1f5f265ca71562e07ef076b75ce161a4994b5487d7b87164b"
+    },
+    {
+      "path": "arithmetic-geometry/proofs/relative-comparison.md",
+      "sha256": "98f3094f5a65076f8b02c7c85aaac41bea42dfe4744916d04ef6b2cc1deec7ce"
+    },
+    {
+      "path": "arithmetic-geometry/proofs/scaling-rigidity.md",
+      "sha256": "533cc1cecbbaa0a3f7b821354a4fd4096ba678b38b1f3ace2c0085bd637ab945"
+    },
+    {
+      "path": "arithmetic-geometry/trace-and-quotient.md",
+      "sha256": "c8bc4d1f27a56d5cdb55ee7a7504c001d5904573021ebcd6e0682a686a8f32e5"
+    },
+    {
+      "path": "framework/README.md",
+      "sha256": "25cad384098dfc542fa8f4f239bb6df1a69a0c771ca3ad853f55ed599d331767"
+    },
+    {
+      "path": "shared/README.md",
+      "sha256": "ff573b37bb6296c8fd1d8e4f166b882e703449285663f2f4b034c670bd7e8582"
+    },
+    {
+      "path": "spectral-results/prolate-models/phase-integrals.md",
+      "staged_path": "/workspace/work/formal-restructure/spectral-stage/spectral-results/prolate-models/phase-integrals.md",
+      "sha256": "f0d1bbb7ba0e78f70719d2963b08dc045f3594d4710ee084132580eda870f379"
+    },
+    {
+      "path": "spectral-results/prolate-models/phase-and-equivariance.md",
+      "staged_path": "/workspace/work/formal-restructure/spectral-stage/spectral-results/prolate-models/phase-and-equivariance.md",
+      "sha256": "8d9c4cd5c9721d7a3a655ae4cb1ddcf8718b4eedffbf57d14ae6f12366e7ffee"
+    },
+    {
+      "path": "spectral-results/prolate-models/boundary-flow.md",
+      "staged_path": "/workspace/work/formal-restructure/spectral-stage/spectral-results/prolate-models/boundary-flow.md",
+      "sha256": "946bc15a612a6a8523609b2203271bfc1fd4927f2cb8c02ce792068210f59527"
+    },
+    {
+      "path": "spectral-results/prolate-models/hermite-operator.md",
+      "staged_path": "/workspace/work/formal-restructure/spectral-stage/spectral-results/prolate-models/hermite-operator.md",
+      "sha256": "5e959f13600cac317b7c0cc6ce4da422369da4a07177847b6edbe6d32ccce716"
+    }
+  ],
+  "editorial_notes": [
+    "只实际写 arithmetic-geometry/framework/shared；原route-b/mobius-boundary交root按此map删除。spectral-stage仅在work，root须先放置再删对应shared源。",
+    "共享定义保留单一README；framework为已写成的对象与文献解释，不保留十章空计划。",
+    "C1 0–1律不能否定零测theta，幂等类按S=S′而非模有限集分类；两处更正在现行正文落实。",
+    "相容复结构采用g_J=Q(x,Jy),H10=ker(J-i)，因此HR2为iQ(v,bar v)<0；旧横幅符号更正已写入正文。",
+    "实二次域仅h=1；旧B4b不一致误差证明剔除，完整Burgess/Siegel证明及不可有效常数保留。",
+    "K_I通用rank-one判据由route_a确认已覆盖于ground-parity sp:bs-general/sp:positive-rankone；旧β≤23等数值认证尚未实现，不把浮点脚本当证书迁入。",
+    "谱论提取中把偶扇区面积首项统一为完整面积一半，显式限定a²>4|γ|；LCO Green核的τg符号依同段恒等式校正。它们是本次文本校准，不新增独立复核。",
+    "已检查新文本明确难易评级；移除旧C1“不是难”及流程难易评语，保留严格蕴含、参数复杂度、Harder–Narasimhan专名。没有声称全仓零遗漏。",
+    "ZIP独有提取增加finite-type-trace-anomaly/local-overlap/lattice-gallery/relative-comparison/local-hecke五份；signed-inertia由route_a处理。原包审查边界沿用，不升级。",
+    "未逐行重证所有外部输入，未通读10800行综述，未运行旧脚本。迁移与链接检查不是数学独立复核。",
+    "新增 Hermite 表达式/图核/亏指数连续稿；吸收 ZIP C09/C10/C12。外部核验沿用明确的原审查边界；原始谱流/相积分文件的全部数值主张未升级。",
+    "修复 effectivity-and-descent 半径公式中被链接转换器误写的 [\\varpi](\\widetilde y)；公式参数和归一化未改。"
+  ],
+  "source_container": {
+    "path": "archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip",
+    "commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+    "sha256": "69c6a5548276d40f5d8ce3d074082d4059d14138c090d3f1f4e60c148d921a59",
+    "audit_boundaries": "sources/audits/semilocal-extracts/accepted-content.md",
+    "corrections": "sources/audits/semilocal-extracts/corrections.md",
+    "note": "容器与成员原哈希用于追溯；派生稿另列输出指纹。"
+  }
+}

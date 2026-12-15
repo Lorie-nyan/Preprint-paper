@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-25",
+  "status": "passed",
+  "command": "TEXMFHOME=/workspace/work/texmf-debian/usr/share/texlive/texmf-dist latexmk -pdf -g -interaction=nonstopmode -halt-on-error -outdir=/workspace/work/formal-restructure/build-prolate near-zero-clusters.tex strong-residual.tex",
+  "dependencies": {
+    "installation": "official Debian packages extracted into task workspace, no system install",
+    "TEXMFHOME": "/workspace/work/texmf-debian/usr/share/texlive/texmf-dist",
+    "packages": [
+      {
+        "name": "texlive-publishers_2024.20250309-2_all.deb",
+        "sha256": "213656c0c3e6014f99bc3c5da07196501fb9b9bc748d32c92a30c2b8050c1b34"
+      },
+      {
+        "name": "texlive-science_2024.20250309-2_all.deb",
+        "sha256": "452596eb7ab5ee08ff1664a8586e243e561ff675abb88d2f764b38113c688adc"
+      }
+    ],
+    "official_base_url": "https://deb.debian.org/debian/pool/main/t/texlive-extra/"
+  },
+  "warnings": [
+    "aomart font mdputu unavailable; TeX uses fallback fonts.",
+    "PL: hyperref removes mathematical tokens from two PDF bookmarks.",
+    "PL: two overfull hboxes (12.1262pt and 3.42088pt).",
+    "No undefined references or fatal compilation errors in final logs."
+  ],
+  "papers": [
+    {
+      "tex": "prolate-residuals/papers/near-zero-clusters.tex",
+      "tex_sha256": "f3ddd4ba9118bdc8ea881b7acd3d283bddedc1ee2b84df24cff6a6e0cd9baa77",
+      "pdf": "prolate-residuals/papers/near-zero-clusters.pdf",
+      "pdf_sha256": "bead579f7d4e07b33e12b40e3654f36800236720781d747572894a83c2464942",
+      "pages": 38,
+      "pdf_bytes": 538435
+    },
+    {
+      "tex": "prolate-residuals/papers/strong-residual.tex",
+      "tex_sha256": "5022180c8ac377d9b23100bd04200e239129f7441e92ac9de1476ed7ff280480",
+      "pdf": "prolate-residuals/papers/strong-residual.pdf",
+      "pdf_sha256": "22ea0ed4e8dac30dceaa93e05e0bfdfafc825efad207eb128f1017883b8e5516",
+      "pages": 86,
+      "pdf_bytes": 713080
+    }
+  ],
+  "final_pl_rebuild": "TEXMFHOME=/workspace/work/texmf-debian/usr/share/texlive/texmf-dist latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=/workspace/work/formal-restructure/build-prolate near-zero-clusters.tex",
+  "verification": [
+    "Both complete papers built with latexmk, exit 0.",
+    "PL first page rendered and visually inspected; both first pages extracted with pdftotext.",
+    "All 42 theorem-like statement blocks and all labels unchanged from route-c baseline; introduction now matches symmetric-interval counting."
+  ]
+}

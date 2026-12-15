@@ -1,0 +1,205 @@
+{
+  "role": "stage-five-independent-finite-algebra-support-not-certificate-replay",
+  "historical_108_checks_reused": false,
+  "numerical_FTA_cases_accepted": 0,
+  "actual_integral_or_eigenvalue_calculation_performed": false,
+  "source_sha256": "62e33fd7e4750f05366f7f0e64cc9ba59b3a1316bb2a2225ec68f359d4d28bff",
+  "N_grid": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    12
+  ],
+  "checks": [
+    {
+      "name": "moment-annihilation",
+      "passed": true,
+      "N": 2
+    },
+    {
+      "name": "row-gram",
+      "passed": true,
+      "N": 2
+    },
+    {
+      "name": "primitive-projection",
+      "passed": true,
+      "N": 2
+    },
+    {
+      "name": "inherited-gram",
+      "passed": true,
+      "N": 2
+    },
+    {
+      "name": "geometric-gram-and-determinant",
+      "passed": true,
+      "N": 2
+    },
+    {
+      "name": "moment-annihilation",
+      "passed": true,
+      "N": 3
+    },
+    {
+      "name": "row-gram",
+      "passed": true,
+      "N": 3
+    },
+    {
+      "name": "primitive-projection",
+      "passed": true,
+      "N": 3
+    },
+    {
+      "name": "inherited-gram",
+      "passed": true,
+      "N": 3
+    },
+    {
+      "name": "geometric-gram-and-determinant",
+      "passed": true,
+      "N": 3
+    },
+    {
+      "name": "moment-annihilation",
+      "passed": true,
+      "N": 4
+    },
+    {
+      "name": "row-gram",
+      "passed": true,
+      "N": 4
+    },
+    {
+      "name": "primitive-projection",
+      "passed": true,
+      "N": 4
+    },
+    {
+      "name": "inherited-gram",
+      "passed": true,
+      "N": 4
+    },
+    {
+      "name": "geometric-gram-and-determinant",
+      "passed": true,
+      "N": 4
+    },
+    {
+      "name": "moment-annihilation",
+      "passed": true,
+      "N": 6
+    },
+    {
+      "name": "row-gram",
+      "passed": true,
+      "N": 6
+    },
+    {
+      "name": "primitive-projection",
+      "passed": true,
+      "N": 6
+    },
+    {
+      "name": "inherited-gram",
+      "passed": true,
+      "N": 6
+    },
+    {
+      "name": "geometric-gram-and-determinant",
+      "passed": true,
+      "N": 6
+    },
+    {
+      "name": "moment-annihilation",
+      "passed": true,
+      "N": 8
+    },
+    {
+      "name": "row-gram",
+      "passed": true,
+      "N": 8
+    },
+    {
+      "name": "primitive-projection",
+      "passed": true,
+      "N": 8
+    },
+    {
+      "name": "inherited-gram",
+      "passed": true,
+      "N": 8
+    },
+    {
+      "name": "geometric-gram-and-determinant",
+      "passed": true,
+      "N": 8
+    },
+    {
+      "name": "moment-annihilation",
+      "passed": true,
+      "N": 12
+    },
+    {
+      "name": "row-gram",
+      "passed": true,
+      "N": 12
+    },
+    {
+      "name": "primitive-projection",
+      "passed": true,
+      "N": 12
+    },
+    {
+      "name": "inherited-gram",
+      "passed": true,
+      "N": 12
+    },
+    {
+      "name": "geometric-gram-and-determinant",
+      "passed": true,
+      "N": 12
+    },
+    {
+      "name": "fourth-derivative-polynomial",
+      "passed": true,
+      "coefficients_constant_first": [
+        -12,
+        0,
+        24,
+        0,
+        232,
+        0,
+        -528,
+        0,
+        180,
+        0,
+        120
+      ],
+      "A4": 1096
+    },
+    {
+      "name": "negative-coefficient-counterexample",
+      "passed": true,
+      "symbol": "2-cos(theta)",
+      "first_coefficient": "-1/2",
+      "lower_bound": "1"
+    },
+    {
+      "name": "positive-congruence-counterexample",
+      "passed": true,
+      "H": "diag(1,4)",
+      "G": "I_2",
+      "C": "diag(1,2)",
+      "identity": "C^T G C = H; H is not proportional to G"
+    },
+    {
+      "name": "source-byte-identity",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

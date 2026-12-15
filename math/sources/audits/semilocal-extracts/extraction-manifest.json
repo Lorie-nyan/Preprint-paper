@@ -1,0 +1,270 @@
+{
+  "source_container": "https://github.com/Lorie-nyan/RH/blob/bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a/archive/papers/semilocal-jacobi-weil-and-finite-type-trace-anomalies.zip",
+  "files": [
+    {
+      "zip_member": "source-record.md",
+      "sha256": "3c91a3e5030cea51d4cf5ee723847d0a1db5787830fd89b9f14e4eb675fd74e7",
+      "target": "sources/audits/semilocal-extracts/source-record.md"
+    },
+    {
+      "zip_member": "accepted-content.md",
+      "sha256": "717e2b22d0d082aedbc5b1948b7792abb42003521e12ff5ea7f0e13aa10f67f7",
+      "target": "sources/audits/semilocal-extracts/accepted-content.md"
+    },
+    {
+      "zip_member": "corrections.md",
+      "sha256": "016d37d4ebb2252434c912960b2330aa7ed34160d4c0ab6ff2c1955a30631542",
+      "target": "sources/audits/semilocal-extracts/corrections.md"
+    },
+    {
+      "zip_member": "normalization-audit.md",
+      "sha256": "aa3e21ab6809184614e5d9c489464d413c69e136f7a38c42a0a6ccfbcce8f7c5",
+      "target": "sources/audits/semilocal-extracts/normalization-audit.md"
+    },
+    {
+      "zip_member": "comparison-ledger.md",
+      "sha256": "d01d84a8343a7ba06ab479ddc2e5190171c813c7df65e4c28006b36082a6e813",
+      "target": "sources/audits/semilocal-extracts/comparison-ledger.md"
+    },
+    {
+      "zip_member": "compression-report.md",
+      "sha256": "7637813ae84c3d33bfa054066e5a266f83c939e615af6a4182050e0f21405fb7",
+      "target": "sources/audits/semilocal-extracts/compression-report.md"
+    },
+    {
+      "zip_member": "extraction-report.md",
+      "sha256": "a30af984c58ee230b3b4562251323674db7b920371bcd68ef3ea876e2c974e9b",
+      "target": "sources/audits/semilocal-extracts/extraction-report.md"
+    },
+    {
+      "zip_member": "local-comparison-report.md",
+      "sha256": "cafe40b0b7744074dcbb16f3eba24491ad67239d08d1ebdfa375eeda2c617d33",
+      "target": "sources/audits/semilocal-extracts/local-comparison-report.md"
+    },
+    {
+      "zip_member": "review-report.md",
+      "sha256": "59d58f04e0b3b89c2296ab72ec02257e2f706dece6b6c0cb5a54646b68bec756",
+      "target": "sources/audits/semilocal-extracts/review-report.md"
+    },
+    {
+      "zip_member": "baseline/source-inventory.json",
+      "sha256": "62fad5ca71a5f75c717a4fc55ffd1006d7fd2b81e059cf70161b3f55be6a4d08",
+      "target": "sources/audits/semilocal-extracts/baseline/source-inventory.json"
+    },
+    {
+      "zip_member": "baseline/external-inputs.json",
+      "sha256": "87b67265bfc269a55d80cfa31b4d7aa3b290a749d69af41cfe38b41afce44e8a",
+      "target": "sources/audits/semilocal-extracts/baseline/external-inputs.json"
+    },
+    {
+      "zip_member": "baseline/extraction-claims.json",
+      "sha256": "49f03f18941dec7afdabab06aeafc8d2285cd455f45fe5616072ead388a97194",
+      "target": "sources/audits/semilocal-extracts/baseline/extraction-claims.json"
+    },
+    {
+      "zip_member": "baseline/local-comparison-claims.json",
+      "sha256": "8de4bed4462c7208bc9e05e944d1088d044d7a20c08d93564e1e6737b77e1400",
+      "target": "sources/audits/semilocal-extracts/baseline/local-comparison-claims.json"
+    },
+    {
+      "zip_member": "baseline/local-comparison-external-inputs.json",
+      "sha256": "6f1138a0695ccebf52b42d6da70fee3d61659cd8ca1458419a1755cedd251391",
+      "target": "sources/audits/semilocal-extracts/baseline/local-comparison-external-inputs.json"
+    },
+    {
+      "zip_member": "baseline/compression-claims.json",
+      "sha256": "0bb8ec441f33b7498cb2fd73ba19ee6b5f54bfb11472dd9bf951f8392a49d4d9",
+      "target": "sources/audits/semilocal-extracts/baseline/compression-claims.json"
+    },
+    {
+      "zip_member": "baseline/compression-external-inputs.json",
+      "sha256": "e7bac1f0b0cf52739d1c63934630b312aba57a33fd170f0959923d475a9ff590",
+      "target": "sources/audits/semilocal-extracts/baseline/compression-external-inputs.json"
+    },
+    {
+      "zip_member": "baseline/compression-certificate-intake.json",
+      "sha256": "ca8c09bcb8cf760717b6115b65d9d30ed8bec597351d8b5a8084629078dac687",
+      "target": "sources/audits/semilocal-extracts/baseline/compression-certificate-intake.json"
+    },
+    {
+      "zip_member": "baseline/review-external-inputs.json",
+      "sha256": "7f4bd942adb1f98b1aa988d8bd9c31ecc01a3540479cf9fe456fe913d61b0b88",
+      "target": "sources/audits/semilocal-extracts/baseline/review-external-inputs.json"
+    },
+    {
+      "zip_member": "baseline/review-register.json",
+      "sha256": "7cc335fb196e3e2128d3b0ba11909504a39b669352e62d4812794fb59310e846",
+      "target": "sources/audits/semilocal-extracts/baseline/review-register.json"
+    },
+    {
+      "zip_member": "baseline/reviewed-claims.json",
+      "sha256": "6186a7bbc6c3ad1eca789aaf735b5b10f6d2a761102589c68b81beac20f5dd41",
+      "target": "sources/audits/semilocal-extracts/baseline/reviewed-claims.json"
+    },
+    {
+      "zip_member": "baseline/jacobi-review-algebra-checks.json",
+      "sha256": "c0757bec64ec08f8e2f5e4171692fc909d82441d2e0d5554541a0ebb4f1ffdc4",
+      "target": "sources/audits/semilocal-extracts/baseline/jacobi-review-algebra-checks.json"
+    },
+    {
+      "zip_member": "baseline/local-review-algebra-checks.json",
+      "sha256": "42fc462f4df975a64f44344b0cbf0bde77e52a8617ce40f3cca1a72fd36dd1bf",
+      "target": "sources/audits/semilocal-extracts/baseline/local-review-algebra-checks.json"
+    },
+    {
+      "zip_member": "baseline/compression-review-algebra-checks.json",
+      "sha256": "44beecd8da16961c6db078a1b30df5a76c700ab942e94824dce00937323b26bf",
+      "target": "sources/audits/semilocal-extracts/baseline/compression-review-algebra-checks.json"
+    },
+    {
+      "zip_member": "reviews/sonin-boundary-and-metric.md",
+      "sha256": "696021f3edc7a850deddca15c2aadb76721fab5b60bcb9b508ef8e1a64ae32f8",
+      "target": "sources/audits/semilocal-extracts/reviews/sonin-boundary-and-metric.md"
+    },
+    {
+      "zip_member": "reviews/relative-comparison-boundaries.md",
+      "sha256": "3e2091d6045e0c55fe3d1381ba57cd7ad3c2285affa786a74c3c898439b927d4",
+      "target": "sources/audits/semilocal-extracts/reviews/relative-comparison-boundaries.md"
+    },
+    {
+      "zip_member": "reviews/jacobi-asymptotic-gates.md",
+      "sha256": "a437b5f0b354143b193206e182648cd9a215ae1255fe168e6987e44f441a7fbd",
+      "target": "sources/audits/semilocal-extracts/reviews/jacobi-asymptotic-gates.md"
+    },
+    {
+      "zip_member": "reviews/local-overlap-and-precision.md",
+      "sha256": "4868b225e30febdc5f22276f84a0a5dd41ccd41c915b3b6401308a5fa49ef2c0",
+      "target": "sources/audits/semilocal-extracts/reviews/local-overlap-and-precision.md"
+    },
+    {
+      "zip_member": "reviews/lattice-gallery-and-stratum-descent.md",
+      "sha256": "5d1bf63cba82f538ddeefafa5f7a66692ec85e060df94da1f16b9d504f9baa56",
+      "target": "sources/audits/semilocal-extracts/reviews/lattice-gallery-and-stratum-descent.md"
+    },
+    {
+      "zip_member": "reviews/finite-type-trace-anomaly.md",
+      "sha256": "9d26ca00a430a9617b88baa8c8909a3e814b0eca90d9f93bfe0c261b60779335",
+      "target": "sources/audits/semilocal-extracts/reviews/finite-type-trace-anomaly.md"
+    },
+    {
+      "zip_member": "reviews/local-hecke-candidate-gates.md",
+      "sha256": "8b63cd6882da662a7485cb0848438352ed7800b2939b3744fda998c039c3bad4",
+      "target": "sources/audits/semilocal-extracts/reviews/local-hecke-candidate-gates.md"
+    },
+    {
+      "zip_member": "reviews/jacobi-moment-enclosures.md",
+      "sha256": "7fe3d6a68581dcff2e87a0f1cba6399a9f207a9f72cc53b4ac1aac1d9b379944",
+      "target": "sources/audits/semilocal-extracts/reviews/jacobi-moment-enclosures.md"
+    },
+    {
+      "zip_member": "reviews/smooth-weil-compression.md",
+      "sha256": "66be4086ac51c60423ffcebc6beec9293932e6f2b756385e4a950104e729ef0a",
+      "target": "sources/audits/semilocal-extracts/reviews/smooth-weil-compression.md"
+    },
+    {
+      "zip_member": "reviews/zero-parameter-domain-and-limit.md",
+      "sha256": "b385e98697a6c5a78f52bb746fa1805e6e1739b3d816382e8890a93e87ddeda2",
+      "target": "sources/audits/semilocal-extracts/reviews/zero-parameter-domain-and-limit.md"
+    },
+    {
+      "zip_member": "reviews/signed-inertia-density.md",
+      "sha256": "e8b7018966a3c11233731e16d5450b10d7733835215e07f9569f383ecd1875b0",
+      "target": "sources/audits/semilocal-extracts/reviews/signed-inertia-density.md"
+    },
+    {
+      "zip_member": "reviews/compression-certificates.md",
+      "sha256": "4bc0ad1d49afd3d8019340f3a9444f474314a386c69757e910b175932ec25045",
+      "target": "sources/audits/semilocal-extracts/reviews/compression-certificates.md"
+    },
+    {
+      "zip_member": "checks/jacobi-review-algebra.py",
+      "sha256": "f9121b1fbb55dcdda57e39bf7c252a99eb1cb6e3d7980d219524b347806d4b6c",
+      "target": "sources/audits/semilocal-extracts/checks/jacobi-review-algebra.py"
+    },
+    {
+      "zip_member": "checks/local-review-algebra.py",
+      "sha256": "df3007bf612ea73ecbad76b72154ffe80af13ba5cfc17125591544b0e3b57855",
+      "target": "sources/audits/semilocal-extracts/checks/local-review-algebra.py"
+    },
+    {
+      "zip_member": "checks/compression-review-algebra.py",
+      "sha256": "23192a974fad13ac8dab4b4500c90c6355baa77256e93c175d45a20285848069",
+      "target": "sources/audits/semilocal-extracts/checks/compression-review-algebra.py"
+    },
+    {
+      "zip_member": "jacobi-asymptotic-gates.md",
+      "sha256": "0b88c2be07a5d2eea93007a9cdf3a4f5b180adeeca6a402190036a59a750d4b9",
+      "target": "spectral-results/realizations/jacobi-asymptotic-gates.md",
+      "editing": "remove stale process frontmatter; preserve math; zero-parameter Z4 includes C11 even-domain proof"
+    },
+    {
+      "zip_member": "jacobi-moment-enclosures.md",
+      "sha256": "03b0bce642d94189ac03dc24b477df9b8f9a6f7275922bbf8eba295b2b7afd5f",
+      "target": "spectral-results/realizations/jacobi-moment-enclosures.md",
+      "editing": "remove stale process frontmatter; preserve math; zero-parameter Z4 includes C11 even-domain proof"
+    },
+    {
+      "zip_member": "zero-parameter-domain-and-limit.md",
+      "sha256": "9d30fc5cd953036d6ab24eb7fdaebe1c0c0a5e49b66d79de39c2cef068464317",
+      "target": "spectral-results/realizations/zero-parameter-domain-and-limit.md",
+      "editing": "remove stale process frontmatter; preserve math; zero-parameter Z4 includes C11 even-domain proof"
+    },
+    {
+      "zip_member": "sonin-boundary-and-metric.md",
+      "sha256": "fc9640d2cc3345b6352002618db626c0ffd8ce7734026ea7e3cd679ed7369e1c",
+      "target": "spectral-results/realizations/sonin-boundary-and-metric.md",
+      "editing": "remove stale process frontmatter; preserve math; zero-parameter Z4 includes C11 even-domain proof"
+    },
+    {
+      "zip_member": "smooth-weil-compression.md",
+      "sha256": "316d14ade76666976ab647e0405da9b7905fe9ec4f48f9a2baebf84c6c66cda6",
+      "target": "weil-operator/supplements/smooth-weil-compression.md",
+      "editing": "Owner route_a or route_b integrates accepted-content/corrections; full math retained."
+    },
+    {
+      "zip_member": "compression-certificates.md",
+      "sha256": "c88fcc316c7eb5da23e0730b5bada72f01e084a08753eb53ba186272245fe11d",
+      "target": "weil-operator/supplements/compression-certificates.md",
+      "editing": "Owner route_a or route_b integrates accepted-content/corrections; full math retained."
+    },
+    {
+      "zip_member": "signed-inertia-density.md",
+      "sha256": "882c9c2d76a438132ac0b00579e5b809d9a7088a6a090b835529b053c388cd20",
+      "target": "weil-operator/supplements/signed-inertia-density.md",
+      "editing": "Owner route_a or route_b integrates accepted-content/corrections; full math retained."
+    },
+    {
+      "zip_member": "finite-type-trace-anomaly.md",
+      "sha256": "95616c020aec33aa2ce967f5fd5b5b486c83260fedd176a22939da7ceb7c0962",
+      "target": "arithmetic-geometry/proofs/finite-type-trace-anomaly.md",
+      "editing": "Owner route_a or route_b integrates accepted-content/corrections; full math retained."
+    },
+    {
+      "zip_member": "local-overlap-and-precision.md",
+      "sha256": "71a4d74ec5c5a4c2908564808de8a7cc6264cb07efc2cb713e5747b9c0b6a914",
+      "target": "arithmetic-geometry/proofs/local-overlap-and-precision.md",
+      "editing": "Owner route_a or route_b integrates accepted-content/corrections; full math retained."
+    },
+    {
+      "zip_member": "lattice-gallery-and-stratum-descent.md",
+      "sha256": "4c8e89847f2ba813f7bdb6a70aec1c1f7254445dcc7b4c1f22ab5ce14dd468ac",
+      "target": "arithmetic-geometry/proofs/lattice-gallery.md",
+      "editing": "Owner route_a or route_b integrates accepted-content/corrections; full math retained."
+    },
+    {
+      "zip_member": "relative-comparison-boundaries.md",
+      "sha256": "259fa67b4e9835de50e61cd635cf8934e05a772be3546b5f9164cac753c41f42",
+      "target": "arithmetic-geometry/proofs/relative-comparison.md",
+      "editing": "Owner route_a or route_b integrates accepted-content/corrections; full math retained."
+    },
+    {
+      "zip_member": "local-hecke-candidate-gates.md",
+      "sha256": "11a2efdb37d983aba72241b8e98ff785d4f7384fc3d61220a2129ed1d9c250e1",
+      "target": "arithmetic-geometry/proofs/local-hecke-candidate-gates.md",
+      "editing": "Owner route_a or route_b integrates accepted-content/corrections; full math retained."
+    }
+  ],
+  "audit_scope": "2026-10-10 original subagent reviews, not human peer review; no new numerical certification",
+  "source_container_sha256": "69c6a5548276d40f5d8ce3d074082d4059d14138c090d3f1f4e60c148d921a59",
+  "zip_member_prefix": "semilocal-jacobi-weil-and-finite-type-trace-anomalies/"
+}

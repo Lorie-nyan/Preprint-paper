@@ -1,0 +1,76 @@
+{
+  "kind": "unchanged_mathematical_source_build_after_relocation",
+  "date_utc": "2026-10-25",
+  "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+  "tex": {
+    "repository_path": "euler-gamma/papers/euler-gamma.tex",
+    "size_bytes": 223470,
+    "sha256": "b4669f985565850f402a94e250d5ab0661caf9b6efcd313a665ea9a0143f90e3",
+    "unchanged_from_source": true
+  },
+  "command": [
+    "pdflatex",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-file-line-error",
+    "-recorder",
+    "-jobname=euler-gamma",
+    "-output-directory=/workspace/work/formal-restructure/euler-build",
+    "\\pdfmapfile{+yhmath.map}\\input{/workspace/RH/euler-gamma/papers/euler-gamma.tex}"
+  ],
+  "environment": {
+    "TEXINPUTS": "/workspace/work/texmf-debian/usr/share/texlive/texmf-dist//:",
+    "TFMFONTS": "/workspace/work/texmf-debian/usr/share/texlive/texmf-dist//:",
+    "VFFONTS": "/workspace/work/texmf-debian/usr/share/texlive/texmf-dist//:",
+    "T1FONTS": "/workspace/work/texmf-debian/usr/share/texlive/texmf-dist//:",
+    "TEXFONTMAPS": "/workspace/work/texmf-debian/usr/share/texlive/texmf-dist//:"
+  },
+  "tex_engine": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+  "final_compile_passes": [
+    {
+      "pass": 1,
+      "returncode": 0
+    },
+    {
+      "pass": 2,
+      "returncode": 0
+    },
+    {
+      "pass": 3,
+      "returncode": 0
+    }
+  ],
+  "auxiliary_files_stable_after_pass": 3,
+  "page_count": 79,
+  "overfull_hbox": 0,
+  "overfull_vbox": 0,
+  "underfull_hbox": 0,
+  "underfull_vbox": 10,
+  "undefined_references": false,
+  "multiply_defined_labels": false,
+  "rerun_warnings": false,
+  "warning_lines": [
+    "Class aomart Warning: The package mdputu is not found.",
+    "Package hyperref Warning: Token not allowed in a PDF string (Unicode):",
+    "Package hyperref Warning: Token not allowed in a PDF string (Unicode):"
+  ],
+  "type3_fonts": 1,
+  "pdf": {
+    "size_bytes": 750760,
+    "sha256": "630b1072940512236a98aeaec46a5579690e1bce4b96285a4ace4a9359799d1d",
+    "in_repository": false
+  },
+  "historical_build": "../2026-10-18/BUILD.json",
+  "independent_mathematical_review": false,
+  "new_visual_review": false,
+  "warning_disposition": [
+    "aomart reports absent optional mdputu package; the manuscript uses its documented class fallback.",
+    "Two hyperref metadata warnings persist. No unresolved references or overfull boxes.",
+    "The current environment lacks the old cm-super-ts1 font map; one tcrm1095 Type 3 font is present. This run verifies compilation and references, and does not replace the historical reviewed layout or font record."
+  ],
+  "numeric_validation": {
+    "python": "all three extracted Python sources parsed with ast.parse",
+    "cpp": "g++ -std=c++17 -fsyntax-only computations/eg_f3_gram.cpp returned 0",
+    "expensive_numeric_experiment_rerun": false
+  }
+}

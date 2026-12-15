@@ -1,0 +1,2643 @@
+{
+  "schema_version": 1,
+  "baseline_main": "4bdbf367a13e89bf48ecbfa895d62607ca781fca",
+  "original_paper_source_main": "a683487fa00e0caa62cb3a188d9febf5afccc7f3",
+  "original_delivered_tex_sha256": "a2b463f464f401d616c72bf5a067f04cf4a84af841a5a6f235bfc7cd36094c70",
+  "paper": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+  "published_tex_sha256": "4b8b3b7bd1704ecc37d66b14c3fcbb0c1da6d63c300423e42a51ea079bb9cae3",
+  "deletion_rule": "Delete only whole files whose independent mathematical content is fully proved in the paper; retained long constants/certificates remain authoritative for their scope.",
+  "deletions": [
+    {
+      "old_path": "route-a/nx/proofs/route-a-nx-p1-odd-seed-domain-residual.md",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67",
+      "source_git_blob_sha": "e95d70ea812cf73decd0b76a33516e25379fd7cc",
+      "source_sha256": "cd1018fdee4a4231502d4786badee0249e78782da3d07576a96618d2da0a142c",
+      "replacement": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+      "coverage": "complete",
+      "replacement_tex_labels": [
+        "cmp:twomoments",
+        "cmp:analyticinjective",
+        "cmp:truegram",
+        "cmp:gram-upper",
+        "cmp:parity-domain",
+        "cmp:bv-domain",
+        "cmp:exactaction",
+        "cmp:normalized-action",
+        "cmp:normalized-Rayleigh"
+      ],
+      "old_to_new_labels": {
+        "命题1": "cmp:twomoments",
+        "引理2": "cmp:analyticinjective",
+        "推论3 / 正定": "cmp:truegram",
+        "推论3 / 上界": "cmp:gram-upper",
+        "命题4": "cmp:parity-domain",
+        "命题5 / 残差": "cmp:exactaction",
+        "命题5 / 归一化作用": "cmp:normalized-action",
+        "命题5 / Rayleigh": "cmp:normalized-Rayleigh"
+      },
+      "historical_url": "https://github.com/Lorie-nyan/RH/blob/9bb614260735cb5fdb4dd1110f5ad7cee8cdff67/route-a/nx/proofs/route-a-nx-p1-odd-seed-domain-residual.md"
+    },
+    {
+      "old_path": "route-a/nx/h6-h7/main.md",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67",
+      "source_git_blob_sha": "48d6a64a268764c869c7d711f0386d9d935b9b63",
+      "source_sha256": "4010bdbf8ac27926f2aabf62d4abc775d85289e1f04ea006f064ee996c5584f7",
+      "replacement": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+      "coverage": "complete",
+      "replacement_tex_labels": [
+        "contact:compactness",
+        "contact:response",
+        "contact:resolvent",
+        "contact:r-continuity",
+        "contact:collapse-scale",
+        "contact:simple-scale",
+        "contact:modulus",
+        "contact:projection",
+        "contact:proportional",
+        "contact:c-bounds",
+        "contact:missing-sign",
+        "contact:A-one",
+        "contact:constant-residual",
+        "contact:constant-Rayleigh",
+        "contact:mean-certificate",
+        "contact:nonblowup",
+        "contact:dichotomy",
+        "eq:complete-form",
+        "contact:r",
+        "contact:response-eq",
+        "contact:boundary-response",
+        "contact:j-bounds",
+        "contact:rough-bound",
+        "contact:norm-resolvent",
+        "contact:modulus-positive",
+        "contact:modulus-counter",
+        "contact:kappa",
+        "contact:even-kernel",
+        "contact:scale-eq",
+        "contact:m"
+      ],
+      "old_to_new_labels": {
+        "X1-A": "contact:compactness",
+        "X1-B": "contact:response",
+        "X1-C1": "contact:resolvent",
+        "X1-C1 / r L2 continuity": "contact:r-continuity",
+        "X1-C2": "contact:collapse-scale",
+        "X1-C3": "contact:simple-scale",
+        "X1-D": "contact:modulus",
+        "X1-E": "contact:projection",
+        "(6.1)": "contact:proportional",
+        "(6.3)": "contact:c-bounds",
+        "(6.4)": "contact:missing-sign",
+        "(7.1)": "contact:A-one",
+        "(7.2) residual": "contact:constant-residual",
+        "(7.3)": "contact:constant-Rayleigh",
+        "(7.4)": "contact:mean-certificate",
+        "X1-R / (8.1)": "contact:nonblowup",
+        "H6/H7 dichotomy": "contact:dichotomy",
+        "(1.1) / 完整型": "eq:complete-form",
+        "(1.2) / 奇缺陷向量": "contact:r",
+        "(2.2) / 均值极限": "contact:compactness",
+        "(2.3) / alpha=0则均值趋零": "contact:compactness",
+        "(3.1)": "contact:response-eq",
+        "(3.2)": "contact:boundary-response",
+        "(3.3)": "contact:j-bounds",
+        "(3.4) / 响应非爆破出口": "contact:nonblowup",
+        "(3.5) / ||u||=j/m": "contact:response-eq",
+        "(3.6) / 普通逆范数不足": "contact:rough-bound",
+        "(4.1) / 压缩预解范数收敛": "contact:norm-resolvent",
+        "(5.1)": "contact:modulus-positive",
+        "(5.2)": "contact:modulus-counter",
+        "(5.3)": "contact:kappa",
+        "(5.5)": "contact:even-kernel",
+        "(6.2)": "contact:proportional",
+        "(7.2) Rayleigh": "contact:constant-Rayleigh",
+        "(4.2)": "contact:r-continuity",
+        "(4.3)": "contact:scale-eq",
+        "(4.4)": "contact:simple-scale",
+        "(4.5)": "contact:collapse-scale",
+        "(5.4) / 偶核定义": "contact:modulus 的证明",
+        "(5.6) / 反例混合正性": "contact:modulus 的证明",
+        "(2.1) / 接触前定号均值": "contact:m"
+      },
+      "historical_url": "https://github.com/Lorie-nyan/RH/blob/9bb614260735cb5fdb4dd1110f5ad7cee8cdff67/route-a/nx/h6-h7/main.md"
+    }
+  ],
+  "retained_files": [
+    {
+      "file": "route-a/legacy/attempts/finite/00-ORIENTATION.md",
+      "delete_or_keep": "keep",
+      "reason": "管理地图并非新论文的重复证明文件；本组大量证明和证书须继续保留，入口可改写为历史索引但不宜整删。",
+      "replacement_tex_labels": [
+        "sec:objects",
+        "sp:section",
+        "sec:contact",
+        "sec:certificates"
+      ],
+      "replacement_number_hints": {
+        "sec:objects": "2",
+        "sp:section": "3",
+        "sec:contact": "6",
+        "sec:certificates": "8"
+      },
+      "unique_retained": [
+        "旧有限路线逐阶段索引、证书来源与参数辖域的历史更正；仍被保留文件用作入口。"
+      ],
+      "sha256": "cc7934c4ec0e14c9cba7af8270ca3c157427eee427e0908e570cfbe3620dd5a9",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "ade57ba0000466986b3ad4ce022bc5edc986cf0c",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/analytic-window-interval.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sec:certificates"
+      ],
+      "replacement_number_hints": {
+        "sec:certificates": "8"
+      },
+      "unique_retained": [
+        "命题 W1：U<Λ8 在 (0,log2] 与 E>U 至 λ²=1.814906 的实际 Arb 区间证书；U 严格凸、唯一极小点及 L≤0.05 的一致渐近预算。"
+      ],
+      "sha256": "a4ec9d8ad1006c9d15d16ea96b0f5d609397b19bc1eeec933d471004b778c90d",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "a38a5f771ea6d9c323ed9c9f912bc3a36b1e0c1c",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/blind-hyperplane-and-moments.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:blind",
+        "sp:bs-weil",
+        "sp:mass-test",
+        "sp:radau"
+      ],
+      "replacement_number_hints": {
+        "sp:blind": "3.6",
+        "sp:bs-weil": "3.4",
+        "sp:mass-test": "3.16",
+        "sp:radau": "3.10"
+      },
+      "unique_retained": [
+        "定理27′在矩问题确定性下的全阶收敛/完备性及相关前提；(SUF) 与 Grönwall 的数值诊断、经更正的各阶阈值和实际旧矩表。新稿明确只证明有限阶充分证书。"
+      ],
+      "sha256": "f055d4d4609feea8d4614779b42edcf6223ef480e3753a7d3a4ece368578f296",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "3733e2ddd919eba39661fa604d34d5a127ca696a",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/block-lower-bound.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "cert:inertia",
+        "cert:matrix-error"
+      ],
+      "replacement_number_hints": {
+        "cert:inertia": "8.1",
+        "cert:matrix-error": "8.2"
+      },
+      "unique_retained": [
+        "Fourier 扇区精确矩阵元；周期化边角 Gram 与 1.5721/1.57211 范数预算；秩一 Sherman–Morrison 显式补项；远尾界、Gershgorin 惯性证书及至 λ²=3 的实际覆盖。新稿第8节只给普遍机制。"
+      ],
+      "sha256": "100e969d151b4954531ee3a6c8c415538938da828419f0991e3193edf7c75490",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "980bea66f4a3aeb1c2c236f0646997b7f5480b83",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/certificate-audit--margins.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：audit_eight gluing (5.3), audit_eight counts, audit_eight finite-N separation, audit_nine gluing (5.3), Fourier aug, audit_nine gluing (5.3), poly J=30, audit_nine counts, audit_nine finite-N separation, GAP gluing (G1), GAP pointwise, ND pointwise (17 points), audit_two < 1 (moment, 7 points)"
+      ],
+      "sha256": "9e937673febf8ef786beffdfa85721fa5413974ef598fd7181497778bddf5852",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "6645d3459fcfc18b09464bc7faa35660c59336eb",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/certificate-audit--reruns.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：what, scripts, files"
+      ],
+      "sha256": "bafdf335ead8f68f997c8610349524c8cccdaa620db3c81bb6735dff5ca22c58",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "7dd4a27d7a96367e725cc9f310b17c80777a8e5f",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/certificate-audit.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "cert:matrix-error"
+      ],
+      "replacement_number_hints": {
+        "cert:matrix-error": "8.2"
+      },
+      "unique_retained": [
+        "164 个承重下界的定向舍入复跑、35/34 有限实例的计数澄清、四个单原子反例证书、log-Laplacian 六端点的松弛及向外舍入修订。"
+      ],
+      "sha256": "f5399de160f227ceb90155fe8a4b8b61b12cf5e9a43da63b9c87ee5416d8fdd9",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "cc6c4c7b024330e567b27ff116f037ae398a2ef6",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/completeness-obstruction.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:bs-mass",
+        "obs:finite-atoms"
+      ],
+      "replacement_number_hints": {
+        "sp:bs-mass": "3.5",
+        "obs:finite-atoms": "7.1"
+      },
+      "unique_retained": [
+        "定理35：奇极点向量 N 的自相关 G_N 与 m1 级数闭式（收敛率更正为 O(k^-2)）；命题36：与 e^{±x/2} Gram 相容的三维交叉族及质量常数锐性；实际控制证书和18项更正。"
+      ],
+      "sha256": "ca90d12a8d98a519ef12f650198e5cf1dd8af5d510c2569263f09bdf74c64a0f",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "f2444ad407624ea97d8d4a3a3565c1fbcd40d33c",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/critical-locus--m4-arb.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：ell_star_2p5, margin, w_star_2p3, c_true, c_beurling"
+      ],
+      "sha256": "7d32a5fdd0665ee080bea998532ee67483c768275a2f476966be9a01325cd852",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "7e0f3821135afd5739243535d8338561938fd837",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/critical-locus--m4-locus.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：perturbative, location, C1"
+      ],
+      "sha256": "643de2c0eb3a679a9674786e91c544e585734f40fefd33f70dc394358960f96d",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "f4c305ac9f0ed2b39cd0aa86bfe503ec138e447c",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/critical-locus--m4-parta.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：scales, onset"
+      ],
+      "sha256": "a5fa7c958d1d12b0e8df8382f4cfde1b5311c0f3dfc9aa0513fca92ec14f43ef",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "ddf42139e286c37e98f6ca45a3041416cf060730",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/critical-locus.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sec:interfaces"
+      ],
+      "replacement_number_hints": {
+        "sec:interfaces": "9"
+      },
+      "unique_retained": [
+        "单原子权重仿射族、角窗支撑、权重微扰的前三阶系数、位置允许区间与临界余量表；M1 的 (D+)/(BETA) 条件性端点符号判据。"
+      ],
+      "sha256": "280a662ccdf184b48e328122f5f2074c15017e0622b7fb57259821545d090080",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "882a1e9eae0660af9292343a746783aeaa5066de",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/e-minus-u-monotone.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sec:certificates"
+      ],
+      "replacement_number_hints": {
+        "sec:certificates": "8"
+      },
+      "unique_retained": [
+        "t Θ′(t)≥1 (t≥1) 的 Euler–Maclaurin 有理函数下界及六次多项式正性；E+log a 与 U+log a 的严格反向单调性；单端点 λ²=1.814906 认证。"
+      ],
+      "sha256": "40ca301e0b78c5ee1845bd228bacec786e626741b5ef295a69cd8958c0444198",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "ebae3a333692f2c11d8db664a3889396f052e149",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/endpoint-criterion--m5.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：A, A_N, B, C, D"
+      ],
+      "sha256": "cd2ed63de69e61617958875aca5b7e310beb0958921b4327f640245f63c9eeca",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "d1c269e66d40a9679f318ab2049daf1535dfeb47",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/endpoint-criterion-preparation.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "contact:modulus"
+      ],
+      "replacement_number_hints": {
+        "contact:modulus": "6.6"
+      },
+      "unique_retained": [
+        "除折叠核锐阈值外，F3/F5 的 d 符号和两原子非区间位置地图、F6 的有限型(5.2)反例、七项独立计划复核及实验脚手架。新稿6.6只替代其中核阈值机制。"
+      ],
+      "sha256": "0ffa80edaa260738149d49b69c55364d50562dc6390cf972bb712034eaf40d61",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "71c939e3c8875a7f3c4a2270e31601439f808d87",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/endpoint-criterion.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:galerkin-simple",
+        "sec:realzeros"
+      ],
+      "replacement_number_hints": {
+        "sp:galerkin-simple": "3.11",
+        "sec:realzeros": "4"
+      },
+      "unique_retained": [
+        "定理3：带单原子角窗的 N 一致浓缩界 Λ0≥Θ1(1−ρM)，ρM≤1 的量词；有限端点等价所需全区间(a)/有符号锚点；定理5端点零点和及 Landau 条件下朴素拆分发散。"
+      ],
+      "sha256": "e2187733dec7d39c6618997a961ce4aedc86c34ab612df326628b38b689984ad",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "e7a751598f72bde786e94fd4bbaa16465542a0a8",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/engine-checks.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:pole-norms",
+        "sp:bs-weil",
+        "contact:modulus"
+      ],
+      "replacement_number_hints": {
+        "sp:pole-norms": "3.4",
+        "sp:bs-weil": "3.4",
+        "contact:modulus": "6.6"
+      },
+      "unique_retained": [
+        "Suzuki g 与 κ=−g″ 的逐项字典；P/N 的 N^-3 与 N^-1 投影尾律；Suzuki 小 a0 与塑性阈值不同的文献核查；Groskin 三种截断参数的区分和引擎对表。"
+      ],
+      "sha256": "283847ebd3552ce8b9c41e41429d88ec8bf37e2d44bef10d586535315b847840",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "6700cad73c4f346ef8a59ba266bf199dec51fa33",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/eps1-interval-certificate.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sec:certificates"
+      ],
+      "replacement_number_hints": {
+        "sec:certificates": "8"
+      },
+      "unique_retained": [
+        "G(u)=u w(u) 于 (0,log2] 的严格递增证明；D_a 与 B_a 的分拆单调包络；λ²∈(1.814906,2] 对 N=1 与 N≥2 分别认证的实际32/4片区间证书。"
+      ],
+      "sha256": "893c27c71a2625e258a74b194b66917f6f0ac649ee43bc70fceb36f9e222ce90",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "2f6079a3b22aea09d05256f0ae984add50315aa1",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/moment-certificates.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:radau",
+        "cmp:bv-domain"
+      ],
+      "replacement_number_hints": {
+        "sp:radau": "3.10",
+        "cmp:bv-domain": "5.5"
+      },
+      "unique_retained": [
+        "N 在算子域及 QW0 N=h 的逐点初等闭式；m1 的 Li2 闭式、m2 的一维严格积分、对数端点 h0；矩对原子权的一/二次多项式结构；7个格点 audit_two<1 证书及解析向量归约。"
+      ],
+      "sha256": "a36748e9132121c6311f2a786db4b807c73dd2c661004a3dfdf6fdeaedfda857",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "3f6e0f85a6a949f744d9d24970152e00ad3c29ba",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/n-uniform-window--m3-core.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：lemmaI1, window, thresholds"
+      ],
+      "sha256": "13bc5c2ff498b9b6d61bf2b63d1993e70157f648579ff9b2aac20301249241cd",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "a1d24b3361beacbc9add33328c8496640289ca43",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/n-uniform-window--m3.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：bounds, windows, thresholds"
+      ],
+      "sha256": "3d4989cc46781eead030d978ffdd5b8b39c298ab78ac4d4e07fe14fe7e2a8ec2",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "f1b318828d85433fc5f903e40c16c314fc539deb",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/n-uniform-window.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "contact:constant-Rayleigh",
+        "contact:modulus"
+      ],
+      "replacement_number_hints": {
+        "contact:constant-Rayleigh": "6.25",
+        "contact:modulus": "6.6"
+      },
+      "unique_retained": [
+        "∫W 的 Li2/Ti2 闭式；τ00 初等上界 U；Θ 的一致有限和下界；奇浓缩算子 mψ(c) 与层饼谱底界 E(a)；无原子域内的实际 N 一致比较。"
+      ],
+      "sha256": "97d112d6ccdc43c0d74e927792114f83a392ddef58bd4d78f63c33a037f4b98a",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "328a4296e6d328e6f30a2e3cf32006dd4cab655c",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/nondeg-interval-certificate.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sec:certificates"
+      ],
+      "replacement_number_hints": {
+        "sec:certificates": "8"
+      },
+      "unique_retained": [
+        "固定 M 的 A_M/ρM/B_M 单调包络证明；(2,2.015289137] 的192片定向区间证书、ρM≤1 前提与二进右端点。"
+      ],
+      "sha256": "2f1d9f88349b1135a6b6e5317e1eaa0b6dda2fa369e745db176eda7b8d0ea615",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "bad592e919ef2f692efecd184019ad147ec096bd",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/positivity-map--m2-arb.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：cross lam2=2.0 N=40, cross lam2=2.5 N=40, cross lam2=3.0 N=40, cross lam2=3.5 N=40, cross lam2=4.0 N=40, cross lam2=4.5 N=40, cross lam2=2.5 N=160, cross lam2=4.5 N=160, cross Beurling 2.3, cross pure-arch 2.3, cross w=0.9 c2 @2.5, cross w=1.1 c2 @2.5"
+      ],
+      "sha256": "7394f93ff0220449f1667b1da0ccb36a703c907e4f4f02cc89dfca90e22d98fa",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "c0c1d237757fc94d8a9449ba1d8c819b79930392",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/positivity-map--m2-full.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：E1, E3, E4, OBSA, E2, E2z"
+      ],
+      "sha256": "c1e8d30c250058415e681e1ef75d50f4607eac6eeb4f99275eee79144a10b07a",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "adcd8b8ad85424be5bf05cb8a4a840b725598576",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/positivity-map-preparation.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:galerkin-simple",
+        "sp:galerkin-counter"
+      ],
+      "replacement_number_hints": {
+        "sp:galerkin-simple": "3.11",
+        "sp:galerkin-counter": "3.12"
+      },
+      "unique_retained": [
+        "(MON) 在有限 N 锚点窗口的 Gibbs 振铃反例；固定 N 的参数非单调格点；有限 E_N 端点导数只对偶元为零的修正；独立浮点/Arb复算与冒烟网格。"
+      ],
+      "sha256": "30e975e59777975aa61274e45c0d13b4aeff58e65661ba471b94b1454795daf8",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "c28cb05bb045448dc3c4d5a13f734b78894a57bb",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/positivity-map.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "contact:modulus",
+        "contact:constant-Rayleigh"
+      ],
+      "replacement_number_hints": {
+        "contact:modulus": "6.6",
+        "contact:constant-Rayleigh": "6.25"
+      },
+      "unique_retained": [
+        "700点九旗标地图、节点从边界进入的数值、约化响应 r_k 谱混合表；N 一致第二偶特征值下界与 τ00 闭式；(END) 条件下端点符号等价。"
+      ],
+      "sha256": "063a547c22c9613da8f20406afa7bb7d41832aaca9adbea209ed52801a203824",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "5cbb2d10043f7e2eae12ea120489b4cc83a2fa80",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/recheck-pw-nd-alpha2.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:bs-general",
+        "sp:bs-weil",
+        "sp:blind-counter"
+      ],
+      "replacement_number_hints": {
+        "sp:bs-general": "3.3",
+        "sp:bs-weil": "3.4",
+        "sp:blind-counter": "3.7"
+      },
+      "unique_retained": [
+        "(PW) Rayleigh 差中的素数协方差实际承担量；保留/去原子的下界与控制反例；N 的 m1 尾率审计和原先先验计数方案的精确不足。新稿吸收BS及ND反例但未收入这些审计。"
+      ],
+      "sha256": "0131fdb24a6dc7253d585e1057a4e07639b8585ef7b2261feb5a8f9b1a25df2e",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "f3fd4f2d20c7c800e62bd047293e666e566ba933",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/refined-tails--control.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：lam2, ref, eps2_upper_aug, eps1_lower, a1_false_certified, eps1_poly_upper"
+      ],
+      "sha256": "cc95a0dbd5d6e72df15df1decd7dd8a37eabfacb84512c70c4b6adc49587d378",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "3e26aa65522af7da005834200e4b942cc357a7fa",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/refined-tails-window.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "cert:inertia",
+        "cmp:measurekernel"
+      ],
+      "replacement_number_hints": {
+        "cert:inertia": "8.1",
+        "cmp:measurekernel": "5.11"
+      },
+      "unique_retained": [
+        "增广 Fourier 试验空间逆矩阵公式；精细远尾中的 Θ″/Θ‴ 显式界、三阶 EM/Abel、矩 Gram 包围及重复计数无害引理；至 λ²=4.5 的完整 CA 覆盖与相应数值。"
+      ],
+      "sha256": "e0bff5fcd43193151048cf2191dac924b930492fc418fe098024d2ed72dc7ae4",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "380a44c1e668f87a2f4932648ae6905af2b97ef2",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/sector-monotonicity.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sec:objects",
+        "sec:contact"
+      ],
+      "replacement_number_hints": {
+        "sec:objects": "2",
+        "sec:contact": "6"
+      },
+      "unique_retained": [
+        "定理20：奇原函数偶试探的 Rayleigh 差等于协方差减极点代价的完整恒等式；其在真实奇极小元上的充分性；表E截断正 Hankel 的秩 r 双侧谱界。新稿没有重证该PW分解。"
+      ],
+      "sha256": "ae68c79c0b39af2017977cdc4f7c6b2c22f76fee972466e503eea18819539f6d",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "a8b81fed8238ee2d84278ef1550c96f2cfc97b39",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/secular-duality--m6-arb.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：rows, K, L"
+      ],
+      "sha256": "d7d1217eafa8826111baea3ffabcf01f9c0a77c00288a30604015f08fca8367f",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "7b052effec973802da418be1bba9d9381c674887",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/secular-duality--m6.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：A, D, F, G, H, I, M"
+      ],
+      "sha256": "a6911b6f97feb5a6b49e48e443c1bdcb40a03040f17eb8a8e8b4b096e35210e9",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "ec1af92ca730e56d51bf3da1544c1ccdca973c1e",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/secular-duality.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:positive-rankone",
+        "sec:interfaces"
+      ],
+      "replacement_number_hints": {
+        "sp:positive-rankone": "3.8",
+        "sec:interfaces": "9"
+      },
+      "unique_retained": [
+        "有限型(5.2) Darboux块恒等式 NÃ−B̃N=2|b><1|；两个久期函数 G/Φ 的谱对偶及 c=ξ0G(ε+)；完整 a_n/b_n 闭式与 Chebyshev误差的有限窗 Fourier 系数；稳定求值和加性试探恒等式。"
+      ],
+      "sha256": "ecf4546f46e69616e0421d70540c680fc8984e22b1a0a7875a6778e35067c38a",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "87aa0334e3f779b29041dab54f1de7cb10d7b623",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/simplicity--plan-arb.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：a, b, c"
+      ],
+      "sha256": "5faa8a558846b21e7ec0cfa3695e2c4634c2a87195928a2ff34b164fbc033ce7",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "db7a9061602314d500d721837e859396edd8153e",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/simplicity--plan.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：A, B, C"
+      ],
+      "sha256": "f6b0830f7d26011efddc00934a1cdb2e5196a1a257ff665ef9d26ca232555054",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "4c501dc9f0ab46e9f2f3c78e2bf4f7d4ba8c8b4a",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/simplicity-restatement.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "def:nx",
+        "sp:galerkin-counter"
+      ],
+      "replacement_number_hints": {
+        "def:nx": "2.1",
+        "sp:galerkin-counter": "3.12"
+      },
+      "unique_retained": [
+        "有限 Beurling切触零点 c*=0.509294727、λ*²=3.6113493 的数值构造；激发态交叉使全谱结式目标失效的对照；有限 Rellich 目标和逐 N/全区间量词审计。MT等价外引不包含这些实验和反例。"
+      ],
+      "sha256": "7f281c678bd597dcdb14429fd60c184aa683c430c6d268ff03acaf7edfefd5da",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "3ae78e6ff668298154a926e409cf3eda65795d8f",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/finite/survey-and-literature.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:pole-decomposition",
+        "sec:interfaces"
+      ],
+      "replacement_number_hints": {
+        "sp:pole-decomposition": "3.2",
+        "sec:interfaces": "9"
+      },
+      "unique_retained": [
+        "Suzuki螺旋函数、Alpöge–Furman惯性法、CC20买断路线、Groskin截断机制的逐文献侦察及历史待核定位；新稿未引用/完整吸收该文献范围。"
+      ],
+      "sha256": "2626fcad9103a27a5545bae00733f01ba0510c454451b4ba27575bb005326f52",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "524f621d7af4005f4e89f4ed37697d501f3d2265",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/object/halfline-toeplitz-hankel.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:halfline",
+        "sp:hankel-sandwich"
+      ],
+      "replacement_number_hints": {
+        "sp:halfline": "3.1",
+        "sp:hankel-sandwich": "3.2"
+      },
+      "unique_retained": [
+        "H2/H3/H3.4：半线 T/X 的绝对收敛零点表示、线上逐项半正定、非实离线四点轨道和实离线两点轨道的精确系数；全型域=log权域的伸缩/磨光密度证明。新稿3.1只吸收素数侧折叠。"
+      ],
+      "sha256": "55f9547df2d96817201c8cd3005bd19e0213ef5046e2e4435ff5b69f55e12d08",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "098a2168cd68668d6d18a5bbc5efbc808f9b834c",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/object/levy-dirichlet-form.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:pole-decomposition",
+        "sp:bs-weil",
+        "contact:modulus",
+        "aux:carleman",
+        "aux:rank-one-positive"
+      ],
+      "replacement_number_hints": {
+        "sp:pole-decomposition": "3.2",
+        "sp:bs-weil": "3.4",
+        "contact:modulus": "6.6",
+        "aux:carleman": "{\\upshape A",
+        "aux:rank-one-positive": "{\\upshape A"
+      },
+      "unique_retained": [
+        "从属Brown/完全Bernstein识别；无活跃原子时去极点两扇区逐k谱支配；纯跳跃/TP2路线与旧尝试、数值及撤回更正。新附录修正Σ非紧，不等于覆盖旧稿所有主张。"
+      ],
+      "sha256": "0987756307563d0f283127936526c05f6c88ad2559cae0d0bef7e20912e64c0b",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "c6bf1a6a685c68c2cad51803e53d0a92e8f2e1ec",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/object/perron-frobenius-in-corpus.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sec:objects"
+      ],
+      "replacement_number_hints": {
+        "sec:objects": "2"
+      },
+      "unique_retained": [
+        "对任意满足(W1)–(W3)的跳跃密度和非负原子（不限固定阿基米德密度）的闭性、保正、Dyson两步遍历及PF定理的自足证明。指定PF论文中实际族定理只覆盖其特化，不重印这一通用证明。"
+      ],
+      "sha256": "97cd8493a2e5d2d3bedb69e483678bec5e6521311bdf305f94091f61b4fa32c1",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "112c35795eb4656ec468196f01a4c61362a45d16",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/object/real-zeros-unconditional.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "rz:finite",
+        "rz:infinite"
+      ],
+      "replacement_number_hints": {
+        "rz:finite": "4.1",
+        "rz:infinite": "4.2"
+      },
+      "unique_retained": [
+        "定理1：任意连续实偶卷积核之任一单重非零极端本征值的Fourier实零点结论；Toeplitz/Carathéodory–Fejér阶梯逼近的完整证明。新稿没有该连续核定理，不能用型(5.2)定理替代。"
+      ],
+      "sha256": "5f02648c519e9e39e0f334600f1b0ba4a285c81d6a375362f7bbfb3344866079",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "475a4f7b4190977e5cb40f98e0135204f4589585",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/object/toeplitz-hankel-shape.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sp:halfline",
+        "sp:hankel-sandwich",
+        "aux:carleman",
+        "aux:rank-one-positive"
+      ],
+      "replacement_number_hints": {
+        "sp:halfline": "3.1",
+        "sp:hankel-sandwich": "3.2",
+        "aux:carleman": "{\\upshape A",
+        "aux:rank-one-positive": "{\\upshape A"
+      },
+      "unique_retained": [
+        "素数部分反射的±权重无限维谱与含原子整体惯性主张、实际非收敛N序列和三块期望的独有数值。新稿明确未证含原子总H的无限±指数，并修正旧Σ紧性前提；删除会抹掉未吸收的论证/更正记录。"
+      ],
+      "sha256": "b62c5e40c8fa75259b05cd0111d92d5b92a274d3d346a57ecfce2f7008de5d36",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "fe3551c6e0682a19d10101f1aef2c8ab69255b35",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/object/type52-parity-free-real-zeros.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "rz:finite",
+        "rz:infinite"
+      ],
+      "replacement_number_hints": {
+        "rz:finite": "4.1",
+        "rz:infinite": "4.2"
+      },
+      "unique_retained": [
+        "推论B：全部二参数铅笔 uPξ+vP_{bξ} 的实根性/交错；引理5对允许自伴化w的必要性；定理D的谱实现族约束、奇分支逃逸实例和独立随机核验。新稿只证明核心A/C并加范围警告。"
+      ],
+      "sha256": "7d5fc0a72bda63a8e00d20a03164a30e32664f3db2de6d34c70a58258fe2cd0d",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "949cec207d08ae9df27bafcbf1b4147679fa5d67",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/object/type52-sign-formula--l0-arb.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：true lam2=2.5 N=40, true lam2=4.5 N=40, Beurling lam2=2.3 atom (log2.2, log2.2/sqrt2.2) N=40"
+      ],
+      "sha256": "1f7a014a4d45b66c54c8299e0ffbf1b3a0c91d96f970b2e50aad7d83307b9478",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "8dc8c70b15289e6bf3ae83d9c8fdfe3dc957aaa9",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/object/type52-sign-formula--l0.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：true_2.0, true_2.5, true_3.0, true_3.5, true_4.0, true_4.5, Beurling lam2=2.3 atom(log2.2, log2.2/sqrt2.2), pure archimedean lam2=2.3, weight 0.9 c2 at log2, lam2=2.5, weight 1.1 c2 at log2, lam2=2.5, scan_pure archimedean, lam2 in [1.3,2.3], scan_pure archimedean, fine"
+      ],
+      "sha256": "b7dbdfe4c4ca88984567863836d6632bb91c1ea79290761dd9214c7adf12c26e",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "059a4a1f5d68ca6570daab22d9625d3fa23a465f",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/object/type52-sign-formula-plan.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "contact:response",
+        "sec:interfaces"
+      ],
+      "replacement_number_hints": {
+        "contact:response": "6.3",
+        "sec:interfaces": "9"
+      },
+      "unique_retained": [
+        "有限N的POS-a/b/c计划、原始离线振荡/在线类/固定N尺度三份数值观察及更正；特定量词下的Cauchy谱基重叠和约化响应目标。新稿不是该研究计划及其原始证据的逐条存档。"
+      ],
+      "sha256": "aba542a7a694af75474a1a45e31b380498bd181f5aaeaff5cd03eb96649ad60d",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "e983aabafbbc1a97e142f40e236e91608489042f",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/object/type52-sign-formula.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "rz:displacement",
+        "contact:commutator",
+        "sp:positive-rankone"
+      ],
+      "replacement_number_hints": {
+        "rz:displacement": "4.3",
+        "contact:commutator": "6.3",
+        "sp:positive-rankone": "3.8"
+      },
+      "unique_retained": [
+        "有限型(5.2)的S1–S4、Cauchy谱基结构、3×3交叉集余维一和端点为零的精确模型；POS有限N排交叉、β的零点和与独有双引擎网格。新稿连续MT接口不覆盖该套有限说明及实例。"
+      ],
+      "sha256": "d55303025786819e21f2a86cac40f7c9eaf8d84d98dd6262157bf4c6b8745f55",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "8935732472d1d1a2843090c17cb80d0e582d5a34",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/zeros/explicit-formula--explicit.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：2.0, 2.3, 2.5, 4.5"
+      ],
+      "sha256": "1ae65db614f9c2543093a44e35b06d8054bd1c5f4b0b0d11bc814626184106e4",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "a99eb768a3c98aee7e40ab9407db20b5262a2518",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/zeros/explicit-formula--laws.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：points"
+      ],
+      "sha256": "f35c3067eec984815f124a0262f5dd60efffe2e5aab266e62d76c6189079fd98",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "d6a5c2e91fe0d6d74beed01671005c22ba380af3",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/zeros/explicit-formula--review.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始独立复核条目数组，共 16 项。"
+      ],
+      "sha256": "f6429657866f60d57a7c16ddbfd8ad8da4fac5d18d84b2037e3bbd2bfa8332a8",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "c150e5657482006580694c9141a00c61ed252a46",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/zeros/explicit-formula--sampling.json",
+      "delete_or_keep": "keep",
+      "reason": "论文明确不重发布旧数值范围，亦未纳入完整原始数据；数据文件不能随相近数学主题删除。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "原始结构化证书/网格/复跑数据；主键：2.0, 2.5, 3.0, 4.0, 4.5"
+      ],
+      "sha256": "6b3501fddce40f963905d36cc9121f450b7f283efa9fa49a5582b7172d3ade51",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "1f6d66d83dd7e8ff4a97ec16ec71a908292296ce",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/zeros/explicit-formula-interface.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sec:interfaces"
+      ],
+      "replacement_number_hints": {
+        "sec:interfaces": "9"
+      },
+      "unique_retained": [
+        "EF衰减类的完整Weil零点和字典；BV/log端点Fourier尾界与显式τK；m1/m2/m3的零点和及m3合法域；真实零点表、数值矩占比和三链复核。新稿第9节只保留接口边界。"
+      ],
+      "sha256": "be6a879d5053fdcd5ae47a3b6ca37a9734b82bd88f6571b510a6ffa050291091",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "ad2cab4860aa40802d5aa1934d5fd20135a219bf",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/zeros/explicit-formula-proof.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [
+        "sec:interfaces"
+      ],
+      "replacement_number_hints": {
+        "sec:interfaces": "9"
+      },
+      "unique_retained": [
+        "不要求紧支/偶/实值的衰减类(D′)完整围道证明；D_L/D_E辖域转换、避零高度、对数导数部分分式、水平边控制和全部绝对收敛。新稿不包含该EF证明，也没有以公开一手文献完整替代其所有辖域。"
+      ],
+      "sha256": "690b4e6bd4ae04001312eeb1ab5bc6d1f105ceab399ac5144ff8df1598410c0e",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "897b57a5448d6dc4c98b67be87bf5493d553fef0",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/zeros/zero-count-upper-bound.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "对全部t≥2的N(t)≤Nbar(t)及Backlund/Trudgian常数比较，含[2,e]延拓与严格/非严格计数约定；外部常数版本审计。"
+      ],
+      "sha256": "8e5dc53c0dded8eabce48b6426d0898ec39b45d9028a30d72577eb9af5edf2e9",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "cf6f268de695acf3e9a2ae2f169e7fda0465a97f",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/zeros/zero-table-count.md",
+      "delete_or_keep": "keep",
+      "reason": "正文只吸收该文件的部分机制；不能按主题相同删除整份文件。",
+      "replacement_tex_labels": [],
+      "replacement_number_hints": {},
+      "unique_retained": [
+        "前10^5零点表的100检查点 nzeros 计数核验、表SHA与三种数值路线的独立性限制；这是数据审计，不是新稿数学实零点定理。"
+      ],
+      "sha256": "14294953ffb0e684dec5bc4e70a6bd89f81d6ea6c0d243191ebe85567049196a",
+      "coverage": "not_in_paper",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "6a78503b022edc29e5d293485cf64377c8c172fb",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/papers/real-zeros-simplicity.md",
+      "delete_or_keep": "keep",
+      "reason": "核心RZ-A/RZ-C被吸收不等于整篇被替代；保留该稿作为退化极限、铅笔与勘误的专门补充。",
+      "replacement_tex_labels": [
+        "rz:finite",
+        "rz:infinite",
+        "sp:galerkin-simple",
+        "rz:growing-window"
+      ],
+      "replacement_number_hints": {
+        "rz:finite": "4.1",
+        "rz:infinite": "4.2",
+        "sp:galerkin-simple": "3.11",
+        "rz:growing-window": "4.7"
+      },
+      "unique_retained": [
+        "RZ-B全二参数铅笔/交错；RZ-SPAN/QSELFADJ的必要性；RZ-C-DEGENERATE有限重数孤立底的子列极限结论；RZ-C-KERNEL连续核定理；RZ-ERRATA的迹导数常数和1/2因子修正。新稿均未完整收入。"
+      ],
+      "sha256": "946195f70bd97679bf3f2e3d488a59b0a6cb1a0f64ee921444f72425089c96a4",
+      "coverage": "partial",
+      "replacement_note": "labels只表示部分重合，不是整文件替代声明。",
+      "source_git_blob_sha": "cf6a02bec2babff3e85d6132963808a44cf02be8",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/00-ORIENTATION.md",
+      "delete_or_keep": "keep",
+      "reason": "导航稿而非被论文完整替代的证明稿；仍承接多种既有窗口、历史状态和文件关系。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "三个不同窗口的精确辖域和对应来源",
+        "极限层原有记录关系与纠错读法，论文没有这一索引全表"
+      ],
+      "source_sha256": "443a7d3f40c4e02fe3c1ed354af470221ebce815b1e8cdf4a030b3cb22163705",
+      "source_git_blob_sha": "b3ddc69af334377c9f1060765377c67cf64f1432",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/archimedean-positive-contact.md",
+      "delete_or_keep": "keep",
+      "reason": "论文只保留条件性正接触机制，明确未认证任何实际端点；不能删除承担严格实例的原证书。",
+      "replacement_tex_labels": [
+        "obs:positive-contact-certificate",
+        "cert:inertia"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "空原子 s*=lambda^2∈(2.100,2.102) 的严格接触证书",
+        "接触谱底 0.00104≤theta*<0.00106 及全窗口 H_a≥I/5000",
+        "主 Arb 实现与实空间 Ritz／Young–Schur 独立实现的参数、无限尾与输出说明"
+      ],
+      "source_sha256": "86f83409629fcf28afa0bcd8b1931378578c2140f689897285665366dc99fdf1",
+      "source_git_blob_sha": "89febd64af4f8a6a701e3599f6737c8ab21982e3",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/beurling-witness-certificate.md",
+      "delete_or_keep": "keep",
+      "reason": "论文给出连续有符号投影的条件机制，没有认证原文的具体单原子实例。",
+      "replacement_tex_labels": [
+        "obs:beurling-certificate",
+        "sp:positive-rankone",
+        "sp:gap-counter"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "lambda^2=3、ell=(3/4)log3、c*∈(11/32,13/16) 的严格实例",
+        "该实例 GAP_sec 失败但 SIMP 成立的球算术证书和复跑参数"
+      ],
+      "source_sha256": "041bd57676cd4f710ec4af231fc7f0827fac75e11077d700ae6f4c21cde4e4ef",
+      "source_git_blob_sha": "27cf3efcea26c1039c3dd73e18b933b0cbebd9f7",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/boundary-rank-one--review-incremental.md",
+      "delete_or_keep": "keep",
+      "reason": "独立复核与处置记录具有单独证据作用；论文不含所审 Mellin 证明及报告。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "BRO-I-01—09 的独立复核意见和依赖图处置",
+        "配对移线、Mellin Parseval、二进 Gagliardo 引理的增量核查事实"
+      ],
+      "source_sha256": "2eb07f48967d7d135221de6c79e96fb53f97708cdce6786137f485ed884bcde1",
+      "source_git_blob_sha": "749d53f39d718023cf1700deab7e9451e8acf0a4",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/boundary-rank-one--review.md",
+      "delete_or_keep": "keep",
+      "reason": "含原证明所需的实质补写，不只是重复主结论；新稿不展开 Mellin 边界理论。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "复 Mellin 参数的积分公式补证",
+        "定理 B 第六步的配对移线引理与两列截断高度",
+        "epsilon 参数、单位分解与加权 Gagliardo 半范数补写"
+      ],
+      "source_sha256": "370c62aba85e909506d910eabd5f56fbf1b160a717c741f072c54780f8f81a67",
+      "source_git_blob_sha": "2695aa857f129fa2763a034ea2e26229ce920fd8",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/boundary-rank-one.md",
+      "delete_or_keep": "keep",
+      "reason": "重数转移形式接口虽由论文引用 MT 承接，Mellin 独立边界结构未被吸收。",
+      "replacement_tex_labels": [
+        "sec:objects",
+        "sec:contact"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "半直线对数 Laplace 的 Mellin 乘子与 -log x 项",
+        "局部边界 germ 的一阶 Mellin 方程及系数 kappa",
+        "无耦合原子区的边界分析、耦合障碍及边界廓线数值"
+      ],
+      "source_sha256": "2720a217faffda32e296d8945e3498de248f7a9faa1240e3dc7d24c002f837c9",
+      "source_git_blob_sha": "0d0ca65fcfa72a4f1b81fe8809d4cda6c873e56d",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/function-field-transport.md",
+      "delete_or_keep": "keep",
+      "reason": "论文吸收有限秩与宇称核计数，但未吸收全部函数域传输、实例与原始验证。",
+      "replacement_tex_labels": [
+        "obs:finite-field",
+        "obs:rank",
+        "obs:FF-parity",
+        "obs:FF-example"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "显式公式／闭点原子的完整函数域字典",
+        "临界窗基态 Laurent 多项式与 zeta 分子的逐系数识别及可分性条件",
+        "2162 条曲线、11560 个实例的扫描与独立复跑",
+        "Markov／塑性数窗口及正面余一机制的独立状态"
+      ],
+      "source_sha256": "a8bddd567d78c7c1e45a8bb6faf6d7e33097f86ebd25311d64b681f21ef816c3",
+      "source_git_blob_sha": "771d785dcc35a809aec44eeab39ccbc6a6ab43bb",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/gap-criterion-and-window.md",
+      "delete_or_keep": "keep",
+      "reason": "精确秩一析取仅覆盖部分；论文没有重发该文的定量窗口与专用矩证书。",
+      "replacement_tex_labels": [
+        "sp:positive-rankone",
+        "sp:radau",
+        "sec:certificates"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "GAP_sec 在 1<lambda^2≤1.10 的 Binet 初等证明",
+        "GAP_sec 到 3.40 及 ND 的 [1.05,3.20] 十七个逐点证书",
+        "消去第二能级投影后的专用谱判据",
+        "用符号多项式给第二谱原子质量下界的矩对偶证书与实际覆盖表"
+      ],
+      "source_sha256": "1fb766bd78dda17dced0c7a10eec97c712ece8f8e8cd6e39dc2ef88799a78b01",
+      "source_git_blob_sha": "0b46ec4a8a6e6646a0f165563fe46a85dbae6b4f",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/ground-state-real-axis-reduction.md",
+      "delete_or_keep": "keep",
+      "reason": "论文的全平面 Hurwitz 充分接口更强，未包含原文从短实轴区间起步的正规族定理。",
+      "replacement_tex_labels": [
+        "int:direction",
+        "int:hurwitz",
+        "rz:growing-window"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "偶实指数型全实零点函数：固定实区间收敛推出全平面局部一致的 Hadamard／正规族证明",
+        "实际 CCM25 候选的 L2 有界与 O(lambda^-1/2) 范数补证、因子 4",
+        "无限水平闭子带的指数加权尾部紧性条件",
+        "说明加权小 o 速率非必要的三类明确反例"
+      ],
+      "source_sha256": "9157de48786635fb26bf175ff4df6449903669d0800618e2683761fab50ac40a",
+      "source_git_blob_sha": "7055e45c3309eb04c4001dace4c107be30362683",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/heat-positivity-framework.md",
+      "delete_or_keep": "keep",
+      "reason": "论文已吸收不可约性、条件 Perron、KD 收束和有限总权奇侧支配，但未吸收全部热时刻定理。",
+      "replacement_tex_labels": [
+        "obs:irreducibility",
+        "obs:heat",
+        "obs:KD",
+        "obs:finite-atoms"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "定理 4：保正时刻的显式下界 tau≥t2-t1 及集合 E、delta 的量词",
+        "由 KD 推出的逐本征函数控制与核解释",
+        "所用窗口的热时刻数值预算与谐振子反例及复核处置"
+      ],
+      "source_sha256": "fa6e66e87b8043f831b8b14f428ffb71e4221de00150868921468d88820bc7fe",
+      "source_git_blob_sha": "c999bb35ad1105e68cac028d841fc807d2a81933",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/infdim-star-reduction.md",
+      "delete_or_keep": "keep",
+      "reason": "核心秩一与宇称恢复机制已吸收或引用 MT，但文件含论文未重发的独立控制与定量证据。",
+      "replacement_tex_labels": [
+        "sp:positive-rankone",
+        "sp:galerkin-down",
+        "sec:objects"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "控制对象上 NX 与 ND 分别失效的位置对照",
+        "函数域去极点宇称间隙的数值对照",
+        "变分谱底抬升上界的天花板与 eta+/eta- 真素数／控制族比较"
+      ],
+      "source_sha256": "78095008b384bcec56725e1a6eac2e967b52b75997537132f963a3cb53e2e2c1",
+      "source_git_blob_sha": "03fcabf401fe580d8cbb30ba825203b0ca4ff7d3",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/infdim-unconditional-plan.md",
+      "delete_or_keep": "keep",
+      "reason": "含自足变分恒等式和明确反例，不是只有已被论文改写的旧计划。",
+      "replacement_tex_labels": [
+        "sp:positive-rankone",
+        "sec:interfaces"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "PW 的自相关／Levy 恒等式及端点为零的 PNT–Chebyshev 分部积分",
+        "真素数上 forall F 的 PW 形式失败的数值见证",
+        "存在一个奇 u 不能推出谱序的明确控制对象见证",
+        "r=3,4 矩层级数值与定性余项及 Hadamard 形状提案状态"
+      ],
+      "source_sha256": "bfe2de4cf8faec3c939b2cea9feb92ebd2910dc731d3c21ab62d7c69771906d7",
+      "source_git_blob_sha": "a4460723eaa23ffda1d4f3a438dc02bc3abf9868",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/infinite-dim-simplicity.md",
+      "delete_or_keep": "keep",
+      "reason": "谱底分解及秩一部分虽重复，固定域解析族、对数 Laplace 识别及定量比较没有完整进入论文。",
+      "replacement_tex_labels": [
+        "sp:positive-rankone",
+        "sec:objects"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "伸缩后固定型域 Kato B 解析族的论证与素数幂断点说明",
+        "对数 Laplace + 有界扰动的具体结构识别",
+        "预算天花板、N 收敛和真素数／控制族 eta+ 对照数据"
+      ],
+      "source_sha256": "04e8caf5b833eee60a065b8b495b083195a99b7c7afe6ccf3faf662273baafcb",
+      "source_git_blob_sha": "405635bf603a8c1f57216d193fc7cb424feb128b",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/logarithmic-laplacian-second-eigenfunction.md",
+      "delete_or_keep": "keep",
+      "reason": "论文不重建模型第二本征函数与重排／矩质量的专门理论。",
+      "replacement_tex_labels": [
+        "sp:positive-rankone",
+        "sp:radau"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "Dirichlet 对数 Laplace 的精确伸缩协变与普适性",
+        "正基态对称递减的重排定理与假设核验",
+        "第二偶本征函数一次变号／Fourier 系数符号推出 ND 的独立判据",
+        "第二谱原子质量的 Markov–Krein 层级与模型／带原子数值反例",
+        "核对数凸排除 TP2 的论证"
+      ],
+      "source_sha256": "f4228cff4ed4e21c4c5da2ccc3c137ba23a5105e6111c75a9ad51224a8ba43d8",
+      "source_git_blob_sha": "2c36991f2127ba628cd5be9e147e5135d2ad70ff",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/loglap-odd-lower-certificate.md",
+      "delete_or_keep": "keep",
+      "reason": "论文一般 Schur 证书不包含该模型的明确严格常数。",
+      "replacement_tex_labels": [
+        "cert:inertia",
+        "cert:matrix-error"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "mu_1^-(L_1)≥0.8663255093 的严格奇尾块证书",
+        "与严格上界结合的 [0.8663255093,0.8665755676] 包络及具体无限尾预算"
+      ],
+      "source_sha256": "56eeb460fb5d9905c55dba619806293cb8704222a8115e501f5c6748b91bc0ef",
+      "source_git_blob_sha": "f149d868031a6def68a448661117b93104dca7c9",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/loglap-universal-constants.md",
+      "delete_or_keep": "keep",
+      "reason": "新稿没有刊载所校准普适常数、严格 Ritz 上界或 ALT 的实际阈值。",
+      "replacement_tex_labels": [
+        "sec:certificates"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "mu_1^-(L_1)≤0.8665755676 的 Arb 上界",
+        "五个普适常数的大 N 外推及原错误值纠正",
+        "真素数宇称交替 ALT 的约 2.651377 阈值及 N=1920 检验"
+      ],
+      "source_sha256": "e2f1ba98e3215d70ab55c87d43681d64212c6099ebd599238efe21712ed18027",
+      "source_git_blob_sha": "6d6c3266a39266bf956919c94b7ce12ca34a908b",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/nx-control-blockades.md",
+      "delete_or_keep": "keep",
+      "reason": "本文件自称行政路由且不含新证明，但新论文未代替这些证书／数值路由及历史更正；不能以“论文完整覆盖”删除。",
+      "replacement_tex_labels": [
+        "obs:finite-atoms",
+        "obs:positive-contact-certificate"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "正接触严格证书、精细数值、冻结族普遍接触与位置外推之间的分层路由",
+        "CCM25 原文 GAP1 note 的文献核查与撤销旧策略措辞的处置事实"
+      ],
+      "source_sha256": "2deb1781f4d6f3d456734ccffc3289f7e3a512f1b451962e0c9c49fc78efd563",
+      "source_git_blob_sha": "0a2b3819f6ba17b1e2e7da107838a1a703c78969",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/nx-simp-window.md",
+      "delete_or_keep": "keep",
+      "reason": "虽证明短，结论是论文明确未重发的真实算术严格计算窗口，不能用一般认证节替代。",
+      "replacement_tex_labels": [
+        "sec:certificates"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "1<lambda^2≤4.5 上 NX 与 SIMP 的分项严格证书窗口",
+        "与 GAP_sec≤3.40、ND 逐点窗口的精确区分及复跑指向"
+      ],
+      "source_sha256": "1791e9c4c68115e2b44cf8a002af42cf6f2a7537615f4ce1434da1fcce2ec746",
+      "source_git_blob_sha": "0cdeed5dfef5d326cb03e127993a0391392d385b",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/nx-strength-screening.md",
+      "delete_or_keep": "keep",
+      "reason": "论文仅提示零点侧接口与控制对象，未展开该文的四元组计算及多路线强度筛。",
+      "replacement_tex_labels": [
+        "sec:interfaces",
+        "obs:positive-contact-certificate",
+        "obs:finite-atoms"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "离线四元组 Hankel 模型的显式奇偶谱底与 S1a 计算",
+        "从模型到 zeta 的 S1b、S1c、S1d 精确依赖拆分",
+        "空原子与有限素数截断的双引擎数值、交叉位置与正性数据"
+      ],
+      "source_sha256": "0dea3dd5fea4122533c5e4d36199adea68a1e14f1b4a86d37e884304342a3296",
+      "source_git_blob_sha": "42b97966ea201fcb93913109bfd6b22942d4c008",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/offline-leading-order.md",
+      "delete_or_keep": "keep",
+      "reason": "论文明确将有限离线配置到全零族的接口留在展开范围外；本文的主阶定理不在新稿内。",
+      "replacement_tex_labels": [
+        "sp:halfline",
+        "sp:hankel-sandwich",
+        "sec:interfaces"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "线上 Rayleigh 商在端点／双端离线指数张成上的显式统一界 S1B",
+        "有限离线族双侧最高层渐近 ASY 及 O(a+exp(2Theta_prime a)) 精化",
+        "单个四元组的闭式与显式余项、直接夹逼推论",
+        "这些主阶定理的独立与增量复核记录"
+      ],
+      "source_sha256": "9526bf168041184549ccaac7a6fb58b20d0098dd534defe9094f38d2b8d9d425",
+      "source_git_blob_sha": "c51b878cbf06207c4c22cf056e61fb39e39151c8",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/primitive-commutator--review-incremental.md",
+      "delete_or_keep": "keep",
+      "reason": "旧独立复核与状态影响有独立作用，不能由新稿对 MT 的引用替换。",
+      "replacement_tex_labels": [
+        "sec:objects",
+        "sec:contact"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "PRIM-I-01—09 的依赖、正则性解释及状态处置",
+        "非正则方向 H1 增长与正则方向 Galerkin 恒等式的证据区分",
+        "条件证明不构成独立第二证明的明确纠正"
+      ],
+      "source_sha256": "c12a634f3fe4ab2cb744d2cb0471944f97ba931a7c0550ebf86e419fa2755833",
+      "source_git_blob_sha": "a7461deb3dd4db01cd46050f4a26a0f9367a5f7e",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/primitive-commutator--review.md",
+      "delete_or_keep": "keep",
+      "reason": "除复核事实外保留边界正则性证明所需的详细修订和数值证伪边界，新论文未载。",
+      "replacement_tex_labels": [
+        "sec:objects",
+        "sec:contact"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "定理 6、引理 R 及精确正则余维陈述的逐条数学核查",
+        "PRIM-M／PRIM-N 处置、数值重定位与支持范围",
+        "旧证明版本的独立复核事实及适用版本边界"
+      ],
+      "source_sha256": "46c4c808ea4ac3550bbe2027b0b7d5ef50bd9a65d3e8d22a7f9f997fe5bf4fcd",
+      "source_git_blob_sha": "824c7c17a103506a214c16ef0bd315d620a99a51",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/primitive-commutator.md",
+      "delete_or_keep": "keep",
+      "reason": "重数转移和首接触主接口由 MT 承接，但论文未吸收全部抽象反模型和数值域检验。",
+      "replacement_tex_labels": [
+        "contact:commutator",
+        "contact:dichotomy",
+        "sec:objects"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "满足同型原函数秩二对易式而分别落在 alpha*=0 与 beta*=0 的两个无穷维明确模型",
+        "真族／控制族对易矩阵元与正则方向数值检验",
+        "每个特征值处的完整正则子空间结构及与旧 Mellin 解释的区分"
+      ],
+      "source_sha256": "ec72ff7b367421500509e6fb6459eefd941885fb7dcb2c5f64046a90637e1f9f",
+      "source_git_blob_sha": "59569f1a65a0bc3c509f007f356aadb03d210b20",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/scaling-variation-sign-formula.md",
+      "delete_or_keep": "keep",
+      "reason": "新稿没有完整写出尺度流导数、素数幂折角和端点常数的独立公式。",
+      "replacement_tex_labels": [
+        "sec:interfaces"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "单本征分支尺度变分的对易／自相关跳测度恒等式",
+        "素数幂阈值处导数折角与端点常数的精确身份",
+        "对数 Laplace 模型阶的 kappa 谱盲结论及量词",
+        "Galerkin 端点系数 (log N)^-1/2 衰减与谱差三项相消数据"
+      ],
+      "source_sha256": "2afd951b831f4851af270f862bf5450cb9d102ffa9c8ba4adb51e1c41900e5aa",
+      "source_git_blob_sha": "2bddef092ec53ce021eb97fe8032c893b8ba09e7",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/simplicity-not-gap.md",
+      "delete_or_keep": "keep",
+      "reason": "新稿吸收正秩一析取与一个 GAP_sec 反例，远未吸收本稿的全部有限 Loewner 结构、控制族与严格反例。",
+      "replacement_tex_labels": [
+        "sp:positive-rankone",
+        "sp:gap-counter",
+        "sp:galerkin-down",
+        "obs:finite-field"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "有限型(5.2) 上奇伙伴不是奇谱底的精确有理 5维反例",
+        "偶二重点的三重点／严格点／四重点结构与数值分支",
+        "端点–奇扇区恒等式、内点对易与旧条件正则性路线",
+        "ALT／ALT_prime 的独立充分条件及控制族扫描"
+      ],
+      "source_sha256": "0f31dbf732e3802b9a3761e78e959223dcd60c8fbb386829b7a38182cc9f4c68",
+      "source_git_blob_sha": "6a8d4471636b82ac897f035bee6d39e49fe70963",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/limit/universal-endpoint-certificate.md",
+      "delete_or_keep": "keep",
+      "reason": "新稿一般认证方法不包含这个模型谱、向量、视界和端点归约的完整专题。",
+      "replacement_tex_labels": [
+        "cert:inertia",
+        "cert:matrix-error"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "Si/Ci 闭式矩阵及 Hilbert 角块分解",
+        "模型前三偶谱、第二本征向量的严格包络与 e0 纠错复跑",
+        "Phi2(y)>0 到 y=7803.8、log(lambda^2)≤31215 的严格窗口",
+        "固定 Lp 范数精度的证书视界、精确 Ysharp 与端点符号归约",
+        "端点残差系数恒等式及两条跨视界路线的不同未证输入"
+      ],
+      "source_sha256": "ee8c13dbb1dc3bdc946f5e94fef72891ed59d2d7b92259abbaea764486769a95",
+      "source_git_blob_sha": "373d3673a4bd373e3aa955284f48ddf543fdbccf",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/adelic-heun-candidate.md",
+      "delete_or_keep": "keep",
+      "reason": "论文只概述候选的角色，没有构造这套半局部 Heun 算子。",
+      "replacement_tex_labels": [
+        "sec:interfaces"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "由乘积公式下降的 X_V、Y_V 及有限位散射相位",
+        "代数 Heun 系数的边界消没唯一性",
+        "不确定性算子紧预解与显式 Euler 乘积双侧谱界",
+        "强 Sonin 非局部障碍与弱形式的准确辖域"
+      ],
+      "source_sha256": "7322cf7cf547a22c00fd7e74940e9c81a5a5619525048743196d2f199c923232",
+      "source_git_blob_sha": "2883134eb3a3f77349c8b6388597ff7bae6c4b18",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/archimedean-integrality.md",
+      "delete_or_keep": "keep",
+      "reason": "论文的矩重建引用 EG 不等于吸收本文件逐子集整性证明。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "c_(n,I)∈Z[1/sqrt2] 的分圆整数交域逐系数证明",
+        "原 Cauchy–Binet 整性论证的奇分母缺口及修复",
+        "328 个精确系数核验与引理 5.5 所需状态"
+      ],
+      "source_sha256": "c38ff36f09365b53017bd6873cdc9fb26538b6f8169b5f86fe830fd85cd60e07",
+      "source_git_blob_sha": "5e6ec6cd832b6cb8c933e33f6621e6576ecb9b9d",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/floquet-block-refuted.md",
+      "delete_or_keep": "keep",
+      "reason": "论文不包含 Jacobi 块相位的 Floquet 方法及失败机制。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "近周期块的 Dirichlet 因子恒等式与连分数块长条件",
+        "arccos 折叠提升算法与不可消准周期拍",
+        "真多频链可用块长的有限精确搜索和噪声门槛"
+      ],
+      "source_sha256": "162ca7c17c9784ed3f836ec46b669e08a6725645b86513705b9f8b9ee4822f53",
+      "source_git_blob_sha": "9d03dbc31c217b3b9269f559621feabbfde70539",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/forbidden-band-criterion.md",
+      "delete_or_keep": "keep",
+      "reason": "论文没有一般 alpha 半局部反交换子和环面禁带理论。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "X_alpha、Y_alpha 在 Mellin 模型中的复平移／Gamma 乘子公式",
+        "A_alpha 的明确渐近和 V_alpha 符号判据",
+        "环面辐角值域、alpha=1/4 边界与禁带正密度定理"
+      ],
+      "source_sha256": "f1e0f85096f98b7f0f7dbdd961bf1ebf7086201b00954285a795691324054ad1",
+      "source_git_blob_sha": "e167ca602fba6b73740d2ca7a7c39e6a3e065b6c",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/forbidden-bands-quarter.md",
+      "delete_or_keep": "keep",
+      "reason": "论文没有相应矩阵实现纠错或 alpha=1/4 的实际试验。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "丢弃纯虚奇偶交叉元造成错误实部压缩的身份",
+        "alpha=1 完整复 Hermite 矩阵的更正惯性表",
+        "alpha=1/4 弱 Sonin 的控制组有效区、负裕度及未定结论"
+      ],
+      "source_sha256": "b2438ddd44daafd2f836b930a9f3d56570d039ec46ca468438e7d46b76bd5111",
+      "source_git_blob_sha": "66afd2ac96a97cde72269c07ed414a978f4e4b7c",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/forbidden-bands-refuted.md",
+      "delete_or_keep": "keep",
+      "reason": "论文只提 Sonin 候选不能直接识别完整基态，没有吸收此算子层判定专题。",
+      "replacement_tex_labels": [
+        "sec:interfaces"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "lambda 平移反交换子与联合正象限恒等式",
+        "有限亏指数下自伴延拓负谱空间相差有限维的条件工具",
+        "真实乘法反交换子的禁带及 Bohr 主项",
+        "被撤回的相空间符号推论与有限 Sonin 惯性测试的精确范围"
+      ],
+      "source_sha256": "7033abce000b74c1df4080d29c881c879a7b132b8a134b3cbd02906a6c721f20",
+      "source_git_blob_sha": "529a3507ce526ac4a67a53823fa10405f57776d6",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/mean-motion-toeplitz.md",
+      "delete_or_keep": "keep",
+      "reason": "正文 Toeplitz–Hankel 折叠是不同对象，不能替代本文件的有序 Hardy Toeplitz。",
+      "replacement_tex_labels": [
+        "sp:halfline"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "Xi_V 的显式 Wiener–Hopf 分解",
+        "T_Xi 满射、核空间精确表达及 r=1 指标 +1",
+        "r≥2 时核无穷维、非 Fredholm 的明确构造"
+      ],
+      "source_sha256": "d27a1dd55e7eb057cff4d10dd779db760b8a388b5116e023e0869028cfdfedec",
+      "source_git_blob_sha": "944e0cfb3c91cba8037a72f18c3ee24413c2788b",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/moments-and-integrality.md",
+      "delete_or_keep": "keep",
+      "reason": "论文引用 EG 提供矩重建接口，但本稿一般位集格和、整性及局部性障碍未全文吸收。",
+      "replacement_tex_labels": [
+        "sec:interfaces"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "一般半局部矩的格和及乘积／Diophantine 拆分",
+        "两个有限位以上不存在单 q 展开的证明",
+        "数算子非局部性及 Sonin 强形式的具体有限测试",
+        "需与 archimedean-integrality 更正文共同读取的逐子集整性来源"
+      ],
+      "source_sha256": "de67bcda378da8467d81a3691e2012edd896b1dc2b82f4f18270c16898b67878",
+      "source_git_blob_sha": "eacb6f16d031dc6a9325366e42593d92620e2d15",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/no-pearson-closure.md",
+      "delete_or_keep": "keep",
+      "reason": "论文没有 Pearson／P-递归闭合排除定理。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "半局部权不满足有理 Pearson、移位或标准闭合的证明",
+        "频率 arctan(gamma) 的 Q 线性独立论证",
+        "共振下 n^(3/2) 闭合缺陷及条件性非 P-递归定理",
+        "具体有限阶闭合搜索及选择规则数值"
+      ],
+      "source_sha256": "e9ede5fb91b68c0e48227f1f42c7cc9bedbe7429bc17bafec0ddb813add0fcf8",
+      "source_git_blob_sha": "a2f69c48321c7bffa84478c381cd68a1db87f6ec",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/plancherel-rotach-bands.md",
+      "delete_or_keep": "keep",
+      "reason": "论文并未推导离散 WKB 或将其替代为禁带理论。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "阿基米德链奇半幂相位展开及无 log 项",
+        "MRS／Ullman 明确式与量化条件、Richardson 加速",
+        "半局部带边隙 n^(3/2) 振荡及渐近禁带的数值判否",
+        "极限圆包络在禁带扰动下的保护性数值核验"
+      ],
+      "source_sha256": "195196c674e0b94a5f33ff5da9e3cc8947074f2392a75c81f7e7e80cf2f9fbe3",
+      "source_git_blob_sha": "7b6219fb77b63ea99145f115b76478eb49b855c2",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/precursive-finite-frequencies.md",
+      "delete_or_keep": "keep",
+      "reason": "新稿不含这项一般序列定理。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "P-递归序列的非零 Fourier–Bohr 系数只能位于特征多项式单位圆根处",
+        "一般 beta 的生成函数／Abel／非奇点有界性自足证明",
+        "由共振频率无限性排除 P-递归的准确条件"
+      ],
+      "source_sha256": "74c6ec176744265d9d5b6be1aab536ae4e197d067ba505ab555f23362811ccc2",
+      "source_git_blob_sha": "a0b74e4afa5a33333307a0467907fa428d9caf51",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/riesz-nonmultiplicativity.md",
+      "delete_or_keep": "keep",
+      "reason": "论文没有正锥 Hardy 投影及跨位非乘性理论。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "Delta_ell 为有序 Hardy 与多圆盘 Hardy 两投影之差的取值",
+        "r≥2 非乘性的充要刻画及次指数 Diophantine 下界",
+        "良性非乘性、平均运动和奇异符号三类 Toeplitz 障碍的区分"
+      ],
+      "source_sha256": "c921380683aa3e67513985969602b7f90f549bc9d88782293ac839be50682c5a",
+      "source_git_blob_sha": "a5176e8233534366d97b732f2ea9c94b126f9e8f",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/single-prime-resonance.md",
+      "delete_or_keep": "keep",
+      "reason": "论文没有 Bargmann 矩阵元与单素数 Jacobi 共振推导。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "Gram 与正／反向 Cholesky 的精确字典",
+        "SU(1,1) Bargmann 矩阵元的 Jacobi 多项式闭式",
+        "Darboux 给出的 Omega_p 频率律与一阶振幅",
+        "二阶频率相消、有限截段行列式正确指标及 C2 数据纠错"
+      ],
+      "source_sha256": "b44834ac2f2fb3b16dd1140b16533031a4874d6f4a1f66daac2d8dbf76747ab4",
+      "source_git_blob_sha": "10372480506d934a965188d76f59a799dfc6f47a",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/sonin-weak-form.md",
+      "delete_or_keep": "keep",
+      "reason": "论文的真 prolate Fourier 种子不同于此 Jacobi 自伴延拓／弱 Sonin 专题。",
+      "replacement_tex_labels": [
+        "cmp:finitefourier",
+        "sec:interfaces"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "谱模型字典、双奇偶 Jacobi 链与亏指数判据",
+        "CM22 负本征向量的链多项式解精确刻画",
+        "截断统计量的 N^-1/4 下限与二次型发散",
+        "无穷远边界相位条件与半局部数据精度障碍"
+      ],
+      "source_sha256": "56bccbe6f240d97e3b0a6b0a8ca6137dfc71441da202d23a5c3eb4c12ae84d2a",
+      "source_git_blob_sha": "91403833335d35876de3fb0fa997cb82b86145d0",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/semilocal/weil-representation-refuted.md",
+      "delete_or_keep": "keep",
+      "reason": "论文没有此表示论下降障碍的证明，概括性警示不能作为替代。",
+      "replacement_tex_labels": [
+        "sec:interfaces"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "SL2 半局部包络代数下降像恰为 C[G] 的权分解证明",
+        "数算子不是 G 的 Borel 函数的谱重数论证",
+        "首个有限位杀死椭圆生成元的精确机制及其不排除的无界附属构造"
+      ],
+      "source_sha256": "b863ad3e1a3a8c0cb4f8eace76b392797b7237e81825c8d9c1f5ecda92520272",
+      "source_git_blob_sha": "d90b0e13de7ffab0cb59884ed0e6e090e368ecd6",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/uv/compression-calkin-faithful.md",
+      "delete_or_keep": "keep",
+      "reason": "论文对 UV 仅有接口提醒，没有任何 Calkin 定理或波包构造。",
+      "replacement_tex_labels": [
+        "sec:interfaces"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "压缩算子及 Calkin 本性范数等于符号上确界的波包证明",
+        "C([lambda,+infty]) 等距像与本性谱完整表达",
+        "乘性／紧换位子／特征标同构的四个等价条件"
+      ],
+      "source_sha256": "e822b356c6c0949e35e6a1ee22f297cc1cb90db114eed60d26f6ca464c109a16",
+      "source_git_blob_sha": "6a807fe18bcf854732238cc09e0a328031c47043",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/uv/compression-triple.md",
+      "delete_or_keep": "keep",
+      "reason": "新稿没有压缩谱三元组和几何态的专题。",
+      "replacement_tex_labels": [
+        "sec:interfaces"
+      ],
+      "label_scope": "所列标签仅覆盖部分内容或提供相关接口，不是整文件替代定位。",
+      "unique_retained": [
+        "负谱压缩的精确酉三元组及仅需压缩半幂换位子",
+        "Liouville 变量上的 Cesaro 平均态与显式椭圆积分测度",
+        "Kantorovich 距离估计与待证 Lipschitz 比较",
+        "须由 compression-calkin-faithful 更正的原标量 Calkin 推论及来源事实"
+      ],
+      "source_sha256": "8cba009178f60fa643d00e75d6cb5ee28d854205bfb62b6791c3bf00045a1f57",
+      "source_git_blob_sha": "0ffce1aba16e9b8a0f663fc4d192a187528a22c5",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/uv/dirac-inner-product.md",
+      "delete_or_keep": "keep",
+      "reason": "属于不同内积下 Dirac 构造的文献审查与纠错链，论文没有吸收。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "普通 L2 直和下的形式伴随 D_w^dagger=-D_barw 计算",
+        "Con98、CC21／CCM25、CM22 三对象差别与后续须读纠正",
+        "CvS 谱截断文献标识和适用前提核查；不能把已被后续更正的历史结论当现行定理"
+      ],
+      "source_sha256": "f512d53695d0e94b18a07a35264995ba0c36a11dda26f36a54de8bb446017316",
+      "source_git_blob_sha": "1cc02d995939276c5de68913b83b7ef00aaefad5",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/uv/dirac-normality.md",
+      "delete_or_keep": "keep",
+      "reason": "新稿未包含非零谱平移的严格谱映射障碍。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "仿射移谱后平方谱中 -4ab sqrt(|mu|) 项的锐身份",
+        "斜自伴禁止 Jordan 块而不禁止重数的精确逻辑区分",
+        "E2 不借谱＝零点认同的构造边界与历史更正"
+      ],
+      "source_sha256": "a188c558f577f50ecc464e31018f6510113962303659bb68b04233cd67ba49ed",
+      "source_git_blob_sha": "21ca5db672ade8744ddb1b6841b81c4d78fa6f0d",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/uv/eigenvector-collision-refuted.md",
+      "delete_or_keep": "keep",
+      "reason": "新稿没有 CM22 转移内积下的 Dirac 块模型及其定义域结构。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "CM22 自选内积下正交 2×2 块直和、负谱斜自伴及零点处 Jordan 的准确命题",
+        "转移导数 xi_prime 不在原 L2(dx) 的 Wronskian／端点证明",
+        "由选错内积导致旧判否失效的逐项更正及负谱算子半边完成情况"
+      ],
+      "source_sha256": "affb2f0cdac284133cfa8ed6d414bd38c72980f26274375e5382b9f421319be0",
+      "source_git_blob_sha": "bf5fa970738b1f99688a672eba2fd25068983639",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/uv/multiplication-boundedness.md",
+      "delete_or_keep": "keep",
+      "reason": "论文没有在转移内积下乘法有界性及半幂换位子理论。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "T1 有界、T2 有界且紧的内点椭圆估计／插值软证明",
+        "实乘法不对称与使负谱 Dirac 斜自伴的内积唯一性",
+        "搬运代数后半幂换位子的精确 Wronskian 矩阵元",
+        "prolate 振幅与椭圆积分闭式、态密度及两项 Weyl 计数"
+      ],
+      "source_sha256": "369e450d1ecd407ec830b33b40a1f3da831f16f08d94804183435507b61549a0",
+      "source_git_blob_sha": "ad9ff24cb753ac30921460d98853153dccb58a96",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/uv/pminus-commutator-hs.md",
+      "delete_or_keep": "keep",
+      "reason": "新稿没有负谱投影的 Hilbert–Schmidt 换位子结论。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "极限圆 Sturm–Liouville 自伴算子的预解 Hilbert–Schmidt 性",
+        "[a,P_-] 的 Hilbert–Schmidt 估计、谱求和与明确常数依赖",
+        "结清 Calkin 乘性条件所需的独立紧性输入"
+      ],
+      "source_sha256": "bfe64fe5325546b36092a22fe6e23c6d1e0d0d4e6012fd0aa053f3a04473a492",
+      "source_git_blob_sha": "b5a504d4848628a376d5ba61af8312023cd03074",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/legacy/attempts/uv/two-columns-and-truncation.md",
+      "delete_or_keep": "keep",
+      "reason": "新稿没有负谱限制、Sonin 等同与谱截断的文献依赖分类。",
+      "replacement_tex_labels": [],
+      "label_scope": "新论文没有可替代独有内容的证明标签。",
+      "unique_retained": [
+        "负谱限制是正交约化限制而非压缩的准确对象区分",
+        "CM22 正谱猜想与负谱构造的完全依赖隔离",
+        "Sonin＝全负谱仅为数值输入的审查，以及可和性指数副产品"
+      ],
+      "source_sha256": "d2552303779f8fe8e9c64866c3da2085e3a300545cf48762634c48474009a51f",
+      "source_git_blob_sha": "89d65d8eca56eb2b6284c455a39dcb1dda0a3944",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-d11-odd-low-space-gram-domain.md",
+      "delete_or_keep": "keep",
+      "reason": "四模式最大谱跨度选基及明确物理条件数、指标14原点迹、完整残差常数与实际三角基Z未在论文展开。",
+      "replacement_tex_labels": [
+        "cmp:truegram",
+        "cmp:bv-domain",
+        "cmp:omitted"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "lambda>=4 时完整残差2^15 lambda^5、二次型2^39 lambda^8；lambda>=2^36时物理Gram>=I/192、分母>=1/sqrt(384)。",
+      "source_sha256": "01a8fb4c62a98588c778ce15662863196866b8f2686bcd8d9938bbd7f3fc192d",
+      "source_git_blob_sha": "8c6cc36836f52a8dcc798fafa725421078246009",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-d12-second-odd-gram-lower-bound.md",
+      "delete_or_keep": "keep",
+      "reason": "论文只给逐参数严格Gram，未收录有限Möbius反演的有效下界及其Hermite误差预算。",
+      "replacement_tex_labels": [
+        "cmp:truegram"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "lambda>=2^26：||B_- f||>=2^-13||f||；真实二维Gram>=2^-26 I、||Z||<=2^13。",
+      "source_sha256": "7e447af99ca8ce8dc0da06c8d90497b0bba22957f6045a46f62519c66df36e77",
+      "source_git_blob_sha": "f5bc522be142ef9813fb93952584e8fd56547ce4",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-e1-odd-leakage-transfer.md",
+      "delete_or_keep": "keep",
+      "reason": "完整作用身份已吸收，负相位的端点、成组尾及有效传输范数证明未收录。",
+      "replacement_tex_labels": [
+        "cmp:bv-domain",
+        "cmp:exactaction"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "E_-=sqrt(6240)、K_-=44+20E_-、C_-；lambda>=4时||T^-||<=C_- lambda^7。",
+      "source_sha256": "81c8f61b393319fd18431d41d75b0d6456eda40555c4243838f070587bb14a63",
+      "source_git_blob_sha": "93c39772869eb381d0935a2b67948115e75b0634",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-e1-signed-finite-block.md",
+      "delete_or_keep": "keep",
+      "reason": "一般全型域残差层级不等于此原种子的全部显式奇核、真实受限除数及N/Q截止的有效有限表达。",
+      "replacement_tex_labels": [
+        "cmp:exactaction",
+        "cmp:residual"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "Aerr=1600K_- lambda^4及N=ceil(max(1,(32Aerr/eps)^2))、Q=ceil(max(2,lambda^2,(60Aerr/eps)^4))；所有接缝与有限低配对。",
+      "source_sha256": "82610dae96eab85c191dde060ffce81e427048b2fbbfb74adffd9534f9e2c252",
+      "source_git_blob_sha": "4ec0252c64104787705932c796304ebbc78169ef",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-e13-quadratic-pairing.md",
+      "delete_or_keep": "keep",
+      "reason": "平方身份及连续型接口已吸收；原负相位成组导数预算和有效常数的闭合未复现。",
+      "replacement_tex_labels": [
+        "cmp:globalcontinuity",
+        "cmp:quadratic"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "lambda>=4未归一化Craw lambda^12||Df||^2；规范原奇Rayleigh |h|<=2^60 lambda^12 d^2。",
+      "source_sha256": "122dd9b4f3e71e2454fa9edff157bc5463a2473c55efb6f79395c65b1f99ae29",
+      "source_git_blob_sha": "7c7d7161bb7fb43701e634c2ee834b69132e13b3",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-e21-even-trial.md",
+      "delete_or_keep": "keep",
+      "reason": "正种子的定性非零与平方身份已吸收，统一投影下界、非偶部分及正相位尾常数未复现。",
+      "replacement_tex_labels": [
+        "cmp:twomoments",
+        "cmp:analyticinjective",
+        "cmp:quadratic"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "lambda>=2^32：eta_+>=1/8、|t|<=2^44 lambda^8(d_+)^2。",
+      "source_sha256": "eb06ece20964d7b22e769ade7fcdcebf529193b36445f85b043423d06f7cb0d8",
+      "source_git_blob_sha": "3ab63b44daf0e11af16d10e041852d88f898d72f",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-j1-joint-form-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "论文重写一般Schur/残差机制，不包含原真实完整误差的六次范数界、显式正尾截止及Fourier参考证书。",
+      "replacement_tex_labels": [
+        "cmp:fullschur",
+        "cmp:residual",
+        "sp:folding"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "Appendix A/B的明确Fourier参考与全尾预算、1<lambda^2<=6的独立具体参考结论、指定unsigned预算失败的量化证据。",
+      "source_sha256": "cdbdb4d91825875b070f0d2ecc41346bb615993db14e19809be772192e51cef7",
+      "source_git_blob_sha": "d6aeb7b83c9d11c80e904e53a141035f60d380c5",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-j2-projected-residual-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "原匹配Fourier度量、选定修正源Gram与实际conditioning/带符号算术代价没有完整进入论文。",
+      "replacement_tex_labels": [
+        "cmp:fullschur",
+        "cmp:residual"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "匹配逆Gram、先验拒绝测试、第一遗漏方向的相对精度条件、完整实际源与endpoint-zero方向的量化预算。",
+      "source_sha256": "92eea0703c74c2fea8deb625079494e6109c6dddce7c171aefd45c29828b543d",
+      "source_git_blob_sha": "cfa399d8692fa910624a9d17e9c3f10d9a089687",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-j3-signed-complete-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "一般非本征、Ritz与求解残差已吸收；原选定真实反射素数窗的驻相抽取与来源特定相对速率仍是独有长证明。",
+      "replacement_tex_labels": [
+        "cmp:residual",
+        "cmp:noneigen",
+        "cmp:ritz"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "真实反射素数PSD块、准确有限矩cost、源特定相对预算、四次合流窗口及未闭合的统一prime-sum目标。",
+      "source_sha256": "077b8b39fa442eb31c28e56e0c3ac13910adaeadc02247c96a2705976bfaad8d",
+      "source_git_blob_sha": "35c2ad030b26ed166830118d4f24d6433b16a2fd",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-j4-complete-endpoint-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "原完整端点核的Volterra、全采样、same-side/反射费用及漏量相对源正则性未在论文重证。",
+      "replacement_tex_labels": [
+        "cmp:fullschur",
+        "cmp:residual"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "端点零低限制的真实共同预算、全部复系数球的same-side/反射传输、polynomial projection的有效耦合衰减。",
+      "source_sha256": "b5685adccd245d4d61785020df89b3bcde170361123e424514886cd27f08a380",
+      "source_git_blob_sha": "fd748e4b299e03868fdb9a4a5bc715d9666e296c",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-j5-complete-low-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "论文保留分块逻辑，不包含原完整二维低正性及全部harmonic/lift三种混合的成组振荡常数。",
+      "replacement_tex_labels": [
+        "cmp:omitted",
+        "cmp:threeblocks",
+        "cmp:jointcost"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "a>=2^298、delta4/delta6<=c^-2与delta4/delta8<=c^-4共同范围；低正性、narrow lift/原归一化及辅助floor的秩费用。",
+      "source_sha256": "39cdc17d996d536d5456cc483d5e10496f9da4992d8091c723b0dfcbdac9e5cb",
+      "source_git_blob_sha": "4061b05dc0e7714f7955563e2ea2037db7a3f8e9",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-j6-auxiliary-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "五维负参考及一般消元已吸收；整个四维物理像正性、真远端与全部反馈长常数仍只由J6承载。",
+      "replacement_tex_labels": [
+        "cmp:threeblocks",
+        "cmp:jointcost",
+        "cmp:reference",
+        "cmp:negative-reference"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "a>=2^600及两个真实漏量比值条件；物理矩阵>=2^-236 a DhatP、反馈<2^-364；变核whole-complement参考floor。",
+      "source_sha256": "6cdde827e3671e56a08d7b246bcc5fd6e4e4c44d9099a7da19d6b77158a11917",
+      "source_git_blob_sha": "338388b348b00688674f0aabc2249243c6933117",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-j7-signed-nonphysical-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "测度核身份已吸收，但原多项式扇区的全部显式算术元、改变核的量化耦合及奇测试Weil判据证明未收入。",
+      "replacement_tex_labels": [
+        "cmp:measurekernel",
+        "cmp:wholebudget"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "R^-1/16投影源预算、真实完整signed zero Gram到全原型域的延伸、遍及所有支撑的odd-test criterion与RH的等价。",
+      "source_sha256": "db82055f7eecb32ba9342f48027ffbb4221a8184a8177a901034933a004de13c",
+      "source_git_blob_sha": "cf96cd0d8b55157a7188e317b0d1300a3fe299aa",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-j8-quantitative-signed-margin.md",
+      "delete_or_keep": "keep",
+      "reason": "定性严格偶下降与一般阈值传输已吸收；定量local seam证书、endpoint precision与scalar/kernel shortcut下界未完整收入。",
+      "replacement_tex_labels": [
+        "cmp:noneigen",
+        "cmp:ritz",
+        "cmp:thresholdtransport",
+        "cmp:measurekernel"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "原局部下降gamma、Abel矩阵及统一endpoint precision、真实prime simultaneous phases和有限核截断的必要代价。",
+      "source_sha256": "74c5a7fa9eb9f3fe74c5023885c350c5e7add559e5ba82e70cdc7b5fbf47bdfc",
+      "source_git_blob_sha": "6836f7de1eacf10029535109bb96419e09a62e76",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-j9-gain-and-coupling-budget.md",
+      "delete_or_keep": "keep",
+      "reason": "论文只写收费增长的条件逻辑和量词边界，未收录原残差/gamma有效指数界及endpoint-concentrated Chebyshev构造。",
+      "replacement_tex_labels": [
+        "cmp:crossingcriterion",
+        "cmp:thresholdtransport"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "0<gamma<2^54 lambda^10 exp(-3lambda^2)、kappa<2^27 lambda^5 exp(-3lambda^2/2)；固定lambda时实际PC.22 raw Sobolev失败的完整构造。",
+      "source_sha256": "edd1d571e384f63c6f94a4b6ac321122d20cd0251d703863713bb02e1090986a",
+      "source_git_blob_sha": "abdcb42123f908519898d9d5eb08abd2dce6b623",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k11-signed-low-difference.md",
+      "delete_or_keep": "keep",
+      "reason": "反射尾身份已收入；原两侧对角有界项、完整混合修正、实际Delta主部及独立有效余项仍未完整收入。",
+      "replacement_tex_labels": [
+        "cmp:reflectiontail",
+        "cmp:reflectionidentity"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "T_a<=S^2/(7lambda^7(1-lambda^-4))、|E_a|<=(4a+6)S^2/lambda；各对角/固定/混合预算。",
+      "source_sha256": "e46fe5d78bdd138380e86e4c1255031203cdfc0b024fd23a4160ac03cd6f101a",
+      "source_git_blob_sha": "abedb9238e184917a1a9e468bae553795dccc2a5",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k110-first-sample-logarithmic-self-pairing.md",
+      "delete_or_keep": "keep",
+      "reason": "第一采样端点对数主项、相邻支撑交叉积分和真实端点质量矩阵未入论文。",
+      "replacement_tex_labels": [
+        "cmp:bv-domain"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "R_end<=2^10 S^2/(c lambda)、端点层原delta_c及完整固定五项。",
+      "source_sha256": "50d9eb80a11997fb22e7bf566af40961c836af139556940e6589b9d1559649e5",
+      "source_git_blob_sha": "90275410fd002277dba54d5a0b701f16bf8e4200",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k111-first-sample-middle-phase-localization.md",
+      "delete_or_keep": "keep",
+      "reason": "第一采样中远区真实相位化、实际左接缝响应与统一余项未入论文。",
+      "replacement_tex_labels": [
+        "cmp:bv-domain"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "||e_m||<=2^10(1+log c)S/(sqrt(lambda)sqrt(c))、R_mid<=2^12(1+log c)S^2/(lambda sqrt(c))。",
+      "source_sha256": "334c416a7cc967bfc8275c53cd32a1fe7b1a5f1686b91f287c9fb7539a127d3a",
+      "source_git_blob_sha": "2eb41f5ab2632d181fe108c71578de181e4a1a86",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k112-first-sample-signed-phase-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "论文保留逐侧正性不能判真实两侧差的逻辑，慢相位核和原矩阵逐侧有效下界未完整复现。",
+      "replacement_tex_labels": [
+        "cmp:rayleighwarning"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "A_1^ph>=I_3/(256lambda)、X_1>=I_3/(256lambda)，完整J_c、C(tau_i-tau_j)与实际接缝B矩阵。",
+      "source_sha256": "2c584a6474baa6bdb0de63c285df312df6b6e44494ddcbcf9e14de9e592775b6",
+      "source_git_blob_sha": "8cab87a3886d32e7738f80a3c7e19d05d21ad375",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k12-tail-energy-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "完整固定修正及共同补偿的定性结构有覆盖，固定分支/混合的全部实际费用和粗证书失败证明未复现。",
+      "replacement_tex_labels": [
+        "cmp:quadratic",
+        "cmp:reflectiontail"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "原共同核、真实规范系数、完整混合及2^28 lambda^5量级等有效尾能量常数。",
+      "source_sha256": "695e0727161b0a924ecdaf3daee093514e6f644d444bddad71293a7d93160dd0",
+      "source_git_blob_sha": "38c3cb30e971d09393544edf7956320c3602410c",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k13-canonical-exterior-profile.md",
+      "delete_or_keep": "keep",
+      "reason": "论文没有给三个端点谱矩、正则ODE递推与原宽度lambda/c^2边界层的有效相对剖面。",
+      "replacement_tex_labels": [
+        "cmp:finitefourier"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "lambda>=2^36的三个共同Y_n、Vandermonde条件数S<=c^2M、完整端点层误差及常数。",
+      "source_sha256": "cdeead12411931aaae129ab9df2f82aab7d57e1eddc875ffcaba233be28680e8",
+      "source_git_blob_sha": "f9de2805262bc18590e46dd4cec451d79beb9459",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k14-exterior-propagation.md",
+      "delete_or_keep": "keep",
+      "reason": "中远区一直到无穷端的模式相关Volterra传播、完整采样及加权相对型误差未在论文证明。",
+      "replacement_tex_labels": [
+        "cmp:finitefourier"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "q_c=2^34/sqrt(c)<1/8及delta_sigma=2^15 sqrt(lambda)S_sigma/sqrt(c)，整个带外剖面的明确下界。",
+      "source_sha256": "03cb8908971e86f4b51acb69fa72a9c92bad0142ec3df3452aaea5b7c42cad0d",
+      "source_git_blob_sha": "4e11f46d803065c3b78b2fe7a58fe8d292a29de1",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k15-signed-profile-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "同侧完整除数身份已收入，原全模式/完整固定项的高采样非驻相及第一采样近带真实驻点族未复现。",
+      "replacement_tex_labels": [
+        "cmp:divisor",
+        "cmp:restricteddivisor"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "K1.5 §§3–5的全采样非驻相矩阵余项、反射及固定混合受限权、第一采样近带驻点定位。",
+      "source_sha256": "1b73b650552905200c35216e9406fb25aecd0d3d1cb6c28c2c302d97b338ccf3",
+      "source_git_blob_sha": "b3a50fbe338871e42431e751fec92b2d091eb3a1",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k16-near-band-pairing.md",
+      "delete_or_keep": "keep",
+      "reason": "论文未收录原第一采样近带块的两个同阶驻相和以及所有指标的统一余项。",
+      "replacement_tex_labels": [
+        "cmp:divisor"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "M=floor(sqrt(c))内两类真实主相位Theta/Xi；误差<=2^32(1+log c)S_sigma^2/(c lambda)，全m无权配对界。",
+      "source_sha256": "d90af830d9a32c38f4dd83b232f0c7d4b23528ea805e92b7347954e7ed961ba9",
+      "source_git_blob_sha": "afe0a1a3c289e8010bd41f4ad31383080c2127ca",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k17-same-side-levy-pairing.md",
+      "delete_or_keep": "keep",
+      "reason": "连续same-side/Lévy共同补偿仅作机制说明，低Mellin频率全指标界和精确对数模型误差未完整重证。",
+      "replacement_tex_labels": [
+        "cmp:divisor",
+        "cmp:quadratic"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "|F_n(t)|<=2^6 S/(sqrt(lambda)c n^2)（|t|<=c/2）；R_Gamma<=2^22 S^2/(lambda c^2)。",
+      "source_sha256": "51c8973b2044c94ecffc8a6629b37b538961ab879038afcff3d72fa30d7ab1cb",
+      "source_git_blob_sha": "f7cb5cdde90d346bb2728c4eb5548da580bb5b9f",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k18-logarithmic-sampling-gram.md",
+      "delete_or_keep": "keep",
+      "reason": "对数权全采样尾与随参数增长的Nc矩阵未在论文重证。",
+      "replacement_tex_labels": [
+        "cmp:divisor"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "N_c=ceil(c^2)，|J-J_Nc|<=2^16(1+log c)S^2/(c lambda)及完整N依赖误差/变差界。",
+      "source_sha256": "7a7066a06981f31f4aacc1a1dc408e8b298973abd37c987ea4e81cc922c99eeb",
+      "source_git_blob_sha": "b2705db66e2a43001a566cf24785249439ff8a13",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-k19-logarithmic-phase-localization.md",
+      "delete_or_keep": "keep",
+      "reason": "论文只说明真实接缝响应不能省略，没有给n>=2对数乘子相位化的精确核与所有常数。",
+      "replacement_tex_labels": [
+        "cmp:bv-domain"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "K_kappa非局部真实截口响应、||e_N||<=2^10(1+log c)S/(sqrt(lambda)c)、R_ph<=2^15(1+log c)S^2/(c lambda)。",
+      "source_sha256": "89f878cf0bf47fcdf4aefe4a9381ca1b21bf8b3d03ceaeb520d1063d148cf7f8",
+      "source_git_blob_sha": "c03fa83caf5ab5e3c9527d53a354e3748bdf8ef7",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-p2-odd-direction.md",
+      "delete_or_keep": "keep",
+      "reason": "代数规范线已吸收，实际6/10端点相对比较、Wronskian与负相位有效归一化方向的完整证明未收入。",
+      "replacement_tex_labels": [
+        "cmp:twomoments"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "从自然ODE内区锚定/屏障到原点倒数和真实单位方向的有效阈值与误差。",
+      "source_sha256": "87009c5f7451aa7fd162159779ec0cd67cf2f22a22234fb875c50e8efbadcc7b",
+      "source_git_blob_sha": "5b33f0f0a103ddcb0a32f006c6cbe5521ecc45b1",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-p2-odd-projection-lower.md",
+      "delete_or_keep": "keep",
+      "reason": "论文只给逐参数eta>0，没有给原大参数统一下界。",
+      "replacement_tex_labels": [
+        "cmp:analyticinjective",
+        "cmp:truegram"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "lambda>=2^36：eta_->=1/1600；准确Hermite参考、双侧窗口误差与反演奇投影估计。",
+      "source_sha256": "49fe6cacd175d3c14815ec875b257e170c728f33a58f76dfe04460652fb95129",
+      "source_git_blob_sha": "c40d2f825a5a1f180d10d8d9f7f8da5e495ee02a",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-t11-true-complement-separation.md",
+      "delete_or_keep": "keep",
+      "reason": "论文给遗漏方向的维数/谱用途，未重证实际指标18/22的显式残差和奇补隙必要上界。",
+      "replacement_tex_labels": [
+        "cmp:omitted"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "r_j=2^29 lambda^5 sqrt(delta_j)、eps_j=2^65 lambda^8 delta_j，允许分离隙<2^109 lambda^8 exp(-3lambda^2)。",
+      "source_sha256": "80cfb785089b452557fe2c914b774291a51268c6f1d2f170a06c3abdb7f79025",
+      "source_git_blob_sha": "6aaf4521cf6eb5535a56e5b5d0dafa20db3aeb83",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-t12-first-omitted-odd-line-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "原第一遗漏w18的极点泛函、可缩Lévy/全素数幂尾矩阵以及实际不对称判据未完整收入。",
+      "replacement_tex_labels": [
+        "cmp:fixedfourier",
+        "cmp:quadratic"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "原mu_sigma的L0/L1、完整极点负秩二块、原Theta18矩阵预算。",
+      "source_sha256": "d1d0f6f33d8c96af2c80df1e061f8e97dbc1dd9f92096ed859cb92f25215e95a",
+      "source_git_blob_sha": "f67bfcccd4d266e8bf5fc97d77d6936c21924374",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-t12b-signed-core-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "论文未给固定w18的原端点导数系数在真实远尾中产生的共振负秩一主项及全系数误差。",
+      "replacement_tex_labels": [
+        "cmp:divisor"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "alpha_f、C_B与-R^-3 C_B|alpha_f|^2，E_f(R)逐项明确；R>=2^12 lambda^3。",
+      "source_sha256": "8ac4ce3eedd5ee25803aa2f3b906debcb6927f28154cd359a948ac29dc761bd2",
+      "source_git_blob_sha": "6a11722054510d6badb6a1b4fb222983d239c539",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-t12c-mixed-core-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "论文没有原远尾—固定修正的全部Bernoulli边界主部、真实整数接缝及余矩阵。",
+      "replacement_tex_labels": [
+        "cmp:fixedfourier"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "实际端点二/三阶导数多项式、全部复系数球的混合余矩阵与接缝带符号主项。",
+      "source_sha256": "d85767a8be3716dcb13bd83149c9d2a5e40175caace47b1d8536c2963c54a73f",
+      "source_git_blob_sha": "db826d8be3b417e4a9c1e557b8e5e2393b1ee26e",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-t12d-sampled-cross-endpoint-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "论文没有中近区—远尾的相同Fourier自变量负对角块及原三阶Gram行列式判据。",
+      "replacement_tex_labels": [
+        "cmp:restricteddivisor"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "真实m=qn对角、对数增强常数、全部非对角/反射收费，以及Xi_beta无择向行列式商。",
+      "source_sha256": "24118fbf4ecc40e119766621773042971414ad2872c15c09886608eb3e500aa9",
+      "source_git_blob_sha": "6dcedd5bf61f5f8c6e5ee2e4f0ea90e30cf04311",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-t12e-off-diagonal-phase-comparison.md",
+      "delete_or_keep": "keep",
+      "reason": "原双远区非对角的精确可微振幅、全部采样相位抵消和近区真实导数费用未入论文。",
+      "replacement_tex_labels": [
+        "cmp:restricteddivisor"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "E_ff<2^-28 E_D、全部真实近区费用；原Xi_beta与Theta18未判号。",
+      "source_sha256": "ac075b0b27d8cf1f3bcc054e1c424270653e2dda918cfa644571981ce0e51616",
+      "source_git_blob_sha": "71803110bb7952c63c0643719e54f242e33cef8c",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/proofs/route-a-nx-t12f-near-sampling-endpoint-correlation.md",
+      "delete_or_keep": "keep",
+      "reason": "论文未给外ODE加权能量的改进、完整反射采样相位界及原端点相关量商空间证明。",
+      "replacement_tex_labels": [
+        "cmp:restricteddivisor",
+        "cmp:omitted"
+      ],
+      "replacement_scope": "仅重叠部分的论文定位；不能替代本文件独有定量结果。",
+      "unique_retained": "W_1,f<=2^15 lambda^4 d_f、反射驻相全部边界费用、三维Gram商及离开物理低空间的定量距离。",
+      "source_sha256": "2eed5f5ec6cff42ef413970a8bfe3f1ac7226ec98734c7cc8c9167e146b69df9",
+      "source_git_blob_sha": "beb7da614cdd80d4167b6ea873f55f671074f484",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/h6-h7/status.json",
+      "delete_or_keep": "keep",
+      "reason": "状态/来源/发布记录不是重复数学证明，论文没有代替其历史与正式记录职责。",
+      "replacement_tex_labels": [
+        "contact:compactness",
+        "contact:response",
+        "contact:resolvent",
+        "contact:r-continuity",
+        "contact:collapse-scale",
+        "contact:simple-scale",
+        "contact:modulus",
+        "contact:projection",
+        "contact:proportional",
+        "contact:c-bounds",
+        "contact:missing-sign",
+        "contact:A-one",
+        "contact:constant-residual",
+        "contact:constant-Rayleigh",
+        "contact:mean-certificate",
+        "contact:nonblowup",
+        "contact:dichotomy"
+      ],
+      "unique_retained": "保持源哈希、旧发布pin及原正式状态；活动manuscript/proof指针更新到论文，历史path说明为historical_source_path或固定commit permalink。",
+      "source_git_blob_sha": "e2ba455c398c0bcc546ee646e0ba05ddf692ea3b",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/h6-h7/sources.json",
+      "delete_or_keep": "keep",
+      "reason": "状态/来源/发布记录不是重复数学证明，论文没有代替其历史与正式记录职责。",
+      "replacement_tex_labels": [],
+      "unique_retained": "保持源哈希、旧发布pin及原正式状态；活动manuscript/proof指针更新到论文，历史path说明为historical_source_path或固定commit permalink。",
+      "source_git_blob_sha": "28069701651da1a04b029496f51a453978af9a7a",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    },
+    {
+      "file": "route-a/nx/h6-h7/publication.json",
+      "delete_or_keep": "keep",
+      "reason": "状态/来源/发布记录不是重复数学证明，论文没有代替其历史与正式记录职责。",
+      "replacement_tex_labels": [],
+      "unique_retained": "保持源哈希、旧发布pin及原正式状态；活动manuscript/proof指针更新到论文，历史path说明为historical_source_path或固定commit permalink。",
+      "source_git_blob_sha": "9fc0f7953ba18ad52ef40fb63b66b8eb60b93d4b",
+      "source_commit": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67"
+    }
+  ],
+  "not_deletion_candidates": [
+    "route-a/gap2",
+    "route-a/rh-nx",
+    "route-a/papers/polefree-weil-form.md",
+    "historical source snapshots",
+    "independent proof reviews and computation certificates"
+  ],
+  "mathematical_status_change": false,
+  "formal_corpus_upgrade": false,
+  "audit_scope_note": "Coverage decisions do not independently recertify all retained old mathematics; manuscript review and P1 increment review are recorded separately.",
+  "increment_review": {
+    "kind": "independent mathematics review by non-author",
+    "tex_sha256": "4becca62ebec3f467e3872b9df63f9b9b04b548f2be71f2ca21a12990a7aae2e",
+    "labels": [
+      "cmp:gram-upper",
+      "cmp:parity-domain",
+      "cmp:normalized-action",
+      "cmp:normalized-Rayleigh"
+    ],
+    "result": "passed; no blocking findings"
+  },
+  "historical_reference_records_preserved": [
+    "records/link-audit.json",
+    "records/route-b-arithmetic-positivity-relocation-20261017.json",
+    "reorganization/audit-inventory.json",
+    "route-a/nx/h6-h7/publication.json",
+    "route-a/nx/h6-h7/sources.json",
+    "route-a/nx/evidence/route-a-nx-d11-four-mode-budget-note.md",
+    "route-a/nx/evidence/route-a-nx-e11-collaboration-coverage.md",
+    "route-a/nx/evidence/route-a-nx-e11-collaboration-odd-bounds.md",
+    "archive/audit_thirty-before-reorganization/Library/README.md",
+    "archive/audit_thirty-before-reorganization/navigation/nx/NX-Research plan.md"
+  ],
+  "coverage_audit_main": "9bb614260735cb5fdb4dd1110f5ad7cee8cdff67",
+  "baseline_advance_note": "After the coverage audit, main added the independent Weil–Sonin topic. Route A and the cited Route C papers are unchanged. The branch uses the latest main and preserves its navigation.",
+  "published_pdf_sha256": "8a4e3d27d26ae6c54ef73e7a5d6ea908a304afe6899d2e3489ca9a0b56e5f5c4",
+  "published_pdf_pages": 49,
+  "layout_only_revision": {
+    "mathematically_reviewed_tex_sha256": "4becca62ebec3f467e3872b9df63f9b9b04b548f2be71f2ca21a12990a7aae2e",
+    "final_tex_sha256": "4b8b3b7bd1704ecc37d66b14c3fcbb0c1da6d63c300423e42a51ea079bb9cae3",
+    "change": "One clearpage before thebibliography; deleting that line exactly restores the independently reviewed mathematical version.",
+    "independent_visual_review": "passed; reference list and author address share the final page; no clipped formulas or footer text"
+  },
+  "validation": {
+    "baseline_main": "4bdbf367a13e89bf48ecbfa895d62607ca781fca",
+    "pinned_tree_sha": "f9ecc4129f762167ab05aec28e9799625bd32bbd",
+    "scope": "Materialized active navigation, proofs and metadata plus selected historical records; not a content audit of every historical blob.",
+    "materialized_text_count": 1262,
+    "changed_paths": 34,
+    "added_files": 6,
+    "modified_files": 26,
+    "deleted_files": 2,
+    "active_deleted_path_references": 0,
+    "broken_relative_links_in_changed_markdown": 0,
+    "json_errors": 0,
+    "deletion_coverage_errors": 0,
+    "canonical_tex_label_errors": 0,
+    "changed_migration_current_blob_or_original_identity_errors": 0,
+    "mathematical_status_change": false,
+    "latex": "Three successful XeLaTeX passes; 49 pages; no unresolved references, missing characters or overfull boxes; independent final-page visual check passed."
+  }
+}

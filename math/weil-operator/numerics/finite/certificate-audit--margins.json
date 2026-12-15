@@ -1,0 +1,75 @@
+{
+ "audit_eight gluing (5.3)": {
+  "n": 23,
+  "all_hold": true,
+  "min_rel_margin": 0.6862975557209582,
+  "at": "[1.3,1.35]",
+  "min_ratio": 3.187734167319681
+ },
+ "audit_eight counts": {
+  "n": 118,
+  "robust": 118,
+  "undecided": []
+ },
+ "audit_eight finite-N separation": {
+  "n": 24,
+  "all_hold": true,
+  "min_rel_margin": 0.7269686170989745,
+  "at": "1.3 N=80",
+  "min_ratio": 3.662582628321897
+ },
+ "audit_nine gluing (5.3), Fourier aug": {
+  "n": 8,
+  "all_hold": true,
+  "min_rel_margin": 0.9723793084487655,
+  "at": "[3.0,3.2]",
+  "min_ratio": 36.20474158458607
+ },
+ "audit_nine gluing (5.3), poly J=30": {
+  "n": 8,
+  "all_hold": true,
+  "min_rel_margin": 0.9722874328062353,
+  "at": "[3.0,3.2]",
+  "min_ratio": 36.08471178465903
+ },
+ "audit_nine counts": {
+  "n": 77,
+  "robust": 77,
+  "undecided": []
+ },
+ "audit_nine finite-N separation": {
+  "n": 11,
+  "all_hold": true,
+  "min_rel_margin": 0.9820934987000166,
+  "at": "2.0",
+  "min_ratio": 55.845638589428276
+ },
+ "GAP gluing (G1)": {
+  "n": 17,
+  "all_hold": true,
+  "min_rel_margin": 0.3717860474806494,
+  "at": "[1.05,1.1]",
+  "min_ratio": 1.5918143746882116
+ },
+ "GAP pointwise": {
+  "n": 18,
+  "all_hold": true,
+  "min_rel_margin": 0.5017062565550849,
+  "at": "1.05",
+  "min_ratio": 2.0068483964630537
+ },
+ "ND pointwise (17 points)": {
+  "n": 17,
+  "all_hold": true,
+  "min_rel_margin": 0.0006082817200827543,
+  "at": "1.05",
+  "min_ratio": 1.000608651951939
+ },
+ "audit_two < 1 (moment, 7 points)": {
+  "n": 7,
+  "all_hold": true,
+  "min_rel_margin": 3.755486237522199e-05,
+  "at": "2.448",
+  "min_ratio": 1.000037556272796
+ }
+}

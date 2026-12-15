@@ -1,0 +1,66 @@
+====================================================================================================
+audit_eight-0  engine C (closed forms, Theorem 1) vs engine B (1-D quadrature): full matrices, N=40
+  lam2=2.0: max|Aarch| diff 4.44e-15  |Aprime| 4.43e-15  |Pi| 0.00e+00  |QW| 4.61e-15
+          spectra diff: {'mu0': '-1.1e-15', 'alpha2': '-6.2e-16', 'eps1': '-8.3e-16', 'eps2': '-5.8e-16'}
+  lam2=2.5: max|Aarch| diff 4.00e-15  |Aprime| 6.78e-15  |Pi| 0.00e+00  |QW| 7.55e-15
+          spectra diff: {'mu0': '1.3e-15', 'alpha2': '3.6e-16', 'eps1': '4.0e-16', 'eps2': '3.6e-16'}
+  lam2=3.0: max|Aarch| diff 3.55e-15  |Aprime| 1.59e-14  |Pi| 0.00e+00  |QW| 1.59e-14
+          spectra diff: {'mu0': '-1.3e-15', 'alpha2': '-3.3e-16', 'eps1': '2.7e-16', 'eps2': '-1.4e-16'}
+====================================================================================================
+audit_eight-1  Theorem 2: rank-one series identities  Q^{arch,odd} = diag(Theta) - sum beta_k |s_k><s_k| ,  Q^{arch,even} = diag(Theta) + sum beta_k |c_k><c_k|
+  lam2=2.0: odd  max|Q^odd - diag - (-T)| = 2.22e-08   even max|Q^even - diag - T+| = 3.61e-04   (K=4000 terms; tail ~ 1/K)
+           eig(-T on E_N^odd): min -0.6107 max -1.4e-16 ;  eig(T+ on E_N^even): min -2.8e-16 max 4.2023
+  lam2=2.5: odd  max|Q^odd - diag - (-T)| = 9.62e-09   even max|Q^even - diag - T+| = 2.73e-04   (K=4000 terms; tail ~ 1/K)
+           eig(-T on E_N^odd): min -0.6133 max -5.0e-16 ;  eig(T+ on E_N^even): min -2.7e-16 max 3.8771
+  prime operator on E_60 (lam2=2.5, c_2=0.4901, 2 log2 > L): ||odd block|| = 0.4901, ||even block|| = 0.4901  (Theorem 2: <= c_2)
+====================================================================================================
+audit_eight-2  Theorem 3: Gram-matrix truncations, Schur row sums (float) and the certified t(L)
+  lam2=2.0: top eigenvalue of the K x K Gram truncation, K=100,400,1600: 0.8658, 1.0081, 1.1129   (slowly increasing toward pi/2 = 1.5708)
+          Schur row sums R_k (weight (k+1/2)^-1/2, columns to 2e5): k=0: 0.2762, k=1: 0.7808, k=5: 1.2748, k=20: 1.4216, k=100: 1.4842, k=1000: 1.4793, k=10000: 1.3441
+  lam2=2.5: top eigenvalue of the K x K Gram truncation, K=100,400,1600: 0.9002, 1.0334, 1.1318   (slowly increasing toward pi/2 = 1.5708)
+          Schur row sums R_k (weight (k+1/2)^-1/2, columns to 2e5): k=0: 0.3550, k=1: 0.9188, k=5: 1.3258, k=20: 1.4392, k=100: 1.4913, k=1000: 1.4814, k=10000: 1.3448
+  certified: lam2=1.3: ||T|| <= 1.572100  (exact rows k<=300 max 1.51425; analytic bound for k>300: 1.572100)
+  certified: lam2=2.0: ||T|| <= 1.572100  (exact rows k<=300 max 1.53308; analytic bound for k>300: 1.572100)
+  certified: lam2=2.5: ||T|| <= 1.572100  (exact rows k<=300 max 1.53708; analytic bound for k>300: 1.572100)
+  certified: lam2=2.9: ||T|| <= 1.572100  (exact rows k<=300 max 1.53905; analytic bound for k>300: 1.572100)
+  certified: lam2=3.0: ||T|| <= 1.572100  (exact rows k<=300 max 1.53945; analytic bound for k>300: 1.572100)
+====================================================================================================
+audit_eight-3  control object (RULE-CONTROL-COMPLETENESS): Beurling system lam2=2.3, atom (log 2.2, log2.2/sqrt2.2); the machine must certify A1(ii) FALSE
+  engine C Ritz: eps1=-0.001412 eps2=-0.092996 alpha2=-0.073655 lam2(M+)=0.477989
+  rigorous: eps2 <= -0.092996  and  eps1 >= -0.001612  ==> eps2 < eps1 certified: True  (A1(ii) FALSE on the control object)
+  finite-N (N=60): lowest even interval (-0.0014115582398738548, -0.0014115582398676152), lowest odd interval (-0.09299573068298804, -0.09299573068298661) -> Q_N even-simple: False
+====================================================================================================
+audit_eight-4  lam2=2.5: rigorous two-sided enclosures vs N (prime_mode='norm', exact rank-one)
+  engine C Ritz N=1500 (upper): {'eps2': '0.001693739', 'alpha2': '0.02009205', 'lam2p': '0.07643571', 'eps1': '1.02583e-05'}
+  N= 40 M= 6000: eps2 in [0.0015916, 0.0018271]  alpha2 in [0.0200489, 0.0201477]  lam2(M+) in [0.0763562, 0.0767044]  eps1 <= 1.0389e-05  [8s]
+  N= 80 M= 8000: eps2 in [0.0016434, 0.0017617]  alpha2 in [0.0200682, 0.0201207]  lam2(M+) in [0.0764030, 0.0765286]  eps1 <= 1.0294e-05  [18s]
+  N=120 M=12000: eps2 in [0.0016584, 0.0017388]  alpha2 in [0.0200743, 0.0201110]  lam2(M+) in [0.0764139, 0.0764858]  eps1 <= 1.0276e-05  [41s]
+  N=160 M=16000: eps2 in [0.0016652, 0.0017271]  alpha2 in [0.0200771, 0.0201061]  lam2(M+) in [0.0764183, 0.0764680]  eps1 <= 1.0269e-05  [75s]
+  (N=240, M=24000 -- 132 s -- gave eps2 in [0.0016721, 0.0017149], alpha2 in [0.0200800, 0.0201010], lam2(M+) in [0.0764221, 0.0764534], eps1 <= 1.0264e-05; table 6.1)
+====================================================================================================
+audit_eight-5  gluing check of the grid certificates (numerics-A1-archive_record-certs.jsonl)
+  [1.3, 1.35]: eps1_bar(1.3) = 2.8966e-01 < min(eps2_low, lam2M+_low)(1.35) = 9.2337e-01 : True
+  [1.35, 1.4]: eps1_bar(1.35) = 2.1790e-01 < min(eps2_low, lam2M+_low)(1.4) = 8.0846e-01 : True
+  [1.4, 1.5]: eps1_bar(1.4) = 1.6362e-01 < min(eps2_low, lam2M+_low)(1.5) = 6.2060e-01 : True
+  [1.5, 1.6]: eps1_bar(1.5) = 9.0298e-02 < min(eps2_low, lam2M+_low)(1.6) = 4.7120e-01 : True
+  [1.6, 1.7]: eps1_bar(1.6) = 4.7188e-02 < min(eps2_low, lam2M+_low)(1.7) = 3.4782e-01 : True
+  [1.7, 1.8]: eps1_bar(1.7) = 2.2526e-02 < min(eps2_low, lam2M+_low)(1.8) = 2.4313e-01 : True
+  [1.8, 1.9]: eps1_bar(1.8) = 9.3990e-03 < min(eps2_low, lam2M+_low)(1.9) = 1.5242e-01 : True
+  [1.9, 2.0]: eps1_bar(1.9) = 3.3593e-03 < min(eps2_low, lam2M+_low)(2.0) = 7.2527e-02 : True
+  [2.0, 2.1]: eps1_bar(2.0) = 1.3303e-03 < min(eps2_low, lam2M+_low)(2.1) = 3.4954e-02 : True
+  [2.1, 2.2]: eps1_bar(2.1) = 5.7291e-04 < min(eps2_low, lam2M+_low)(2.2) = 1.7401e-02 : True
+  [2.2, 2.3]: eps1_bar(2.2) = 2.3113e-04 < min(eps2_low, lam2M+_low)(2.3) = 8.4317e-03 : True
+  [2.3, 2.4]: eps1_bar(2.3) = 8.7738e-05 < min(eps2_low, lam2M+_low)(2.4) = 3.9096e-03 : True
+  [2.4, 2.45]: eps1_bar(2.4) = 3.1025e-05 < min(eps2_low, lam2M+_low)(2.45) = 2.5799e-03 : True
+  [2.45, 2.5]: eps1_bar(2.45) = 1.7983e-05 < min(eps2_low, lam2M+_low)(2.5) = 1.6652e-03 : True
+  [2.5, 2.55]: eps1_bar(2.5) = 1.0269e-05 < min(eps2_low, lam2M+_low)(2.55) = 1.0488e-03 : True
+  [2.55, 2.6]: eps1_bar(2.55) = 5.8087e-06 < min(eps2_low, lam2M+_low)(2.6) = 6.4260e-04 : True
+  [2.6, 2.65]: eps1_bar(2.6) = 3.2865e-06 < min(eps2_low, lam2M+_low)(2.65) = 3.8280e-04 : True
+  [2.65, 2.7]: eps1_bar(2.65) = 1.8875e-06 < min(eps2_low, lam2M+_low)(2.7) = 2.2177e-04 : True
+  [2.7, 2.75]: eps1_bar(2.7) = 1.1191e-06 < min(eps2_low, lam2M+_low)(2.75) = 1.2555e-04 : True
+  [2.75, 2.8]: eps1_bar(2.75) = 6.9331e-07 < min(eps2_low, lam2M+_low)(2.8) = 7.0197e-05 : True
+  [2.8, 2.85]: eps1_bar(2.8) = 4.4685e-07 < min(eps2_low, lam2M+_low)(2.85) = 3.9288e-05 : True
+  [2.85, 2.9]: eps1_bar(2.85) = 2.9087e-07 < min(eps2_low, lam2M+_low)(2.9) = 2.2000e-05 : True
+  [2.9, 3.0]: eps1_bar(2.9) = 1.8025e-07 < min(eps2_low, lam2M+_low)(3.0) = 5.5769e-06 : True
+  chain OK up to lam2 = 3.0; all intervals OK: True; finite-N even-simple at all points: True
+total time 175s

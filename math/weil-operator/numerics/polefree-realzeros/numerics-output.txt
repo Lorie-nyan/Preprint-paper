@@ -1,0 +1,131 @@
+================================================================================
+ 合并输出 —— 数值的唯一真值源
+ 生成时间（UTC）: 2026-09-20 11:36:33
+ 环境: Python 3.11.15, numpy 2.4.4, mpmath 1.3.0, sympy 1.14.0
+================================================================================
+
+########## v1_identities.py ##########
+V1  shift equation  DQ-QD = |b><1|-|1><b|   (exact rationals, 300 random NO-SYMMETRY instances): OK, 0 mismatches
+V2  Q D xi = c_beta*eta - c_eta*beta                (120 inst., 60 dps): max abs err 2.45809103475515097432190530124314907503314960664486101757494e-59
+V3  antisym(Q D'_w) = (1-<w,xi>)/2 (|eta><beta|-h.c.) (120 inst.)      : max abs err 3.24201008845634721310455716203214844566755731886043073564577e-57
+V4  det(D'_w - s) = -s[u P_xi + v P_bxi]            (480 evaluations)  : max rel err 4.470e-10
+
+########## v4_det.py ##########
+V4a  general rank-one determinant   det(D'_w-s) = prod(lam-s) - P_{w.lam.xi}(s)      : max rel err 5.364e-58
+V4b  normalised form  <w,xi>=1  =>  det(D'_w-s) = -s[u P_xi(s) + v P_{b xi}(s)]      : max rel err 5.3785e-58
+
+########## v5_realroots.py ##########
+=== V5  real-rootedness of P_xi ===
+(a) NO symmetry, 8x8, BOTTOM eigenvector                   used  2000  non-real     0  max |Im|/|root| = 0.000e+00
+(b) NO symmetry, 8x8, TOP eigenvector                      used  2000  non-real     0  max |Im|/|root| = 0.000e+00
+(c) symmetric (a even, b odd), BOTTOM                      used  2000  non-real     0  max |Im|/|root| = 0.000e+00
+(d) CONTROL: NO symmetry, MIDDLE eigenvector               used  2000  non-real  1558  max |Im|/|root| = 9.999e-01
+(e) CONTROL: symmetric, MIDDLE eigenvector                 used  2000  non-real  1882  max |Im|/|root| = 1.000e+00
+
+=== V6  the symmetric case split by the parity of the ground state ===
+  EVEN ground state :  2544 instances, max |Im|/|root| = 0.000e+00
+  ODD  ground state :  1456 instances, max |Im|/|root| = 0.000e+00   (max |c_eta| = 1.43e-12, i.e. c_eta = 0 exactly)
+
+########## v7.py ##########
+[no symmetry] used  1500 | Case3 (c_eta=c_beta=0): 0 | c_eta=0 (deg drop): 0 | pencil max |Im|/|root| over 25 angles: 0.000e+00
+[symmetric  ] used  1500 | Case3 (c_eta=c_beta=0): 0 | c_eta=0 (deg drop): 495 | pencil max |Im|/|root| over 25 angles: 0.000e+00
+
+########## v8_escape.py ##########
+
+instance 1: c_eta=+9.99e-16  c_beta=+2.326   deg P_xi=10, deg P_bxi=10  (n=11)
+   roots of P_xi (the zeros of hat-xi): [-6.5505e+15 -4.8116e+00 -3.4583e+00 -1.7103e+00 -8.7775e-01 -3.3383e-11
+  8.7775e-01  1.7103e+00  3.4583e+00  4.8116e+00]
+   u=    0e+00: Sp(D'_w) = [-4.9874e+00 -3.9833e+00 -2.0165e+00 -9.2848e-01 -4.0973e-15 -4.0973e-15  0.0000e+00  9.2848e-01  2.0165e+00  3.9833e+00  4.9874e+00]
+   u=    1e+01: Sp(D'_w) = [-6.5558e+01 -4.8032e+00 -3.4272e+00 -1.6969e+00 -8.7615e-01 -3.3678e-15  0.0000e+00  8.7927e-01  1.7228e+00  3.4869e+00  4.8193e+00]
+   u=    1e+03: Sp(D'_w) = [-6.5453e+03 -4.8115e+00 -3.4580e+00 -1.7101e+00 -8.7774e-01 -2.4750e-13  0.0000e+00  8.7777e-01  1.7104e+00  3.4586e+00  4.8117e+00]
+   u=    1e+05: Sp(D'_w) = [-6.5453e+05 -4.8116e+00 -3.4583e+00 -1.7103e+00 -8.7775e-01  0.0000e+00  2.6014e-11  8.7775e-01  1.7103e+00  3.4583e+00  4.8116e+00]
+
+instance 2: c_eta=+1.53e-14  c_beta=-0.445   deg P_xi=10, deg P_bxi=10  (n=11)
+   roots of P_xi (the zeros of hat-xi): [-4.5633e+00 -2.9533e+00 -2.1106e+00 -8.7428e-01  9.7245e-16  8.7428e-01
+  2.1106e+00  2.9533e+00  4.5633e+00  5.5196e+14]
+   u=    0e+00: Sp(D'_w) = [-6.7210e+00 -2.9768e+00 -2.3338e+00 -1.2065e+00 -6.5855e-08  0.0000e+00  6.5855e-08  1.2065e+00  2.3338e+00  2.9768e+00  6.7210e+00]
+   u=    1e+01: Sp(D'_w) = [-4.6883e+00 -2.9549e+00 -2.1223e+00 -8.8567e-01  0.0000e+00  4.2614e-14  8.6240e-01  2.0979e+00  2.9515e+00  4.4315e+00  8.5181e+01]
+   u=    1e+03: Sp(D'_w) = [-4.5646e+00 -2.9534e+00 -2.1107e+00 -8.7439e-01  0.0000e+00  1.3912e-13  8.7416e-01  2.1105e+00  2.9533e+00  4.5620e+00  8.4873e+03]
+   u=    1e+05: Sp(D'_w) = [-4.5633e+00 -2.9533e+00 -2.1106e+00 -8.7428e-01 -2.1949e-12  0.0000e+00  8.7428e-01  2.1106e+00  2.9533e+00  4.5633e+00  8.4873e+05]
+
+instance 3: c_eta=+1.94e-15  c_beta=-0.876   deg P_xi=10, deg P_bxi=10  (n=11)
+   roots of P_xi (the zeros of hat-xi): [-4.6003e+00 -3.7523e+00 -2.3550e+00 -7.0069e-01 -1.6791e-09  7.0069e-01
+  2.3550e+00  3.7523e+00  4.6003e+00  3.3227e+15]
+   u=    0e+00: Sp(D'_w) = [-5.7972e+00 -3.9524e+00 -2.9348e+00 -1.5581e+00  0.0000e+00  8.8983e-16  8.8983e-16  1.5581e+00  2.9348e+00  3.9524e+00  5.7972e+00]
+   u=    1e+01: Sp(D'_w) = [-4.6519e+00 -3.7684e+00 -2.3839e+00 -7.4148e-01  0.0000e+00  9.8443e-15  6.6033e-01  2.3252e+00  3.7342e+00  4.5483e+00  6.8524e+01]
+   u=    1e+03: Sp(D'_w) = [-4.6008e+00 -3.7525e+00 -2.3553e+00 -7.0110e-01 -8.6310e-14  0.0000e+00  7.0028e-01  2.3547e+00  3.7521e+00  4.5998e+00  6.8246e+03]
+   u=    1e+05: Sp(D'_w) = [-4.6003e+00 -3.7523e+00 -2.3550e+00 -7.0069e-01 -1.7126e-12  0.0000e+00  7.0069e-01  2.3550e+00  3.7523e+00  4.6003e+00  6.8246e+05]
+
+########## v9_sampling.py ##########
+  L=1.0     max rel err over 6 complex z : 2.044e-41
+  L=2.7     max rel err over 6 complex z : 3.971e-41
+  L=0.61    max rel err over 6 complex z : 2.795e-41
+
+########## v10_dirichlet_obstruction.py ##########
+c_infty = -log(pi) + psi(1/4) = -5.372183419226      |c_infty| = 5.372183419226
+
+(a) A(L): jump representation vs Fourier multiplier
+      L= 0.05 jump=6.940340973  fourier=6.938850475
+      L=  0.5 jump=4.527614545  fourier=4.526461526
+      L=  2.0 jump=2.826730304  fourier=2.825573522
+      L=  6.0 jump=1.366727989  fourier=1.365690345
+
+(c) A is strictly decreasing in L (min(|r|,L)/L is non-increasing in L)
+      A(L*) = |c_infty|  at  L* = 0.2294593662,  lambda* = 1.1215702172
+
+(b,d,e) finite sections, N = 12
+        lambda        L    QW^c[V_0]    eps^circ    c_D,lam    eps+c_D
+        1.0500  0.09758     0.887663    0.816359   5.372183   6.188542
+        1.1000  0.19062     0.195012    0.124344   5.372183   5.496527
+        1.1216  0.22951    -0.000244   -0.070657   5.372183   5.301527
+        1.3000  0.52473    -0.898749   -0.967310   5.372183   4.404874
+        1.4142  0.69315    -1.216843   -1.284537   6.352442   5.067905
+        2.0000  1.38629    -2.815686   -2.833539   8.314157   5.480618
+        3.0000  2.19722    -4.813754   -4.824925  12.447189   7.622264
+        5.0000  3.21888    -7.924413   -7.983652  20.339204  12.355552
+
+      sign change of eps^circ (N=14 Rayleigh-Ritz):  lambda_dagger = 1.113266  (L = 0.214596)
+
+  CONCLUSION: eps^circ < 0 for every lambda > lambda_dagger ~ 1.1133;
+  in particular for every lambda >= sqrt(2).  A Dirichlet form is nonnegative
+  by definition, so QW^circ is not one, and FOT-regularity is not defined for it.
+  The nonnegative object is  e_lambda = QW^circ + c_{D,lambda},  column eps+c_D >= 0.
+
+########## v11_distribution_realization.py ##########
+c_infty = -5.3721834192257 
+
+lambda = 1.3,  L = 0.5247285289,  prime powers n <= lambda^2 : []
+      (m,n)          (A) Fourier     (B) distribution    (C) CvS25 Prop 4.1      |A-B|      |A-C|
+     (0, 0)      -0.898749025414      -0.898749145066       -0.898749145066     1.2e-7     1.2e-7
+     (1, 1)       0.666626601182         0.6666264814          0.6666264814     1.2e-7     1.2e-7
+     (0, 1)       0.226218834763       0.226218715067        0.226218715067     1.2e-7     1.2e-7
+    (1, -1)       0.226218834763       0.226218715067        0.226218715067     1.2e-7     1.2e-7
+    (2, -3)      0.0959027861703      0.0959026662126       0.0959026662126     1.2e-7     1.2e-7
+    (-2, 2)       0.118870334367       0.118870214541        0.118870214541     1.2e-7     1.2e-7
+     (3, 1)     0.00777721367711      0.0077770934569       0.0077770934569     1.2e-7     1.2e-7
+   max |Im (A)| over the pairs above : 0.0      worst discrepancy : 1.2e-7
+
+lambda = 2.0,  L = 1.386294361,  prime powers n <= lambda^2 : [2, 3, 4]
+      (m,n)          (A) Fourier     (B) distribution    (C) CvS25 Prop 4.1      |A-B|      |A-C|
+     (0, 0)       -2.81568573111       -2.81568583894        -2.81568583894    1.08e-7    1.08e-7
+     (1, 1)       0.108481521146       0.108481413196        0.108481413196    1.08e-7    1.08e-7
+     (0, 1)      0.0365901683961      0.0365900605247       0.0365900605247    1.08e-7    1.08e-7
+    (1, -1)      0.0365901683961      0.0365900605247       0.0365900605247    1.08e-7    1.08e-7
+    (2, -3)        0.10429311096       0.104293002852        0.104293002852    1.08e-7    1.08e-7
+    (-2, 2)      0.0687450256628       0.068744917673        0.068744917673    1.08e-7    1.08e-7
+     (3, 1)       0.173692667539       0.173692559194        0.173692559194    1.08e-7    1.08e-7
+   max |Im (A)| over the pairs above : 1.64e-26      worst discrepancy : 1.08e-7
+
+lambda = 3.0,  L = 2.197224577,  prime powers n <= lambda^2 : [2, 3, 4, 5, 7, 8, 9]
+      (m,n)          (A) Fourier     (B) distribution    (C) CvS25 Prop 4.1      |A-B|      |A-C|
+     (0, 0)       -4.81375390777       -4.81375400999        -4.81375400999    1.02e-7    1.02e-7
+     (1, 1)       0.177167873168       0.177167770827        0.177167770827    1.02e-7    1.02e-7
+     (0, 1)       -0.10288077055      -0.102880872816       -0.102880872816    1.02e-7    1.02e-7
+    (1, -1)       -0.10288077055      -0.102880872816       -0.102880872816    1.02e-7    1.02e-7
+    (2, -3)      0.0184735841798      0.0184734816887       0.0184734816887    1.02e-7    1.02e-7
+    (-2, 2)     0.00520222277018     0.00520212039178      0.00520212039178    1.02e-7    1.02e-7
+     (3, 1)      0.0924221229545      0.0924220202382       0.0924220202382    1.03e-7    1.03e-7
+   max |Im (A)| over the pairs above : 2.13e-26      worst discrepancy : 1.03e-7
+
+  CONCLUSION: the three evaluations agree; D_lambda realizes the pole-free form
+  in the sense of [CvS25, (6)], and reproduces its Loewner matrix via [CvS25, Prop. 4.1].

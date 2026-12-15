@@ -1,0 +1,378 @@
+{
+  "schema_version": "NX-H67-X1-repository-2026-10-17.1",
+  "date_utc": "2026-10-17",
+  "repository": "Lorie-nyan/RH",
+  "rules_version": "WR-1",
+  "task": "按两份附件推进 X1，目标为真实首次接触 H6",
+  "mathematical_status": {
+    "X1": "partially_proved",
+    "H6": "OPEN",
+    "H7": "OPEN",
+    "NX": "OPEN",
+    "unconditional_H6_proved": false,
+    "new_arithmetic_noncollapse_estimate_obtained": false,
+    "new_NX_parameter_range": false,
+    "new_results_audit_status": "proved_pending_review"
+  },
+  "claims": [
+    {
+      "id": "X1-A",
+      "kind": "基础推论",
+      "status": "proved_pending_review",
+      "scope": "任意假设首次接触的接触前偶单位基态，零延拓后子列强 L2 与强型收敛",
+      "dependencies": [
+        "A-SECTOR-MONOTONE",
+        "A-SECTOR-CONTINUOUS",
+        "A-INTERIOR-FORM-CORE",
+        "CCM25-T3.6"
+      ],
+      "consumer": "非塌缩向整个偶接触空间传递；X1-B 的原函数范数下界",
+      "canonical_target": {
+        "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+        "path_base": "repository_root",
+        "tex_labels": [
+          "contact:compactness"
+        ]
+      },
+      "paper_review": {
+        "record": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+        "path_base": "repository_root",
+        "scope": [
+          "contact:compactness"
+        ],
+        "reviewed_48_page_manuscript_sha256": "a2b463f464f401d616c72bf5a067f04cf4a84af841a5a6f235bfc7cd36094c70",
+        "scope_note": "独立复核只覆盖论文重写的这些命题及证明；不改写原研究记录的复核事实、不升级父目标或正式语料。",
+        "formal_status_changed": false
+      }
+    },
+    {
+      "id": "X1-B",
+      "kind": "Thm：真实算子的精确结构恒等式",
+      "status": "proved_pending_review",
+      "scope": "所有 0<a<a_*；完整奇逆响应等于 -Jφ/m，端点为 ±1/2，导数范数为 1/m；接触左邻域 j(a) 有正下界",
+      "dependencies": [
+        "A-PRIMITIVE-COMMUTATOR",
+        "A-PRIMITIVE-DOMAIN",
+        "A-STAR-IFF-PARITY-INF",
+        "X1-A"
+      ],
+      "consumer": "X1-R 的实际响应控制；均值塌缩尺度",
+      "canonical_target": {
+        "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+        "path_base": "repository_root",
+        "tex_labels": [
+          "contact:response"
+        ]
+      },
+      "paper_review": {
+        "record": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+        "path_base": "repository_root",
+        "scope": [
+          "contact:response"
+        ],
+        "reviewed_48_page_manuscript_sha256": "a2b463f464f401d616c72bf5a067f04cf4a84af841a5a6f235bfc7cd36094c70",
+        "scope_note": "独立复核只覆盖论文重写的这些命题及证明；不改写原研究记录的复核事实、不升级父目标或正式语料。",
+        "formal_status_changed": false
+      }
+    },
+    {
+      "id": "X1-C1",
+      "kind": "Thm：紧预解与接触簇连续性",
+      "status": "proved_pending_review",
+      "scope": "从左逼近任意固定参数的零延拓压缩预解范数收敛；包含素数幂阈值",
+      "dependencies": [
+        "A-SECTOR-MONOTONE",
+        "A-INTERIOR-FORM-CORE",
+        "CCM25-T3.6"
+      ],
+      "consumer": "合法识别整个奇接触簇，无单重假设",
+      "canonical_target": {
+        "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+        "path_base": "repository_root",
+        "tex_labels": [
+          "contact:resolvent",
+          "contact:r-continuity"
+        ]
+      },
+      "paper_review": {
+        "record": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+        "path_base": "repository_root",
+        "scope": [
+          "contact:resolvent",
+          "contact:r-continuity"
+        ],
+        "reviewed_48_page_manuscript_sha256": "a2b463f464f401d616c72bf5a067f04cf4a84af841a5a6f235bfc7cd36094c70",
+        "scope_note": "独立复核只覆盖论文重写的这些命题及证明；不改写原研究记录的复核事实、不升级父目标或正式语料。",
+        "formal_status_changed": false
+      }
+    },
+    {
+      "id": "X1-C2",
+      "kind": "显式失败分支假设下的结构定理",
+      "status": "proved_pending_review",
+      "hypotheses": [
+        "a_* exists",
+        "alpha_*=0"
+      ],
+      "scope": "c1 Delta(a) <= m(a) <= c2 d(a)，d 为整个奇接触簇的最大相对能差",
+      "dependencies": [
+        "X1-B",
+        "X1-C1",
+        "A-PRIMITIVE-PAIRING-ALTERNATIVE"
+      ],
+      "consumer": "判定普通逆范数预算及多重接触所需相对尺度",
+      "canonical_target": {
+        "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+        "path_base": "repository_root",
+        "tex_labels": [
+          "contact:collapse-scale",
+          "contact:scale-eq"
+        ]
+      },
+      "paper_review": {
+        "record": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+        "path_base": "repository_root",
+        "scope": [
+          "contact:collapse-scale",
+          "contact:scale-eq"
+        ],
+        "reviewed_48_page_manuscript_sha256": "a2b463f464f401d616c72bf5a067f04cf4a84af841a5a6f235bfc7cd36094c70",
+        "scope_note": "独立复核只覆盖论文重写的这些命题及证明；不改写原研究记录的复核事实、不升级父目标或正式语料。",
+        "formal_status_changed": false
+      }
+    },
+    {
+      "id": "X1-C3",
+      "kind": "附加单重假设下的结构推论",
+      "status": "proved_pending_review",
+      "hypotheses": [
+        "a_* exists",
+        "alpha_*=0",
+        "odd contact simple; second limit additionally requires even contact simple"
+      ],
+      "scope": "m/Delta-j/beta_* ->0；双侧单重时 m/Delta -> ||Jφ_*||/beta_*",
+      "dependencies": [
+        "X1-C2"
+      ],
+      "consumer": "失败分支的相对精度与尺度诊断；不证明实际接触单重",
+      "canonical_target": {
+        "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+        "path_base": "repository_root",
+        "tex_labels": [
+          "contact:simple-scale",
+          "contact:collapse-scale"
+        ]
+      },
+      "paper_review": {
+        "record": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+        "path_base": "repository_root",
+        "scope": [
+          "contact:simple-scale",
+          "contact:collapse-scale"
+        ],
+        "reviewed_48_page_manuscript_sha256": "a2b463f464f401d616c72bf5a067f04cf4a84af841a5a6f235bfc7cd36094c70",
+        "scope_note": "独立复核只覆盖论文重写的这些命题及证明；不改写原研究记录的复核事实、不升级父目标或正式语料。",
+        "formal_status_changed": false
+      }
+    },
+    {
+      "id": "X1-D",
+      "kind": "Thm：真实族上方法边界及严格反例",
+      "status": "proved_pending_review",
+      "scope": "实偶型域上普遍模收缩当且仅当 0<a<=log(rho)；超过此范围存在偶、零均值、光滑反例，充分短时偶半群不保正",
+      "dependencies": [
+        "A-LEVY-DIRICHLET",
+        "A-PLASTIC-WINDOW: kernel-sign algebra only",
+        "A-PRIMITIVE-DOMAIN"
+      ],
+      "consumer": "检验 X1.3 机制 A；小范围偶底单重与均值非零；不证明范围外真底变号",
+      "arithmetic_note": "有限真原子全部保留；避开原子支撑的构造不需要特殊数论不等式",
+      "canonical_target": {
+        "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+        "path_base": "repository_root",
+        "tex_labels": [
+          "contact:modulus"
+        ]
+      },
+      "paper_review": {
+        "record": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+        "path_base": "repository_root",
+        "scope": [
+          "contact:modulus"
+        ],
+        "reviewed_48_page_manuscript_sha256": "a2b463f464f401d616c72bf5a067f04cf4a84af841a5a6f235bfc7cd36094c70",
+        "scope_note": "独立复核只覆盖论文重写的这些命题及证明；不改写原研究记录的复核事实、不升级父目标或正式语料。",
+        "formal_status_changed": false
+      }
+    },
+    {
+      "id": "X1-E",
+      "kind": "显式失败分支假设下的结构定理",
+      "status": "proved_pending_review",
+      "hypotheses": [
+        "a_* exists",
+        "alpha_*=0"
+      ],
+      "scope": "P_*^- x = c_* P_*^- r，c_*=<1,(B^+)†1>>0；覆盖整个奇底空间",
+      "dependencies": [
+        "A-FIRST-CONTACT",
+        "A-PRIMITIVE-COMMUTATOR",
+        "A-PRIMITIVE-DOMAIN"
+      ],
+      "consumer": "值域路线的直接符号检验 (6.4)",
+      "canonical_target": {
+        "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+        "path_base": "repository_root",
+        "tex_labels": [
+          "contact:projection",
+          "contact:proportional",
+          "contact:c-bounds"
+        ]
+      },
+      "paper_review": {
+        "record": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+        "path_base": "repository_root",
+        "scope": [
+          "contact:projection",
+          "contact:proportional",
+          "contact:c-bounds"
+        ],
+        "reviewed_48_page_manuscript_sha256": "a2b463f464f401d616c72bf5a067f04cf4a84af841a5a6f235bfc7cd36094c70",
+        "scope_note": "独立复核只覆盖论文重写的这些命题及证明；不改写原研究记录的复核事实、不升级父目标或正式语料。",
+        "formal_status_changed": false
+      }
+    },
+    {
+      "id": "X1-constant-candidate",
+      "kind": "实际对象的条件证书接口",
+      "status": "proved_pending_review",
+      "hypotheses": [
+        "真实偶底正交补下界 b>d",
+        "实际残差 audit_zero<b-d"
+      ],
+      "scope": "A1、Rayleigh 值与残差显式公式；投影余量式 (7.4)",
+      "dependencies": [
+        "A-PRIMITIVE-DOMAIN",
+        "spectral theorem"
+      ],
+      "consumer": "机制 B 的实际验收；未取得覆盖接触邻域的证书输入",
+      "canonical_target": {
+        "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+        "path_base": "repository_root",
+        "tex_labels": [
+          "contact:A-one",
+          "contact:constant-Rayleigh",
+          "contact:constant-residual",
+          "contact:constant-certificate"
+        ]
+      },
+      "paper_review": {
+        "record": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+        "path_base": "repository_root",
+        "scope": [
+          "contact:A-one",
+          "contact:constant-Rayleigh",
+          "contact:constant-residual",
+          "contact:constant-certificate"
+        ],
+        "reviewed_48_page_manuscript_sha256": "a2b463f464f401d616c72bf5a067f04cf4a84af841a5a6f235bfc7cd36094c70",
+        "scope_note": "独立复核只覆盖论文重写的这些命题及证明；不改写原研究记录的复核事实、不升级父目标或正式语料。",
+        "formal_status_changed": false
+      }
+    },
+    {
+      "id": "X1-R",
+      "kind": "Hyp／待证命题",
+      "status": "OPEN",
+      "scope": "真实受迫响应沿趋于假设接触的序列保持有界",
+      "dependencies": [
+        "X1-B"
+      ],
+      "consumer": "与 X1-A 合用即可完成 H6；本次记录未证",
+      "canonical_target": {
+        "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+        "path_base": "repository_root",
+        "tex_labels": [
+          "contact:nonblowup"
+        ]
+      },
+      "audit_scope_note": "该项在论文中仍为未决问题；证明其蕴含H6不等于证明该项。"
+    }
+  ],
+  "remaining_targets": [
+    {
+      "id": "X1-R",
+      "statement": "若真实首次接触存在，证明存在 a_n ↑ a_* 和 C_*<∞，使 ||(M^-_{a_n}-epsilon_+(a_n))^{-1}r_{a_n}||_2<=C_*。",
+      "not_obtained": "真实强迫项在接触簇中的算术相消控制。",
+      "canonical_target": {
+        "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+        "path_base": "repository_root",
+        "tex_labels": [
+          "contact:nonblowup"
+        ]
+      }
+    },
+    {
+      "id": "X1-range-sign",
+      "statement": "替代充分出口：在真实首次接触处证明 <P^-x,P^-r><=0，或直接排除 X1-E 的正比例关系与本征方程同时成立。",
+      "not_obtained": "实际奇底投影的符号。",
+      "canonical_target": {
+        "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+        "path_base": "repository_root",
+        "tex_labels": [
+          "contact:missing-sign"
+        ]
+      }
+    }
+  ],
+  "author_check": {
+    "performed": true,
+    "independent_mathematical_review": false,
+    "subagent_math_review": false,
+    "subagent_scope": "仅分支 SHA、ahead/behind、名称检索的来源元数据核对",
+    "checked": [
+      "完整三类算子项",
+      "实际型域与算子域",
+      "零延拓和端点迹",
+      "素数幂阈值",
+      "多重接触量词",
+      "强制响应符号与 1/2 端点",
+      "偶核严格凹性与反例支撑",
+      "常数候选极点平均系数16/a",
+      "未把结构归约记为算术非塌缩"
+    ],
+    "numerical_experiment": false,
+    "computer_assisted_proof": false
+  },
+  "research_source_commit": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+  "manuscript": "../../papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+  "sources": "sources.json",
+  "publication": "publication.json",
+  "status_scope": "本文件继续是X1命题性质与开放状态的权威记录；原author_check字段标识原研究记录。对应证明当前读论文第6节，论文独立复核范围另记于各已吸收子命题，父目标和formal_records不变。",
+  "formal_records": {
+    "UNVER-FIRST-CONTACT-EVEN-MEAN": "OPEN",
+    "UNVER-FIRST-CONTACT-ODD-PAIRING": "OPEN",
+    "changed_by_this_publication": false,
+    "new_formal_records": 0
+  },
+  "publication_editorial_check": {
+    "mathematical_sections_2_to_8_unchanged": true,
+    "new_mathematical_results_during_publication": false,
+    "independent_mathematical_review": false
+  },
+  "historical_manuscript": {
+    "path": "route-a/nx/h6-h7/main.md",
+    "commit": "0a10cbe9c708d90a58aa1d9e3be5e66819dd8258",
+    "url": "https://github.com/Lorie-nyan/RH/blob/0a10cbe9c708d90a58aa1d9e3be5e66819dd8258/route-a/nx/h6-h7/main.md",
+    "meaning": "原研究或发布产物；此路径不再作为当前分支的活动证明入口。"
+  },
+  "current_manuscript": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+  "current_manuscript_path_base": "repository_root",
+  "current_source": {
+    "paper": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+    "section": "6",
+    "archive_map": "route-a/papers/ground-parity-noncrossing/archive-map.json",
+    "independent_review": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+    "scope": "只更新X1各已吸收证明的当前承载；H6/H7/X1-R/NX仍OPEN，X1仍partially_proved。"
+  }
+}

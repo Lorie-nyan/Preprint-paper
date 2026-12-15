@@ -1,0 +1,50 @@
+{
+  "scope": "Positive-weight finite exponential Hankel model, not actual zeta zeros",
+  "delta": "1/4",
+  "positive_frequencies": [
+    "15",
+    "90"
+  ],
+  "positive_multiplicities": [
+    1,
+    1
+  ],
+  "polynomial_coefficients_increasing_power_re_im": [
+    [
+      0,
+      -800
+    ],
+    [
+      -1680,
+      0
+    ],
+    [
+      0,
+      1232
+    ],
+    [
+      280,
+      0
+    ],
+    [
+      0,
+      70
+    ],
+    [
+      35,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "zero_frequency_ordered_words_length_7": 14,
+  "mean_trace_7_exact": "-2194291757950208/306562653258682180505913001",
+  "mean_trace_7_negative": true,
+  "general_sign_proof": "Re denominator / Gamma^7 = x*(x^6+35*x^4+280*x^2-1680) < 0 for 0<x<=1."
+}

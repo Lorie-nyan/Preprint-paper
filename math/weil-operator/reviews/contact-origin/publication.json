@@ -1,0 +1,143 @@
+{
+  "schema_version": "NX-H67-X1-publication-2026-10-17.1",
+  "unit": "H6/H7-X1",
+  "date_utc": "2026-10-17",
+  "repository": "Lorie-nyan/RH",
+  "research_source_commit": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+  "publication_base_commit": "434f3e868dd84d15331d039f3f2e16a2eb70d82b",
+  "publication_base_tree": "e911780b46517199144c41936b340ef0e9ea675e",
+  "research_branch": "research/nx-h6-h7-x1-20261017",
+  "authorization": "用户要求将本次记录研究成果整理推送到 GitHub 分支。",
+  "method": "Connected GitHub Git-data API; no local git checkout or terminal push command",
+  "remote_publication": "published_and_payload_verified",
+  "payload_commit": "0a10cbe9c708d90a58aa1d9e3be5e66819dd8258",
+  "payload_tree": "ab129f6a17307a705a916d33290e15c8db2300f3",
+  "remote_verified": true,
+  "main_ref_updated_by_this_publication": false,
+  "merge_performed": false,
+  "pull_request_created": false,
+  "force_push_performed": false,
+  "formal_corpus_updated": false,
+  "independent_audit_performed": false,
+  "new_mathematical_research_during_publication": false,
+  "changed_paths_confined_to": [
+    "route-a/nx/"
+  ],
+  "original_deliverables": "sources.json#/original_deliverables",
+  "validation": {
+    "scope": "仅此次修改／新增文件、直接新链接和实际使用来源；不声称全仓核验或数学复核。",
+    "payload_files": 8,
+    "new_files": 4,
+    "modified_files": 4,
+    "new_relative_links_checked": 33,
+    "new_relative_links_valid": true,
+    "json_parse_valid": true,
+    "mathematical_sections_2_to_8_byte_preserved": true,
+    "math_delimiters_balanced": true,
+    "equation_tags_unique": true,
+    "status_consistent": true,
+    "original_deliverable_fingerprints_preserved": true,
+    "consumed_source_git_blobs_verified": 12,
+    "J9_current_status_unchanged": true,
+    "other_tasks_unchanged": true,
+    "historical_packages_and_pending_claims_preserved": true,
+    "formal_records_not_in_write_set": true,
+    "prompt_files_not_in_write_set": true,
+    "independent_mathematical_review": false
+  },
+  "receipt_note": "本回执在载荷提交推送并核验后生成，验证所列载荷提交中的 8 个文件。后续回执提交只修改本文件；回执自身提交由 Git 历史标识，最终分支头另行核验。",
+  "remote_verified_changed_files": 8,
+  "all_payload_blobs_match": true,
+  "unrelated_repository_blobs_preserved": true,
+  "payload_manifest": [
+    {
+      "path": "route-a/nx/NX-Research plan.md",
+      "mode": "100644",
+      "bytes": 121933,
+      "sha256": "351f123b73fa040485fb9b765dcbc4a703c9d1b139401d0d2fe9308576b4e232",
+      "git_blob_sha": "85c0ae516688b886780978e8b0d3b50e5c6bdaf4",
+      "base_blob_sha": "a7c0a2adb16721296bf5010c6bee1e0a01d49a88",
+      "change": "modified"
+    },
+    {
+      "path": "route-a/nx/READING.md",
+      "mode": "100644",
+      "bytes": 1097,
+      "sha256": "02779ec69694720981e733286751869eb4230f8a01836798236aad682ba0412a",
+      "git_blob_sha": "6751577493fae6e534acd8e29e7205337cc15255",
+      "base_blob_sha": "db23e3d98a7394b28836bfde3771915abe51d0bd",
+      "change": "modified"
+    },
+    {
+      "path": "route-a/nx/README.md",
+      "mode": "100644",
+      "bytes": 1356,
+      "sha256": "fe071226408394ee7b272fa3e00f05e6e9dbcd73ab04c6ec287cab6055034fe3",
+      "git_blob_sha": "5c5f463212639919fe1bb0df69a31c9e8a63c2c8",
+      "base_blob_sha": "9a0c1501afb38fb6fd651386ebf84e8c01a658ec",
+      "change": "modified"
+    },
+    {
+      "path": "route-a/nx/h6-h7/main.md",
+      "mode": "100644",
+      "bytes": 27102,
+      "sha256": "4010bdbf8ac27926f2aabf62d4abc775d85289e1f04ea006f064ee996c5584f7",
+      "git_blob_sha": "48d6a64a268764c869c7d711f0386d9d935b9b63",
+      "base_blob_sha": null,
+      "change": "added"
+    },
+    {
+      "path": "route-a/nx/h6-h7/publication.json",
+      "mode": "100644",
+      "bytes": 1299,
+      "sha256": "af4c5e1a29c24d9b565a855c1c0b3a66da549b3d162eb498248da60435e70c79",
+      "git_blob_sha": "2accb7805409f240a99d9f7e84dd17d258cec738",
+      "base_blob_sha": null,
+      "change": "added"
+    },
+    {
+      "path": "route-a/nx/h6-h7/sources.json",
+      "mode": "100644",
+      "bytes": 8295,
+      "sha256": "3ce2761355bfa4080619db3dbda48d2a94613ccd2d4d940282eed9b547b17657",
+      "git_blob_sha": "28069701651da1a04b029496f51a453978af9a7a",
+      "base_blob_sha": null,
+      "change": "added"
+    },
+    {
+      "path": "route-a/nx/h6-h7/status.json",
+      "mode": "100644",
+      "bytes": 6734,
+      "sha256": "0d0c01c23042b35972ce4de787062834cee9d53e7c69c2108502ecc27a5f550e",
+      "git_blob_sha": "e2ba455c398c0bcc546ee646e0ba05ddf692ea3b",
+      "base_blob_sha": null,
+      "change": "added"
+    },
+    {
+      "path": "route-a/nx/route-a-progress.json",
+      "mode": "100644",
+      "bytes": 655390,
+      "sha256": "d0169a401ee710894776f30fad94f5bbc28317cc7b45014359d863a3bb861092",
+      "git_blob_sha": "2704e51383850455bbf45673ccb9642f91d9ed5d",
+      "base_blob_sha": "52ab89fe1f01219fa6a3f514225b288288e7ddd1",
+      "change": "modified"
+    }
+  ],
+  "current_manuscript": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+  "current_manuscript_path_base": "repository_root",
+  "current_source": {
+    "path": "route-a/papers/Semilocal-Weil-Ground-Parity-and-Noncrossing.tex",
+    "section": "6",
+    "archive_map": "route-a/papers/ground-parity-noncrossing/archive-map.json",
+    "audit_record": "route-a/papers/ground-parity-noncrossing/independent-review.md",
+    "historical_manuscript": {
+      "path": "route-a/nx/h6-h7/main.md",
+      "commit": "0a10cbe9c708d90a58aa1d9e3be5e66819dd8258",
+      "url": "https://github.com/Lorie-nyan/RH/blob/0a10cbe9c708d90a58aa1d9e3be5e66819dd8258/route-a/nx/h6-h7/main.md",
+      "meaning": "原研究或发布产物；此路径不再作为当前分支的活动证明入口。"
+    },
+    "scope": "原稿数学正文已完整吸收；原发布清单、字节/哈希、源提交及原复核事实仍描述原发布，不重写为新论文身份。",
+    "formal_status_changed": false
+  },
+  "historical_record_scope": "除current_manuscript/current_source补充外，本文件既有字段均保留原研究与发布时点的含义；payload_manifest及原manuscript_fingerprint不指新论文。"
+}

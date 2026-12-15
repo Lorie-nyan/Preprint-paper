@@ -1,0 +1,51 @@
+# papers/polefree-weil-form--check.py
+# python 3.11.15, numpy 2.4.4, mpmath 1.3.0, sympy 1.14.0
+# rerun: python3 papers/polefree-weil-form--check.py
+
+[1] constants
+    c_inf = psi(1/4) - log(pi)          = -5.372183419225666
+    -log(8 pi) - gamma - pi/2           = -5.372183419225666
+    Theta_arch(1)                       = -2.0251461931
+    positive zero of Theta_arch         = 6.289835988836903
+    K_1 grid max |Theta-log t| on [1,200], step 0.01 = 2.0251461931 at t = 1.0
+    |Theta-log t| at t=200 = 1.837878108;  log(2 pi) = 1.837877066
+    sup of r*nu_inf(r) on the grid (0,20], step 0.005 = 0.75238384 at r = 1.795
+    lambda=1.3: |P|^2 quad-closed = 0.0, |N|^2 quad-closed = -9.24e-32
+    lambda=2.0: |P|^2 quad-closed = 0.0, |N|^2 quad-closed = 2.47e-32
+    lambda=5.0: |P|^2 quad-closed = 0.0, |N|^2 quad-closed = 0.0
+
+[2] A(L): series (7.2) vs Fourier multiplier
+    L =  0.05   series = 6.940340973174   fourier = 6.940340973174   diff = 1.19e-28
+    L =   0.5   series = 4.5276145446077   fourier = 4.5276145446077   diff = 2.37e-30
+    L =   2.0   series = 2.826730304031   fourier = 2.826730304031   diff = 0.0
+    L =   6.0   series = 1.366727988737   fourier = 1.366727988737   diff = -1.97e-31
+
+[3] thresholds
+    A(L*) = -c_inf :  L* = 0.229459366199,  lambda* = exp(L*/2) = 1.12157021721,  A'(L*) = -4.60407
+    K(L_K) = -c_inf : L_K = 0.171256332839,  lambda_K = exp(L_K/2) = 1.08940117704
+
+[4] pole matrix (2.3): closed form vs pole density 2cosh(y/2) vs vectors E_+-
+    15 entries, max |closed - density|, |closed - vectors| = 7.89e-31
+
+[5] D_lambda(q(U_m,U_n)) at the pairs of the author's v11 table (mpmath, 30 digits)
+    lambda = 1.3: (0, 0)=-0.898749145066, (1, 1)=0.6666264814, (0, 1)=0.226218715067, (1, -1)=0.226218715067, (2, -3)=0.0959026662126, (-2, 2)=0.118870214541, (3, 1)=0.0077770934569
+    lambda = 2.0: (0, 0)=-2.81568583894, (1, 1)=0.108481413196, (0, 1)=0.0365900605247, (1, -1)=0.0365900605247, (2, -3)=0.104293002852, (-2, 2)=0.068744917673, (3, 1)=0.173692559194
+    lambda = 3.0: (0, 0)=-4.81375400999, (1, 1)=0.177167770827, (0, 1)=-0.102880872816, (1, -1)=-0.102880872816, (2, -3)=0.0184734816887, (-2, 2)=0.00520212039178, (3, 1)=0.0924220202382
+    max |mpmath - double-precision Gauss-Legendre| over these entries = 5.22e-15
+
+[6] finite sections of QW_0 on E_N (Rayleigh-Ritz upper bounds for eps)
+      lambda        L   QW_0[V_0]         eps(N=12)     C_lambda   eps+C_lambda
+      1.0500  0.09758   +0.887663    +0.815386403     5.372183       6.187570
+      1.1000  0.19062   +0.195012    +0.123468939     5.372183       5.495652
+      1.1216  0.22951   -0.000244    -0.071492350     5.372183       5.300691
+      1.3000  0.52473   -0.898749    -0.968000022     5.372183       4.404183
+      1.4142  0.69315   -1.216843    -1.285167403     6.352442       5.067274
+      2.0000  1.38629   -2.815686    -2.834099451     8.314157       5.480057
+      3.0000  2.19722   -4.813754    -4.825432389    12.447189       7.621757
+      5.0000  3.21888   -7.924413    -7.983943257    20.339204      12.355261
+    sign change of the N=12 bottom: lambda = 1.11318272  (L = 0.21444645)
+    sign change of the N=14 bottom: lambda = 1.11317018  (L = 0.214423929)
+    sign change of the N=16 bottom: lambda = 1.11316133  (L = 0.21440803)
+    bottom of the N=12 section at lambda = 1.1132: -1.522e-04
+    bottom of the N=14 section at lambda = 1.1132: -2.626e-04
+    bottom of the N=16 section at lambda = 1.1132: -3.405e-04

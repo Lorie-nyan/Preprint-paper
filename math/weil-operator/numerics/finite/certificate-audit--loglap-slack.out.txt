@@ -1,0 +1,34 @@
+# certificate-audit--loglap-slack (arb prec=128); certificate: attempts/A/limit/universal-endpoint-certificate--certify.py, N=3000
+matrix layer: e0=8.881e-16  rad=1.746e-14  (1.4s)
+float Ritz values (not used as bounds): -0.3440008727595 1.3637058144223 1.9544524616536
+## (1)+(2) Rayleigh-Ritz upper bounds from the inertia of Theta - x T (ball arithmetic)
+   ||v_k||_1 = 1.4483 1.8816 2.1143;  max radius of Theta entries 7.80e-14
+   T - I entries: -7.7e-17 -1.9e-16 8.7e-17 4.3e-16 -6.2e-17 -4.0e-16
+   T positive definite (all pivots certified > 0): True
+   mu_1^+ <= -0.3440008728 (recorded): NOT certified;  certified instead: mu_1^+ <= -0.3440008727   [negative pivots of Theta - x T: 1]
+   mu_2^+ <= 1.3637058144 (recorded): NOT certified;  certified instead: mu_2^+ <= 1.3637058145   [negative pivots of Theta - x T: 2]
+   mu_3^+ <= 1.9544524617 (recorded): certified   [negative pivots of Theta - x T: 3]
+## (3)+(4) psi, psi' and the model Schur block G0: entrywise error, then the Schur/Cholesky test
+   scipy vs arb: max|psi error| = 2.572e-15 (relative 2.98e-16),  max|psi' error| = 1.213e-19 (relative 4.78e-16)  (0.1s)
+   max entrywise |G0_float - G0_true| <= 1.067e-15;  the certificate's slack 4 eps ||G0||_2 = 1.534e-16 (||G0||_2 ~ 0.1727, float)
+   Lambda: float 9.1514103470417929, rigorous lower 9.1514103470417894;  ||G_rho|| bound: float 1.407239e-06, rigorous upper 1.407239e-06
+   mu_1^+ >= -0.3440021706 (recorded): certified   [entrywise radius 3.04e-14, total shift 1.91e-08]
+   mu_2^+ >= 1.3637038862 (recorded): certified   [entrywise radius 7.19e-14, total shift 7.43e-08]
+   mu_3^+ >= 1.9544502295 (recorded): NOT certified;  certified instead: mu_3^+ >= 1.9544502293   [entrywise radius 7.38e-14, total shift 7.47e-08]
+## consequences
+   Rayleigh quotient of v2: theta in [1.3637058144222, 1.3637058144223]
+   delta = min(theta - mu_1^+, mu_3^+ - theta) >= 0.590744415   (recorded 0.590744: certified)
+   alternation margin mu_2^+ - mu_1^- >= 1.3637038862 - 0.8665755676 = 0.4971283186   (recorded 0.4971283: certified)
+   certified enclosures: mu_1^+ in [-0.3440021706, -0.3440008727], mu_2^+ in [1.3637038862, 1.3637058145], mu_3^+ in [1.9544502293, 1.9544524617]
+## downstream: residual and window part of the certificate re-run with the certified delta
+   run(): delta(float) = 0.590744415037, eps(float) = 5.752842152e-03;  certified delta >= 0.590744414878 gives eps = 5.752842153e-03 (relative change 2.70e-10)  (68.9s)
+   window with eps = 5.752842153e-03: gamma0 certified > 0: True; c1 certified > 0: True; certified c_n < 0 for 2 <= n <= 16
+   margin on [0,12] = 0.09637;  CERTIFIED Y = 7803.8  => log(lambda^2) <= 31215;  Ysharp = 8315.6
+   s0=0.45 s1=0.70  int=0.236194  certified >= 0.233043   Y0 = 5.615
+   s0=0.50 s1=0.75  int=0.192591  certified >= 0.189714   Y0 = 6.649
+   s0=0.60 s1=0.80  int=0.147558  certified >= 0.144985   Y0 = 10.111
+   s0=0.70 s1=0.85  int=0.103208  certified >= 0.100980   Y0 = 16.407
+   s0=0.80 s1=0.90  int=0.061814  certified >= 0.059995   Y0 = 30.485
+   s0=0.90 s1=0.95  int=0.025954  certified >= 0.024667   Y0 = 79.923
+   s0=0.95 s1=0.98  int=0.008581  certified >= 0.007767   Y0 = 172.625
+# total 82.6s

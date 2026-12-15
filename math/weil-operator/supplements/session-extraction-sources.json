@@ -1,0 +1,1113 @@
+{
+  "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+  "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+  "audit_status": "author_self_checked_no_independent_review; extraction audit only",
+  "extractions": [
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "3fcb3475080747bacc90f39cc0a6296dad8502a897173d0374910b33526ef5f0",
+      "lines": [
+        1,
+        366
+      ],
+      "extracted_sha256": "3fcb3475080747bacc90f39cc0a6296dad8502a897173d0374910b33526ef5f0",
+      "target": "weil-operator/supplements/riemann-kernel-truncation.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "c237a0a6746383a7ec261f1f5d392e693b5cb4a19c005f3087a7f6a5098f4177",
+      "lines": [
+        1,
+        121
+      ],
+      "extracted_sha256": "c237a0a6746383a7ec261f1f5d392e693b5cb4a19c005f3087a7f6a5098f4177",
+      "target": "weil-operator/supplements/positive-ground-state-criterion.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "1a98271d5826a5c12f2467a0d04bb0d4f7a07595933070857ae1d7759ca35bf1",
+      "lines": [
+        7,
+        14
+      ],
+      "extracted_sha256": "8ea4e0eb7e11ebb3eba647d50c23cdbe04451f020001f236c5267394957c058d",
+      "target": "weil-operator/supplements/window-spectral-dichotomy.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "1a98271d5826a5c12f2467a0d04bb0d4f7a07595933070857ae1d7759ca35bf1",
+      "lines": [
+        17,
+        183
+      ],
+      "extracted_sha256": "650de3bb8f9b4224dc11300e0893b97bc1c0d57708fa8660e3583468d2896420",
+      "target": "weil-operator/supplements/window-spectral-dichotomy.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "2254b39c6a607acd68ef58e7360fa1003726e6224d1960ef3970724192af415c",
+      "lines": [
+        1,
+        258
+      ],
+      "extracted_sha256": "2254b39c6a607acd68ef58e7360fa1003726e6224d1960ef3970724192af415c",
+      "target": "deleted-project-historical-source"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "095ee72bd2805c5ebff6d9b2555f154be0fbf2bba2e5ed5d3e0a2a08d365f690",
+      "lines": [
+        1,
+        210
+      ],
+      "extracted_sha256": "095ee72bd2805c5ebff6d9b2555f154be0fbf2bba2e5ed5d3e0a2a08d365f690",
+      "target": "weil-operator/supplements/ground-space-division.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "27dea941b38d5d0162b18bf30b5605ef366e64a7666650fe20aede9f04f69ba1",
+      "lines": [
+        5,
+        15
+      ],
+      "extracted_sha256": "874573c946c755a897892e46c1720125a32745622c7516dbaccbdb6c84567cdf",
+      "target": "weil-operator/supplements/ground-space-division.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "27dea941b38d5d0162b18bf30b5605ef366e64a7666650fe20aede9f04f69ba1",
+      "lines": [
+        20,
+        91
+      ],
+      "extracted_sha256": "f234e5771748f1f785f77346c7fed736f806bc49e312d515d00d1f91682d98f6",
+      "target": "weil-operator/supplements/ground-space-division.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "e03e53f534a930ec0c3fb8187db667da6394bb2cbda993e6c3cc43d6fb56c618",
+      "lines": [
+        7,
+        15
+      ],
+      "extracted_sha256": "29827cf1b3fc51478229f86ae12b09200b3bc9416117dc85c80360e62f66169d",
+      "target": "weil-operator/supplements/eigenfunction-regularity-and-mobius-source.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "e03e53f534a930ec0c3fb8187db667da6394bb2cbda993e6c3cc43d6fb56c618",
+      "lines": [
+        25,
+        196
+      ],
+      "extracted_sha256": "b4be75844f240c9faed327d7c4213649af71cdb63014bed005a58fb9b3dbc7a4",
+      "target": "weil-operator/supplements/eigenfunction-regularity-and-mobius-source.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "10373de901183a9b2c4bddc881a9a4e31a0ffc329cc0539a3e7a24a3da38dd36",
+      "lines": [
+        287,
+        359
+      ],
+      "extracted_sha256": "b77c4bf44370a8bf41e4f5a4155dcc6c00b87300cec5081c1c9263bb29fa69a6",
+      "target": "weil-operator/supplements/eigenfunction-regularity-and-mobius-source.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "f9751b2d0415d4fb512bc864b6623ff4d31038da1b06330c3e3ae93ea1ddce6a",
+      "lines": [
+        35,
+        164
+      ],
+      "extracted_sha256": "2ec72c86815dbf3e70eeae3bb6782d1f70c9f88da504224659130d2c569440eb",
+      "target": "weil-operator/supplements/derivative-cluster-exhaustion.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "52d83482377bc1cde4af6c75ce68e75a8c99d181260369398da5fbcbafe50b11",
+      "lines": [
+        1,
+        114
+      ],
+      "extracted_sha256": "52d83482377bc1cde4af6c75ce68e75a8c99d181260369398da5fbcbafe50b11",
+      "target": "weil-operator/supplements/derivative-cluster-exhaustion.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "bdfd7fe186b667049690eed81edcf74e72eabe6000af90450362a786926610ce",
+      "lines": [
+        91,
+        104
+      ],
+      "extracted_sha256": "c0120519e3db76d11fac62cb5331b01093c709e6603649cb256d49db9c2d76be",
+      "target": "weil-operator/supplements/weighted-division-jordan.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "726da7b9756b0e183ad50b68405a724723111aef0c198a94ff62bff53d5022bc",
+      "lines": [
+        68,
+        124
+      ],
+      "extracted_sha256": "08f8967cf2e34916935b810d2cc30f2b6cffa591fcccd398d5028dcb4dc7cd20",
+      "target": "weil-operator/supplements/weighted-division-jordan.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "bdfd7fe186b667049690eed81edcf74e72eabe6000af90450362a786926610ce",
+      "lines": [
+        224,
+        319
+      ],
+      "extracted_sha256": "8dac77fd537b72d01e4a11c26a79025778387b73f42801b5f961a00c4175f505",
+      "target": "weil-operator/supplements/weighted-division-jordan.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "34fa4fbf22d851b4329f305803eb1c51b87bbb60ba7ebb839695abbf447aa6fc",
+      "lines": [
+        1,
+        392
+      ],
+      "extracted_sha256": "34fa4fbf22d851b4329f305803eb1c51b87bbb60ba7ebb839695abbf447aa6fc",
+      "target": "weil-operator/supplements/negative-energy-and-inertia.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "adeee0c857468d39c625cfd6ce38999b41da18d34419e561a451ce04cbca672b",
+      "lines": [
+        9,
+        195
+      ],
+      "extracted_sha256": "b9ef4b1b3175f731a8d6cef98c4574e676db1141dc05612a032bb950432c3544",
+      "target": "weil-operator/supplements/negative-energy-and-inertia.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "836a92ff75ce52a1110afed26b2a0d24fea63297083b65ae4d3fa47043841220",
+      "lines": [
+        1,
+        187
+      ],
+      "extracted_sha256": "84be9836e873226da99e30efde347916c86c270505bca9879380c014329d9d15",
+      "target": "weil-operator/supplements/weighted-compactness-and-selection.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "e03e53f534a930ec0c3fb8187db667da6394bb2cbda993e6c3cc43d6fb56c618",
+      "lines": [
+        197,
+        259
+      ],
+      "extracted_sha256": "da029b6a5f3bda912d9aaf27336d988e6c25644aa68927e8523faf07fef64e42",
+      "target": "weil-operator/supplements/weighted-compactness-and-selection.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "adb3f599f5d15fac98080b907f6865bd22220748c7df2dae91eb421b83626bba",
+      "lines": [
+        1,
+        294
+      ],
+      "extracted_sha256": "4ad86fe20693467ad8f1139bb60796e8616b42069a980165d6d74b5a5cc21e01",
+      "target": "weil-operator/supplements/convolution-ground-state-control-model.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "e50ffedbe15a1afd5c0521c10e94fc5d0b086fda2450ddf702b1262de48954f7",
+      "lines": [
+        7,
+        44
+      ],
+      "extracted_sha256": "c2aca29617fb0cc1c47142f4071b9990c28b694c306da10b33e5684be5c65e15",
+      "target": "weil-operator/supplements/physical-order-obstructions.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "e50ffedbe15a1afd5c0521c10e94fc5d0b086fda2450ddf702b1262de48954f7",
+      "lines": [
+        54,
+        55
+      ],
+      "extracted_sha256": "9398b09c378c4d0e9dc690eb9277613bc74c016b5560b93e17a88e701939bda0",
+      "target": "weil-operator/supplements/physical-order-obstructions.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "e50ffedbe15a1afd5c0521c10e94fc5d0b086fda2450ddf702b1262de48954f7",
+      "lines": [
+        107,
+        200
+      ],
+      "extracted_sha256": "10d407f8442db07767569841d9f20ba510be4a370b69f5f0c2ce2057e58411f9",
+      "target": "weil-operator/supplements/physical-order-obstructions.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "e50ffedbe15a1afd5c0521c10e94fc5d0b086fda2450ddf702b1262de48954f7",
+      "lines": [
+        226,
+        286
+      ],
+      "extracted_sha256": "4ff9b8b791e7e54670847cc74d05f860b15a6c929d616c6aecb79a9cfa9a143c",
+      "target": "weil-operator/supplements/physical-order-obstructions.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "38e6d125c03ff795fb891ec9c1609eb9dc24e2cd2325b00b55fab13be9ae9ccc",
+      "lines": [
+        152,
+        210
+      ],
+      "extracted_sha256": "f2c5b7fd96f3d8bdb1d8bcd8a4b02a07daa6f698da4df33498d9f5454a1d08d7",
+      "target": "weil-operator/supplements/real-zero-function-counterexamples.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "e1b83921baaf42e1ceb9a35fbc4e8bd74da6bf8f44b5ee35aa38e6bdbe0b0f07",
+      "lines": [
+        301,
+        333
+      ],
+      "extracted_sha256": "76822ef5a8f7848ea7cb1ca9325f832502399c513c0b7e5c35446953038325dc",
+      "target": "weil-operator/supplements/real-zero-function-counterexamples.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "3900a703082bfbdc8e48cf382a70179d4771efd2a95de823b804c1a14757ae44",
+      "lines": [
+        543,
+        556
+      ],
+      "extracted_sha256": "0f31ee4324fd5e2266f5c0a5e54b80099e05d781a5a539b5b625a4a5da6fa64d",
+      "target": "weil-operator/supplements/real-zero-function-counterexamples.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "f3f8920e23a4dc2806b28401bec9c7b52fd2ad50e573b8a65c06d3afde65fb00",
+      "lines": [
+        413,
+        444
+      ],
+      "extracted_sha256": "f95774f5e3504deeb2c5fbb788e7f50192ff08335aa39edaf54466cec15fabfb",
+      "target": "weil-operator/supplements/derivative-form-density.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "10373de901183a9b2c4bddc881a9a4e31a0ffc329cc0539a3e7a24a3da38dd36",
+      "lines": [
+        25,
+        76
+      ],
+      "extracted_sha256": "be33fc3e10c6aed0aa205b296e668a1e01610b79e642c708acb8f8c52aab1fc3",
+      "target": "weil-operator/supplements/derivative-form-density.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "bf88afbad722ecd9512b17e6d310fa84da108f5a17df35032be87d35e6bacad2",
+      "lines": [
+        293,
+        362
+      ],
+      "extracted_sha256": "7382d97efb5f4e3433f320dfc3b420c3d4e182711d0de01f972d601e5d2d6205",
+      "target": "weil-operator/supplements/finite-hankel-sign-counterexamples.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "bf88afbad722ecd9512b17e6d310fa84da108f5a17df35032be87d35e6bacad2",
+      "lines": [
+        868,
+        988
+      ],
+      "extracted_sha256": "5c535979fecb113f7336ddcd03a6f9bc4ea85e3523ad3359b9caf90615f2b91f",
+      "target": "weil-operator/supplements/finite-hankel-sign-counterexamples.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "f113d312f57b5eb2fdc6c19757774d9784b5072f525276622edf979a8d7dfb1f",
+      "lines": [
+        7,
+        349
+      ],
+      "extracted_sha256": "c209da1d3e0bf88aedb4e324bd5f1c6a6ddc231fcccc9f58e1c239a7278b8367",
+      "target": "weil-operator/supplements/boundary-energy-and-schur-budget.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "mathematical_baseline": "ec90440859af849f3bae114ef99c3a91bfc1e312",
+      "source_sha256": "972c19cddc994b8caef2cc1fa6564a4005e2018d5b04526aa7d1a8417796c06d",
+      "lines": [
+        1,
+        88
+      ],
+      "extracted_sha256": "972c19cddc994b8caef2cc1fa6564a4005e2018d5b04526aa7d1a8417796c06d",
+      "target": "weil-operator/supplements/boundary-energy-and-schur-budget.md"
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "6f7cf1167a3ae7d2e81321c8a68539096f237aad8e0be8dc31338fec4881e94f",
+      "target": "weil-operator/supplements/certificates/positive-weight-hankel-certificate.py",
+      "byte_identical": true
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "18e08c09b114fd7b6707285c14ef355a403a8fc8d270f986a6225ded3fed02f3",
+      "target": "weil-operator/supplements/certificates/positive-weight-hankel-certificate.json",
+      "byte_identical": true
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "961afc1079790fa5539e8c7abe132b6e009cca2c4afb7636a93353be2a8fb459",
+      "target": "weil-operator/supplements/certificates/resonant-seventh-trace-certificate.py",
+      "byte_identical": true
+    },
+    {
+      "source": "deleted-project-historical-source",
+      "source_commit": "bb5ccff426ac5f69a8af71fdc871ccf005cd7d6a",
+      "source_sha256": "b2a3964f572619f86b180ad222cfaaf602a15d1491fded437ed744885da7f3ad",
+      "target": "weil-operator/supplements/certificates/resonant-seventh-trace-certificate.json",
+      "byte_identical": true
+    }
+  ],
+  "inventory": [
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 12178,
+      "sha256": "e009a45de7c06dedac8f6502a987a7096c43a49b2bb13f1bccf0df6df3303575",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话流程／状态／旧包清单元数据；来源身份、逐文件固定版本哈希、原作者自查且无独审状态并入本次选择清单，历史任务时长与下一步不作当前权威。",
+      "reading_coverage": "解析结构、身份和状态字段；哈希清单机械核对",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 3262,
+      "sha256": "71ee52d1ec35698c63f0627c1d87964931367ece79ae6c86f3e169204214fe66",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话导航、主稿汇总或作者自查记录；数学以所选完整证明单元及其原状态维护，历史任务、计时与继续研究叙述不单独归档。",
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 632,
+      "sha256": "34f6852d6988c990d284f7c9881585da42a10fd02200da0ee1382c92294f43d5",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话流程／状态／旧包清单元数据；来源身份、逐文件固定版本哈希、原作者自查且无独审状态并入本次选择清单，历史任务时长与下一步不作当前权威。",
+      "reading_coverage": "解析结构、身份和状态字段；哈希清单机械核对",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 8386,
+      "sha256": "1ecb225b8454438a34e04b54b079e153f72c183d5f7e44e0da61a379849e19a5",
+      "decision": "remove",
+      "target": null,
+      "reason": "全文读过；E1—E3 的整个底空间投影与强L2后果有独立表述。N-F、LM8—LM9 及现行 GAP2 接口已保留本次需要的逻辑，但不称全文吸收；未付 Schur 预算与会话整合叙述不另存。",
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 25781,
+      "sha256": "8a415f91d8ec3071a8e7046a92bc3017ceb6944c883d253c9e1d964128a7e58a",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话导航、主稿汇总或作者自查记录；数学以所选完整证明单元及其原状态维护，历史任务、计时与继续研究叙述不单独归档。",
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 5552,
+      "sha256": "24d2805a2a199872982b3f5f6687015127fc3029021ee82e0d8d13a89db73014",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话导航、主稿汇总或作者自查记录；数学以所选完整证明单元及其原状态维护，历史任务、计时与继续研究叙述不单独归档。",
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 5340,
+      "sha256": "039901cf3e69ae2d141287c113f035cf3737cfef970ce7f16644b44b8d6197ca",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话导航、主稿汇总或作者自查记录；数学以所选完整证明单元及其原状态维护，历史任务、计时与继续研究叙述不单独归档。",
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 20021,
+      "sha256": "efb33cdaf52a40e1b6d2e93400d51954d36aa4253cbefeeb6bf18af55c60b007",
+      "decision": "remove",
+      "target": null,
+      "reason": "该稿独有 O(lambda^-1) 候选对齐、近偶性与实际漏量改进，未被称为已吸收。无当前必须消费者；现行 PL/SRB 完整保留，停止候选残差继续优化，本次不把此扩展设为另一个维护项目。",
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 7060,
+      "sha256": "a5f40ee768c97cf1782902586a4babb3e03f933251d6039bb9da6b68c8806e0a",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话流程／状态／旧包清单元数据；来源身份、逐文件固定版本哈希、原作者自查且无独审状态并入本次选择清单，历史任务时长与下一步不作当前权威。",
+      "reading_coverage": "解析结构、身份和状态字段；哈希清单机械核对",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 17005,
+      "sha256": "38e6d125c03ff795fb891ec9c1609eb9dc24e2cd2325b00b55fab13be9ae9ccc",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/real-zero-function-counterexamples.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          152,
+          210
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 14587,
+      "sha256": "24bdb67c0ff9345a527ccffd05180bd4644a57f4419f5cc435fa54a26e34ce41",
+      "decision": "remove",
+      "target": null,
+      "reason": "临界强权闭型、阈值谱与算术截断是独有作者推导；未证临界非负性等价全 Weil 正性。当前选取的 HS/Jordan 构造只使用显式 Q0 与 Volterra 尾，不消费此 T 的谱论；停止该临界符号闭合方案，不声称已吸收。",
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 6808,
+      "sha256": "52d83482377bc1cde4af6c75ce68e75a8c99d181260369398da5fbcbafe50b11",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/derivative-cluster-exhaustion.md",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          1,
+          114
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 14528,
+      "sha256": "69cd6351e3b65718ebe87e574fae1a5b459544b0d5bd98ba75f1380b70ea0b9a",
+      "decision": "remove",
+      "target": null,
+      "reason": "GNS 稿第2节完整重述其用于本次记录保留项的 FE-1 型核延拓；其首次零能量唯一测度及排除方案不作当前维护目标。NZ-1 的更一般真实底空间唯一测度证明已完整另存；不声称全文同字或全部内容已吸收。",
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 20976,
+      "sha256": "f9751b2d0415d4fb512bc864b6623ff4d31038da1b06330c3e3ae93ea1ddce6a",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/derivative-cluster-exhaustion.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          35,
+          164
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 13398,
+      "sha256": "2254b39c6a607acd68ef58e7360fa1003726e6224d1960ef3970724192af415c",
+      "decision": "extract_or_move",
+      "target": "deleted-project-historical-source",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          1,
+          258
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 16798,
+      "sha256": "095ee72bd2805c5ebff6d9b2555f154be0fbf2bba2e5ed5d3e0a2a08d365f690",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/ground-space-division.md",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          1,
+          210
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 24021,
+      "sha256": "f3f8920e23a4dc2806b28401bec9c7b52fd2ad50e573b8a65c06d3afde65fb00",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/derivative-form-density.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          413,
+          444
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 4859,
+      "sha256": "972c19cddc994b8caef2cc1fa6564a4005e2018d5b04526aa7d1a8417796c06d",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/boundary-energy-and-schur-budget.md",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          1,
+          88
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 19240,
+      "sha256": "3fcb3475080747bacc90f39cc0a6296dad8502a897173d0374910b33526ef5f0",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/riemann-kernel-truncation.md",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          1,
+          366
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 3996,
+      "sha256": "df2dfd7e7edc03695115634cfa40327ef1d2a6a7b8dc59f973f7330311b89726",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话导航、主稿汇总或作者自查记录；数学以所选完整证明单元及其原状态维护，历史任务、计时与继续研究叙述不单独归档。",
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 17809,
+      "sha256": "e37de4a3e512184d37b67805d546d50e60184499f0c266f8a8d77533415562c2",
+      "decision": "remove",
+      "target": null,
+      "reason": "有符号 IMS、虚轴观测和有限最外层 Hankel 比较为停止的 NX→紧性探索。独立 NG 完整负能量证明不消费其无限尾条件；未将其论证称为已吸收或已反证。",
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 21644,
+      "sha256": "f113d312f57b5eb2fdc6c19757774d9784b5072f525276622edf979a8d7dfb1f",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/boundary-energy-and-schur-budget.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          7,
+          349
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 4903,
+      "sha256": "be1b7e45dedf16fc68184ac658d8b615429f990972973f9fd4111facc93bf744",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话流程／状态／旧包清单元数据；来源身份、逐文件固定版本哈希、原作者自查且无独审状态并入本次选择清单，历史任务时长与下一步不作当前权威。",
+      "reading_coverage": "解析结构、身份和状态字段；哈希清单机械核对",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 14715,
+      "sha256": "34fa4fbf22d851b4329f305803eb1c51b87bbb60ba7ebb839695abbf447aa6fc",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/negative-energy-and-inertia.md",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          1,
+          392
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 19102,
+      "sha256": "1a98271d5826a5c12f2467a0d04bb0d4f7a07595933070857ae1d7759ca35bf1",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/window-spectral-dichotomy.md",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          7,
+          14
+        ],
+        [
+          17,
+          183
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 22602,
+      "sha256": "adeee0c857468d39c625cfd6ce38999b41da18d34419e561a451ce04cbca672b",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/negative-energy-and-inertia.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          9,
+          195
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 15353,
+      "sha256": "adb3f599f5d15fac98080b907f6865bd22220748c7df2dae91eb421b83626bba",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/convolution-ground-state-control-model.md",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          1,
+          294
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 16603,
+      "sha256": "27dea941b38d5d0162b18bf30b5605ef366e64a7666650fe20aede9f04f69ba1",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/ground-space-division.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          5,
+          15
+        ],
+        [
+          20,
+          91
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 26525,
+      "sha256": "836a92ff75ce52a1110afed26b2a0d24fea63297083b65ae4d3fa47043841220",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/weighted-compactness-and-selection.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          1,
+          187
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 13661,
+      "sha256": "968cdf9358a06715a8f36c5842b38032c4174309334e0eb2bc8d7142c1fb9af1",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话流程／状态／旧包清单元数据；来源身份、逐文件固定版本哈希、原作者自查且无独审状态并入本次选择清单，历史任务时长与下一步不作当前权威。",
+      "reading_coverage": "解析结构、身份和状态字段；哈希清单机械核对",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 18853,
+      "sha256": "0b28952069143db18fb0344b1bb1044d9150c9d603e6599ca04a687de9c69908",
+      "decision": "remove",
+      "target": null,
+      "reason": "保留来源身份于总映射。亏空间、核发散和解析规范自由度为独有作者讨论，但目前无所选证明消费者，亦未给具体识别极限；不维持 Suzuki 条件归一化研究支线，不称已吸收。",
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 17560,
+      "sha256": "726da7b9756b0e183ad50b68405a724723111aef0c198a94ff62bff53d5022bc",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/weighted-division-jordan.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          68,
+          124
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 14357,
+      "sha256": "e1b83921baaf42e1ceb9a35fbc4e8bd74da6bf8f44b5ee35aa38e6bdbe0b0f07",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/real-zero-function-counterexamples.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          301,
+          333
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 14468,
+      "sha256": "b029887161743db3fae88019929a151fe96871ad69ff08840293e05ba7422c09",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话导航、主稿汇总或作者自查记录；数学以所选完整证明单元及其原状态维护，历史任务、计时与继续研究叙述不单独归档。",
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 1729,
+      "sha256": "4c39ee19c0c29161f9054bf8bda0ea3acacc3913fa0954a929092f894324725e",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话导航、主稿汇总或作者自查记录；数学以所选完整证明单元及其原状态维护，历史任务、计时与继续研究叙述不单独归档。",
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 3901,
+      "sha256": "5025f787e4564526826c693ae9213615803ff74679664baaa1066a5ef7458768",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话导航、主稿汇总或作者自查记录；数学以所选完整证明单元及其原状态维护，历史任务、计时与继续研究叙述不单独归档。",
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 5239,
+      "sha256": "f9b239957fb4ef9a7211fe3e879861e41a0e29d16c996ec1fe44490807cec7d1",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话流程／状态／旧包清单元数据；来源身份、逐文件固定版本哈希、原作者自查且无独审状态并入本次选择清单，历史任务时长与下一步不作当前权威。",
+      "reading_coverage": "解析结构、身份和状态字段；哈希清单机械核对",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 25657,
+      "sha256": "bdfd7fe186b667049690eed81edcf74e72eabe6000af90450362a786926610ce",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/weighted-division-jordan.md",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          91,
+          104
+        ],
+        [
+          224,
+          319
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 18267,
+      "sha256": "e03e53f534a930ec0c3fb8187db667da6394bb2cbda993e6c3cc43d6fb56c618",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/eigenfunction-regularity-and-mobius-source.md",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          7,
+          15
+        ],
+        [
+          25,
+          196
+        ],
+        [
+          197,
+          259
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 40381,
+      "sha256": "10373de901183a9b2c4bddc881a9a4e31a0ffc329cc0539a3e7a24a3da38dd36",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/eigenfunction-regularity-and-mobius-source.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          287,
+          359
+        ],
+        [
+          25,
+          76
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 8005,
+      "sha256": "23b97a7bcc6740849542969263e7dfd6bc5f7367a17b04f0324596bc3d9d2d83",
+      "decision": "remove",
+      "target": null,
+      "reason": "会话流程／状态／旧包清单元数据；来源身份、逐文件固定版本哈希、原作者自查且无独审状态并入本次选择清单，历史任务时长与下一步不作当前权威。",
+      "reading_coverage": "解析结构、身份和状态字段；哈希清单机械核对",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 31514,
+      "sha256": "3900a703082bfbdc8e48cf382a70179d4771efd2a95de823b804c1a14757ae44",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/real-zero-function-counterexamples.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          543,
+          556
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 17825,
+      "sha256": "e50ffedbe15a1afd5c0521c10e94fc5d0b086fda2450ddf702b1262de48954f7",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/physical-order-obstructions.md",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          7,
+          44
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          107,
+          200
+        ],
+        [
+          226,
+          286
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 38660,
+      "sha256": "bf88afbad722ecd9512b17e6d310fa84da108f5a17df35032be87d35e6bacad2",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/finite-hankel-sign-counterexamples.md",
+      "reason": null,
+      "reading_coverage": "定义、命题与结论摘读；未全文阅读所有中间证明",
+      "selected_proof_ranges_read": [
+        [
+          293,
+          362
+        ],
+        [
+          868,
+          988
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 6630,
+      "sha256": "c237a0a6746383a7ec261f1f5d392e693b5cb4a19c005f3087a7f6a5098f4177",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/positive-ground-state-criterion.md",
+      "reason": null,
+      "reading_coverage": "全文阅读；未作逐估计独立再证明",
+      "selected_proof_ranges_read": [
+        [
+          1,
+          121
+        ]
+      ]
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 858,
+      "sha256": "18e08c09b114fd7b6707285c14ef355a403a8fc8d270f986a6225ded3fed02f3",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/certificates/positive-weight-hankel-certificate.json",
+      "reason": null,
+      "reading_coverage": "解析结构、身份和状态字段；哈希清单机械核对",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 1359,
+      "sha256": "6f7cf1167a3ae7d2e81321c8a68539096f237aad8e0be8dc31338fec4881e94f",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/certificates/positive-weight-hankel-certificate.py",
+      "reason": null,
+      "reading_coverage": "程序全文安全与用途审读，未执行",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 770,
+      "sha256": "b2a3964f572619f86b180ad222cfaaf602a15d1491fded437ed744885da7f3ad",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/certificates/resonant-seventh-trace-certificate.json",
+      "reason": null,
+      "reading_coverage": "解析结构、身份和状态字段；哈希清单机械核对",
+      "selected_proof_ranges_read": []
+    },
+    {
+      "path": "deleted-project-historical-source",
+      "bytes": 2139,
+      "sha256": "961afc1079790fa5539e8c7abe132b6e009cca2c4afb7636a93353be2a8fb459",
+      "decision": "extract_or_move",
+      "target": "weil-operator/supplements/certificates/resonant-seventh-trace-certificate.py",
+      "reason": null,
+      "reading_coverage": "程序全文安全与用途审读，未执行",
+      "selected_proof_ranges_read": []
+    }
+  ],
+  "discarded_sections": {
+    "research/conditional-blowdown.md": "仅保留 CB-3；原函数 resolvent、NX 签名矩与首次接触 Schur 方案不继续维护。不存在“全文已吸收”的判断。",
+    "research/zero-density-growth.md": "仅保留 ZD20—ZD21 的函数类反例；定量零隙、原子权与 NX 曲率下界不是本次所选证明的前件，未称已吸收。",
+    "research-audit_two/nx-global-selection.md": "仅保留 §8.4 的能量/均值反例；de Branges、临界跨窗差与强权桥接估计不作为当前 NX 计划维护，未称已吸收。",
+    "research-audit_two/growing-block-capture.md": "保留 C-A—C-B 与 C-G 完整证明。其余增长残差、构造性捕捉次数、移动预解及重零簇方案不进入现行计划，未称已经完成或被吸收。",
+    "research/growing-derivative-block.md": "保留 GD-H 完整型稠密证明；固定阶 Laguerre 最优常数、缓慢增长块方向和渐近优化不作为当前任务保留。",
+    "research/low-block-selection.md": "保留 LB-A—LB-D 供 HC 的真实预算反证使用；后续固定两块最低方向、第三模与重零比较未迁移，不称已吸收。",
+    "research/nx-zero-gap.md": "保留 NZ-1—NZ-3 的测度、商空间和跨窗比较；NX 第一根/原函数比率与后续统一估计计划未迁移。",
+    "research/nx-parity-escape.md": "保留 PE-1—PE-2 的真实负指数和固定编号增长；移动最外四元组、相位反转及 NX 原函数闭合方案未迁移。",
+    "research-audit_two/parity-global-closure.md": "保留 PG-5、PG-11—PG-12 及两证书；独有无限 carrier 夹角/外层尾、有限最高层谱比较未被称为吸收。它们的完整对象传输和最终宇称符号仍有未付条件，当前无选中单元消费者，停止作为 NX 支线维护。",
+    "research-audit_two/critical-sign-closure.md": "保留独立 CS-1、CS-5—CS-6 及零 Jordan 障碍；临界型核/正度量商、局部平方和排除和半线负指数等其余内容未迁移。所选 B 构造不使用这些 T 谱论结论。",
+    "research/weighted-sign-selection.md": "仅保留 WS-2 的完整 cardinal 双侧尾证明以闭合 CS-6；临界 T 的负惯性、零阈值 BS 与 Markov minorization 支线未迁移。",
+    "research/full-spectrum.md": "保留 FS-1—FS-3 作为核导数、外尾及 HC 的承重依赖；后续临界跳跃型与极点消元研究不另存。",
+    "research/positive-direction-selection.md": "保留 P-A—P-G 的完整证明；P-H/P-I 的有限窗除法在 GS 中已有完整重新证明，非仅由摘要取代。后续路线议程删去。",
+    "research-audit_two/ground-state-compactness.md": "保留 GC-A—GC-F 的全部证明与所用域/极限顺序；余下 NX 曲率、文献探索和流程汇总不继续维护。",
+    "research-audit_two/nx-physical-sign.md": "保留 PS-A、PS-C—PS-F；删去把 NX 转成物理不变号的 PS-B/PS5—PS7 计划性接口及汇总，非称该条件已被证明。",
+    "research/nx-identification.md": "保留无条件 N-A—N-G；删去 N-H 的 NX 均值/曲率联合门槛与继续工作清单。"
+  }
+}
